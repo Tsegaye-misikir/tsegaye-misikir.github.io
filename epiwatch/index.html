@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0e293e">
-<meta name="description" content="Explore all 36 national PHEM priority conditions, explain forecasts, check reporting patterns and generate weekly or monthly drafts in English and Amharic. Independent research demo.">
+<meta name="description" content="Explore all 36 national PHEM priority conditions, compare indicators, ask questions, evaluate forecasts, plan resources and generate weekly or monthly drafts in English and Amharic. Independent research demo.">
 <title>EpiWatch Ethiopia · Epidemiological reporting and data quality</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234ae0ca'/%3E%3Cpath d='M4 17h6l3-10 5 18 3-12 2 4h5' stroke='%230e293e' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
 <style>
@@ -217,6 +217,114 @@ nav button{flex-shrink:0}
  .fc-card .between{gap:2px}
  .fc-card .ico{width:15px;height:15px}
 }
+
+.intel-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:5px;gap:5px;margin:0 0 17px;border:1px solid #d8e5ed;background:#e6edf4;border-radius:13px}
+.intel-nav button{font-size:14px;color:#3c5c74;padding:11px 6px;border-radius:9px}
+.intel-nav button:hover{background:#f8fcff;color:#065b83}
+.intel-nav button.on{background:white;color:#07685f;box-shadow:0 1px 3px #18354422}
+.intel-nav.direct{background:white;margin:18px 0;border:1px solid var(--line)}
+.intel-nav.direct button{color:#155d8d}
+.intel-nav.direct button:hover{color:#086159;background:#e9f8f6}
+.intel-work{min-width:0}
+@media(min-width:961px){.top{gap:clamp(20px,3vw,54px)}nav{gap:clamp(17px,1.8vw,32px)}}
+@media(max-width:1120px){.top{height:auto;padding-top:12px;gap:10px;flex-wrap:wrap}nav{order:3;width:100%;height:43px;justify-content:space-between;max-width:720px}}
+@media(max-width:760px){.intel-nav{grid-template-columns:repeat(2,minmax(0,1fr))}.intel-nav button{font-size:13px;gap:6px;padding:9px 4px}nav{gap:8px}}
+@media(max-width:526px){nav{display:grid;grid-template-columns:repeat(3,1fr);height:auto;gap:0}nav button{padding:10px 0;font-size:13px}nav .active{background:#ffffff0d}}
+@media(max-width:370px){.intel-nav .ico{display:none}}
+.paper.narrative.extended .reviewline{padding:6px 10px;margin-top:10px}
+.paper.narrative.extended .evidence{padding:8px 0}
+.paper.narrative.extended .evidence p{font-size:14.3px;line-height:1.37;margin:4px 0 5px}
+.paper.narrative.extended .basis{font-size:12.5px;line-height:1.35;padding:4px 9px}
+.paper.narrative.extended.tight .evidence{padding:5px 0}
+.paper.narrative.extended.tight .evidence p{font-size:13.4px;line-height:1.34}
+.paper.narrative.extended.tight .evidence h3{font-size:15px}
+.paper.narrative.extended.tight .verify{font-size:12px;padding:2px 5px}
+.paper.narrative.extended.compactPrint .basis{font-size:11.75px}
+.paper.narrative.extended.compactPrint .evidence p{font-size:12.7px}
+@media screen and (max-width:840px){.paper.narrative.extended .evidence p{font-size:15px}.paper.narrative.extended .evidence{padding-block:13px}}
+
+.askBox form,.askSamples{display:flex;gap:10px;margin:15px 0}.askBox #askQuery{flex:1;font-size:16px;min-width:0;height:45px}.askBox form button{height:45px}.askSamples{flex-wrap:wrap;gap:8px}.askSamples button{background:#eff6fc;color:#18558c;font-size:13px;padding:7px 12px;border-radius:8px;text-align:left}.askSamples button:hover{background:#dcebf7}.askBox summary,.askBox details p{font-size:14px;color:var(--muted);margin-top:8px}.askBox summary{font-weight:bold;color:var(--teal)}.askBox strong,.askReply strong{font-size:14px;color:var(--teal)}.askReply,#askResult{margin-top:16px}.askReply .big{font-size:clamp(20px,2.1vw,30px);margin:9px 0 16px;line-height:1.3;overflow-wrap:anywhere}.askReply .grid b{min-width:67px}.askReply .rankbar{width:10vw;max-width:155px}.askReply .muted{overflow-wrap:anywhere}
+@media(max-width:570px){.askBox #askQuery{font-size:14px}.askBox .btn{padding:0 13px}.askBox .ico{display:none}.askBox form{gap:6px}.askSamples button{padding:6px 8px}.askReply .rankbar{display:none}}
+
+#lkRoot{margin-top:16px}
+.lkControls{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.5fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.1fr) minmax(0,1.15fr);gap:11px;margin:14px 0}
+.lkControls>div{min-width:0}
+.lkControls small,.lkRow small{display:block;font-size:13px}
+.lkControls strong{display:block;margin-top:8px}
+.lkControls .pick{width:100%;margin-top:5px;font-size:14px}
+.lkControls .pick select{padding-left:10px;padding-right:28px}
+.lkTime{background:#f2f6f9;border-radius:8px;padding:11px 15px;font-size:14px;margin-top:16px;flex-wrap:wrap;color:#405e76}
+.lkRow{display:grid;grid-template-columns:minmax(160px,22%) minmax(0,1fr) 138px;gap:18px;align-items:center;padding:13px 5px}
+.lkRow+.lkRow{border-top:1px solid var(--line)}
+.lkResult{text-align:right}
+.lkResult b{font-size:18px}
+.lkRow small{margin-top:4px}
+.lkPlot{height:86px;position:relative}
+.lkPlot svg{width:100%;height:100%}
+.lkPlot i{position:absolute;background:#fff;border:2px solid currentColor;border-radius:50%;width:7px;height:7px;transform:translate(-50%,-50%)}
+.lkBlank{color:var(--muted);text-align:center;font-size:14px}
+#lkRoot summary{font-weight:700;font-size:14px;color:var(--blue)}
+#lkRoot details p{margin:10px 0}
+.lkWeather{background:#eef5fb;border-radius:8px;padding:12px 16px}
+#lkInput{padding:10px;border:1px solid #85adc9;display:block;width:100%;resize:vertical;font-size:14px;font-family:monospace}
+#lkMsg{margin:10px 0;color:#9b3211;font-weight:700}
+@media(max-width:1200px){.lkControls{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){
+ .lkControls{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .lkRow{grid-template-columns:1fr 110px;gap:7px}
+ .lkRow h3,.lkControls strong{font-size:14px}
+ .lkResult b{font-size:15px}
+ .lkPlot,.lkBlank{grid-column:1/-1;grid-row:2}
+ .lkTime{gap:2px 12px}
+ .lkPlot{height:70px}
+ .lkPlot i{width:5px;height:5px;border-width:1.5px}
+}
+
+.plan-empty p{margin:12px 0 18px;color:var(--muted)}
+#planBox .between{flex-wrap:wrap}
+.plan-settings{margin:18px 0}
+.plan-form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:14px}
+.plan-form>label,.plan-form>div{font-size:13px;font-weight:700;color:#425e75;display:flex;flex-direction:column;justify-content:flex-end;gap:5px}
+.plan-form input,.plan-form .pick{height:40px;background:#f9fbfd;border:1px solid #cfdae4;border-radius:8px;color:var(--ink);width:100%;min-width:0;font-size:15px}
+.plan-form input{padding:0 12px}
+.plan-form input:invalid{border-color:#b05916}
+#planBox summary{font-weight:700;color:var(--blue);font-size:14px}
+#planBox details p{font-size:14px;color:var(--muted);margin-top:8px}
+.plan-scenarios,.plan-bars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin:18px 0}
+.plan-scenarios button{display:block;text-align:left;overflow-wrap:anywhere}
+.plan-scenarios button:hover,.plan-scenarios button[aria-pressed=true]{background:#f0fbf8;border-color:var(--teal);box-shadow:0 0 0 1px var(--teal)}
+.plan-scenarios button[aria-pressed=true] .between,.plan-scenarios button[aria-pressed=true] strong{color:var(--teal)}
+.plan-scenarios .metric .between{margin:0 0 8px;gap:3px}
+.plan-scenarios strong{display:block;font-size:clamp(18px,2vw,28px);letter-spacing:-.03em}
+.plan-scenarios small{margin-top:4px}
+.plan-bars{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.plan-track{height:8px;border-radius:6px;background:#efc899;margin:7px 0 3px;overflow:hidden}
+.plan-track i{display:block;background:var(--teal);height:100%}
+.plan-gap{color:var(--warn);font-weight:700}
+@media(max-width:850px){.plan-form{grid-template-columns:1fr 1fr}.plan-scenarios{gap:10px}.plan-scenarios button{padding:12px;font-size:14px}}
+@media(max-width:620px){.plan-form{gap:10px}.plan-form>label{font-size:12px}.plan-scenarios,.plan-bars{grid-template-columns:1fr;gap:10px}.plan-scenarios button{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:3px 6px}.plan-scenarios .metric .between,.plan-scenarios small{margin:0}.plan-scenarios small{font-size:12px}.plan-scenarios svg{width:14px}}
+
+
+.ev-switch,.ev-split,.ev-track,.ev-tracks{display:grid}
+.ev-switch{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:19px 0 24px}
+.ev-switch button{display:block;text-align:left;border:1px solid var(--line);border-radius:10px;background:#f7f9fc;padding:12px 17px}
+.ev-switch button:hover{border-color:#759cb4}
+.ev-switch button[aria-pressed=true]{border-color:var(--teal);background:#effbf8;color:var(--teal);box-shadow:0 0 0 1px var(--teal)}
+.ev-switch small{display:block;font-weight:400;margin-top:3px}
+.ev-split{grid-template-columns:minmax(0,1fr) minmax(0,1.16fr);gap:28px}
+.ev-split h3,.ev-hold h3{font-size:18px;margin-bottom:5px}
+.ev-split .scroll{margin-block:14px}
+.ev-split .grid :is(th,td){padding:8px 9px}
+.ev-tracks{gap:21px;margin:25px 0 23px}
+.ev-track{grid-template-columns:minmax(113px,auto) minmax(55px,1fr) minmax(75px,auto);align-items:center;gap:8px;font-size:14px}
+.ev-track>div,.ev-track i{display:block;border-radius:6px;height:12px;background:#eff3f7}
+.ev-track b{text-align:right}
+.ev-panel summary{color:var(--blue);font-weight:700;font-size:14px}
+.ev-panel details p,.ev-hold p{margin-top:9px;color:var(--muted)}
+.ev-panel details .scroll{margin-top:13px}
+@media(max-width:1040px){.ev-split{grid-template-columns:minmax(0,1fr);gap:19px}.ev-tracks{gap:16px;margin-block:19px}}
+@media(max-width:715px){.ev-switch{grid-template-columns:1fr 1fr;gap:8px}.ev-switch button{padding:9px 11px}.ev-switch small{font-size:12px}.ev-track{font-size:13px;grid-template-columns:minmax(95px,auto) minmax(45px,1fr) minmax(55px,auto)}}
+
 
 </style>
 </head>
@@ -1667,7 +1775,7 @@ return `<section class="panel fc-tests"><div class="fc-testrow">
 
 function forecastView(){
 const f=model.forecast,r=f.results[horizon-1]
-const info=`<div class="between fc-info"><span>${esc(f.method)} · ${n(f.usable)} of ${n(f.history)} weeks usable${r.ok?' · '+n(r.train)+' training pairs':''}</span><div class="row" style="flex-wrap:wrap">${btn('quality','Review data quality','ListChecks','link')}${btn('weeklyDraft','Weekly draft','FileText','link')}</div></div>`
+const info=`<div class="between fc-info"><span>${esc(f.method)} · ${n(f.usable)} of ${n(f.history)} weeks usable${r.ok?' · '+n(r.train)+' training pairs':''}</span><div class="row" style="flex-wrap:wrap">${btn('quality','Review data quality','ListChecks','link')}${btn('analyze-evaluation','Compare models','ChartSpline','link')}${btn('analyze-planning','Plan resources','Layers','link')}${btn('weeklyDraft','Weekly draft','FileText','link')}</div></div>`
 const caveat=`<p class="hint">Forecasts estimate reported counts. Changes in reporting can shift totals. These estimates cannot establish infection risk or confirm an outbreak. Expert review is required.</p>`
 if(!f.ok)return `<section class="panel fc-hold"><h2>Forecast unavailable</h2><p>${esc(f.reason)}</p>${info}${caveat}</section>`
 const outlook=r.ok?(r.low>f.baseline?'The full range is above the recent average.':r.high<f.baseline?'The full range is below the recent average.':'The range includes the recent average, so the direction is uncertain.'):''
@@ -1727,7 +1835,7 @@ const reporting=view==='bulletins',month=reporting&&monthly?calendarWindow():nul
 const cutoff=month?month.selected.span.at(-1):week
 const ix=raw.weeks.indexOf(cutoff),L=month?month.selected.span.length:reporting?windowSize:1
 const span=raw.weeks.slice(ix-L+1,ix+1)
-const result=rollup(span),needsModel=reporting||view==='forecast'
+const result=rollup(span),needsModel=reporting||view==='forecast'||view==='intelligence'
 const weeks=raw.weeks.slice(needsModel?0:Math.max(ix-11,0),ix+1)
 const history=weeks.map(w=>({week:w,...(w===cutoff&&L===1?result.now:rollup([w],true).now)}))
 const series=history.slice(-12)
@@ -1746,7 +1854,7 @@ if(singleDeath&&trendMetric==='deaths')trendMetric='cases'
 const periodName=a=>a.length>1?a[0]+' – '+a.at(-1):a[0]||''
 const period=(month?month.selected.name+' · ':'')+periodName(span)
 const previousPeriod=(month?.prev?month.prev.name+' · ':'')+periodName(previous)
-return {...result,meta,singleDeath,place:locationName(),condition,period,cutoff,simulated:demo,prev,series,forecast,windowSize:L,previousWindowSize:previous.length,previousPeriod,
+return {...result,meta,singleDeath,place:locationName(),condition,period,cutoff,simulated:demo,prev,series,forecast,history,windowSize:L,previousWindowSize:previous.length,previousPeriod,
 monthly:!!month,fullMonth:month?.selected.complete,monthLabel:month?.selected.label,slice:view==='quality'?selectedRows(week):[]}
 }
 function reviewId(language,key){
@@ -1757,7 +1865,8 @@ return am?{...model,place:locationName(true),groups:model.groups.map(s=>({...s,n
 }
 function draftPage(m,am){
 const l=am?'am':'en',t=(en,et)=>am?et:en
-const parts=narrative(m,am)
+const parts=narrative(m,am),finding=learnedLead(m,am)
+if(finding)parts.splice(1,0,{key:'model',title:t('Largest model discrepancy','ከሞዴሉ ግምት ትልቁ ልዩነት'),...finding})
 const selected=key=>sectionReviews.has(reviewId(l,key))
 const reviewedCount=parts.filter(p=>selected(p.key)).length
 const title=m.monthly?t('Monthly narrative','ወርሃዊ ትንታኔ'):m.windowSize===1?t('Weekly narrative','ሳምንታዊ ትንታኔ'):t(m.windowSize+'-week narrative','የ'+m.windowSize+' ሳምንታት ትንታኔ')
@@ -1766,7 +1875,7 @@ const measure=am?m.meta.am:m.meta.name
 const month=m.monthly?t('Weeks are assigned to the month containing Thursday.','እያንዳንዱ ሳምንት የሚቆጠረው ሐሙስ በሚውልበት ወር ውስጥ ነው።'):''
 const noForecast=!parts.some(x=>x.key==='forecast')?t('Insufficient evidence for a weekly projection.','ለሳምንታዊ ትንበያ በቂ መረጃ የለም።'):''
 const source=m.simulated?t('Simulated data','የማሳያ መረጃ'):t('Local CSV','ከፋይል የገባ መረጃ')
-return `<section class="paper narrative" lang="${l}">
+return `<section class="paper narrative${finding?' extended':''}" lang="${l}">
 <div class="epb-row epb-line"><div class="epb-brand">EpiWatch <span style="color:#067b73">Ethiopia</span></div><div class="epb-badge">${t('Draft','ረቂቅ')} · ${source}</div></div>
 <div class="epb-row"><h2 class="epb-title">${title}</h2><strong>${esc(m.period)}</strong></div>
 <div class="epb-scope">${esc(m.place)} &nbsp; / &nbsp; ${esc(measure)}</div>
@@ -1800,7 +1909,7 @@ return `<div class="panel between reporttools"><div class="row">${pick('span','R
 <div class="tabs">${['en','am','both'].map((l,i)=>btn('lang-'+l,['English','አማርኛ','Both'][i],'',l===lang?'selected':'',`aria-pressed="${l===lang}"`)).join('')}</div></div>
 <div class="row">${btn('forecast','View forecast','ChartSpline','link')}${btn('save','Download report','Download','btn','title="Save a standalone HTML report"')}</div></div>
 ${monthly?`<p class="monthnote"><strong>${esc(model.monthLabel)}${model.fullMonth?'':' · Partial month'}</strong> · ${model.windowSize} reporting weeks. Each week belongs to the month containing Thursday. ${model.fullMonth?'The default is the last complete month through the selected week.':'No full month is available through the selected week.'}</p>`:''}
-<p class="hint" style="margin-top:12px">Drafts use bilingual templates, reporting figures and available forecasts. Check each section against its evidence. Review marks appear in downloads and clear when you reload or replace the data.</p>
+<p class="hint" style="margin-top:12px">Drafts use bilingual templates. When history permits, a fitted model identifies the largest gap between observed and expected counts, and a second model estimates next week. Check each section against its evidence. Review marks appear in downloads and clear when you reload or replace the data.</p>
 <div class="preview">${lang!=='am'?sheet(false):''}${lang!=='en'?sheet(true):''}</div>`
 }
 function fitSheets(){
@@ -1809,6 +1918,585 @@ p.classList.remove('tight','compactPrint')
 if(p.scrollHeight>p.clientHeight+2)p.classList.add('tight')
 if(p.scrollHeight>p.clientHeight+2)p.classList.add('compactPrint')
 }
+}
+
+
+function learnedLead(m,am=false){
+if(!Array.isArray(m?.history)||m.monthly&&!m.fullMonth)return null
+const weeks=m.history,L=m.windowSize??1
+const stop=m.cutoff?weeks.findIndex(r=>r?.week===m.cutoff)+1:weeks.length
+const start=stop-L
+if(!Number.isInteger(L)||L<1||start<24)return null
+const rates=[],train=[],period=[]
+let prev
+for(let i=0;i<stop;i++){
+const r=weeks[i]
+if(!/^\d{4}-W\d\d$/.test(r?.week))return null
+const y=+r.week.slice(0,4),w=+r.week.slice(6),jan=new Date(Date.UTC(y,0,4))
+const t=+jan+(4-(jan.getUTCDay()||7)+7*(w-1))*86400000
+if(new Date(t).getUTCFullYear()!==y||i&&t-prev!==604800000)return null
+prev=t
+const ok=Number.isSafeInteger(r.cases)&&r.cases>=0&&Number.isSafeInteger(r.valid)&&
+Number.isSafeInteger(r.expected)&&r.expected>0&&r.valid<=r.expected&&r.valid/r.expected>=.8
+rates[i]=ok?r.cases/r.valid:null
+if(i<2||!ok||rates[i-1]===null||rates[i-2]===null)continue
+const row={x:rates[i-1],d:rates[i-1]-rates[i-2],y:rates[i],r}
+if(i<start)train.push(row)
+else period.push(row)
+}
+if(period.length!==L||train.length<16||train.filter(p=>p.y>0).length<8||
+train.every(p=>p.y===train[0].y)||rates.slice(start-8,start).filter(x=>x>0).length<2)return null
+
+
+const sum=fn=>train.reduce((s,p)=>s+fn(p),0),mean=fn=>sum(fn)/train.length
+const mx=mean(p=>p.x),md=mean(p=>p.d),my=mean(p=>p.y)
+const sx=Math.sqrt(mean(p=>(p.x-mx)**2))||1,sd=Math.sqrt(mean(p=>(p.d-md)**2))||1
+const x=p=>(p.x-mx)/sx,d=p=>(p.d-md)/sd
+const xx=sum(p=>x(p)**2)+4,dd=sum(p=>d(p)**2)+4,xd=sum(p=>x(p)*d(p))
+const xy=sum(p=>x(p)*(p.y-my)),dy=sum(p=>d(p)*(p.y-my)),det=xx*dd-xd*xd
+const bx=(dd*xy-xd*dy)/det,bd=(xx*dy-xd*xy)/det
+let best
+for(const p of period){
+const estimate=(my+bx*x(p)+bd*d(p))*p.r.valid
+if(!Number.isFinite(estimate)||estimate<0||estimate>Number.MAX_SAFE_INTEGER)return null
+const gap=p.r.cases-estimate
+if(!best||Math.abs(gap)>Math.abs(best.gap))best={r:p.r,estimate,gap}
+}
+const {r,estimate}=best
+const fmt=v=>v.toLocaleString('en-US',{maximumFractionDigits:1})
+const a=fmt(r.cases),b=fmt(estimate),v=fmt(r.valid)
+const cut=weeks[start-1].week,n=train.length
+const close=a===b
+const intro=am?(L===1?'በ'+r.week+' ':close?'ከተጠጋጋ በኋላ በየሳምንቱ ግምቱና ድምሩ እኩል ናቸው። በ'+r.week+' ':'ትልቁ ልዩነት የታየው በ'+r.week+' ነው። '):
+(L===1?'In '+r.week+', ':close?'All weekly totals matched after rounding. In '+r.week+', ':'The largest gap was in '+r.week+'. ')
+const higher=r.cases>estimate
+const text=am?
+intro+'ከ'+v+' ሪፖርቶች የተገኘው ድምር '+a+' ነው። የሞዴሉ ግምት '+b+' ነበር። የሪፖርት አቅራቢዎች ለውጥ ንጽጽሩን ሊያዛባ ይችላል።':
+intro+v+' usable '+(r.valid===1?'report':'reports')+' gave a total of '+a+', '+
+(close?'matching':higher?'above':'below')+' the model estimate of '+b+(L===1&&close?' after rounding':'')+'. Changes in who reported can affect this comparison.'
+const evidence=am?'ሞዴሉ የተማረው እስከ '+cut+' ከነበረው የ'+n+' ሳምንታት መረጃ ነው።':
+'Ridge model trained on '+n+' eligible weeks through '+cut+'.'
+return {text,evidence}
+}
+
+function askPlan(input){
+const am=/[\u1200-\u137f]/.test(input), t=(en,et)=>am?et:en
+const fail=(en='Try a suggested question. Use one measure and the exact place or indicator name.',et='ከታች ካሉት ጥያቄዎች አንዱን ይሞክሩ። አንድ መለኪያ ይጠቀሙ።')=>({am,error:t(en,et)})
+if(input.length>200||/[<>=@#%$]|[0-9][.,][0-9]/.test(input))return fail()
+const clean=s=>s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()
+let q=' '+clean(input)+' '
+const use=s=>{
+const re=new RegExp(' (?:'+s+')(?= )','g')
+let match
+q=q.replace(re,(x)=>{match=x.trim();return ''})
+return match
+}
+function identify(options){
+const found=new Map(),source=q
+for(const [word,key] of options.filter(x=>x[0]).map(([w,k])=>[clean(w),k]).sort((a,b)=>b[0].length-a[0].length)){
+if(word&&q.includes(word)&&use((/^[\u1200-\u135a]/.test(word)?'[በየከ]?':'')+word))found.set(key,source.indexOf(word))
+}
+return [...found.keys()].sort((a,b)=>found.get(a)-found.get(b))
+}
+const conditions=identify(catalogue.flatMap(c=>[c.name,c.am,...c.aliases].map(x=>[x,c.name])))
+if(conditions.length>1)return fail('Ask about one condition at a time.','አንድ አመልካች ይምረጡ።')
+const name=conditions[0]||condition,meta=byCondition.get(name)
+if(name!==ALL&&!available.includes(name))return fail('This indicator is missing from your file.','ይህ አመልካች በፋይሉ ውስጥ የለም።')
+const loc=model.groups.map(g=>g.name)
+const places=identify(loc.flatMap(x=>[[x,x],[ref([...area,x])?.am,x]]))
+if(places.length>2)return fail()
+if(!places.length&&area.length===0&&demo)use('ethiopia|national|nationwide|nationally|across ethiopia|በኢትዮጵያ|ኢትዮጵያ')
+if(area.length&&!places.length)identify([[area.at(-1),1],[ref(area)?.am,1]])
+const queries={
+completeness:'completeness|reporting coverage|coverage|ሙሉነት|የሪፖርት ሙሉነት|የሪፖርት ሙላት',
+timeliness:'timeliness|on time rate|on time reporting|ወቅታዊነት|የሪፖርት ወቅታዊነት',
+deaths:'deaths?|died|ሞት|ሞቶች|የሞት',
+cases:'cases?|counts?|የሕመም ብዛት|ሕመምተኞች|ታማሚዎች|የበሽታው ብዛት|ተጠቂዎች',
+events:'events?|ክስተቶች',
+missing:'missing|not received|ጎደሉ|ያልደረሱ|የጎደሉ|አልደረሱም',
+received:'received|submitted|የደረሱ|ደረሱ',
+late:'late|የዘገዩ|ዘግይተው የደረሱ|ዘገዩ',
+flagged:'flags?|flagged|የተለዩ',
+expected:'expected|የሚጠበቁ'
+}
+if(q.includes(' ዘግይተው የደረሱ '))q=q.replace(' ዘግይተው የደረሱ ',' late ')
+const keys=Object.keys(queries).filter(k=>use(queries[k]))
+if(!keys.length&&/ (reports?|ሪፖርቶች) /.test(q))return fail('Please specify received, missing, late or expected reports.','የደረሱ፣ ያልደረሱ፣ የዘገዩ ወይም የሚጠበቁ ሪፖርቶች ብለው ይጠይቁ።')
+if(keys.length>1||(!keys.length&&!conditions.length))return fail()
+let key=keys[0]||(isDeath(name)?'deaths':'cases')
+if(key==='cases'&&isDeath(name)||key==='events'&&meta?.kind!=='event')return fail()
+if(key==='events')key='cases'
+const levels=['regions?|cities|ክልል|ክልሎች','zones?|ዞን|ዞኖች','woredas?|districts?|ወረዳ|ወረዳዎች'].map(x=>use(x))
+if(levels.some((x,i)=>x&&i!==area.length))return fail('Use the area filters to select the level above the areas you want to compare.','የአካባቢውን ደረጃ ከላይ ይምረጡ።')
+const topN=q.match(/ (?:top|bottom) (\d+) /)?.[1]
+const low=use('bottom(?: \\d+)?|lowest|fewest|least|worst|ዝቅተኛ|አነስተኛ')
+const high=use('top(?: \\d+)?|highest|most|best|largest|ከፍተኛ|ብዙ')
+const ranked=use('rank|ranking|where|by area|by|ደረጃ'),rank=high||low||ranked||levels.some(Boolean)&&!places.length
+const limit=Number(topN??5)
+const compare=use('compared?|comparison|vs|versus|change[ds]?|difference|ለውጥ|አወዳድር|አነጻጽር')
+let trend=use('trends?|weekly|over time|አዝማሚያ|በየሳምንቱ')
+const range=use('(?:last |past |previous )?\\d+ weeks|(?:ባለፉት )?\\d+ ሳምንታት')
+if(compare&&range&&!places.length&&!rank)trend=true
+const prev=use('previous week|last week|ባለፈው ሳምንት')
+const now=use('this week|current week|selected week|በዚህ ሳምንት|የዚህ ሳምንት')
+const interval=/ (?:\d{4} )?w(?:eek )?\d{1,2} (to|through) (?:\d{4} )?w(?:eek )?\d{1,2} /.test(q)
+const dates=q.match(/ (?:\d{4} )?w(?:eek )?\d{1,2}(?= )/g)||[]
+for(const d of dates)q=q.replace(d,'')
+if(interval)use('through')
+const split=use('and|እና')
+use('how|many|show|me|the|what|across|overall|us|tell|recorded|been|was|is|were|are|has|had|have|did|do|which|arrived|in|at|of|for|please|reporting|reported|reports?|to|over|from|this|total|number|during|with|there|give|list|as|between|areas?|እባክህ|ስንት|ነው|ስንት|ነበር|ነበሩ|ነበረው|አሳይ|አሳየኝ|ያለው|ያለውን|ብዛት|በ|የ|ሪፖርት|ሪፖርቶች|ተመዘገቡ|የተመዘገቡ|የተመዘገበው|የትኛው|የትኛዎቹ|ያሉት|የትኛው ነው')
+if(q.trim()||low&&high||limit<1||limit>20||places.length&&rank||area.length===3&&rank||rank&&trend||rank&&compare&&!levels.some(Boolean)||split&&!prev&&places.length<2&&dates.length<2)return fail()
+const end=raw.weeks.indexOf(week),len=range?+range.match(/\d+/)[0]:trend?Math.min(end+1,8):1
+if(dates.length>2||dates.length&&(range||prev||now)||range&&(prev||now)||len>13||len<1||len>end+1)return fail()
+const pos=dates.map(d=>{
+const [y,w]=d.trim().split(/w(?:eek )?/)
+return raw.weeks.indexOf((y.trim()||week.slice(0,4))+'-W'+w.padStart(2,'0'))
+}).sort((a,b)=>a-b)
+const explicitRange=interval&&!compare
+const mode=rank?'rank':places.length===2?'places':trend?'trend':dates.length===2&&!explicitRange||compare||prev&&now?'compare':'total'
+if(explicitRange&&(pos[0]===pos[1]||pos[1]-pos[0]>=13))return fail()
+if(mode==='compare'&&(range||trend||dates.length===1||!end)||mode==='places'&&trend||dates.length===2&&!explicitRange&&mode!=='compare'||prev&&now&&mode!=='compare'||trend&&(len<2||prev||dates.length&&!explicitRange))return fail()
+const indices=explicitRange?Array.from({length:pos[1]-pos[0]+1},(_,i)=>pos[0]+i):pos.length?pos:mode==='compare'?[end-1,end]:prev?[end-1]:Array.from({length:len},(_,i)=>end-len+i+1)
+if(indices.some(i=>i<0||i>end)||indices[0]===indices[1])return fail('Choose a week in the available history through '+week+'.',week+' ድረስ ካሉት ሳምንታት ይምረጡ።')
+return {am,name,places,key,mode,low:!!low,limit,weeks:indices.map(i=>raw.weeks[i])}
+}
+
+
+function askAnswer(input){
+const plan=askPlan(input)
+const {am,error,name,key,weeks,mode,places,limit,low}=plan,t=(en,et)=>am?et:en
+const alert=text=>`<div class="notice" lang="${am?'am':'en'}">${esc(text)}</div>`
+if(error)return alert(error)
+const meta=byCondition.get(name)
+const labels={cases:name===ALL?t('Cases and events','ሕመምና ክስተቶች'):meta.kind==='event'?t('Events','ክስተቶች'):t('Reported cases','የሕመም ብዛት'),deaths:t('Reported deaths','የሞት ብዛት'),missing:t('Missing reports','ያልደረሱ ሪፖርቶች'),late:t('Late reports','የዘገዩ ሪፖርቶች'),expected:t('Expected reports','የሚጠበቁ ሪፖርቶች'),flagged:t('Reports with standard flags','የተለዩ ሪፖርቶች'),received:t('Reports received','የደረሱ ሪፖርቶች'),completeness:t('Completeness','የሪፖርት ሙሉነት'),timeliness:t('Timeliness','ወቅታዊነት')}
+const label=labels[key],rate=['completeness','timeliness'].includes(key),fmt=rate?pct:n
+const city=x=>(am&&ref([...area,x])?.am)||x
+const compute=span=>name===condition?rollup(span):collect(span,[name],fields[area.length])
+const result=compute(weeks)
+const val=s=>key==='missing'?s.expected-s.received:key==='late'?s.received-s.ontime:s[key]
+const local=r=>places.length?r.groups.find(g=>g.name===places[0]):r.now
+const series=mode==='trend'||mode==='compare',rank=mode==='rank',geo=rank||mode==='places'
+const period=weeks.length===1?weeks[0]:weeks.join(mode==='compare'?' / ':' – ')
+const span=weeks.length>2?weeks[0]+' – '+weeks.at(-1):period
+const rows=(series?weeks.map(w=>({...local(compute([w])),name:w})):rank?result.groups:mode==='places'?places.map(x=>result.groups.find(g=>g.name===x)):[local(result)])
+.map(s=>({...s,v:s?.expected?val(s):null}))
+const usable=rows.filter(r=>r.v!=null)
+if(!usable.length||mode==='places'&&usable.length<2)return alert(t('No usable comparison or count for this selection. Missing values are unavailable.','ለዚህ ምርጫ በቂ መረጃ የለም።'))
+const order=rank?usable.sort((a,b)=>(low?1:-1)*(a.v-b.v)||a.name.localeCompare(b.name)).slice(0,limit):rows
+const left=order[0],right=order.at(-1)
+const diff=left.v==null||right.v==null?null:right.v-left.v
+const change=diff==null?t('Change unavailable','ለውጡ አይታወቅም'):(diff>0?'+':'')+(rate?diff.toFixed(1)+t(' percentage points',' የመቶኛ ነጥብ'):n(diff))
+const title=rank?(low?t('Lowest first','ከዝቅተኛ ጀምሮ'):t('Highest first','ከከፍተኛ ጀምሮ'))+' · '+t(`${order.length} of ${rows.length} areas`,`ከ${rows.length} አካባቢዎች ${order.length}`):mode==='places'?t('Area comparison','የአካባቢ ንጽጽር'):series?t('Weekly comparison','ሳምንታዊ ንጽጽር'):t('Summary','ማጠቃለያ')
+const primary=rank?city(left.name)+' · '+fmt(left.v):mode==='total'?fmt(left.v):fmt(left.v)+' → '+fmt(right.v)+' ('+change+')'
+const origin=demo?t('Simulated data','የማሳያ መረጃ'):t('Local CSV','የፋይል መረጃ')
+const path=[origin,locationName(am),...(places.length?[places.map(city).join(' → ')]:[]),meta?(am?meta.am:meta.name):t('National priorities','ብሔራዊ አመልካቾች'),span].map(esc).join(' · ')
+const max=Math.max(1,...usable.map(r=>r.v))
+return `<section class="panel askReply" lang="${am?'am':'en'}">
+<div class="between viewhead"><h2>${label}</h2><strong>${title}</strong></div>
+<p class="muted">${path}</p><p class="big">${esc(primary)}</p>
+<div class="scroll"><table class="grid"><thead><tr><th>${geo?t('Area','አካባቢ'):t('Week','ሳምንት')}</th><th>${label}</th>
+<th>${t('Received / expected','የደረሱ / የሚጠበቁ')}</th><th>${t('On time','በወቅቱ')}</th><th>${t('Usable counts','ትክክለኛ ሪፖርቶች')}</th></tr></thead>
+<tbody>${order.map(r=>`<tr><td>${esc(geo?city(r.name):series?r.name:span)}</td><td><div class="row"><span class="rankbar"><i style="width:${100*r.v/max}%"></i></span><b>${fmt(r.v)}</b></div></td><td>${n(r.received)} / ${n(r.expected)}</td><td>${n(r.ontime)}</td><td>${n(r.valid)}</td></tr>`).join('')}</tbody></table></div>
+<p class="hint line">${t('Each report covers one unit, indicator and week. Rates use expected reports. Missing or inconsistent counts are excluded. A dash means unavailable.','አንድ ሪፖርት አንድ አካባቢ፣ አመልካችና ሳምንት ይመለከታል። መቶኛው ከሚጠበቁ ሪፖርቶች ይሰላል። ሰረዝ መረጃ አለመኖሩን ያሳያል።')}
+${name===ALL?t('Combined counts exclude standalone maternal and perinatal deaths and may include overlapping conditions.','ድምሩ የእናቶችንና በወሊድ ዙሪያ የሚከሰትን ሞት የሚያሳዩ አመልካቾችን አያካትትም።'):''}${rank?t(' Areas with unavailable values are omitted. Equal values are ordered by name.',' መረጃ የሌላቸው አካባቢዎች አይካተቱም።'):''}</p></section>`
+}
+let askText=''
+function resetAsk(){askText=''}
+function askView(){
+const groupName=['regions','zones','woredas'][area.length]
+const size=Math.min(8,raw.weeks.indexOf(week)+1)
+const samples=[groupName?'Which '+groupName+' had the lowest completeness?':'How many reports were missing?',size>1?'Show the timeliness trend for '+size+' weeks':'How many reports arrived late?',available.includes('Malaria')?'ስንት የወባ ታማሚዎች ተመዘገቡ?':'የሪፖርት ሙሉነት ስንት ነው?',size>1?'የሪፖርት ሙሉነት ለውጥ':'ስንት ሪፖርቶች ደረሱ?']
+const prompt=askText||samples[0]
+return `<section class="panel askBox"><div class="between viewhead"><h2>Ask about reports</h2><strong lang="am">ጥያቄ ይጠይቁ</strong></div>
+<p class="muted">Ask in English or Amharic. Use the filters above or name one indicator, a week up to ${week} and up to two areas within your selection.</p>
+<form id="askForm" autocomplete="off"><input type="search" id="askQuery" aria-label="Question about aggregate reports" maxlength="200" required value="${esc(prompt)}"><button class="btn primary">${icon('Search')}Ask</button></form>
+<div class="askSamples">${samples.map(q=>`<button data-ask="${esc(q)}">${esc(q)}</button>`).join('')}</div>
+<details><summary>Supported questions and limits</summary><p>Use counts, deaths, missing or late reports, reports received or expected, standard flags, completeness or timeliness. Ask for one week (W01), a total or trend for up to 13 weeks ending at the filter, compare two weeks or ask for a range such as W40 to W45. Rank up to 20 areas or compare two by name at the next level. Explicit indicators override the condition filter for that answer only.</p><p>This local rule-based tool uses aggregate data. Only open files you are authorized to use. Do not enter personal details. It cannot explain causes or provide clinical advice.</p></details></section>
+<div id="askResult" aria-live="polite">${askAnswer(prompt)}</div>`
+}
+function askRun(){
+askText=$('#askQuery').value.trim()
+$('#askResult').innerHTML=askAnswer(askText)
+}
+document.addEventListener('input',e=>{
+if(e.target.id==='askQuery'){
+$('#askResult').innerHTML=''
+askText=''
+}
+})
+document.addEventListener('submit',e=>{if(e.target.id==='askForm'){e.preventDefault();askRun()}})
+document.addEventListener('click',e=>{
+const b=e.target.closest('[data-ask]')
+if(b){$('#askQuery').value=b.dataset.ask;askRun()}
+})
+
+
+let lk
+function resetLinkages(){lk=null}
+function lkRead(text,weeks){
+const lines=text.trim().split(/\r?\n/).filter(s=>s.trim())
+const split=s=>s.split(',').map(c=>c.trim().replace(/^"(.*)"$/,'$1').trim())
+if(split(lines.shift()||'').join(',').toLowerCase()!=='week,rain_mm,temp_c')throw Error('Use the header week,rain_mm,temp_c.')
+const result=new Map()
+lines.forEach((s,i)=>{
+const cells=split(s),[w,r,t]=cells
+const bad=msg=>{throw Error('Row '+(i+2)+' • '+msg)}
+if(cells.length!==3||(!r&&!t))bad('Supply a week and at least one measurement in three columns.')
+if(!weeks.includes(w))bad('Use an ISO week covered by the local health file.')
+if(result.has(w))bad('Duplicate week.')
+if([r,t].some(v=>v&&(!/^[+-]?(?:\d+\.?\d*|\.\d+)$/.test(v)||!Number.isFinite(+v)||Math.abs(+v)>1000000))||+r<0)bad('Check units and numeric values. Rain cannot be negative.')
+result.set(w,[r?+r:null,t?+t:null])
+})
+if(!result.size)throw Error('Add weekly measurements below the header.')
+return result
+}
+function lkCorr(x,y){
+const pairs=x.map((v,i)=>[v,y[i]]).filter(p=>p.every(Number.isFinite)),m=pairs.length
+if(m<8)return {m,note:'Need 8 pairs'}
+if([0,1].some(i=>pairs.every(p=>p[i]===pairs[0][i])))return {m,note:'No variation'}
+const mean=j=>pairs.reduce((s,p)=>s+p[j],0)/m,a=mean(0),b=mean(1)
+let xx=0,yy=0,xy=0
+for(const [u,v] of pairs){xx+=(u-a)**2;yy+=(v-b)**2;xy+=(u-a)*(v-b)}
+return {m,r:Math.max(-1,Math.min(1,xy/Math.sqrt(xx*yy)))}
+}
+function lkSeries(x,lag,change){
+return x.map((_,i)=>{
+const j=i-lag,a=x[j],b=x[j-1]
+if(!Number.isFinite(a)||change&&!Number.isFinite(b))return null
+return change?+(a-b).toFixed(8):a
+})
+}
+function lkPlot(vals,color){
+const good=vals.filter(Number.isFinite)
+if(!good.length)return '<div class="lkBlank">No eligible values</div>'
+const lo=Math.min(...good),hi=Math.max(...good)
+const x=i=>vals.length===1?300:8+584*i/(vals.length-1),y=v=>hi===lo?42:75-66*(v-lo)/(hi-lo)
+const path=linePath(vals,(v,i)=>x(i)+','+y(v))
+return `<div class="lkPlot" style="color:${color}"><svg aria-hidden="true" viewBox="0 0 600 84" preserveAspectRatio="none"><path stroke="#dce6ee" d="M0 9 H600 M0 42 H600 M0 75 H600" stroke-dasharray="4 4"/><path d="${path}" fill="none" stroke="currentColor" vector-effect="non-scaling-stroke" stroke-width="2.2" stroke-linejoin="round"/></svg>
+${vals.map((v,i)=>v==null?'':`<i style="left:${x(i)/6}%;top:${y(v)/.84}%" title="${lk.weeks[i]} · ${n(v)}"></i>`).join('')}</div>`
+}
+function lkOptions(k,title,options){
+return `<div><small>${title}</small>${pick('lk'+k,title,options,lk[k])}</div>`
+}
+function linkagesView(){
+const scope=JSON.stringify(area)
+if(!lk||lk.raw!==raw||lk.scope!==scope)lk={raw,scope,met:new Map(),L:26,D:0,T:0,E:0}
+return `<section id="lkRoot" class="panel">${lkInside()}</section>`
+}
+function lkInside(){
+const z=lk,local=demo?null:group(rowsOf(week,available),'condition')
+const names=(demo?[...available]:[...local.keys()]).sort((a,b)=>a.localeCompare(b))
+if(!names.length||condition!==ALL&&!names.includes(condition))return '<p class="empty">Choose an area with data for this condition.</p>'
+const choose=(previous,preferred,options)=>[previous,preferred,'Malaria',...options].find(v=>options.includes(v))
+const A=z.A=condition===ALL?choose(z.A,'Malaria',names):condition,other=names.filter(x=>x!==A)
+const B=z.B=choose(z.B,'Severe acute malnutrition',other)||''
+const tag=r=>fields.map(k=>r[k]).join('\u001f')
+const units=name=>local.get(name).map(tag).sort().join('\u001e')
+const mismatch=!demo&&B&&units(A)!==units(B)
+const weeks=z.weeks=raw.weeks.slice(0,raw.weeks.indexOf(week)+1).slice(-z.L)
+const weather=z.E?'Mean temperature (°C)':'Rainfall (mm)'
+const climate=weeks.map(w=>{
+if(!demo)return z.met.get(w)?.[z.E]??null
+const t=+w.slice(6)
+return +(z.E?22+3*Math.sin(t/7)+Math.cos(t*1.2):28+18*Math.cos(t/4)+9*Math.sin(t*.9)).toFixed(1)
+})
+const health=name=>weeks.map(w=>collect([w],[name],null,true).now)
+const series=[health(A),B?health(B):[],climate]
+const layers=series.map((s,i)=>lkSeries(i===2?s:s.map(r=>r.valid>=.8*r.expected?r.cases:null),i?z.D:0,z.T))
+const climateOn=demo||z.met.size>0
+const place=area.join(' / ')||locationName(),source=demo?'Simulated health and weather':climateOn?'Local health and weather':'Local health only'
+const weekAt=i=>weeks[i-z.D]||''
+const head=['Health week','Earlier or same week','A usable / expected','B usable / expected','A','B',weather]
+const frac=r=>r?r.valid+' / '+r.expected:''
+const rows=weeks.map((w,i)=>[w,weekAt(i),frac(series[0][i]),frac(series[1][i-z.D]),...layers.map(y=>y[i])])
+const mode=z.T?'Weekly changes':'Weekly values'
+z.csv=[['Source','Scope','First indicator','Second indicator','Mode','Lag weeks',...head],...rows.map(r=>[source,place,A,B,mode,z.D,...r])]
+function strip(i,label,color){
+const x=layers[i],vals=x.filter(Number.isFinite)
+const span=vals.length?n(Math.min(...vals))+' to '+n(Math.max(...vals)):'–'
+const c=lkCorr(layers[0],x)
+const metric=i===0?'<b>Reference</b><small>'+vals.length+' usable weeks</small>':mismatch&&i===1?'<b>Withheld</b><small>Unit lists differ</small>':`<b>${c.note||'r = '+c.r.toFixed(2)}</b><small>${c.m} paired weeks</small>`
+return `<div class="lkRow"><div><h3 style="color:${color}">${esc(label)}</h3><small>${span}</small></div>${lkPlot(x,color)}<div class="lkResult">${metric}</div></div>`
+}
+const first=condition===ALL?lkOptions('A','Reference',names):`<div><small>Reference from condition filter</small><strong>${esc(A)}</strong></div>`
+return `<div class="between viewhead"><h2>Multi-disease relationships</h2><button id="lkExport" class="link">${icon('Download')}Export aligned CSV</button></div>
+<p class="muted">Compare weekly counts across health indicators and environmental conditions for ${esc(place)}.</p>
+<div class="lkControls">${first}${B?lkOptions('B','Compare with',other):'<div><small>Only one indicator in this area</small></div>'}
+${lkOptions('E','Environment',[[0,'Rainfall'],[1,'Temperature']])}
+${lkOptions('L','Look back',[13,26,52].map(l=>[l,l+' weeks']))}
+${lkOptions('D','Comparison timing',[[0,'Same week'],[1,'1 week earlier'],[2,'2 weeks earlier'],[4,'4 weeks earlier']])}
+${lkOptions('T','Measure',[[0,'Weekly values'],[1,'Weekly changes']])}</div>
+${demo?'<p class="hint">The rainfall and temperature curves are fictional examples shared by all demo areas. They do not represent local weather.</p>':`<details class="lkWeather"><summary>${climateOn?z.met.size+' local weather rows loaded · Replace or clear':'Add local weather data'}</summary>
+<p>Paste aggregate weekly totals for rain in mm and mean temperatures in °C for <b>${esc(place)}</b>. Enter one row per ISO week. Leave missing values blank. Changing area or replacing the health file clears this series.</p>
+<textarea id="lkInput" aria-label="Weekly weather CSV" maxlength="48000" rows="5" placeholder="week,rain_mm,temp_c&#10;${weeks[0]},,">week,rain_mm,temp_c${[...z.met].map(([w,v])=>'\n'+[w,...v].join(',')).join('')}</textarea>
+<div id="lkMsg" role="alert"></div><button class="btn" id="lkApply">Apply weather data</button> <button class="btn" id="lkClear">Clear</button></details>`}
+<div class="between lkTime"><b>${mode}</b><span>${weeks[0]} – ${week} · ${weeks.length} weeks</span></div>
+<div aria-live="polite">${strip(0,'A. '+A,'#1262ab')}${B?strip(1,'B. '+B,'#01786b'):''}${climateOn?strip(2,weather,'#a45913'):''}</div>
+${mismatch?'<p class="notice">The selected indicators cover different local units. Their correlation is withheld.</p>':''}
+<p class="hint">Each row has its own scale. Left to right follows reference weeks. ${z.D?'Other rows are shifted to match measurements '+z.D+' week'+(z.D===1?'':'s')+' earlier.':'Weeks line up directly.'} ${z.T?'Changes subtract the preceding week in the window.':''}</p>
+<div class="insight">${icon('Info')}<div>Pearson’s r compares each row with A on at least eight paired weeks with variation. Positive values indicate similar movement and negative values indicate opposite movement. Seasonality, overlapping categories and reporting gaps can influence these patterns. Correlation cannot establish a cause.</div></div>
+<details class="line"><summary>Inspect aligned values and coverage</summary><p class="hint">Counts use valid submissions. A week needs at least 80% usable reports for that indicator. Gaps are excluded from pairs. A dash marks unavailable values. Coverage relates to each listed week.</p>
+<div class="scroll"><table class="grid"><thead><tr>${head.map(s=>'<th>'+s+'</th>').join('')}</tr></thead><tbody>${rows.slice().reverse().map(r=>'<tr>'+r.map((v,i)=>'<td>'+(i<4?v||'–':n(v))+'</td>').join('')+'</tr>').join('')}</tbody></table></div></details>`
+}
+function lkRefresh(focus){
+$('#lkRoot').innerHTML=lkInside()
+$('#lk'+focus)?.focus({preventScroll:true})
+}
+document.addEventListener('change',e=>{
+const k=e.target.id?.match(/^lk([ABELDT])$/)?.[1]
+if(!k||!lk)return
+lk[k]='AB'.includes(k)?e.target.value:+e.target.value
+lkRefresh(k)
+})
+document.addEventListener('click',e=>{
+const id=e.target.closest('#lkApply,#lkClear,#lkExport')?.id
+if(!id||!lk)return
+if(id==='lkExport')return save('linkages.csv',csvRows(lk.csv))
+try{lk.met=id==='lkApply'?lkRead($('#lkInput').value,raw.weeks):new Map()}
+catch(err){$('#lkMsg').textContent=err.message;return}
+lkRefresh('E')
+})
+
+let planState=null
+function resetPlan(){planState=null}
+const planCases={low:'Lower',prediction:'Central',high:'Upper'}
+const planFields=[
+['units','Supply units per count',0,10000,.01],
+['buffer','Supply buffer (%)',0,100,1],
+['stock','Units on hand',0,1e15,1],
+['inbound','Units due before week 1',0,1e15,1],
+['minutes','Staff minutes per count',0,1440,.1],
+['hours','Hours per shift',.5,24,.5],
+['capacity','Shifts available per week',0,1e15,1]
+]
+function planLimit(f){
+const first=f?.results?.findIndex(r=>!r.ok)
+return !f?.ok?0:first<0?f.results.length:first
+}
+function planDefaults(f){
+const count=f.latest
+return {units:1,buffer:10,stock:count*2,inbound:0,minutes:10,hours:8,capacity:Math.ceil(count/48),weeks:planLimit(f),scenario:'prediction'}
+}
+function planCalculate(f,a){
+if(!Number.isInteger(a.weeks)||a.weeks<1||a.weeks>planLimit(f))throw Error('Choose a continuous period with a forecast for every week.')
+for(const [k,title,min,max,step] of planFields){
+const v=a[k]
+if(!Number.isFinite(v)||v<min||v>max||(step===1?!Number.isInteger(v):Math.abs(v/step-Math.round(v/step))>1e-9))
+throw Error(`${title} must be between ${n(min)} and ${n(max)} in steps of ${step}.`)
+}
+return Object.entries(planCases).map(([key,name])=>{
+let balance=a.stock+a.inbound,total=0,needed=0,gap=0,count=0
+const rows=f.results.slice(0,a.weeks).map(r=>{
+const c=r[key],units=Math.ceil(c*Math.round(a.units*100)*(100+a.buffer)/10000)
+const shifts=Math.ceil(c*Math.round(a.minutes*10)/(600*a.hours))
+const open=Math.max(0,shifts-a.capacity)
+total+=units;balance-=units;needed+=shifts;gap+=open;count+=c
+if(![total,needed,balance,Math.ceil(count)].every(Number.isSafeInteger))throw Error('Inputs exceed the supported planning range. Choose a smaller area or reduce the assumptions.')
+return {week:r.week,c,units,balance,shifts,open,better:r.beatsNaive}
+})
+return {key,name,rows,total,short:Math.max(0,-balance),needed,gap,count}
+})
+}
+function planView(){
+const f=model.forecast
+if(condition===ALL){
+const choice=available.includes('Malaria')?'Malaria':available[0]
+return `<section class="panel plan-empty"><h2>Plan supplies and staff shifts</h2><p>Choose one indicator in the condition filter. Combining unrelated counts would give misleading workload estimates.</p>
+<button type="button" class="btn primary" data-plan-use="${esc(choice)}">Use ${esc(choice)} ${icon('ArrowRight')}</button></section>`
+}
+const limit=planLimit(f)
+if(!limit)return `<section class="panel plan-empty"><h2>Resource projection withheld</h2><p>${esc(f?.results[0]?.reason||'No forecast is available for the first week.')}</p>${btn('forecast','Check forecast history','ChartSpline','link')}</section>`
+const a=planState??=planDefaults(f)
+return `<div id="planBox">
+<section class="panel"><div class="between viewhead"><h2>Supply and staffing scenarios</h2>${btn('forecast','Explain forecast','ChartSpline','link')}</div>
+<p class="muted">${esc(metrics.cases)} for ${esc(condition)} in ${esc(model.place)} drive this exercise. Assumptions are illustrative. Validate locally before any resource decisions.</p>
+${limit<4?`<p class="notice">Planning stops before ${esc(f.results[limit].week)}. ${esc(f.results[limit].reason)}</p>`:''}
+<div class="plan-settings"><div class="between"><h3>Planning assumptions</h3><button class="link" id="planReset">${icon('RotateCcw')}Reset</button></div>
+<div class="plan-form"><div>Planning window${pick('planWeeks','Planning window',Array.from({length:limit},(_,i)=>[i+1,`${i+1} week${i?'s':''}`]),a.weeks)}</div>
+${planFields.map(([k,label,min,max,step])=>`<label>${label}<input type="number" required id="plan_${k}" value="${a[k]}" min="${min}" max="${max}" step="${step}"></label>`).join('')}</div></div>
+<details><summary>How estimates and defaults work</summary>
+<p>Each week, multiply the unrounded count by units per count, then add the buffer percentage. Round up to whole units. Start with stock plus arrivals once. Negative balances show accumulated unmet demand.</p>
+<p>Multiply the count by minutes and divide by minutes per shift. Round up to whole staff shifts. Unused shifts expire each week. A shift is one person working for the chosen hours.</p>
+<p>The example starts with two units on hand per latest observed count and enough shifts to cover that week at 10 minutes per count and eight hours per shift. Supply and staffing assumptions are hypothetical, including for local files. Changing filters resets them.</p></details>
+</section><div id="planResults">${planResults()}</div></div>`
+}
+function planResults(a=planState){
+let scenarios
+try{scenarios=planCalculate(model.forecast,a)}catch(e){return `<p class="notice" role="alert">${esc(e.message)}</p>`}
+planState=a
+const s=scenarios.find(r=>r.key===a.scenario)
+const fmt=x=>n(+x.toFixed(1))
+const weak=s.rows.filter(r=>!r.better).map(r=>r.week)
+const first=s.rows.find(r=>r.balance<0)
+return `<div class="plan-scenarios" role="group" aria-label="Choose a demand scenario">${scenarios.map(r=>`<button class="metric" data-plan-scenario="${r.key}" aria-pressed="${s===r}">
+<span class="between">${r.name} estimate ${r===s?icon('CircleCheck'):''}</span>
+<strong>${n(r.total)} units</strong><span>${n(r.needed)} staff shifts</span>
+<small>${fmt(r.count)} ${esc(metrics.cases.toLowerCase())}</small></button>`).join('')}</div>
+<section class="panel"><div class="between viewhead"><h2>${s.name} scenario</h2><button class="btn" id="planExport">${icon('Download')}Export all scenarios</button></div>
+<p class="hint">Lower and upper scenarios apply each week’s historical error limits together. These are stress tests with no assigned probability.</p>
+<div class="plan-bars" role="status">${[[s.total,s.short,'supply units'],[s.needed,s.gap,'staff shifts']].map(([t,g,label])=>`<div><b>${n(g)} ${label} uncovered</b>
+<div class="plan-track"><i style="width:${t?100*(t-g)/t:0}%"></i></div><small>${n(t-g)} of ${n(t)} covered</small></div>`).join('')}</div>
+<div class="scroll"><table class="grid" aria-label="Weekly resource projections"><thead><tr><th>Week</th><th>Projected count</th><th>Units incl. buffer</th><th>Unit balance</th><th>Staff shifts</th><th>Uncovered shifts</th></tr></thead>
+<tbody>${s.rows.map(r=>`<tr><td>${esc(r.week)}</td><td>${fmt(r.c)}</td><td>${n(r.units)}</td><td class="${r.balance<0?'plan-gap':''}">${n(r.balance)}</td><td>${n(r.shifts)}</td><td class="${r.open?'plan-gap':''}">${n(r.open)}</td></tr>`).join('')}</tbody></table></div>
+<div class="insight">${icon('Info')}<div>${first?'The first projected supply gap occurs in '+esc(first.week)+'.':'The projected stock covers this scenario.'} ${weak.length?'Repeating the latest count matched or beat the forecasting model in historical tests for the horizons ending '+weak.join(', ')+'.':''} Review changes in reporting coverage before interpreting demand.</div></div></section>`
+}
+function planCSV(){
+const a=planState
+const clean=x=>typeof x==='string'&&/^\s*[=+\-@]/.test(x)?"'"+x:x
+return csvRows([['Source','Use','Region','Zone','Woreda','Scope','Condition','Measure','Reference week','Window weeks','Scenario','Target week','Projected count',...planFields.map(x=>x[1]),'Units incl buffer','End balance','Shifts needed','Uncovered shifts','Model beat persistence'],
+...planCalculate(model.forecast,a).flatMap(s=>s.rows.map(r=>[demo?'Simulation':'Local CSV','Hypothetical planning only',area[0],area[1],area[2],model.place,condition,metrics.cases,week,a.weeks,s.name,r.week,r.c,...planFields.map(([k])=>a[k]),r.units,r.balance,r.shifts,r.open,r.better?'Yes':'No'].map(clean)))])
+}
+function planEdit(e){
+if(!e.target.closest?.('#planBox')||!e.target.matches('input,select'))return
+const a={weeks:+$('#planWeeks').value,scenario:planState.scenario}
+for(const [k] of planFields)a[k]=$('#plan_'+k).valueAsNumber
+$('#planResults').innerHTML=planResults(a)
+}
+document.addEventListener('input',planEdit)
+document.addEventListener('change',planEdit)
+document.addEventListener('click',e=>{
+const b=e.target.closest?.('button')
+if(!b)return
+if(b.dataset.planUse){
+const select=$('#condition');select.value=b.dataset.planUse
+select.dispatchEvent(new Event('change',{bubbles:true}))
+}else if(b.id==='planReset'){
+resetPlan();$('#planBox').outerHTML=planView();$('#planReset').focus({preventScroll:true})
+}else if(b.dataset.planScenario){
+planState.scenario=b.dataset.planScenario
+$('#planResults').innerHTML=planResults()
+$('[data-plan-scenario="'+planState.scenario+'"]').focus({preventScroll:true})
+}else if(b.id==='planExport')save('resource-planning.csv',planCSV())
+})
+
+const evNames=['Ridge regression','Last count','Four-week mean','Five neighbors']
+function evCompare(series,forecast) {
+const mean=a=>a.reduce((s,x)=>s+x,0)/a.length
+const usable=series.map(r=>Number.isSafeInteger(r.cases)&&r.cases>=0&&r.expected>0&&r.valid<=r.expected&&r.valid/r.expected>=.6&&r.completeness>=60&&r.completeness<=100&&r.timeliness>=0&&r.timeliness<=r.completeness)
+const idx=new Map(series.map((r,i)=>[r.week,i])),folds=new Map(),preds=new Map()
+
+function alternatives(i,h){
+const id=i*5+h
+if(preds.has(id))return preds.get(id)
+const x=series.slice(i-3,i+1).map(r=>r.cases),pairs=[]
+for(let j=3;j+h<=i;j++){
+if(!usable[j+h]||!usable.slice(j-3,j+1).every(Boolean))continue
+const d=x.reduce((s,c,t)=>s+(Math.sqrt(c)-Math.sqrt(series[j-3+t].cases))**2,0)
+pairs.push({d,y:series[j+h].cases})
+}
+if(pairs.length<5)return []
+const a=[series[i].cases,mean(x),mean(pairs.sort((u,v)=>u.d-v.d).slice(0,5).map(v=>v.y))]
+preds.set(id,a)
+return a
+}
+const estimate=(e,h)=>[e.prediction,...alternatives(idx.get(e.origin),h)]
+return forecast.results.map(r=>{
+if(!r.ok)return {ok:false,h:r.h,reason:r.reason}
+const rows=r.errors.map(e=>{
+const i=idx.get(e.origin),p=estimate(e,r.h)
+if(!folds.has(i))folds.set(i,forecastSeries(series.slice(0,i+1)))
+const then=folds.get(i).results[r.h-1]
+const cal=then.ok?then.errors.map(z=>estimate(z,r.h).map(v=>Math.abs(v-z.actual))):[]
+const intervals=p.map((v,k)=>{
+if(cal.length<6||cal.some(a=>a.length!==4))return null
+const d=cal.map(a=>a[k]).sort((a,b)=>a-b)[Math.ceil(.8*cal.length)-1]
+const lo=Math.max(0,v-d),hi=v+d
+return {lo,hi,hit:lo<=e.actual&&e.actual<=hi}
+})
+return {origin:e.origin,week:e.week,y:e.actual,p,intervals,cal:cal.length}
+})
+if(rows.length<6||rows.some(x=>x.p.length!==4||!x.p.every(Number.isFinite)))
+return {ok:false,h:r.h,reason:'At least six matched tests are required across all four methods.'}
+const bandRows=rows.filter(x=>x.intervals.every(Boolean)),bands=bandRows.length
+const methods=evNames.map((name,k)=>{
+const errors=rows.map(x=>x.p[k]-x.y)
+const mae=mean(errors.map(Math.abs)),bias=mean(errors),rmse=Math.sqrt(mean(errors.map(x=>x*x)))
+const hits=bandRows.filter(x=>x.intervals[k].hit).length
+return {name,k,mae,bias,rmse,hits,coverage:bands>=6?100*hits/bands:null,
+width:bands>=6?mean(bandRows.map(x=>x.intervals[k].hi-x.intervals[k].lo)):null}
+})
+const ranked=methods.slice().sort((a,b)=>a.mae-b.mae)
+return {ok:true,h:r.h,rows,bands,methods,ranked}
+})
+}
+function evCSV(tests,m,scope){
+const head=['Source','Region','Zone','Woreda','Condition','Cutoff week','Horizon weeks','Method','Training through','Target','Observed','Prediction','Absolute error','Calibration tests','Range low','Range high','Observed in range','Matched tests','MAE','RMSE','Mean bias','Tested ranges','Coverage %','Mean width','Withheld reason']
+const base=[m.simulated?'Simulation':'Local CSV',scope[0],scope[1],scope[2],m.meta.name,m.cutoff]
+const out=[head]
+for(const t of tests){
+if(!t.ok){out.push([...base,t.h,...Array(head.length-base.length-2).fill(''),t.reason]);continue}
+for(const s of t.methods)for(const e of t.rows){
+const p=e.p[s.k],b=e.intervals[s.k]
+out.push([...base,t.h,s.name,e.origin,e.week,e.y,p,Math.abs(p-e.y),e.cal,b?.lo,b?.hi,b?b.hit?'Yes':'No':'',t.rows.length,s.mae,s.rmse,s.bias,t.bands,s.coverage,s.width,''])
+}
+}
+return csvRows(out.map(r=>r.map(v=>typeof v==='string'&&/^\s*[=+\-@]/.test(v)?"'"+v:v)))
+}
+function evDisplay(t){
+if(!t.ok)return `<div class="ev-hold"><h3>Comparison withheld</h3><p>${esc(t.reason)}</p><p class="hint">Select a different lead time, indicator or reporting week. All methods share the forecast eligibility checks.</p></div>`
+const v=x=>Number.isFinite(x)?n(+x.toFixed(2)):'–'
+const best=t.ranked[0],high=t.ranked[3].mae,tie=v(best.mae)===v(t.ranked[1].mae)
+const cap=tie?'Several methods share the lowest error after rounding.':best.name+' had the lowest average error.'
+const tracks=t.ranked.map(s=>`<div class="ev-track"><span>${s.name}</span><div><i style="width:${high?s.mae/high*100:0}%;background:${s.mae===best.mae?'var(--teal)':'#78aade'}"></i></div><b>${v(s.mae)}</b></div>`).join('')
+const coverage=t.bands>=6
+return `<div class="ev-split">
+<div><h3>Mean absolute error</h3><p class="hint">${esc(metrics.cases)} · Lower is better</p>
+<div class="ev-tracks">${tracks}</div>
+<p class="hint">Each bar averages the absolute gap between the prediction and the observed count over the same ${t.rows.length} test weeks.</p></div>
+<div><h3>How often did the range hold?</h3>
+<p class="hint">${t.bands} of ${t.rows.length} tests had enough earlier data to check the ranges.</p>
+${coverage?`<div class="scroll"><table class="grid"><thead><tr><th>Method</th><th>Inside range</th><th>Coverage</th><th>Mean width</th></tr></thead><tbody>${t.ranked.map(s=>`<tr><td>${s.name}</td><td>${s.hits} / ${t.bands}</td><td>${pct(s.coverage)}</td><td>${v(s.width)}</td></tr>`).join('')}</tbody></table></div><p class="hint">Read coverage alongside width. A wider range can include more observations. These small samples give an uncertain estimate of future reliability.</p>`:'<p class="notice">Coverage withheld until six ranges can be tested. Each needs at least six prior forecast errors available at its original cutoff.</p>'}
+</div></div>
+<div class="insight">${icon('Info')}<div><strong>${cap}</strong> This comparison covers ${t.rows[0].week} to ${t.rows.at(-1).week} at a ${t.h}-week lead. The Forecasts tab keeps ridge regression as its default. A lower error over this period does not guarantee future performance.</div></div>
+<details class="line"><summary>Compare large errors and bias</summary><p class="hint">Root mean squared error (RMSE) puts more weight on large misses. Positive bias indicates average overprediction and negative bias indicates underprediction.</p>
+<div class="scroll"><table class="grid"><thead><tr><th>Method</th><th>Mean absolute error</th><th>RMSE</th><th>Mean bias</th></tr></thead><tbody>${t.ranked.map(s=>`<tr><td>${s.name}</td><td>${v(s.mae)}</td><td>${v(s.rmse)}</td><td>${v(s.bias)}</td></tr>`).join('')}</tbody></table></div></details>
+<details class="line"><summary>Inspect individual predictions</summary>
+<div class="scroll"><table class="grid"><thead><tr><th>Data through</th><th>Target</th><th>Observed</th>${evNames.map(s=>`<th>${s}</th>`).join('')}</tr></thead>
+<tbody>${t.rows.map(e=>`<tr><td>${e.origin}</td><td>${e.week}</td><td><b>${n(e.y)}</b></td>${e.p.map(x=>`<td>${v(x)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`
+}
+function evaluationView(){
+const tests=evCompare(model.history,model.forecast)
+const lead=tests.find(t=>t.ok)?.h||1
+return `<section class="panel ev-panel" id="ev-panel"><div class="between viewhead"><h2>Model evaluation</h2>
+<button type="button" id="ev-export" class="btn" ${tests.some(t=>t.ok)?'':'disabled'}>${icon('Download')} Export all horizons</button></div>
+<p class="muted">Compare four methods on eligible targets in the last 12 weeks. Choose how far ahead to test.</p>
+<div class="ev-switch" role="group" aria-label="Evaluation lead time">${tests.map(t=>`<button type="button" data-ev-lead="${t.h}" aria-pressed="${lead===t.h}"><b>${t.h} week${t.h===1?'':'s'} ahead</b><small>${t.ok?t.rows.length+' matched tests':'Withheld'}</small></button>`).join('')}</div>
+<div id="ev-results" aria-live="polite">${evDisplay(tests[lead-1])}</div>
+<details class="line"><summary>How the comparison works</summary>
+<p>The reference week precedes the target by the selected lead time. Each method uses information through the reference week only. This replay uses the values currently recorded for past weeks, which may include later corrections.</p>
+<p>Ridge regression uses recent counts and reporting quality. The two benchmarks repeat the last count or the average of the last four weeks. Five-neighbor regression averages outcomes following the five closest historical four-week sequences using Euclidean distance on square-root counts. Each historical outcome must already be known at the reference week.</p>
+<p>We score the same raw ridge estimates as Forecasts, including any negative fits, alongside the other methods. At least six matched target weeks are required. Only weekly counts with at least 60% usable reports enter the comparison. The Methods panel explains the remaining eligibility checks.</p>
+<p>To test a range, we rerun the forecast as of that reference week. If eligible, each method uses the 80th percentile of its own absolute errors across at least six earlier targets in the preceding 12 weeks, including the reference week. Each range extends this distance both ways from the estimate with a floor of zero. Coverage is the share containing the actual count. We show coverage only after six matched ranges.</p>
+</details></section>`
+}
+document.addEventListener('click',e=>{
+const el=e.target.closest('#ev-panel [data-ev-lead],#ev-panel #ev-export')
+if(!el)return
+const tests=evCompare(model.history,model.forecast)
+if(el.id==='ev-export')return save('evaluation.csv',evCSV(tests,model,area))
+for(const b of $$('#ev-panel [data-ev-lead]'))b.setAttribute('aria-pressed',String(b===el))
+$('#ev-results').innerHTML=evDisplay(tests[+el.dataset.evLead-1])
+})
+
+
+const intelChoices=[
+['ask','Ask EpiWatch','Search',askView],
+['linkages','Compare indicators','Layers',linkagesView],
+['planning','Resource planning','ClipboardCheck',planView],
+['evaluation','Model evaluation','ChartSpline',evaluationView]
+]
+let intel='ask',lastAreaKey='',lastAnalysisKey='',dataSourceRef=null
+function resetAnalysis(){
+const here=JSON.stringify(area),key=JSON.stringify([week,condition,...area])
+if(dataSourceRef!==raw||here!==lastAreaKey)resetLinkages()
+if(dataSourceRef!==raw||key!==lastAnalysisKey){resetPlan();resetAsk()}
+lastAnalysisKey=key;lastAreaKey=here;dataSourceRef=raw
+}
+function intelPanel(){
+return '<div class="intel-nav" role="group" aria-label="Intelligence tools">'+intelChoices.map(([id,title,ic])=>btn('analyze-'+id,title,ic,intel===id?'on':'','aria-pressed="'+(intel===id)+'"')).join('')+'</div><div class="intel-work">'+intelChoices.find(t=>t[0]===intel)[3]()+'</div>'
+}
+function analysisShortcuts(){
+return '<div class="intel-nav direct" role="group" aria-label="Open an analysis tool">'+intelChoices.map(([id,title,ic])=>btn('analyze-'+id,title,ic,'')).join('')+'</div>'
 }
 
 
@@ -1822,7 +2510,7 @@ const root=$('main'),dialog=$('dialog'),ALL='All conditions',fields=['region','z
 const flags=['Missing','Late','Duplicate','Inconsistent','Outlier'], tones=['#b85616','#8d5a12','#7254ae','#b73c46','#1263ab'],flagName=['Missing','Late','Duplicates','Inconsistent','Unusual counts']
 const desc=['No report received','After the deadline','Repeated submissions','Unusable counts','Outside recent range']
 const metrics={cases:'Reported cases',deaths:'Reported deaths',completeness:'Completeness',timeliness:'Timeliness',flagged:'Reports flagged'}
-const tabs=['overview','quality','bulletins','conditions','forecast'],titles=['Surveillance overview','Data quality','Epidemiological bulletin','Conditions and events','Explainable forecasts']
+const tabs=['overview','quality','bulletins','conditions','forecast','intelligence'],titles=['Surveillance overview','Data quality','Epidemiological bulletin','Conditions and events','Explainable forecasts','Surveillance intelligence']
 let geo,geometry,mapData,unitList,raw,byWeek,places,available,demo=true,view='overview',area=[],condition=ALL,week,windowSize=1,lang='en',mapMetric='completeness',trendMetric='cases',flag='',search='',review='all',page=0,sortKey='completeness',reverse=false,visible=[],model,noticeTimer
 const reviewed=new Set()
 const group=(rows,key)=>{const m=new Map;for(const r of rows){if(!m.has(r[key]))m.set(r[key],[]);m.get(r[key]).push(r)}return m}
@@ -1853,6 +2541,7 @@ return f(a)+' – '+f(b)+' '+b.getUTCFullYear()
 function route(){
 const [name,query]=location.hash.slice(1).split('?'),q=new URLSearchParams(query)
 view=tabs.includes(name)?name:'overview'
+intel=intelChoices.some(t=>t[0]===q.get('tool'))?q.get('tool'):'ask'
 if(demo){
 week=raw.weeks.includes(q.get('week'))?q.get('week'):raw.weeks.at(-1)
 condition=canonical(q.get('condition'))||national()
@@ -1876,17 +2565,18 @@ if(condition!==ALL&&view!=='conditions')q.set('condition',condition)
 if(view==='quality'&&flag)q.set('flag',flag)
 }
 if(view==='bulletins'){if(monthly)q.set('span','month');else if(windowSize!==1)q.set('span',windowSize);if(lang!=='en')q.set('lang',lang)}
+if(view==='intelligence')q.set('tool',intel)
 history.replaceState(null,'','#'+view+(q.size?'?'+q:''))
 }
 function header(){
 $('header').innerHTML=`<div class="wrap top"><button class="brand" data-act="home" aria-label="EpiWatch Ethiopia home"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#4ae0ca"/><path d="M5 19h6l4-11 5 20 4-14 2 5h5" stroke="#102f42" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>EpiWatch <b>Ethiopia</b></span></button>
-<nav>${tabs.map((key,i)=>btn(key,['Overview','Data quality','Bulletins','Conditions','Forecasts'][i],'',view===key?'active':'',view===key?'aria-current="page"':'')).join('')}</nav>
+<nav>${tabs.map((key,i)=>btn(key,['Overview','Data quality','Bulletins','Conditions','Forecasts','Intelligence'][i],'',view===key?'active':'',view===key?'aria-current="page"':'')).join('')}</nav>
 <div class="actions">${btn('help','<span>Methods</span>','CircleHelp','plain','aria-label="Methods"')}${btn('data','Data','Database','outline')}</div></div>`
 const index=tabs.indexOf(view),w=raw.weeks.indexOf(week)
 const controls=fields.slice(0,Math.min(area.length+1,3)).map((k,i)=>pick(k,['Region or city','Zone or group','Woreda or local unit'][i],[['',i===0?(demo?'All Ethiopia':'All areas'):i===1?'All zones':'All woredas'],...distinct(subset(i),k)],area[i]||'',i===0?'MapPin':'')).join('')
 root.innerHTML=`<div class="pagehead"><div><div class="row"><h1>${titles[index]}</h1><span class="badge ${demo?'':'local'}">${demo?'Simulated data':'Local CSV'}</span></div>
 <p class="sub">${esc(locationName())} · ${view==='bulletins'&&(monthly||windowSize>1)?model.period:range(week)} · ${view==='conditions'?available.length+' indicators':n(model.now.expected)+' expected reports'}</p></div>
-${[btn('bulletins','Generate bulletin','FileText','btn primary'),btn('exportFlags','Export review queue','Download','btn primary'),btn('print','Print / Save PDF','Printer','btn primary'),btn('directoryCSV','Export comparison','Download','btn primary'),btn('exportForecast','Export forecasts','Download','btn primary',model.forecast?.ok?'':'disabled')][index]}</div>
+${[btn('bulletins','Generate bulletin','FileText','btn primary'),btn('exportFlags','Export review queue','Download','btn primary'),btn('print','Print / Save PDF','Printer','btn primary'),btn('directoryCSV','Export comparison','Download','btn primary'),btn('exportForecast','Export forecasts','Download','btn primary',model.forecast?.ok?'':'disabled'),btn('bulletins','Draft bulletin','FileText','btn primary')][index]}</div>
 <section class="filters" aria-label="Filters">${controls}<div class="spacer"></div>
 ${view==='conditions'?'':conditionMenu()}
 ${view==='bulletins'&&monthly?monthPicker():pick('week','Week ending period',raw.weeks.slice().reverse().map(w=>[w,'Week '+w.slice(6)+' · '+w.slice(0,4)]),week,'CalendarDays')}
@@ -1894,12 +2584,12 @@ ${area.length||week!==raw.weeks.at(-1)||condition!==ALL?btn('reset','','RotateCc
 ${cue()}${view!=='conditions'&&!model.now.expected?'<p class="notice">No reports match this area and condition. Select a different condition or reset filters.</p>':''}
 <div id="work"></div>`
 $('footer').innerHTML=`<div class="wrap between"><div>Independent research demo · ${demo?'Simulated counts':'Data processed locally'} · No live health alerts<br><a href="https://tsegaye-misikir.github.io/">Tsegaye Misikir Tashu</a></div><div class="row">${btn('help','Methods & sources','','link')}${btn('data','Manage data','','link')}</div></div>`
-document.title=['Overview','Data quality','Bulletin','Conditions','Forecasts'][index]+' · EpiWatch Ethiopia'
+document.title=['Overview','Data quality','Bulletin','Conditions','Forecasts','Intelligence'][index]+' · EpiWatch Ethiopia'
 }
 function draw(){
 if(raw.weeks.indexOf(week)+1<windowSize)windowSize=1
-model=compute();if(view==='quality')applyPatterns(model);persist();header()
-$('#work').innerHTML=view==='overview'?overview():view==='quality'?quality():view==='conditions'?choices():view==='forecast'?forecastView():reports()
+resetAnalysis();model=compute();if(view==='quality')applyPatterns(model);persist();header()
+$('#work').innerHTML=view==='overview'?overview():view==='quality'?quality():view==='conditions'?choices():view==='forecast'?forecastView():view==='intelligence'?intelPanel():reports()
 if(view==='conditions')filterDirectory()
 if(view==='quality')queue()
 if(view==='bulletins'){scale();document.fonts?.ready.then(()=>{if(view==='bulletins')fitSheets()})}
@@ -1925,7 +2615,7 @@ return `<div class="metrics">${[
 ['flagged','TriangleAlert','#c16a1a',n(m.expected-m.received)+' missing · Standard checks']
 ].map(([k,ic,color,note])=>`<div class="metric" style="--tone:${color}"><div class="row">${icon(ic)}${metrics[k]}</div><div class="between"><span class="big">${metricValue(m,k)}</span>${spark(k,color)}</div><small>${note}</small></div>`).join('')}</div>
 <div class="panels"><section class="panel" id="mapPanel">${mapPanel()}</section><section class="panel" id="trendPanel">${trendPanel()}</section></div>
-<section class="panel" id="breakdown">${breakdown()}</section>`
+${analysisShortcuts()}<section class="panel" id="breakdown">${breakdown()}</section>`
 }
 function band(v){
 if(v==null)return '#dce3e8'
@@ -2078,6 +2768,11 @@ modal('Methods & sources',`<p>EpiWatch Ethiopia is an independent research demo 
 <p>Historical tests predict eligible targets in the last 12 weeks from data available at the earlier forecast date. We compare mean absolute error with repeating the last observed count. The range extends one 80th percentile absolute test error in each direction, bounded below by zero. Its coverage is uncertain. The model estimates reported counts and cannot provide personal risks, causes or outbreak probabilities.</p>
 <h3>Bulletins</h3><p>English and Amharic templates turn the filtered totals, coverage, area comparisons and one-week forecast into draft narratives in this browser. Monthly reporting assigns ISO weeks to the calendar month containing Thursday. Different length months are compared by weekly average. The default uses the latest complete reporting month available by the selected week. Where none is available, a partial month is labeled and excluded from comparisons.</p>
 <p>Review marks apply to one language, area, indicator and period in this tab. They record checks, without authorizing publication. Check the figures and translations with a qualified reviewer. No text is sent to an external model. Nothing is published automatically.</p>
+<h3>Surveillance intelligence</h3>
+<p>Ask EpiWatch interprets supported English and Amharic questions using local rules. Confirm the measure, period and area shown with the answer. Use only authorized, non-identifying aggregate inputs. Access controls in an operational system would need to be enforced by the data provider.</p>
+<p>Compare indicators pairs weekly series to explore associations. Weather in the simulation is fictional. Correlation can reflect seasonality, population size or reporting coverage. It cannot establish that one indicator caused changes in another.</p>
+<p>Resource planning combines forecasts with your illustrative assumptions. Treat estimates as scenarios for review. Model evaluation compares historical errors over the same weeks across methods and checks the performance of past uncertainty ranges. A better historical score does not guarantee future performance or change the active forecast.</p>
+<p>When history permits, bulletins also use a separate model trained on earlier weeks to compare observed counts with estimates adjusted for reporting volume. A discrepancy needs review. Draft language is constrained to calculated evidence. No free-form language model or external service is used.</p>
 <h3>Geography</h3><p>12 regions and two city administrations, 112 reporting groups and 1,142 local units. The map covers 111 groups and 1,120 units. Unmapped units are included in totals. Grey areas are unassigned, unmatched or outside the selected file.</p>
 <p>Adapted from MalariaWatch Ethiopia. Reference boundaries from CSA and Regional BoFED via <a href="https://data.humdata.org/dataset/cod-ab-eth" target="_blank" rel="noopener">OCHA FISS on HDX</a> under <a href="https://creativecommons.org/licenses/by/3.0/igo/" target="_blank" rel="noopener">CC BY 3.0 IGO</a>. The boundaries and names shown and the designations used do not imply official endorsement or acceptance by the United Nations.</p>
 <h3>Background reading</h3><p><a href="https://eweb.ephi.gov.et/wp-content/uploads/2024/08/PHEM_Guideline_Second_Edition_2023.pdf" target="_blank" rel="noopener">EPHI public health emergency management guideline</a> · <a href="https://ephi.gov.et/wp-content/uploads/2021/12/EPHI_cPHEM_Weekly_Epidemiological_Bulletin_Epi-Week-17_2022-1.pdf" target="_blank" rel="noopener">Example weekly bulletin</a></p>
@@ -2088,6 +2783,7 @@ async function action(a){
 const [cmd,id]=a.split('-')
 if(tabs.includes(a))return go(a)
 switch(cmd){
+case 'analyze':if(!intelChoices.some(t=>t[0]===id))return;intel=id;if(view!=='intelligence')return go('intelligence');draw();$('[data-act="'+a+'"]')?.focus({preventScroll:true});return
 case 'horizon':horizon=+id;draw();$('[data-act="'+a+'"]')?.focus({preventScroll:true});return
 case 'exportForecast':return exportForecast()
 case 'weeklyDraft':monthly=false;windowSize=1;return go('bulletins')
@@ -2096,7 +2792,7 @@ case 'catalog':directoryFilter=id;if(!id)queryText='';return draw()
 case 'choose':case 'issues':case 'sheet':condition=catalogue[+id-1].name;windowSize=1;monthly=false;return go(cmd==='choose'?'overview':cmd==='issues'?'quality':'bulletins')
 case 'directoryCSV':return exportConditions()
 case 'dictionary':return dictionary()
-case 'home': monthly=false;windowSize=1;horizon=1;area=[];condition=national();week=raw.weeks.at(-1);return go('overview')
+case 'home': intel='ask';monthly=false;windowSize=1;horizon=1;area=[];condition=national();week=raw.weeks.at(-1);return go('overview')
 case 'up':area.pop();return draw()
 case 'reset':horizon=1;area=[];condition=national();directoryFilter='';queryText='';week=raw.weeks.at(-1);resetQueue();return draw()
 case 'help':return help()
