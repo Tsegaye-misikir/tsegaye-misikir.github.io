@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0e293e">
-<meta name="description" content="Review weekly reporting gaps, examine simulated health trends across Ethiopia and generate English and Amharic epidemiological bulletins. Independent research demo.">
+<meta name="description" content="Explore all 36 national PHEM priority conditions, review weekly reporting gaps across Ethiopia and generate English and Amharic epidemiological bulletins. Independent research demo.">
 <title>EpiWatch Ethiopia · Epidemiological reporting and data quality</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234ae0ca'/%3E%3Cpath d='M4 17h6l3-10 5 18 3-12 2 4h5' stroke='%230e293e' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
 <style>
@@ -46,6 +46,21 @@ dialog input[type=file]{display:block;margin:10px 0;width:100%;font-size:14px;pa
 @media(max-width:375px){.spark{display:none}.metric .row svg{display:none}.actions .outline svg{display:none}.brand{font-size:17px}.big{font-size:23px}nav{gap:16px}.actions{gap:9px}}
 @page{size:A4;margin:0}
 @media print{body{background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}header,footer,dialog,.toast,.skip,main:has(.preview)>:not(#work),#work:has(.preview)>:not(.preview){display:none!important}main.wrap,.preview,.holder,.sheet{display:block;overflow:visible;width:100%!important;height:auto!important;margin:0;padding:0;transform:none!important}.holder{break-inside:avoid;break-after:page}.holder:last-child{break-after:auto}.paper{box-shadow:none}}
+
+.filters .conditionPick{flex:0 1 302px;max-width:min(100%,340px)}
+.condition-note{display:flex;align-items:center;justify-content:space-between;gap:5px 18px;flex-wrap:wrap;margin:-4px 0 17px;color:#466479;font-size:13px}
+.condition-note span,.find,.directorybar{display:flex;align-items:center;gap:9px;min-width:0}
+.condition-note span strong{color:var(--ink);font-size:14px}.condition-note svg{color:var(--blue);width:16px}
+.directorybar{justify-content:space-between;flex-wrap:wrap;margin:21px 0 12px}.find{position:relative;flex:1;min-width:min(100%,310px)}
+.find .ico{position:absolute;left:12px;color:var(--muted)}.find input{width:100%;padding-left:38px}
+.dir-result{padding:2px 0 13px}.directory .grid td:nth-child(2),.directory .grid th:nth-child(2){text-align:left}
+.directory td:first-child{min-width:215px;max-width:335px;white-space:normal}.directory td:first-child small{margin-top:4px}.directory .link{text-align:left;justify-content:start;white-space:normal}
+.directory .grid td{vertical-align:middle}.queue td.qcondition{white-space:normal;min-width:150px;max-width:215px}
+@media(max-width:1160px){.filters .conditionPick{flex:1 1 210px}.top{gap:22px}nav{gap:21px}}
+@media(max-width:960px){.filters .conditionPick{max-width:none}.directorybar .tabs{flex-wrap:wrap}}
+@media(max-width:640px){nav{justify-content:space-between;gap:6px;font-size:13px}.condition-note{font-size:12px}.condition-note .link{font-size:13px}.filters .conditionPick{flex:1 1 100%;order:3}.directorybar .tabs{display:grid;width:100%;grid-template-columns:1fr 1.2fr}.directorybar .tabs button{font-size:13px;padding:8px 4px}.directory .grid td:first-child{min-width:178px}.directory .grid td:nth-child(2){max-width:126px;white-space:normal}.find input{font-size:13px}.directory .scroll{padding-bottom:5px}.directory .grid .link{font-size:13px}}
+@media(max-width:370px){nav{font-size:12px}.actions .outline{padding-inline:7px}}
+
 
 </style>
 </head>
@@ -393,8 +408,73 @@ w8G+J6eqp/APdLAT6XCet48ihBA4sJl2dpfO2JHoR96Pbx03r3XGr8Op+R1JbMExLHy7ugw+GRwfN5QT
 <script>
 "use strict";
 const icons={"Activity":"<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\"/>","MapPin":"<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>","CalendarDays":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"M8 14h.01\"/><path d=\"M12 14h.01\"/><path d=\"M16 14h.01\"/><path d=\"M8 18h.01\"/><path d=\"M12 18h.01\"/><path d=\"M16 18h.01\"/>","ChevronDown":"<path d=\"m6 9 6 6 6-6\"/>","ChevronLeft":"<path d=\"m15 18-6-6 6-6\"/>","ChevronRight":"<path d=\"m9 18 6-6-6-6\"/>","Upload":"<path d=\"M12 3v12\"/><path d=\"m17 8-5-5-5 5\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/>","FileChartColumn":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M8 18v-1\"/><path d=\"M12 18v-6\"/><path d=\"M16 18v-3\"/>","ClipboardCheck":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"m9 14 2 2 4-4\"/>","FileText":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>","Files":"<path d=\"M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8\"/><path d=\"M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z\"/><path d=\"M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1\"/>","Info":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","Download":"<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>","ArrowUpRight":"<path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/>","ArrowDownRight":"<path d=\"m7 7 10 10\"/><path d=\"M17 7v10H7\"/>","ArrowRight":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","TriangleAlert":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>","X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","CircleCheck":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","Clock3":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6h4\"/>","ShieldCheck":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>","Search":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>","Printer":"<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"/><path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\"/><rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\"/>","Check":"<path d=\"M20 6 9 17l-5-5\"/>","CircleHelp":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>","RotateCcw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","ListFilter":"<path d=\"M2 5h20\"/><path d=\"M6 12h12\"/><path d=\"M9 19h6\"/>","ZoomIn":"<circle cx=\"11\" cy=\"11\" r=\"8\"/><line x1=\"21\" x2=\"16.65\" y1=\"21\" y2=\"16.65\"/><line x1=\"11\" x2=\"11\" y1=\"8\" y2=\"14\"/><line x1=\"8\" x2=\"14\" y1=\"11\" y2=\"11\"/>","ZoomOut":"<circle cx=\"11\" cy=\"11\" r=\"8\"/><line x1=\"21\" x2=\"16.65\" y1=\"21\" y2=\"16.65\"/><line x1=\"8\" x2=\"14\" y1=\"11\" y2=\"11\"/>","Maximize2":"<path d=\"M15 3h6v6\"/><path d=\"m21 3-7 7\"/><path d=\"m3 21 7-7\"/><path d=\"M9 21H3v-6\"/>","Database":"<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"/><path d=\"M3 5V19A9 3 0 0 0 21 19V5\"/><path d=\"M3 12A9 3 0 0 0 21 12\"/>","FileSpreadsheet":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M8 13h2\"/><path d=\"M14 13h2\"/><path d=\"M8 17h2\"/><path d=\"M14 17h2\"/>","ChartNoAxesCombined":"<path d=\"M12 16v5\"/><path d=\"M16 14v7\"/><path d=\"M20 10v11\"/><path d=\"m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15\"/><path d=\"M4 18v3\"/><path d=\"M8 14v7\"/>","Layers":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","ArrowLeft":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>","NotebookTabs":"<path d=\"M2 6h4\"/><path d=\"M2 10h4\"/><path d=\"M2 14h4\"/><path d=\"M2 18h4\"/><rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"/><path d=\"M15 2v20\"/><path d=\"M15 7h5\"/><path d=\"M15 12h5\"/><path d=\"M15 17h5\"/>","ChartSpline":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M7 16c.5-2 1.5-7 4-7 2 0 2 3 4 3 2.5 0 4.5-5 5-7\"/>","ListChecks":"<path d=\"M13 5h8\"/><path d=\"M13 12h8\"/><path d=\"M13 19h8\"/><path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/>","Share2":"<circle cx=\"18\" cy=\"5\" r=\"3\"/><circle cx=\"6\" cy=\"12\" r=\"3\"/><circle cx=\"18\" cy=\"19\" r=\"3\"/><line x1=\"8.59\" x2=\"15.42\" y1=\"13.51\" y2=\"17.49\"/><line x1=\"15.41\" x2=\"8.59\" y1=\"6.51\" y2=\"10.49\"/>","CheckCheck":"<path d=\"M18 6 7 17l-5-5\"/><path d=\"m22 10-7.5 7.5L13 16\"/>","TrendingUp":"<path d=\"M16 7h6v6\"/><path d=\"m22 7-8.5 8.5-5-5L2 17\"/>","TrendingDown":"<path d=\"M16 17h6v-6\"/><path d=\"m22 17-8.5-8.5-5 5L2 7\"/>","BookOpen":"<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>","Plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","Minus":"<path d=\"M5 12h14\"/>","CalendarRange":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M16 2v4\"/><path d=\"M3 10h18\"/><path d=\"M8 2v4\"/><path d=\"M17 14h-6\"/><path d=\"M13 18H7\"/><path d=\"M7 14h.01\"/><path d=\"M17 18h.01\"/>"};
+
+
+const catalogue=[
+['Anthrax','አባ ሰንጋ',.01],
+['Measles','ኩፍኝ',1],
+['Human influenza caused by a new subtype','በአዲስ ንዑስ ዓይነት የሚከሰት የሰው ጉንፋን',0,'Novel influenza|Human influenza caused by new subtype'],
+['Adverse events following immunization','ከክትባት በኋላ የሚከሰቱ የጤና ችግሮች',.07,'AEFI|Adverse events following immunization (AEFI)','event'],
+['Neonatal and non-neonatal tetanus','የአራስ ሕፃናትና የሌሎች ዕድሜ ቡድኖች መንጋጋ ቆልፍ',.025,'Tetanus|Neonatal / Non-Neonatal Tetanus'],
+['Rabies','የእብድ ውሻ በሽታ',.012],
+['Smallpox','ፈንጣጣ',0,'Variola'],
+['Severe acute respiratory syndrome','ከባድ ድንገተኛ የመተንፈሻ አካላት ሕመም (SARS)',0,'SARS|Severe acute respiratory syndrome (SARS)'],
+['Yellow fever','ቢጫ ወባ',.002],
+['Poliomyelitis (acute flaccid paralysis)','ፖሊዮ (ድንገተኛ ልፍስፍስ ሽባነት)',.025,'Polio|AFP|Acute flaccid paralysis|Poliomyelitis|AFP/Polio'],
+['Chikungunya','ቺኩንጉንያ',.075],
+['Cholera','ኮሌራ',.12],
+['Dracunculiasis (Guinea worm)','የጊኒ ትል በሽታ',0,'Dracunculiasis|Guinea worm|Guinea worm disease'],
+['Dengue fever','የዴንጊ ትኩሳት',.15,'Dengue'],
+['COVID-19','ኮቪድ-19',.4,'SARS-CoV-2|COVID-19/SARS-CoV-2|COVID-19/SARS COV-2'],
+['Mpox','ኤምፖክስ',.004,'Monkeypox|Monkey pox virus|Monkey pox'],
+['Brucellosis','ብሩሴሎሲስ',.08],
+['Rift Valley fever','የስምጥ ሸለቆ ትኩሳት',0,'RVF'],
+['Viral hemorrhagic fever','ደም አፍሳሽ የቫይረስ ትኩሳት',0,'VHF|Viral haemorrhagic fever|Viral hemorrhagic fever (VHF)'],
+['Maternal death','የእናቶች ሞት',.03,'Maternal deaths|Maternal mortality','death'],
+['Perinatal death','በወሊድ ዙሪያ የሚከሰት ሞት',.18,'Perinatal deaths|Peri-natal death|Perinatal mortality','death'],
+['Obstetric fistula','የወሊድ ፊስቱላ',.02],
+['Malaria','ወባ',1],
+['Diarrhea with dehydration in children under 5','ከ5 ዓመት በታች ባሉ ሕፃናት ላይ ከድርቀት ጋር የሚከሰት ተቅማጥ',2.7,'Diarrhea with dehydration in U5 children|Diarrhoea with dehydration in children under 5'],
+['Acute jaundice syndrome within 14 days of illness','በ14 ቀናት ውስጥ የሚከሰት አጣዳፊ የቆዳና ዓይን ቢጫነት',.03,'AJS|Acute jaundice syndrome'],
+['Severe pneumonia in children under 5','ከ5 ዓመት በታች ባሉ ሕፃናት ላይ የሚከሰት ከባድ የሳንባ ምች',1.95,'Severe pneumonia in children under 5 years age|Severe pneumonia in U5 children'],
+['Dysentery','ደም የቀላቀለ ተቅማጥ',1.35,'Bloody diarrhea'],
+['Relapsing fever','ተመላሽ ትኩሳት',.16],
+['Meningitis','የአንጎል ሽፋን እብጠት',.09,'Meningococcal meningitis'],
+['Severe acute malnutrition','ከባድ አጣዳፊ የምግብ እጥረት',1,'SAM|Severe acute malnutrition (SAM)'],
+['Scabies','እከክ',2.3],
+['New HIV cases','አዲስ የተመዘገቡ የኤች አይ ቪ ኢንፌክሽኖች',.48,'HIV|New HIV diagnoses|HIV new cases'],
+['New hypertension cases','አዲስ የተመዘገቡ የደም ግፊት ሕመሞች',4,'Hypertension|Hypertension new cases'],
+['New diabetes cases','አዲስ የተመዘገቡ የስኳር ሕመሞች',2,'Diabetes|Diabetes new cases'],
+['Tuberculosis','ነቀርሳ (ቲቢ)',1.35,'TB'],
+['Moderate acute malnutrition in under-fives and pregnant or lactating women','መካከለኛ አጣዳፊ የምግብ እጥረት (ከ5 ዓመት በታች፣ ነፍሰ ጡር ወይም የሚያጠቡ ሴቶች)',7,'MAM|Moderate acute malnutrition|Moderate Acute Malnutrition (MAM) in U5C /PLW'],
+['Typhoid fever','ታይፎይድ',1.8,'Typhoid','condition','Other PHEM list'],
+['Epidemic typhus','ታይፈስ',.7,'Typhus','condition','Other PHEM list'],
+['Visceral leishmaniasis','የውስጥ አካል ሊሽማንያሲስ (ካላ አዛር)',.025,'Kala-azar|VL','condition','Regional'],
+['Avian influenza in humans','በሰው ላይ የሚከሰት የወፍ ጉንፋን',0,'Avian human influenza|Avian influenza','condition','Influenza subtype'],
+['Pandemic influenza A (H1N1)','ወረርሽኝ የጉንፋን ቫይረስ ኤ (H1N1)',0,'Pandemic influenza A|H1N1','condition','Influenza subtype'],
+['Rubella','ሩቤላ',.08,'German measles','condition','Specialized'],
+['Rotavirus disease','የሮታ ቫይረስ በሽታ',.35,'Rotavirus','condition','Specialized'],
+['Severe acute respiratory infection','ከባድ አጣዳፊ የመተንፈሻ አካላት ኢንፌክሽን',.8,'SARI','condition','Sentinel'],
+['Influenza-like illness','ጉንፋን መሰል ሕመም',3,'ILI','condition','Sentinel'],
+['Acute febrile illness','አጣዳፊ የትኩሳት ሕመም',2.5,'AFI','condition','Sentinel'],
+['Rash with fever','ሽፍታ ከትኩሳት ጋር',.8,'Rashes with fever','condition','Syndromic'],
+['Chemical poisoning','የኬሚካል መመረዝ',.07,'Chemical exposure','event','Chemical surveillance'],
+['Ebola disease','የኢቦላ በሽታ',0,'Ebola|Ebola virus disease|EVD','condition','VHF detail'],
+['Marburg virus disease','የማርበርግ ቫይረስ በሽታ',0,'Marburg|MVD','condition','VHF detail'],
+['Lassa fever','ላሳ ትኩሳት',0,'Lassa','condition','VHF detail']
+].map(([name,am,scale,alias='',kind='condition',detail=''],i)=>({
+name,am,scale,aliases:alias?alias.split('|'):[],kind,detail,number:i+1,
+group:i<22?'Immediate':i<36?'Weekly':'Supplementary'
+}))
+const byCondition=new Map(catalogue.map(c=>[c.name,c]))
+const normalized=s=>String(s).normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,'')
+const aliases=new Map(catalogue.flatMap(c=>[c.name,c.am,...c.aliases].map(t=>[normalized(t),c.name])))
+const canonical=s=>aliases.get(normalized(s))
+const isDeath=name=>byCondition.get(name)?.kind==='death'
+const isNational=name=>byCondition.get(name)?.group!=='Supplementary'
+
 const Engine = (() => {
-const conditions = Object.freeze(['Malaria', 'Measles', 'Severe acute malnutrition']);
+const conditions = Object.freeze(catalogue.map(c=>c.name));
 const columns = ['week', 'region', 'zone', 'woreda', 'condition', 'cases', 'deaths', 'status'];
 const statuses = ['On time', 'Late', 'Missing'];
 const originals = new WeakMap();
@@ -411,7 +491,7 @@ const row = {week, region:p.region, zone:p.zone, woreda:p.woreda, condition,
 cases, deaths, status, flags:[]};
 if (status !== statuses[0]) row.flags.push(status);
 if (status !== 'Missing' && (cases === null || deaths === null || cases < 0 ||
-deaths < 0 || deaths > cases)) {
+deaths < 0 || deaths > cases || (isDeath(condition) && cases!==deaths))) {
 originals.set(row, [[cases, deaths, status]]);
 row.flags.push('Inconsistent');
 row.cases = row.deaths = null;
@@ -451,52 +531,6 @@ if (Math.abs(row.cases-m) > Math.max(6, 4*Math.sqrt(m+1), 6*mad)) {
 row.flags.push('Outlier');
 }
 }
-}
-function hash(s) {
-let h = 2166136261;
-for (let j=0; j<s.length; j++) h = Math.imul(h^s.charCodeAt(j),16777619);
-return h>>>0;
-}
-function demo(places) {
-const weeks = Array.from({length:49}, (_,i) => '2026-W'+String(i+1).padStart(2,'0'));
-const rows = [];
-const seen = new Set();
-for (const p of places) {
-const area = key(p);
-if (seen.has(area)) fail('Repeated area in the demo directory: '+area.split('\u001f').join(' / '));
-seen.add(area);
-const r = hash(p.region);
-const gap = .017 + .18*((r>>>8)%100)/100;
-for (let c=0; c<conditions.length; c++) {
-const condition = conditions[c];
-let seed = hash(area+'|'+c);
-const draw = () => ((seed = (Math.imul(1664525,seed)+1013904223)>>>0)/4294967296);
-const scale = (.25+1.5*draw()) * (.58+(r%91)/100);
-const phase = (hash(area+'|phase')%1201)/100-6;
-const series = [];
-for (let w=1; w<=weeks.length; w++) {
-const t = w + phase;
-const wave = (center,spread) => Math.exp(-(((t-center)/spread)**2));
-const mean = c === 0 ? 44 + 33*wave(21,6) + 80*wave(42,7) + 8*Math.sin(t*.46)
-: c === 1 ? .24 + .7*wave(15,4) + .32*wave(38,6)
-: 6 + 3*wave(27,9) + .95*Math.cos(t*.36);
-const expected = scale*mean;
-const noise = (draw()+draw()+draw()-1.5)*2;
-let cases = Math.max(0, Math.floor(expected + noise*Math.sqrt(expected) + draw()));
-if (draw()<.004) cases = 10+3*cases;
-let deaths = Math.min(cases, Math.floor(cases*[.0003,.007,.002][c]+draw()));
-const chance = gap + .011*Math.sin(w*.5) + (w === 24 ? .19 : 0);
-const status = draw()<chance ? 'Missing' : draw()<.067 ? 'Late' : 'On time';
-if (status === 'Missing') cases = deaths = null;
-else if (draw()<.003) deaths = cases+1;
-const row = report(p, condition, weeks[w-1], cases, deaths, status);
-if (status !== 'Missing' && draw()<.005) duplicate(row,cases,deaths,status);
-series.push(row);
-}
-append(rows, series);
-}
-}
-return {weeks, rows, places};
 }
 function stats(rows) {
 let received=0, ontime=0, valid=0, cases=0, deaths=0, flagged=0;
@@ -567,7 +601,7 @@ let first, last;
 for (let i=1; i<lines.length; i++) {
 if (!lines[i].trim()) continue;
 const fields = split(lines[i],i+1);
-const [week,region,zone,woreda,condition,a,b,status] = order.map(j=>fields[j]);
+const [week,region,zone,woreda,label,a,b,status] = order.map(j=>fields[j]);
 const bad = msg => fail('Line '+(i+1)+': '+msg);
 if (!validWeeks.has(week)) {
 if (!/^(19|20)\d\d-W\d\d$/.test(week) || +week.slice(6)<1 ||
@@ -581,7 +615,8 @@ if (name.length>100 || !/^[\p{L}\p{N}][\p{L}\p{M}\p{N} .,()'’&/–-]*$/u.test(
 || ['__proto__','prototype','constructor'].includes(name))
 bad('use plain place names of 1–100 characters starting with a letter or number.');
 }
-if (!conditions.includes(condition)) bad('use '+conditions.join(', ')+'.');
+const condition=canonical(label);
+if (!condition) bad('unknown condition. Use a name from the Conditions directory or a listed abbreviation.');
 if (!statuses.includes(status)) bad('status must be On time, Late or Missing.');
 if (status === 'Missing' && (a || b)) bad('leave both counts blank for a missing report.');
 const count = s => {
@@ -589,7 +624,8 @@ if (s === '') return null;
 if (!/^-?\d{1,9}$/.test(s)) bad('use whole counts of at most 9 digits, without separators.');
 return Number(s);
 };
-const cases=count(a), deaths=count(b);
+let cases=count(a), deaths=count(b);
+if(isDeath(condition)){if(cases===null)cases=deaths;if(deaths===null)deaths=cases;}
 const place = {region,zone,woreda};
 const k=key(place), group=k+'|'+condition;
 if (!areas.has(k)) areas.set(k, place);
@@ -629,8 +665,147 @@ out.push([r.week,r.region,r.zone,r.woreda,r.condition,c,d,s].map(cell).join(',')
 }
 return out.join('\r\n')+'\r\n';
 }
-return Object.freeze({conditions, demo, parse, csv, stats});
+return Object.freeze({conditions, parse, csv, stats, report, duplicate});
 })();
+
+
+function simulator(places, catalogue, Engine) {
+const conditions=catalogue.map(c=>c.name)
+const ids=new Map(conditions.map((name,i)=>[name,i]))
+if(ids.size!==catalogue.length) throw Error('Duplicate condition in catalogue')
+const weeks=Array.from({length:49},(_,i)=>'2026-W'+String(i+1).padStart(2,'0'))
+const C=conditions.length,W=weeks.length,N=places.length*C
+const cases=new Uint16Array(N*W),deaths=new Uint16Array(N*W),bits=new Uint8Array(N*W)
+const MISSING=1,LATE=2,DUP=4,BAD=8,ODD=16
+const legacy=['Malaria','Measles','Severe acute malnutrition']
+function hash(s){
+let h=2166136261
+for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619)
+return h>>>0
+}
+
+const buf=new Float64Array(8)
+function median(n){
+for(let i=1;i<n;i++){const a=buf[i];let j=i;while(j&&buf[j-1]>a){buf[j]=buf[j-1];j--}buf[j]=a}
+return (buf[n>>1]+buf[(n-1)>>1])/2
+}
+function isOdd(index,w){
+if(w<5)return false
+let n=0,peak=cases[index]
+for(let i=index-N,stop=index-Math.min(w,8)*N;i>=stop;i-=N){
+if(bits[i]&(MISSING|BAD))continue
+buf[n++]=cases[i]
+if(cases[i]>peak)peak=cases[i]
+}
+if(n<5||peak<=6)return false
+const m=median(n),delta=Math.abs(cases[index]-m)
+if(delta<=Math.max(6,4*Math.sqrt(m+1)))return false
+for(let i=0;i<n;i++)buf[i]=Math.abs(buf[i]-m)
+return delta>6*median(n)
+}
+const gaps=weeks.map((_,i)=>.011*Math.sin((i+1)*.5)+(i===23?.19:0))
+const seen=new Set()
+for(let p=0;p<places.length;p++){
+const place=places[p],key=[place.region,place.zone,place.woreda].join('\u001f')
+if(seen.has(key))throw Error('Duplicate place in directory')
+seen.add(key)
+const r=hash(place.region),gap=.017+.18*((r>>>8)%100)/100
+const phase=(hash(key+'|phase')%1201)/100-6
+for(let c=0;c<C;c++){
+const spec=catalogue[c],v=legacy.indexOf(spec.name),isDeath=spec.kind==='death'
+const zero=spec.scale===0||spec.name==='Smallpox'
+let seed=hash(key+'|'+(v>=0?v:spec.name))
+const draw=()=>((seed=(Math.imul(1664525,seed)+1013904223)>>>0)/4294967296)
+const scale=(.25+1.5*draw())*(.58+(r%91)/100)
+for(let w=0,index=p*C+c;w<W;w++,index+=N){
+const t=w+1+phase
+
+
+let mean=spec.scale??1
+if(v===0)mean=44+33*Math.exp(-(((t-21)/6)**2))+80*Math.exp(-(((t-42)/7)**2))+8*Math.sin(t*.46)
+if(v===1)mean=.24+.7*Math.exp(-(((t-15)/4)**2))+.32*Math.exp(-(((t-38)/6)**2))
+if(v===2)mean=6+3*Math.exp(-(((t-27)/9)**2))+.95*Math.cos(t*.36)
+const expected=scale*mean,noise=(draw()+draw()+draw()-1.5)*2
+const dispersion=v>=0?Math.sqrt(expected):Math.min(expected,Math.sqrt(expected))
+let count=Math.max(0,Math.floor(expected+noise*dispersion+draw()))
+if(draw()<.004&&(v>=0||mean>=1))count=10+3*count
+if(zero)count=0
+const ratio=v===0?.0003:v===1?.007:v===2?.002:.001
+let dead=isDeath?count:Math.min(count,Math.floor(count*ratio+draw()))
+if(draw()<gap+gaps[w]){bits[index]=MISSING;continue}
+let b=draw()<.067?LATE:0
+if(draw()<.003&&!zero&&!isDeath&&spec.kind!=='event'){b|=BAD;dead=count+1}
+if(draw()<.005)b|=DUP
+if(count>65534)throw Error('Demo count exceeds compact range')
+cases[index]=count;deaths[index]=dead
+if(!(b&BAD)&&isOdd(index,w))b|=ODD
+bits[index]=b
+}
+}
+}
+function select(weekList,which,matches,visit){
+const offsets=weekList.map(w=>weeks.indexOf(w)).filter(i=>i>=0).map(i=>i*N)
+const chosen=which==null?null:[...new Set(Array.isArray(which)?which:[which])].map(x=>ids.get(x)).filter(x=>x!==undefined)
+for(const offset of offsets)for(let p=0;p<places.length;p++){
+if(matches&&!matches(places[p]))continue
+const start=offset+p*C
+if(chosen){for(const c of chosen)visit(start+c,places[p],c)}
+else for(let c=0;c<C;c++)visit(start+c,places[p],c)
+}
+}
+function rowsFor(week,which,matches){
+const result=[]
+select([week],which,matches,(i,place,c)=>{
+const b=bits[i],status=b&MISSING?'Missing':b&LATE?'Late':'On time'
+const row=Engine.report(place,conditions[c],week,b&MISSING?null:cases[i],b&MISSING?null:deaths[i],status)
+if(b&DUP)Engine.duplicate(row,cases[i],deaths[i],status)
+if(b&ODD)row.flags.push('Outlier')
+row.id=i
+result.push(row)
+})
+return result
+}
+function blank(){return {expected:0,received:0,ontime:0,valid:0,cases:0,deaths:0,flagged:0}}
+function tally(s,i,b){
+s.expected++
+if(b)s.flagged++
+if(b&MISSING)return
+s.received++
+if(!(b&LATE))s.ontime++
+if(!(b&BAD)){s.valid++;s.cases+=cases[i];s.deaths+=deaths[i]}
+}
+function finish(s){
+if(!s.valid)s.cases=s.deaths=null
+s.completeness=s.expected?s.received*100/s.expected:null
+s.timeliness=s.expected?s.ontime*100/s.expected:null
+return s
+}
+function statsFor(week,which,matches){
+const s=blank()
+select(Array.isArray(week)?week:[week],which,matches,i=>tally(s,i,bits[i]))
+return finish(s)
+}
+function summary(weekList,which,matches,groupField){
+const s=blank(),byName=new Map()
+const flags={Missing:0,Late:0,Duplicate:0,Inconsistent:0,Outlier:0}
+select(Array.isArray(weekList)?weekList:[weekList],which,matches,(i,place,c)=>{
+const b=bits[i]
+tally(s,i,b)
+if(b&MISSING)flags.Missing++
+if(b&LATE)flags.Late++
+if(b&DUP)flags.Duplicate++
+if(b&BAD)flags.Inconsistent++
+if(b&ODD)flags.Outlier++
+if(groupField){
+const name=groupField==='condition'?conditions[c]:place[groupField]
+if(!byName.has(name))byName.set(name,blank())
+tally(byName.get(name),i,b)
+}
+})
+return {now:finish(s),flags,groups:[...byName].map(([name,stats])=>({name,...finish(stats)}))}
+}
+return {weeks,places,conditions,rowsFor,statsFor,summary}
+}
 
 function bulletin(model, am = false) {
 const {place, period, condition, simulated, now, prev, flags, groups, windowSize} = model;
@@ -639,18 +814,28 @@ const t = (english, amharic) => am ? amharic : english;
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const n = x => Number.isFinite(x) ? x.toLocaleString('en-US') : '–';
 const pct = x => Number.isFinite(x) ? x.toFixed(1) + '%' : '–';
-const conditionName = am ? ({'Malaria':'ወባ','Measles':'ኩፍኝ','Severe acute malnutrition':'ከባድ የምግብ እጥረት','All conditions':'ሁሉም የጤና ችግሮች'}[condition] || condition) : condition;
+const meta = model.meta || {};
+const kind = meta.kind || (condition === 'All conditions' ? 'aggregate' : 'condition');
+const aggregate = kind === 'aggregate', deathOnly = kind === 'death';
+const conditionName = am ? meta.am || meta.name || condition : meta.name || condition;
+const group = meta.group || (aggregate ? 'National' : 'Weekly');
+const frequency = group === 'Immediate' ? t('Immediate notification','አስቸኳይ ማሳወቂያ')
+: group === 'National' ? t('National indicators','ብሔራዊ አመልካቾች')
+: group === 'Supplementary' ? t('Supplementary indicator','ተጨማሪ አመልካች')
+: t('Weekly reporting','ሳምንታዊ ሪፖርት');
 const title = t('Epidemiological bulletin','የበሽታዎች ክትትል ሪፖርት');
 const origin = simulated ? t('Simulated data','ለማሳያ የተዘጋጀ መረጃ') : t('Imported data','ከፋይል የገባ መረጃ');
 const complete = t('Completeness','የሪፖርት ሙሉነት'), timely = t('Timeliness','ወቅታዊነት');
-const cases = t('Cases','የሕመም ብዛት'), deaths = t('Deaths','ሞት');
+const deaths = t('Deaths','ሞት');
+const cases = deathOnly ? deaths : aggregate ? t('Cases and events','ሕመምና ክስተቶች') : kind==='event' ? t('Events','ክስተቶች') : t('Cases','የሕመም ብዛት');
+const label = aggregate ? cases : t('Reported '+cases.toLowerCase(),deathOnly?'የተመዘገበ ሞት':kind==='event'?'የተመዘገቡ ክስተቶች':'የተመዘገበ የሕመም ብዛት');
 const scope = t(windowSize===1?'Weekly report':windowSize+'-week report',windowSize===1?'ሳምንታዊ ሪፖርት':'የ'+windowSize+' ሳምንታት ሪፖርት');
 function summary() {
-if (!now.valid || !Number.isFinite(now.cases)) return t('No usable counts were available. Missing or excluded counts do not imply zero cases or deaths.','ጥቅም ላይ የሚውል ቁጥራዊ መረጃ የለም። ያልደረሰ ወይም የተገለለ መረጃ ማለት ሕመም ወይም ሞት አልነበረም ማለት አይደለም።');
+if (!now.valid || !Number.isFinite(now.cases)) return t('No usable counts were available. Missing or excluded counts do not imply zero.','ጥቅም ላይ የሚውል ቁጥራዊ መረጃ የለም። ያልደረሰ ወይም የተገለለ መረጃ ዜሮን አያመለክትም።');
 if (!prev || !Number.isFinite(prev.cases)) return t('No comparable count is available for the preceding period. The totals reflect only the reports with usable counts.','ለቀደመው ወቅት ለንጽጽር የሚያገለግል መረጃ የለም። ድምሩ ጥቅም ላይ የዋሉትን ሪፖርቶች ብቻ ያካትታል።');
 const d = now.cases - prev.cases;
-const change = d===0 ? t('Reported cases were unchanged from the preceding period.', 'ከቀደመው ወቅት ጋር ሲነፃፀር ሪፖርት በተደረገው የሕመም ብዛት ላይ ለውጥ የለም።') :
-t(`Reported cases ${d>0?'rose':'fell'} from ${n(prev.cases)} to ${n(now.cases)} since the preceding period.`, `ሪፖርት የተደረገው የሕመም ብዛት ባለፈው ወቅት ከነበረው ${n(prev.cases)} ወደ ${n(now.cases)} ${d>0?'አድጓል':'ቀንሷል'}።`);
+const change = d===0 ? t(label+' were unchanged from the preceding period.', 'ከቀደመው ወቅት ጋር ሲነጻጸር በተመዘገበው ቁጥር ላይ ለውጥ የለም።') :
+t(`${label} ${d>0?'rose':'fell'} from ${n(prev.cases)} to ${n(now.cases)} since the preceding period.`, `የተመዘገበው ቁጥር ባለፈው ወቅት ከነበረው ${n(prev.cases)} ወደ ${n(now.cases)} ${d>0?'አድጓል':'ቀንሷል'}።`);
 const coverage = pct(prev.completeness)===pct(now.completeness) ?
 t(`Completeness was ${pct(now.completeness)} in both periods.`,`በሁለቱም ወቅቶች የሪፖርት ሙሉነት ${pct(now.completeness)} ነበር።`) :
 t(`Completeness changed from ${pct(prev.completeness)} to ${pct(now.completeness)}. Differences in reporting may affect the comparison.`,`የሪፖርት ሙሉነት ከ${pct(prev.completeness)} ወደ ${pct(now.completeness)} ተቀይሯል። የሪፖርት ልዩነት ንጽጽሩን ሊያዛባ ይችላል።`);
@@ -687,19 +872,20 @@ return `<article class="paper" lang="${am?'am':'en'}">
 .paper .epb-badge{color:#854008;background:#fff2dc;border:1px solid #f3d5ad;border-radius:6px;font-size:13px;padding:4px 11px;font-weight:bold}
 .paper .epb-title{font-size:28px;line-height:1.35;letter-spacing:-.65px;font-weight:bold}
 .paper .epb-scope{font-size:15px;margin-top:4px;color:#39566c;overflow-wrap:anywhere}
+.paper .epb-group{color:#10625f;font-size:13px;margin-top:5px}
 .paper .epb-heading{font-size:16.5px;line-height:1.3;font-weight:bold;margin:0 0 8px}
-.paper .epb-stat{display:grid;grid-template-columns:repeat(4,1fr);background:#f0f6fa;border-block:1px solid #dce7ee;padding:13px 0;margin:18px 0 14px;color:#385569;font-size:13px}
+.paper .epb-stat{display:grid;grid-template-columns:repeat(4,1fr);background:#f0f6fa;border-block:1px solid #dce7ee;padding:11px 0;margin:12px 0;color:#385569;font-size:13px}
 .paper .epb-stat>div{padding:0 14px;border-right:1px solid #d1e1e9}
 .paper .epb-stat>div:last-child{border:0}
 .paper .epb-stat strong{display:block;color:#122f46;line-height:34px}
 .paper .epb-stat small{display:block;font-size:12px;font-weight:400}
 .paper .epb-body{font-size:14.5px;line-height:1.5;color:#29495d;border-left:3px solid #067b73;padding:1px 0 1px 13px}
-.paper .epb-panel{display:grid;grid-template-columns:430px auto;gap:25px;margin:20px 0 17px;padding-block:17px;border-block:1px solid #d4e0e7}
+.paper .epb-panel{display:grid;grid-template-columns:430px auto;gap:25px;margin:14px 0;padding-block:13px;border-block:1px solid #d4e0e7}
 .paper .epb-count{padding-left:21px;border-left:1px solid #d4e0e7}
 .paper .epb-flag{line-height:31px;border-bottom:1px dotted #d4e0e7;color:#39566c;font-size:13.5px}
 .paper .epb-flag strong{color:#122f46}
 .paper .epb-table{width:100%;border:0;border-collapse:collapse;min-width:0;table-layout:fixed;font-size:13.5px}
-.paper .epb-table :is(th,td){background:#fff;text-align:right;border:0;border-bottom:1px solid #dce7ed;padding:8px 6px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#122f46;font-size:13.5px;font-weight:400;letter-spacing:normal;text-transform:none;position:static}
+.paper .epb-table :is(th,td){background:#fff;text-align:right;border:0;border-bottom:1px solid #dce7ed;padding:7px 5px;line-height:1.35;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#122f46;font-size:13.5px;font-weight:400;letter-spacing:normal;text-transform:none;position:static}
 .paper .epb-table th{font-weight:700;color:#39566c;font-size:12.5px;background:#eff5f8}
 .paper .epb-table :is(th,td):first-child{text-align:left;width:32%}
 .paper .epb-note{font-size:13px;color:#3b596d;line-height:1.5;margin-top:16px}
@@ -714,29 +900,140 @@ return `<article class="paper" lang="${am?'am':'en'}">
 <div style="text-align:right;color:#39566c;font-size:13px">${scope}<br><strong style="font-size:15px;color:#122f46">${esc(period)}</strong></div>
 </div>
 <div class="epb-scope"><strong>${esc(place)}</strong> &nbsp; / &nbsp; ${esc(conditionName)}</div>
+<div class="epb-group"><strong>${frequency}</strong> · ${t('This weekly summary sends no immediate notifications.','ይህ ሳምንታዊ ማጠቃለያ አስቸኳይ ማሳወቂያ አይልክም።')}</div>
 <div class="epb-stat">
-${kpi(t('Reported cases','የተመዘገበ የሕመም ብዛት'),n(now.cases),t(n(now.valid)+' usable reports',n(now.valid)+' ጥቅም ላይ የዋሉ ሪፖርቶች'))}
-${kpi(t('Reported deaths','የተመዘገበ ሞት'),n(now.deaths),t('From usable reports','ጥቅም ላይ ከዋሉ ሪፖርቶች'))}
+${kpi(label,n(now.cases),deathOnly||aggregate?t('Total for the period','የወቅቱ ድምር'):t(n(now.valid)+' usable reports',n(now.valid)+' ጥቅም ላይ የዋሉ ሪፖርቶች'))}
+${deathOnly?kpi(t('Usable reports','ጥቅም ላይ የዋሉ ሪፖርቶች'),n(now.valid),t('With valid counts','ትክክለኛ ቁጥር ያላቸው')):kpi(t('Reported deaths','የተመዘገበ ሞት'),n(now.deaths),t('From usable reports','ጥቅም ላይ ከዋሉ ሪፖርቶች'))}
 ${kpi(complete,pct(now.completeness),t(n(now.received)+' of '+n(now.expected)+' received','ከ'+n(now.expected)+' ውስጥ '+n(now.received)+' ደርሰዋል'))}
 ${kpi(timely,pct(now.timeliness),t(n(now.ontime)+' of '+n(now.expected)+' on time','ከ'+n(now.expected)+' ውስጥ '+n(now.ontime)+' በወቅቱ ደርሰዋል'))}
 </div>
 <div class="epb-body">${summary()}</div>
 <div class="epb-panel">
-<div><div class="epb-heading">${t('Reported cases by week','በየሳምንቱ የተመዘገበ የሕመም ብዛት')}</div>${chart()}<div style="color:#456278;font-size:12px;text-align:right">${series.length>1 ? esc(series[0].week)+' – '+esc(series[series.length-1].week) : esc(series[0]?.week || '')}</div></div>
+<div><div class="epb-heading">${t(label+' by week',cases+' በየሳምንቱ')}</div>${chart()}<div style="color:#456278;font-size:12px;text-align:right">${series.length>1 ? esc(series[0].week)+' – '+esc(series[series.length-1].week) : esc(series[0]?.week || '')}</div></div>
 <div class="epb-count"><div class="epb-heading">${t('Data quality checks','የመረጃ ጥራት ምርመራ')}</div>
 ${[['Missing','Missing reports','ያልደረሱ ሪፖርቶች'],['Late','Late reports','ዘግይተው የደረሱ'],['Duplicate','Duplicates','የተደጋገሙ'],['Inconsistent','Inconsistent counts','የማይጣጣሙ ቁጥሮች'],['Outlier','Unusual counts','ያልተለመዱ ቁጥሮች']].map(([key,en,amLabel])=>`<div class="epb-row epb-flag">${t(en,amLabel)}<strong>${n(flags[key]??0)}</strong></div>`).join('')}
 </div>
 </div>
-<div class="epb-heading">${geo?t('Areas by reported cases','የሕመም ብዛት በአካባቢ'):t('Recent weeks','የቅርብ ሳምንታት')} <span style="font-weight:400;font-size:13px;color:#456278"> · ${geo?t(`${detail.length} of ${groups.length} areas`,`ከ${groups.length} አካባቢዎች ${detail.length}`):t('Latest first','ከቅርቡ ጀምሮ')}</span></div>
-<table class="epb-table"><thead><tr>${[geo?t('Area','አካባቢ'):t('Week','ሳምንት'),cases,deaths,complete,timely].map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>
-${detail.map(r=>`<tr><td>${esc(geo?r.name:r.week)}</td>${cell(r.cases)}${cell(r.deaths)}<td>${pct(r.completeness)}</td><td>${pct(r.timeliness)}</td></tr>`).join('')}
+<div class="epb-heading">${geo?t(label+' by area',cases+' በአካባቢ'):t('Recent weeks','የቅርብ ሳምንታት')} <span style="font-weight:400;font-size:13px;color:#456278"> · ${geo?t(`${detail.length} of ${groups.length} areas`,`ከ${groups.length} አካባቢዎች ${detail.length}`):t('Latest first','ከቅርቡ ጀምሮ')}</span></div>
+<table class="epb-table"><thead><tr>${[geo?t('Area','አካባቢ'):t('Week','ሳምንት'),cases,...(deathOnly?[]:[deaths]),complete,timely].map(x=>`<th scope="col">${x}</th>`).join('')}</tr></thead><tbody>
+${detail.map(r=>`<tr><td>${esc(geo?r.name:r.week)}</td>${cell(r.cases)}${deathOnly?'':cell(r.deaths)}<td>${pct(r.completeness)}</td><td>${pct(r.timeliness)}</td></tr>`).join('')}
 </tbody></table>
 <div class="epb-note"><strong>${t('Reading the figures.','የቁጥሮቹ ትርጉም።')}</strong>
-${t('Each report covers one condition in one reporting area for one week. Totals exclude missing and unusable counts. A dash indicates unavailable data. A report can have multiple flags. Counts reflect reporting coverage and do not measure population risk.','አንድ ሪፖርት በአንድ አካባቢ በአንድ ሳምንት የተመዘገበን አንድ የጤና ችግር ይመለከታል። ያልደረሱ ወይም ጥቅም ላይ ያልዋሉ ቁጥሮች ከድምሩ ውጭ ናቸው። ሰረዝ መረጃ አለመኖሩን ያሳያል። አንድ ሪፖርት ብዙ የጥራት ችግሮች ሊኖሩት ይችላሉ። ቁጥሮቹ የሕዝቡን የመታመም እድል አያሳዩም።')}
+${aggregate?t('Totals exclude the separate maternal and perinatal death indicators. Select either to see its counts. Quality checks include all selected national indicators.','ድምሩ የእናቶችንና በወሊድ ዙሪያ የሚከሰትን የሕፃናት ሞት የሚያሳዩ ሁለት የተለዩ አመልካቾችን አያካትትም። ቁጥራቸውን ለማየት ለየብቻ ይምረጡ። የጥራት ምርመራው ሁሉንም የተመረጡ ብሔራዊ አመልካቾች ያካትታል።'):group==='Supplementary'?t('This supplementary indicator is separate from the national set.','ይህ ተጨማሪ አመልካች ከብሔራዊ ዝርዝሩ ውጭ ነው።'):t('Each report covers one indicator, area and week.','አንድ ሪፖርት አንድ አመልካች፣ አንድ አካባቢና አንድ ሳምንት ይመለከታል።')}
+${t('Totals omit unusable counts. A dash means unavailable. Flags can overlap.','የማይጠቅሙ ቁጥሮች ከድምሩ ውጭ ናቸው። ሰረዝ መረጃ አለመኖሩን ያሳያል። አንድ ሪፖርት ብዙ የጥራት ችግሮች ሊኖሩት ይችላሉ።')}
+${simulated?t('Simulated figures are illustrative and provide no evidence of actual surveillance coverage.','የማሳያ ቁጥሮቹ ትክክለኛውን የክትትል ሽፋን አያሳዩም።'):t('Counts do not measure population risk.','ቁጥሮቹ የሕዝቡን የመታመም እድል አያሳዩም።')}
 </div>
 <div class="epb-row epb-end"><span>${t('Independent research demo. Do not use for operational decisions.','ገለልተኛ የምርምር ማሳያ። ለተግባራዊ ውሳኔ አይጠቀሙበት።')}</span><span>${origin}</span></div>
 </article>`;
 }
+
+
+let core=[],directoryFilter='',queryText='',directoryRows=[],conditionStats=new Map()
+const national=()=>core.length>1?ALL:core[0]||available[0]
+const openNames=()=>condition===ALL?core:[condition]
+const selectedRows=w=>rowsOf(w,openNames())
+const reviewKey=r=>r.id??r
+function rowsOf(w,names){
+if(demo)return raw.rowsFor(w,names,current)
+const chosen=new Set(names)
+return (byWeek.get(w)||[]).filter(r=>current(r)&&chosen.has(r.condition))
+}
+function collect(span,names,field,brief=false){
+if(demo)return brief?{now:raw.statsFor(span,names,current)}:raw.summary(span,names,current,field)
+const slice=span.flatMap(w=>rowsOf(w,names))
+const now=Engine.stats(slice)
+if(brief)return {now}
+const groups=field?[...group(slice,field)].map(([name,list])=>({name,...Engine.stats(list)})):[]
+const totals=Object.fromEntries(flags.map(k=>[k,0]))
+for(const r of slice)for(const f of r.flags)totals[f]++
+return {now,groups,flags:totals}
+}
+function rollup(span,brief=false){
+const field=fields[area.length],names=openNames()
+const out=collect(span,names,field,brief)
+
+
+if(condition===ALL&&names.some(isDeath)){
+const deaths=collect(span,names.filter(isDeath),field,brief)
+function exclude(a,d){
+if(!d?.valid)return
+const any=a.valid>d.valid
+a.cases=any?a.cases-d.cases:null;a.deaths=any?a.deaths-d.deaths:null
+}
+exclude(out.now,deaths.now)
+if(!brief){
+const mortality=new Map(deaths.groups.map(g=>[g.name,g]))
+for(const g of out.groups)exclude(g,mortality.get(g.name))
+}
+}
+return out
+}
+function compute(){
+const ix=raw.weeks.indexOf(week),L=view==='bulletins'?windowSize:1
+const span=raw.weeks.slice(ix-L+1,ix+1)
+const result=rollup(span),wk=raw.weeks.slice(Math.max(ix-11,0),ix+1)
+const series=wk.map(w=>({week:w,...(w===week&&L===1?result.now:rollup([w],true).now)}))
+const prev=ix+1<2*L?null:L===1?series.at(-2):rollup(raw.weeks.slice(ix-2*L+1,ix-L+1),true).now
+const meta=byCondition.get(condition)||{name:`National priorities (${core.length})`,am:`ብሔራዊ ቅድሚያ የተሰጣቸው አመልካቾች (${core.length})`,kind:'aggregate',group:'National'}
+const singleDeath=meta.kind==='death'
+metrics.cases=singleDeath?'Reported deaths':meta.kind==='event'?'Reported events':condition===ALL?'Cases and events':'Reported cases'
+if(singleDeath&&trendMetric==='deaths')trendMetric='cases'
+return {...result,meta,singleDeath,place:locationName(),condition,period:L===1?week:span[0]+' – '+week,simulated:demo,prev,series,windowSize:L,slice:view==='quality'?selectedRows(week):[]}
+}
+function displayName(c){
+const a=c.aliases.find(x=>/^[A-Z]{2,5}$/.test(x))
+return c.name+(a?' ('+a+')':'')
+}
+function conditionMenu(){
+const make=(key,label)=>`<option value="${esc(key)}" ${condition===key?'selected':''}>${esc(label)}</option>`
+const opt=['Immediate','Weekly','Supplementary'].map(group=>{
+const items=catalogue.filter(c=>c.group===group&&available.includes(c.name)).sort((a,b)=>a.name.localeCompare(b.name))
+return items.length?`<optgroup label="${group} · ${items.length}">${items.map(c=>make(c.name,displayName(c))).join('')}</optgroup>`:''
+}).join('')
+return `<label class="pick conditionPick" title="${esc(model.meta.name)}">${icon('Activity','lead')}<select aria-label="Condition" id="condition">${core.length>1?make(ALL,'National priorities ('+core.length+')'):''}${opt}</select>${icon('ChevronDown')}</label>`
+}
+function cue(){
+const m=model.meta
+if(view==='conditions')return ''
+if(condition===ALL)return `<div class="condition-note"><span>${icon('Layers')}${core.length} national priority indicators · Maternal and perinatal deaths are shown separately.</span>${btn('conditions','Browse conditions '+icon('ArrowRight'),'','link')}</div>`
+const detail=m.group==='Immediate'?'Immediate notification · Weekly summary only. No alerts are sent.':m.group==='Weekly'?'Weekly reporting':m.detail+' · Supplementary series, excluded from national totals.'
+return `<div class="condition-note"><span>${icon('Activity')}<strong>${esc(m.name)}</strong></span><span>${detail}</span></div>`
+}
+function choices(){
+conditionStats=new Map(collect([week],available,'condition').groups.map(x=>[x.name,x]))
+return `<section class="panel directory"><div class="between viewhead"><h2>Browse conditions</h2>${btn('help','Sources & definitions','BookOpen','link')}</div>
+<p class="muted">EPHI lists 22 categories for immediate notification and 14 for weekly reporting. Supplementary indicators appear separately. This demo shows weekly summaries and sends no notifications.</p>
+<div class="directorybar"><label class="find">${icon('Search')}<input type="search" id="findCondition" aria-label="Search conditions" placeholder="Search in English, አማርኛ or by abbreviation" value="${esc(queryText)}"></label>
+<div class="tabs">${['','Immediate','Weekly','Supplementary'].map((key,i)=>btn('catalog-'+key,(key||'All')+' · '+catalogue.filter(c=>(!key||c.group===key)&&available.includes(c.name)).length,'',directoryFilter===key?'selected':'',`aria-pressed="${directoryFilter===key}"`)).join('')}</div></div>
+<div id="entries"></div>
+<p class="hint line">The count column shows cases, events or deaths according to the indicator. A dash means no usable count. Some surveillance categories overlap. Do not sum the rows to estimate illness or mortality.</p></section>`
+}
+function filterDirectory(){
+const q=normalized(queryText)
+directoryRows=catalogue.filter(c=>available.includes(c.name)&&(!directoryFilter||c.group===directoryFilter)&&[c.name,c.am,c.detail,...c.aliases].some(v=>normalized(v).includes(q))).sort((a,b)=>a.name.localeCompare(b.name))
+const rows=directoryRows.map(c=>{
+const s=conditionStats.get(c.name)||Engine.stats([])
+const color=c.group==='Immediate'?'#7a489d':c.group==='Weekly'?'#007367':'#536c80'
+return `<tr><td>${btn('choose-'+c.number,esc(displayName(c))+' '+icon('ChevronRight'),'','link')}<small lang="am">${esc(c.am)}</small></td>
+<td><span class="pill" style="--tone:${color}">${c.group}</span>${c.detail?`<small>${esc(c.detail)}</small>`:''}</td>
+<td><b>${n(s.cases)}</b><small>${c.kind==='death'?'deaths':c.kind==='event'?'events':'cases'}</small></td><td>${pct(s.completeness)}</td><td>${pct(s.timeliness)}</td>
+<td>${s.flagged?btn('issues-'+c.number,n(s.flagged)+' flagged','','link','aria-label="Review '+esc(c.name)+' flags"'):s.expected?'0 flagged':'–'}</td><td>${btn('sheet-'+c.number,'Bulletin','FileText','link','aria-label="Generate '+esc(c.name)+' bulletin"')}</td></tr>`
+}).join('')
+$('#entries').innerHTML=`<div class="hint dir-result" role="status">${directoryRows.length} of ${available.length} conditions · ${esc(locationName())} · ${week}</div>`+(rows?`<div class="scroll"><table class="grid"><thead><tr><th>Condition or event</th><th>Reporting group</th><th>Count</th><th>Completeness</th><th>Timeliness</th><th>Data quality</th><th>Report</th></tr></thead><tbody>${rows}</tbody></table></div>`:`<div class="empty">No matching conditions. ${btn('catalog-','Clear search and filters','','link')}</div>`)
+}
+function exportConditions(){
+save('conditions.csv',csvRows([['Source','Week','Scope','Condition','Amharic','Reporting group','Type','Count','Expected','Received','On time','Completeness %','Timeliness %','Flagged'],...directoryRows.map(c=>{
+const s=conditionStats.get(c.name)
+return [demo?'Simulation':'Local CSV',week,locationName(),c.name,c.am,c.group,c.kind,s?.cases,s?.expected,s?.received,s?.ontime,s?.completeness?.toFixed(2),s?.timeliness?.toFixed(2),s?.flagged]})]))
+}
+function dictionary(){
+save('condition-dictionary.csv',csvRows([['Condition','Amharic','Reporting group','Source category','Type','Aliases'],...catalogue.map(c=>[c.name,c.am,c.group,c.detail||'PHEM Table 4.1 item '+c.number,c.kind,c.aliases.join(' | ')])]))
+}
+function example(){
+const ex=simulator(unitList.slice(0,3),catalogue,Engine)
+return ex.weeks.slice(-12).flatMap(w=>ex.rowsFor(w,null))
+}
+
 
 
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s))
@@ -749,17 +1046,18 @@ const root=$('main'),dialog=$('dialog'),ALL='All conditions',fields=['region','z
 const flags=['Missing','Late','Duplicate','Inconsistent','Outlier'], tones=['#b85616','#8d5a12','#7254ae','#b73c46','#1263ab'],flagName=['Missing','Late','Duplicates','Inconsistent','Unusual counts']
 const desc=['No report received','After the deadline','Repeated submissions','Unusable counts','Outside recent range']
 const metrics={cases:'Reported cases',deaths:'Reported deaths',completeness:'Completeness',timeliness:'Timeliness',flagged:'Flagged reports'}
-const tabs=['overview','quality','bulletins'],titles=['Surveillance overview','Data quality','Epidemiological bulletin']
+const tabs=['overview','quality','bulletins','conditions'],titles=['Surveillance overview','Data quality','Epidemiological bulletin','Conditions and events']
 let geo,geometry,mapData,unitList,raw,byWeek,places,available,demo=true,view='overview',area=[],condition=ALL,week,windowSize=1,lang='en',mapMetric='completeness',trendMetric='cases',flag='',search='',review='all',page=0,sortKey='completeness',reverse=false,visible=[],model,noticeTimer
 const reviewed=new Set()
 const group=(rows,key)=>{const m=new Map;for(const r of rows){if(!m.has(r[key]))m.set(r[key],[]);m.get(r[key]).push(r)}return m}
 const current=p=>area.every((v,i)=>p[fields[i]]===v)
-const selectedRows=w=>(byWeek.get(w)||[]).filter(r=>current(r)&&(condition===ALL||condition===r.condition))
 const distinct=(a,k)=>[...new Set(a.map(p=>p[k]))].sort((a,b)=>a.localeCompare(b))
 function setup(dataset,isDemo){
-raw=dataset;demo=isDemo;places=raw.places;byWeek=group(raw.rows,'week')
-area=[];condition=ALL;week=raw.weeks.at(-1);windowSize=1
-available=distinct(raw.rows,'condition');reviewed.clear();resetQueue()
+raw=dataset;demo=isDemo;places=raw.places;byWeek=demo?null:group(raw.rows,'week')
+available=demo?raw.conditions:distinct(raw.rows,'condition')
+core=available.filter(isNational);queryText='';directoryFilter=''
+area=[];condition=national();week=raw.weeks.at(-1);windowSize=1
+reviewed.clear();resetQueue()
 }
 function ref(path){
 let obj=null,entries=geo
@@ -769,17 +1067,6 @@ return obj
 function resetQueue(){flag='';search='';review='all';page=0}
 function subset(i){return places.filter(p=>area.slice(0,i).every((v,k)=>p[fields[k]]===v))}
 function locationName(am=false){return (am&&ref(area)?.am)||area.at(-1)||(demo?(am?'ኢትዮጵያ':'Ethiopia'):(am?'ሁሉም አካባቢዎች':'All areas'))}
-function compute(){
-const ix=raw.weeks.indexOf(week),L=view==='bulletins'?windowSize:1
-const span=raw.weeks.slice(ix-L+1,ix+1),slice=span.flatMap(selectedRows)
-const prev=ix+1>=2*L?Engine.stats(raw.weeks.slice(ix-2*L+1,ix-L+1).flatMap(selectedRows)):null
-const now=Engine.stats(slice), wk=raw.weeks.slice(Math.max(ix-11,0),ix+1)
-const series=wk.map(w=>({week:w,...Engine.stats(selectedRows(w))}))
-const groups=area.length===3?[]:[...group(slice,fields[area.length])].map(([name,rows])=>({name,...Engine.stats(rows)}))
-const totals=Object.fromEntries(flags.map(k=>[k,0]))
-for(const r of slice)for(const f of r.flags)totals[f]++
-return {place:locationName(),condition,period:L===1?week:span[0]+' – '+week,simulated:demo,now,prev,series,groups,flags:totals,windowSize:L,slice}
-}
 function range(w){
 const y=+w.slice(0,4),a=new Date(Date.UTC(y,0,4))
 a.setUTCDate(4-((a.getUTCDay()+6)%7)+7*(+w.slice(6)-1))
@@ -792,10 +1079,11 @@ const [name,query]=location.hash.slice(1).split('?'),q=new URLSearchParams(query
 view=tabs.includes(name)?name:'overview'
 if(demo){
 week=raw.weeks.includes(q.get('week'))?q.get('week'):raw.weeks.at(-1)
-condition=available.includes(q.get('condition'))?q.get('condition'):ALL
+condition=canonical(q.get('condition'))||national()
 area=[]
 for(const k of fields){const a=q.get(k);if(!a||!subset(area.length).some(p=>p[k]===a))break;area.push(a)}
 }
+directoryFilter=['Immediate','Weekly','Supplementary'].includes(q.get('group'))?q.get('group'):'';queryText=''
 windowSize=[1,4,13].includes(+q.get('span'))?+q.get('span'):1
 lang=['en','am','both'].includes(q.get('lang'))?q.get('lang'):'en'
 resetQueue();if(flags.includes(q.get('flag')))flag=q.get('flag')
@@ -806,7 +1094,8 @@ const q=new URLSearchParams()
 if(demo){
 if(week!==raw.weeks.at(-1))q.set('week',week)
 area.forEach((v,i)=>q.set(fields[i],v))
-if(condition!==ALL)q.set('condition',condition)
+if(view==='conditions'&&directoryFilter)q.set('group',directoryFilter)
+if(condition!==ALL&&view!=='conditions')q.set('condition',condition)
 if(view==='quality'&&flag)q.set('flag',flag)
 }
 if(view==='bulletins'){if(windowSize!==1)q.set('span',windowSize);if(lang!=='en')q.set('lang',lang)}
@@ -814,30 +1103,31 @@ history.replaceState(null,'','#'+view+(q.size?'?'+q:''))
 }
 function header(){
 $('header').innerHTML=`<div class="wrap top"><button class="brand" data-act="home" aria-label="EpiWatch Ethiopia home"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#4ae0ca"/><path d="M5 19h6l4-11 5 20 4-14 2 5h5" stroke="#102f42" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>EpiWatch <b>Ethiopia</b></span></button>
-<nav>${tabs.map((key,i)=>btn(key,['Overview','Data quality','Bulletins'][i],'',view===key?'active':'',view===key?'aria-current="page"':'')).join('')}</nav>
+<nav>${tabs.map((key,i)=>btn(key,['Overview','Data quality','Bulletins','Conditions'][i],'',view===key?'active':'',view===key?'aria-current="page"':'')).join('')}</nav>
 <div class="actions">${btn('help','<span>Methods</span>','CircleHelp','plain','aria-label="Methods"')}${btn('data','Data','Database','outline')}</div></div>`
 const index=tabs.indexOf(view),w=raw.weeks.indexOf(week)
 const controls=fields.slice(0,Math.min(area.length+1,3)).map((k,i)=>pick(k,['Region or city','Zone or group','Woreda or local unit'][i],[['',i===0?(demo?'All Ethiopia':'All areas'):i===1?'All zones':'All woredas'],...distinct(subset(i),k)],area[i]||'',i===0?'MapPin':'')).join('')
 root.innerHTML=`<div class="pagehead"><div><div class="row"><h1>${titles[index]}</h1><span class="badge ${demo?'':'local'}">${demo?'Simulated data':'Local CSV'}</span></div>
-<p class="sub">${esc(locationName())} · ${view==='bulletins'&&windowSize>1?model.period:range(week)} · ${n(model.now.expected)} expected reports</p></div>
-${[btn('bulletins','Generate bulletin','FileText','btn primary'),btn('exportFlags','Export review queue','Download','btn primary'),btn('print','Print / Save PDF','Printer','btn primary')][index]}</div>
+<p class="sub">${esc(locationName())} · ${view==='bulletins'&&windowSize>1?model.period:range(week)} · ${view==='conditions'?available.length+' indicators':n(model.now.expected)+' expected reports'}</p></div>
+${[btn('bulletins','Generate bulletin','FileText','btn primary'),btn('exportFlags','Export review queue','Download','btn primary'),btn('print','Print / Save PDF','Printer','btn primary'),btn('directoryCSV','Export comparison','Download','btn primary')][index]}</div>
 <section class="filters" aria-label="Filters">${controls}<div class="spacer"></div>
-${pick('condition','Condition',[ALL,...available],condition,'Activity')}
+${view==='conditions'?'':conditionMenu()}
 ${pick('week','Week ending period',raw.weeks.slice().reverse().map(w=>[w,'Week '+w.slice(6)+' · '+w.slice(0,4)]),week,'CalendarDays')}
 ${area.length||week!==raw.weeks.at(-1)||condition!==ALL?btn('reset','','RotateCcw','iconbtn','title="Reset filters" aria-label="Reset filters"'):''}</section>
-${!model.now.expected?'<p class="notice">No reports match this area and condition. Select a different condition or reset filters.</p>':''}
+${cue()}${view!=='conditions'&&!model.now.expected?'<p class="notice">No reports match this area and condition. Select a different condition or reset filters.</p>':''}
 <div id="work"></div>`
 $('footer').innerHTML=`<div class="wrap between"><div>Independent research demo · ${demo?'Simulated counts':'Data processed locally'} · No live health alerts<br><a href="https://tsegaye-misikir.github.io/">Tsegaye Misikir Tashu</a></div><div class="row">${btn('help','Methods & sources','','link')}${btn('data','Manage data','','link')}</div></div>`
-document.title=['Overview','Data quality','Bulletin'][index]+' · EpiWatch Ethiopia'
+document.title=['Overview','Data quality','Bulletin','Conditions'][index]+' · EpiWatch Ethiopia'
 }
 function draw(){
 if(raw.weeks.indexOf(week)+1<windowSize)windowSize=1
 model=compute();persist();header()
-$('#work').innerHTML=view==='overview'?overview():view==='quality'?quality():reports()
+$('#work').innerHTML=view==='overview'?overview():view==='quality'?quality():view==='conditions'?choices():reports()
+if(view==='conditions')filterDirectory()
 if(view==='quality')queue()
 if(view==='bulletins')scale()
 }
-function go(v){view=v;resetQueue();draw();root.focus({preventScroll:true});scrollTo(0,0)}
+function go(v){if(v==='conditions'){queryText='';directoryFilter=''}view=v;resetQueue();draw();root.focus({preventScroll:true});scrollTo(0,0)}
 function linePath(vals,pos){
 return vals.map((x,i)=>x==null?'':(i&&vals[i-1]!=null?'L':'M')+pos(x,i)).join(' ')
 }
@@ -852,7 +1142,7 @@ function metricValue(s,k){return k==='completeness'||k==='timeliness'?pct(s[k]):
 function overview(){
 const m=model.now
 return `<div class="metrics">${[
-['cases','Activity','#196cc2',n(m.deaths)+' deaths reported'],
+['cases','Activity','#196cc2',model.singleDeath?n(m.valid)+' usable reports':n(m.deaths)+' deaths reported'],
 ['completeness','ClipboardCheck','#008679',n(m.received)+' of '+n(m.expected)+' received'],
 ['timeliness','Clock3','#7062bb',n(m.ontime)+' received on time'],
 ['flagged','TriangleAlert','#c16a1a',n(m.expected-m.received)+' missing reports']
@@ -919,7 +1209,7 @@ ${v==null?'':`<circle cx="${x(i)}" cy="${y(v)}" r="${i===l-1?6:4}" fill="${i===l
 const {now,prev}=model
 const change=prev&&now[k]!=null&&prev[k]!=null?now[k]-prev[k]:null
 const msg=change==null?'No comparison available for this week.':Math.abs(change)<.05?'Unchanged from the previous week.':`${rate?Math.abs(change).toFixed(1)+' percentage points':n(Math.abs(change))} ${change>0?'higher':'lower'} than last week.`
-return `<div class="between viewhead"><h2>Weekly trend</h2>${pick('trendMetric','Trend measure',Object.entries(metrics),k)}</div>
+return `<div class="between viewhead"><h2>Weekly trend</h2>${pick('trendMetric','Trend measure',Object.entries(metrics).filter(([x])=>!model.singleDeath||x!=='deaths'),k)}</div>
 <small>${l} ${l===1?'week':'weeks'} through ${week} · Select a point to inspect that week.</small>${valid.length?chart:'<div class="empty">No usable observations in this period.</div>'}
 <div class="insight">${icon('Info')}<div><strong>${msg}</strong> ${n(now.expected-now.valid)} of ${n(now.expected)} reports lack usable counts. Coverage changes can affect the trend.</div></div>
 <div class="between line"><span class="muted">${n(now.flagged)} flagged reports</span>${btn('quality','Review data quality '+icon('ArrowRight'),'','link')}</div>`
@@ -930,11 +1220,11 @@ function breakdown(){
 const {groups,series}=model,local=area.length===3
 const rows=(local?series:groups).map((s,i)=>({...s,i})).sort((a,b)=>local?b.week.localeCompare(a.week):(reverse?-1:1)*(sortKey==='name'?a.name.localeCompare(b.name):(a[sortKey]??-1)-(b[sortKey]??-1)))
 const title=local?'Recent weeks':['Regional comparison','Zones and reporting groups','Local reporting units'][area.length]
-const head=[['name',local?'Week':['Region or city','Zone or group','Local unit'][area.length]],['cases','Cases'],['deaths','Deaths'],['received','Received'],['completeness','Completeness'],['timeliness','Timeliness'],['flagged','Flagged']]
+const head=[['name',local?'Week':['Region or city','Zone or group','Local unit'][area.length]],['cases',metrics.cases],...(model.singleDeath?[]:[['deaths','Deaths']]),['received','Received'],['completeness','Completeness'],['timeliness','Timeliness'],['flagged','Flagged']]
 return `<div class="between viewhead"><h2>${title}</h2>${btn('summary','Export CSV','Download','link')}</div>
 <div class="scroll"><table class="grid"><thead><tr>${head.map(([k,l])=>`<th scope="col">${local?l:btn('sort-'+k,l+(sortKey===k?(reverse?' ↓':' ↑'):''),'','')}</th>`).join('')}</tr></thead>
 <tbody>${rows.map(s=>`<tr><td><button class="link" ${local?`data-week="${s.week}"`:`data-group="${s.i}"`}>${esc(local?s.week:s.name)}${icon('ChevronRight')}</button></td>
-<td>${n(s.cases)}</td><td>${n(s.deaths)}</td><td>${n(s.received)} / ${n(s.expected)}</td><td><div class="row"><span class="rankbar"><i style="width:${s.completeness}%;background:${band(s.completeness)}"></i></span>${pct(s.completeness)}</div></td><td>${pct(s.timeliness)}</td><td>${n(s.flagged)}</td></tr>`).join('')}</tbody></table></div><p class="hint line">Counts exclude missing and inconsistent reports. A dash means unavailable. One report covers one local unit, condition and week.</p>`
+<td>${n(s.cases)}</td>${model.singleDeath?'':`<td>${n(s.deaths)}</td>`}<td>${n(s.received)} / ${n(s.expected)}</td><td><div class="row"><span class="rankbar"><i style="width:${s.completeness}%;background:${band(s.completeness)}"></i></span>${pct(s.completeness)}</div></td><td>${pct(s.timeliness)}</td><td>${n(s.flagged)}</td></tr>`).join('')}</tbody></table></div><p class="hint line">Counts exclude missing and inconsistent reports. A dash means unavailable. One report covers one local unit, condition and week.</p>`
 }
 function pill(f){const i=flags.indexOf(f);return `<span class="pill" style="--tone:${tones[i]}">${flagName[i]}</span>`}
 function quality(){
@@ -949,10 +1239,10 @@ ${btn('resetQueue','Clear filters','','link')}</div><div id="queue"></div>
 }
 function queue(){
 const s=search.trim().toLowerCase()
-visible=model.slice.filter(r=>r.flags.length&&(!flag||r.flags.includes(flag))&&(!s||fields.some(k=>r[k].toLowerCase().includes(s)))&&(review==='all'||reviewed.has(r)===(review==='done')))
+visible=model.slice.filter(r=>r.flags.length&&(!flag||r.flags.includes(flag))&&(!s||fields.some(k=>r[k].toLowerCase().includes(s)))&&(review==='all'||reviewed.has(reviewKey(r))===(review==='done')))
 const pages=Math.max(Math.ceil(visible.length/10),1);page=Math.min(page,pages-1)
 const rows=visible.slice(page*10,page*10+10)
-$('#queue').innerHTML=(rows.length?`<div class="scroll"><table class="grid queue"><thead><tr><th>Local unit</th><th>Condition</th><th>Cases</th><th>Deaths</th><th>Checks</th><th>Review</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td><b>${esc(r.woreda)}</b><small>${esc(r.zone)} · ${esc(r.region)}</small></td><td>${r.condition}</td><td>${n(r.cases)}</td><td>${n(r.deaths)}</td><td>${r.flags.map(pill).join(' ')}</td><td>${btn('inspect-'+(i+page*10),reviewed.has(r)?'Reviewed':'Inspect',reviewed.has(r)?'CheckCheck':'ChevronRight','link')}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No flagged reports match these filters.</div>')+
+$('#queue').innerHTML=(rows.length?`<div class="scroll"><table class="grid queue"><thead><tr><th>Local unit</th><th>Condition</th><th>Cases / events</th><th>Deaths</th><th>Checks</th><th>Review</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td><b>${esc(r.woreda)}</b><small>${esc(r.zone)} · ${esc(r.region)}</small></td><td class="qcondition">${esc(r.condition)}</td><td>${isDeath(r.condition)?'–':n(r.cases)}</td><td>${n(r.deaths)}</td><td>${r.flags.map(pill).join(' ')}</td><td>${btn('inspect-'+(i+page*10),reviewed.has(reviewKey(r))?'Reviewed':'Inspect',reviewed.has(reviewKey(r))?'CheckCheck':'ChevronRight','link')}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No flagged reports match these filters.</div>')+
 `<div class="between pager"><small aria-live="polite">${n(visible.length)} matching reports · Page ${page+1} of ${pages}</small><div class="row">${btn('prev','Previous','ChevronLeft','btn',page?'':'disabled')}${btn('next','Next '+icon('ChevronRight'),'','btn',page+1<pages?'':'disabled')}</div></div>`
 $('[data-act="exportFlags"]').disabled=!visible.length
 }
@@ -961,10 +1251,11 @@ dialog.innerHTML=`<div class="between"><h2 id="modalTitle">${title}</h2>${btn('c
 }
 function inspect(i){
 const r=visible[i]
-const why={Missing:'Confirm whether a report is still due. Submit an explicit zero only if the unit reported zero cases.',Late:'Check the submission date and ask the unit about the delay.',Duplicate:'Compare the source submissions and retain one verified record. Identical copies count once.',Inconsistent:'Reconcile conflicting submissions, blank counts, negative values or deaths above cases. This report is excluded from counts.',Outlier:'Check the count against the original register and recent weeks. A statistical flag alone does not establish an outbreak.'}
+const why={Missing:'Confirm whether a report is still due. Submit an explicit zero only if the unit reported a zero count.',Late:'Check the submission date and ask the unit about the delay.',Duplicate:'Compare the source submissions and retain one verified record. Identical copies count once.',Inconsistent:'Reconcile conflicting submissions, blank counts, negative values or deaths above cases. This report is excluded from counts.',Outlier:'Check the count against the original register and recent weeks. A statistical flag alone does not establish an outbreak.'}
+if(isDeath(r.condition))why.Inconsistent='Check for conflicting, missing or invalid death counts. The two count fields must agree when both are present.'
 const intro=`${r.woreda} / ${r.zone} / ${r.region} · ${week} · ${r.condition}`
 const text=`Please review this weekly submission for ${intro}. ${r.flags.map(f=>why[f]).join(' ')}`
-modal('Inspect report',`<p>${esc(intro)}</p>${r.flags.map(pill).join(' ')}<h3>Source rows</h3><pre>${esc(Engine.csv([r]))}</pre><h3>Suggested feedback</h3><textarea readonly aria-label="Suggested feedback">${esc(text)}</textarea><div class="between">${btn('copy','Copy feedback','Files')}${btn('mark-'+i,reviewed.has(r)?'Reopen':'Mark reviewed','Check','btn primary')}</div>`)
+modal('Inspect report',`<p>${esc(intro)}</p>${r.flags.map(pill).join(' ')}<h3>Source rows</h3><pre>${esc(Engine.csv([r]))}</pre><h3>Suggested feedback</h3><textarea readonly aria-label="Suggested feedback">${esc(text)}</textarea><div class="between">${btn('copy','Copy feedback','Files')}${btn('mark-'+i,reviewed.has(reviewKey(r))?'Reopen':'Mark reviewed','Check','btn primary')}</div>`)
 }
 function reports(){
 const sizes=[1,4,13].filter(l=>l<=raw.weeks.indexOf(week)+1)
@@ -985,24 +1276,27 @@ a.href=url;a.download='EpiWatch-'+(demo?'demo-':'local-')+week+'-'+name;document
 }
 const csvRows=rows=>'\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n')
 function exportQueue(){
-save('review.csv',csvRows([['Source','Week','Region','Zone','Woreda','Condition','Usable cases','Usable deaths','Status','Flags','Review'],...visible.map(r=>[demo?'Simulation':'Local CSV',week,r.region,r.zone,r.woreda,r.condition,r.cases,r.deaths,r.status,r.flags.join(' | '),reviewed.has(r)?'Reviewed':'Open'])]))
+save('review.csv',csvRows([['Source','Week','Region','Zone','Woreda','Condition','Usable cases or events','Usable deaths','Status','Flags','Review'],...visible.map(r=>[demo?'Simulation':'Local CSV',week,r.region,r.zone,r.woreda,r.condition,isDeath(r.condition)?null:r.cases,r.deaths,r.status,r.flags.join(' | '),reviewed.has(reviewKey(r))?'Reviewed':'Open'])]))
 }
 function exportStats(){
 const local=area.length===3
-save('summary.csv',csvRows([['Source','Scope','Condition','Week','Area','Cases','Deaths','Expected','Received','On time','Usable','Completeness %','Timeliness %','Flagged'],...(local?model.series:model.groups).map(s=>[demo?'Simulation':'Local CSV',locationName(),condition,s.week||week,s.name||locationName(),s.cases,s.deaths,s.expected,s.received,s.ontime,s.valid,+s.completeness.toFixed(2),+s.timeliness.toFixed(2),s.flagged])]))
+save('summary.csv',csvRows([['Source','Scope','Condition','Week','Area','Cases or events','Deaths','Expected','Received','On time','Usable','Completeness %','Timeliness %','Flagged'],...(local?model.series:model.groups).map(s=>[demo?'Simulation':'Local CSV',locationName(),model.meta.name,s.week||week,s.name||locationName(),model.singleDeath?null:s.cases,s.deaths,s.expected,s.received,s.ontime,s.valid,+s.completeness.toFixed(2),+s.timeliness.toFixed(2),s.flagged])]))
 }
 function dataModal(){
-modal('Reporting data',`<p>${demo?'The demo contains simulated weekly reports for 1,142 local units across Ethiopia.':'This view uses your local file. Reload to clear the data and return to the demo.'}</p>
-<div class="row">${btn('sample','Sample CSV','FileSpreadsheet')}${btn('rows','Selected week CSV','Download')}</div>
+modal('Reporting data',`<p>${demo?'The demo covers 36 national priority indicators and 15 supplementary series for 1,142 local units. The current selection controls the weekly CSV export.':'This view uses your local file. Reload to clear the data and return to the demo.'}</p>
+<div class="row">${btn('sample','Sample CSV','FileSpreadsheet')}${btn('dictionary','Condition names','BookOpen')}${btn('rows','Selected week CSV','Download')}</div>
 <h3>Open a local CSV</h3><p>Use only synthetic or authorized, non-identifying aggregate counts. Files are processed in this tab. Nothing is uploaded. Replacing data clears review marks.</p>
 <input type="file" id="file" aria-label="Local reporting CSV" accept=".csv,text/csv"><p id="importErr" role="alert"></p>
-<p class="hint">Download the sample for the eight required columns. Use ISO weeks, the condition names in the sample and a status of On time, Late or Missing. Leave both counts empty for missing reports. Use 0 for a reported zero.</p>
+<p class="hint">Download the sample for the eight required columns. Use ISO weeks, condition names or abbreviations in the dictionary and a status of On time, Late or Missing. Leave both counts empty for missing reports. Use 0 for a reported zero. For maternal and perinatal deaths, enter the number of deaths in the deaths column and leave cases blank or repeat the same value.</p>
 <p class="hint">Every listed unit and condition pair is expected each week from the first to the last week in the file. Include explicit missing rows for units that never reported. Use exact demo place names to match map boundaries.</p>
 <div class="between line">${btn('demo','Restore simulation','RotateCcw','btn',demo?'disabled':'')}${btn('load','Use CSV','Upload','btn primary')}</div>`)
 }
 function help(){
 modal('Methods & sources',`<p>EpiWatch Ethiopia is an independent research demo by Tsegaye Misikir Tashu. It is unaffiliated with EPHI. It provides no live surveillance or official advice.</p>
-<h3>What counts as a report?</h3><p>One local unit, one condition, one ISO week (Monday to Sunday). A unit can submit three reports a week in this simulation. Cases and deaths are sums across usable reports, not unique individuals or estimates of risk.</p>
+<h3>What counts as a report?</h3><p>One local unit, one condition, one ISO week (Monday to Sunday). The simulation expects one weekly summary per national indicator in each local unit. Reporting coverage includes all selected indicators. Combined counts omit maternal and perinatal death indicators to avoid counting the same death twice. View these individually in Conditions. Totals are reported observations, not distinct people or estimates of risk.</p>
+<h3>Surveillance categories</h3><p>The <a target="_blank" rel="noopener" href="https://eweb.ephi.gov.et/wp-content/uploads/2024/08/PHEM_Guideline_Second_Edition_2023.pdf#page=46">EPHI PHEM guideline, Table 4.1</a> lists 22 immediate and 14 weekly categories. Weekly summaries do not replace immediate notification. Timeliness here refers to the summary only. AFP is a surveillance indicator, not confirmation of polio.</p>
+<p>Supplementary views draw on the <a href="https://ephi.gov.et/public-health-emergency/" target="_blank" rel="noopener">EPHI PHEM list</a>, sentinel and chemical surveillance in the guideline, the <a href="https://ephi.gov.et/wp-content/uploads/2022/07/EPHI_cPHEM_EWISMD_Climate_Sensitive_Diseases_Surveillance_Manual_2022.pdf#page=17" target="_blank" rel="noopener">climate surveillance manual</a>, <a href="https://espen.afro.who.int/sites/default/files/content/document/NTD_PMM2026_Day1.pdf#page=148" target="_blank" rel="noopener">regional surveillance</a> and <a href="https://www.afro.who.int/pt/node/13070" target="_blank" rel="noopener">WHO reporting on vaccine-preventable diseases</a>. These separate series can overlap national categories. They are not included in the national priority totals.</p>
+<p>All sample counts and coverage patterns are fictional, including zero counts. They do not indicate the presence or absence of any disease or actual reporting requirements in any area. Supplementary series are independent examples, not reconciled subsets of a parent series.</p>
 <h3>Reporting quality</h3><p>Completeness is the percentage of expected reports received. Timeliness is the percentage of all expected reports received on time. Both include submissions with unusable counts. Missing rows remain missing. Zero is a valid observation. The map bands are illustrative.</p>
 <p>Identical duplicates count once. Conflicting submissions, negative or absent counts and deaths above cases are flagged and excluded from case and death totals. A report can have more than one flag.</p>
 <h3>Unusual counts</h3><p>With at least five usable observations in the prior eight weeks, compare cases with their median. Flag an absolute difference above the largest of 6, four times the square root of the median plus one inside the root, and six times the median absolute deviation. These observations remain in the totals. This is an illustrative statistical check requiring expert review.</p>
@@ -1017,9 +1311,13 @@ async function action(a){
 const [cmd,id]=a.split('-')
 if(tabs.includes(a))return go(a)
 switch(cmd){
-case 'home': area=[];condition=ALL;week=raw.weeks.at(-1);return go('overview')
+case 'catalog':directoryFilter=id;if(!id)queryText='';return draw()
+case 'choose':case 'issues':case 'sheet':condition=catalogue[+id-1].name;windowSize=1;return go(cmd==='choose'?'overview':cmd==='issues'?'quality':'bulletins')
+case 'directoryCSV':return exportConditions()
+case 'dictionary':return dictionary()
+case 'home': area=[];condition=national();week=raw.weeks.at(-1);return go('overview')
 case 'up':area.pop();return draw()
-case 'reset':area=[];condition=ALL;week=raw.weeks.at(-1);resetQueue();return draw()
+case 'reset':area=[];condition=national();directoryFilter='';queryText='';week=raw.weeks.at(-1);resetQueue();return draw()
 case 'help':return help()
 case 'data':return dataModal()
 case 'close':return dialog.close()
@@ -1027,7 +1325,7 @@ case 'prev':page--;return queue()
 case 'next':page++;return queue()
 case 'inspect':return inspect(+id)
 case 'copy':try{await navigator.clipboard.writeText(dialog.querySelector('textarea').value);$('[data-act="copy"]').textContent='Copied'}catch{dialog.querySelector('textarea').select();$('[data-act="copy"]').textContent='Press Ctrl / ⌘ + C'}return
-case 'mark':{const r=visible[+id];reviewed.has(r)?reviewed.delete(r):reviewed.add(r);dialog.close();return queue()}
+case 'mark':{const r=visible[+id];reviewed.has(reviewKey(r))?reviewed.delete(reviewKey(r)):reviewed.add(reviewKey(r));dialog.close();return queue()}
 case 'flag':flag=flag===id?'':id;page=0;return draw()
 case 'sort':reverse=sortKey===id?!reverse:false;sortKey=id;$('#breakdown').innerHTML=breakdown();return
 case 'resetQueue':resetQueue();return draw()
@@ -1038,9 +1336,9 @@ const html=`<!doctype html><html lang="${lang==='am'?'am':'en'}"><meta charset="
 return save('bulletin-'+windowSize+'w-'+lang+'.html',html,'text/html;charset=utf-8')}
 case 'exportFlags':return exportQueue()
 case 'summary':return exportStats()
-case 'rows':return save('reports.csv','\ufeff'+Engine.csv(model.slice))
-case 'sample':{const sample=Engine.demo(unitList.slice(0,3));return save('sample.csv','\ufeff'+Engine.csv(sample.rows.filter(r=>r.week>='2026-W38')))}
-case 'demo':setup(Engine.demo(unitList),true);dialog.close();return go('overview')
+case 'rows':return save('reports.csv','\ufeff'+Engine.csv(selectedRows(week)))
+case 'sample':return save('sample.csv','\ufeff'+Engine.csv(example()))
+case 'demo':setup(simulator(unitList,catalogue,Engine),true);dialog.close();return go('overview')
 case 'load':{
 const file=$('#file').files[0],msg=$('#importErr'),b=$('[data-act="load"]')
 if(!file||file.size>32000000){msg.textContent='Choose a CSV of up to 32 MB.';return}
@@ -1069,7 +1367,7 @@ else if(id==='trendMetric'){trendMetric=v;$('#trendPanel').innerHTML=trendPanel(
 else return
 resetQueue();draw()
 })
-document.addEventListener('input',e=>{if(e.target.id==='search'){search=e.target.value;page=0;queue()}})
+document.addEventListener('input',e=>{if(e.target.id==='findCondition'){queryText=e.target.value;filterDirectory()}else if(e.target.id==='search'){search=e.target.value;page=0;queue()}})
 document.addEventListener('keydown',e=>{if(e.target.matches('[data-tip]')&&['Enter',' '].includes(e.key)){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}})
 function tip(e){
 const t=e.target.closest('[data-tip]'),box=t?.closest('.chartbox,.mapbox')
@@ -1088,7 +1386,7 @@ const s=$('#directory').textContent.trim(),bytes=Uint8Array.from(atob(s),ch=>ch.
 const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'))
 ;[geo,geometry,mapData]=JSON.parse(await new Response(stream).text())
 unitList=geo.flatMap(i=>i.zones.flatMap(j=>j.units.map(k=>({region:i.name,zone:j.name,woreda:k.name}))))
-setup(Engine.demo(unitList),true);route()
+setup(simulator(unitList,catalogue,Engine),true);route()
 window.addEventListener('hashchange',()=>{if(location.hash!=='#content')route()})
 }
 init().catch(err=>{console.error(err);root.innerHTML='<div class="startup">EpiWatch could not start. Reload in a recent version of Chrome, Safari, Firefox or Edge.</div>'})
