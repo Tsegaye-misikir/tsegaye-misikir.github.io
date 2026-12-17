@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0e293e">
 <meta name="description" content="Explore all 36 national PHEM priority conditions, compare indicators, ask questions, evaluate forecasts, plan resources and generate weekly or monthly drafts in English and Amharic. Independent research demo.">
+<meta name="application-name" content="EpiWatch Ethiopia">
 <title>EpiWatch Ethiopia · Epidemiological reporting and data quality</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234ae0ca'/%3E%3Cpath d='M4 17h6l3-10 5 18 3-12 2 4h5' stroke='%230e293e' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
 <style>
@@ -129,6 +130,49 @@ nav button{flex-shrink:0}
 @media(max-width:640px){.qstats{grid-template-columns:repeat(2,minmax(0,1fr))}.qstats button{padding:11px}}
 
 
+.qflow-stats{display:flex;flex-wrap:wrap;gap:8px 22px;background:#f3f7fa;padding:11px 15px;border-radius:9px}
+.qflow-stats div{display:flex;flex:1 0 auto;align-items:center;gap:8px}
+.qflow-stats strong{font-size:16px}
+.qflow-info{margin:11px 0 15px;font-size:13px;color:#405e75}
+.qflow-info summary{color:var(--blue);font-weight:700}
+.qflow-info p{margin-top:5px;line-height:1.5}
+.qflow-late,#qflow-error{color:#a33321;font-weight:700}
+.qflow-prio{color:#335975;display:inline-block;font-size:13px;font-weight:700;margin-right:8px}
+.qflow-prio.qp0{color:#a33321}
+.qflow-prio.qp1{color:#935306}
+.qflow-table td:nth-child(1),.qflow-table td:nth-child(7){white-space:normal;min-width:150px;max-width:245px;overflow-wrap:anywhere}
+.qflow-table .pill{white-space:nowrap}
+.qflow-modal{overflow-wrap:anywhere}
+.qflow-modal h3{margin:0}
+.qflow-modal .between{margin-top:14px}
+.qflow-modal textarea{display:block;height:90px;font-size:14px;margin:6px 0 14px}
+.qflow-modal details{font-size:14px;margin-top:8px}
+.qflow-modal ol{padding-left:22px;line-height:1.65}
+.qflow-modal .qflow-changed{color:#7a451a;padding:8px 10px;background:#fff4dd;border-radius:8px;font-size:14px}
+#qflow-form,.qflow-pair{display:grid;gap:11px;font-size:14px}
+.qflow-pair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#qflow-form label{display:block;font-weight:700;min-width:0}
+#qflow-form .pick,#qflow-form input[type=date]{display:block;width:100%;height:38px;margin-top:4px;border-radius:8px;font-weight:400}
+#qflow-form label.pick{display:flex;align-items:center}
+#qflow-form select{padding-left:9px;font-weight:400}
+#qflow-form input[type=date]{border:1px solid #cfdae4;padding:0 8px;background:white}
+#qflow-form .qflow-check{display:flex;align-items:flex-start;gap:9px;font-weight:400;cursor:pointer}
+#qflow-form input[type=checkbox]{margin:2px 0;flex:none;width:17px;height:17px;accent-color:var(--teal)}
+#qflow-error{margin:0}
+#qflow-error:empty{display:none}
+@media(max-width:640px){
+.qflow-stats{display:grid;grid-template-columns:1fr 1fr;gap:6px 9px}
+.qflow-stats div{justify-content:space-between}
+.qflow-stats div:last-child{grid-column:1/-1}
+.qflow-stats small{font-size:12px}
+.qflow-pair{grid-template-columns:minmax(0,1fr)}
+#qflow-form .btn{flex:1;padding:0 8px}
+.qflow-table td:first-child{min-width:110px}
+.qflow-table td:nth-child(2){min-width:124px;white-space:normal}
+.qflow-table td .link{font-size:13px}
+}
+.qflow-warning{margin:8px 0;color:#804819}
+
 .fc-card{display:block;text-align:left;overflow-wrap:anywhere;transition:background .15s,border-color .15s}
 .fc-card:hover{border-color:var(--teal)}
 .fc-card[aria-pressed=true]{border-color:var(--teal);box-shadow:0 0 0 1px var(--teal);background:#f3fcf9}
@@ -217,6 +261,23 @@ nav button{flex-shrink:0}
  .fc-card .between{gap:2px}
  .fc-card .ico{width:15px;height:15px}
 }
+.fc-jump{margin:10px 0 -7px;text-align:right}
+.fc-decision{margin:16px 0;overflow-wrap:anywhere}
+.fc-decision h2{scroll-margin-top:55px;margin-bottom:4px}
+.fc-note{display:flex;align-items:center;justify-content:space-between;gap:10px 20px;flex-wrap:wrap;background:#f1f7fb;padding:13px 16px;border-radius:9px;font-size:14px;margin-bottom:8px}
+.fc-note p{margin-top:4px;color:#425f72}
+.fc-note b{color:var(--teal)}
+.fc-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px 16px;margin:15px 0}
+.fc-form label{display:flex;flex-direction:column;justify-content:end;gap:5px;min-width:0;color:var(--muted);font-weight:700;font-size:13px}
+.fc-form select,.fc-form input[type=date]{text-overflow:ellipsis;width:100%;font-size:14px}
+.fc-form .fc-feedback{flex-direction:row;align-items:center;justify-content:start;align-self:end;min-height:40px;gap:8px}
+.fc-form input[type=checkbox]{height:17px;width:17px;flex-shrink:0;accent-color:var(--teal)}
+.fc-buttons,.fc-buttons .row{flex-wrap:wrap}
+.fc-buttons .row{gap:12px 18px}
+.fc-foot{margin-top:10px}
+.fc-decision summary{color:var(--blue);font-size:14px;font-weight:700}
+@media(max-width:960px){.fc-form{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:610px){.fc-form{grid-template-columns:minmax(0,1fr);gap:9px}.fc-jump{margin-bottom:0}.fc-note{padding:11px;font-size:13px}}
 
 .intel-nav{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:5px;gap:5px;margin:0 0 17px;border:1px solid #d8e5ed;background:#e6edf4;border-radius:13px}
 .intel-nav button{font-size:14px;color:#3c5c74;padding:11px 6px;border-radius:9px}
@@ -245,6 +306,18 @@ nav button{flex-shrink:0}
 
 .askBox form,.askSamples{display:flex;gap:10px;margin:15px 0}.askBox #askQuery{flex:1;font-size:16px;min-width:0;height:45px}.askBox form button{height:45px}.askSamples{flex-wrap:wrap;gap:8px}.askSamples button{background:#eff6fc;color:#18558c;font-size:13px;padding:7px 12px;border-radius:8px;text-align:left}.askSamples button:hover{background:#dcebf7}.askBox summary,.askBox details p{font-size:14px;color:var(--muted);margin-top:8px}.askBox summary{font-weight:bold;color:var(--teal)}.askBox strong,.askReply strong{font-size:14px;color:var(--teal)}.askReply,#askResult{margin-top:16px}.askReply .big{font-size:clamp(20px,2.1vw,30px);margin:9px 0 16px;line-height:1.3;overflow-wrap:anywhere}.askReply .grid b{min-width:67px}.askReply .rankbar{width:10vw;max-width:155px}.askReply .muted{overflow-wrap:anywhere}
 @media(max-width:570px){.askBox #askQuery{font-size:14px}.askBox .btn{padding:0 13px}.askBox .ico{display:none}.askBox form{gap:6px}.askSamples button{padding:6px 8px}.askReply .rankbar{display:none}}
+.askProof{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));background:#f3f8fb;border:1px solid #dee9ef;border-radius:10px;gap:4px 17px;padding:12px 15px;margin-bottom:16px}
+.askProof small,.askProof b{display:block}
+.askProof b{font-size:16px;margin-top:3px}
+.askBasis,.askMonth{font-size:14px;line-height:1.5;margin:6px 0 12px}
+.askBasis{font-weight:700;color:var(--teal)}
+.askMonth{color:var(--muted)}
+.askActions{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:13px;margin-top:17px}
+.askActions .link{text-align:start}
+.askTrace{margin-top:10px;font-size:14px;color:var(--muted);overflow-wrap:anywhere}
+.askTrace summary{color:var(--teal);font-weight:bold}
+.askTrace p{margin:8px 0}
+@media(max-width:760px){.askProof{grid-template-columns:1fr}.askProof>div{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:2px 6px}.askProof b{font-size:14px}}
 
 #lkRoot{margin-top:16px}
 .lkControls{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1.5fr) minmax(0,1fr) minmax(0,.8fr) minmax(0,1.1fr) minmax(0,1.15fr);gap:11px;margin:14px 0}
@@ -279,6 +352,23 @@ nav button{flex-shrink:0}
  .lkPlot{height:70px}
  .lkPlot i{width:5px;height:5px;border-width:1.5px}
 }
+#lkRoot .lkScreen{margin-top:8px}
+#lkScreenData{padding:10px;border:1px solid #85adc9;display:block;width:100%;resize:vertical;font-size:14px;font-family:monospace}
+#lkScreenMsg{color:#9b3211;font-weight:700}
+.lkScreen label{display:block;font-size:14px;margin:10px 0}
+.lkAudit .between,.lkCheck .between{flex-wrap:wrap;gap:8px}
+.lkAudit b,.lkCheck p{font-size:14px}
+.lkCounts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:12px 0;gap:9px}
+.lkCounts>div{background:#f2f6f9;border-radius:8px;padding:11px 14px}
+.lkCounts small,.lkCounts strong{display:block}
+.lkCounts strong{font-size:18px;overflow-wrap:anywhere;margin:3px 0}
+.lkCounts>div:last-child{background:#f2effc}
+.lkCounts>div:last-child strong{color:#6543a6}
+.lkCheck p{margin:10px 0}
+.lkCheck .hint{font-size:13px}
+.lkCheck .grid td{padding:9px 12px}
+.lkCheck .grid td:nth-child(3){color:var(--teal);font-weight:700}
+@media(max-width:800px){.lkCounts{grid-template-columns:repeat(2,minmax(0,1fr))}.lkCounts>div{padding:9px 10px}.lkCounts strong{font-size:16px}}
 
 .plan-empty p{margin:12px 0 18px;color:var(--muted)}
 #planBox .between{flex-wrap:wrap}
@@ -303,6 +393,22 @@ nav button{flex-shrink:0}
 .plan-gap{color:var(--warn);font-weight:700}
 @media(max-width:850px){.plan-form{grid-template-columns:1fr 1fr}.plan-scenarios{gap:10px}.plan-scenarios button{padding:12px;font-size:14px}}
 @media(max-width:620px){.plan-form{gap:10px}.plan-form>label{font-size:12px}.plan-scenarios,.plan-bars{grid-template-columns:1fr;gap:10px}.plan-scenarios button{display:grid;grid-template-columns:1fr 1.1fr;align-items:center;gap:3px 6px}.plan-scenarios .metric .between,.plan-scenarios small{margin:0}.plan-scenarios small{font-size:12px}.plan-scenarios svg{width:14px}}
+#planJump{margin:0 0 8px;text-align:left}
+#planReview{margin-top:18px;scroll-margin:16px}
+#planReview p{margin:10px 0;font-size:14px}
+#planReview .hint{font-size:13px}
+#planReview details{max-width:100%}
+#planReview details[open] h3{margin:16px 0 8px}
+#planReview .line{margin-top:16px}
+.plan-records,.plan-score-grid{display:grid;gap:14px;margin:16px 0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.plan-score-grid section{border:1px solid var(--line);border-radius:12px;padding:16px;min-width:0}
+.plan-score-grid h3{color:var(--teal)}
+.plan-records fieldset{min-width:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 14px 14px}
+.plan-records legend{font-weight:700;padding:0 5px}
+.plan-records label{font-size:13px;color:#425e75;display:flex;flex-direction:column;justify-content:end;gap:4px;min-width:0}
+.plan-records input{width:100%;border:1px solid #cfdae4;background:#f9fbfd;min-width:0;border-radius:7px;font-size:16px;padding:6px 8px;color:var(--ink)}
+@media(max-width:880px){.plan-records,.plan-score-grid{grid-template-columns:1fr}}
+@media(max-width:510px){.plan-records fieldset{grid-template-columns:repeat(2,minmax(0,1fr))}.plan-score-grid section{padding:12px}.plan-score-grid .grid td,.plan-score-grid .grid th{padding:9px 6px;font-size:12px}.plan-score-grid .grid td:first-child{white-space:normal}}
 
 
 .ev-switch,.ev-split,.ev-track,.ev-tracks{display:grid}
@@ -324,6 +430,32 @@ nav button{flex-shrink:0}
 .ev-panel details .scroll{margin-top:13px}
 @media(max-width:1040px){.ev-split{grid-template-columns:minmax(0,1fr);gap:19px}.ev-tracks{gap:16px;margin-block:19px}}
 @media(max-width:715px){.ev-switch{grid-template-columns:1fr 1fr;gap:8px}.ev-switch button{padding:9px 11px}.ev-switch small{font-size:12px}.ev-track{font-size:13px;grid-template-columns:minmax(95px,auto) minmax(45px,1fr) minmax(55px,auto)}}
+
+.ev-threshold .scroll{margin:12px 0}
+.ev-rule-label{display:inline-flex;align-items:center;gap:7px;flex-wrap:wrap;font-size:13px;color:var(--muted);font-weight:700}
+.ev-rule-label select,.fc-form select,.fc-form input{padding:8px 10px;min-width:0;max-width:100%;background:white;color:var(--ink);font:inherit;border:1px solid #c6d4df;border-radius:8px;height:40px}
+.ev-threshold h3{font-size:18px}
+.ev-threshold details{margin-top:10px}
+@media(max-width:640px){.ev-rule-label{display:grid;grid-template-columns:minmax(0,1fr);width:100%}.ev-rule-label select{width:100%}}
+
+.tool-access,.ew-review .row,.ew-review .between{flex-wrap:wrap}
+.ew-library .sub{margin:0 0 16px;line-height:1.5}
+.ew-module{width:100%;display:grid;grid-template-columns:28px 42px minmax(0,1fr) 123px 180px;gap:15px;text-align:left;align-items:center;padding:18px 7px;border-top:1px solid var(--line)}
+.ew-module:hover{background:#f5fafc}.ew-copy strong{font-size:17px}.ew-copy small{display:block;max-width:680px;font-size:14px;font-weight:400;margin-top:5px}
+.ew-go,.ew-i{display:flex;align-items:center;gap:6px;color:var(--blue)}.ew-go{justify-content:flex-end;font-size:14px}
+.ew-i{width:42px;height:42px;border-radius:12px;background:#e4f5f2;color:#05685f;justify-content:center}.ew-i .ico{width:23px;height:23px}.ew-n{color:var(--muted);font-size:13px}
+.ew-pr{border-radius:7px;background:#ecf4fd;color:#1c5792;padding:5px 9px;width:fit-content;font-size:12px}.ew-pr.p1{background:#dcf6ed;color:#03665c}.ew-pr.p3{background:#fff2dc;color:#8a4d0c}
+.ew-banner,.ew-review-status{font-size:14px;display:flex;align-items:center;gap:8px 15px;flex-wrap:wrap;padding:12px 16px;border-radius:9px}
+.ew-banner{background:#fff2dc;margin-bottom:15px;color:#704415}.ew-banner button{margin-left:auto}
+.ew-review{margin-top:14px}.ew-review-status{margin:14px 0 9px;color:#075853;background:#e5f6f1}.ew-review-status .link{margin-left:auto}
+.ew-review summary{font-size:14px;font-weight:700;color:#185b93;padding:4px 0}
+.rev-item{border-top:1px solid var(--line);margin-top:10px;padding-top:10px;font-size:14px;overflow-wrap:anywhere}.rev-item small{display:block}.rev-item p{padding:6px 0}
+.rev-warning,.narrative .evidence.recheck .basis{color:#864a0a;background:#fff3de;border-left:3px solid #d79a37}.rev-warning{padding:10px 14px;margin:8px 0;font-size:14px}
+.src-find,.src-counts{display:flex;gap:9px;flex-wrap:wrap}.src-find input{flex:1;min-width:130px}.src-rows{margin:12px 0}
+.src-rows button{display:flex;text-align:left;width:100%;align-items:center;padding:10px 5px;border-bottom:1px solid var(--line);gap:12px}.src-rows button:hover{background:#edf7fc}.src-rows b{margin-left:auto}.src-rows span{overflow-wrap:anywhere}.src-rows small{display:block;font-weight:400}
+.src-form{display:grid;gap:12px}.src-form label{display:grid;gap:4px;font-weight:700;font-size:14px;min-width:0}.src-counts label{flex:1 1 130px}.src-counts input{border:1px solid #cfdae4;border-radius:8px;width:100%;padding:9px}.src-form .pick{display:flex}#src-error{color:#9c2838;font-size:14px}
+@media(max-width:880px){.ew-module{grid-template-columns:36px 1fr auto;gap:8px 14px}.ew-i{width:36px;height:36px}.ew-n{display:none}.ew-copy{grid-column:2/-1}.ew-pr{grid-column:2}.ew-review-status .link{margin:0}.ew-copy strong{font-size:15px}.ew-copy small{font-size:13px}}
+@media(max-width:560px){.ew-module{grid-template-columns:auto 1fr;gap:9px 7px;padding:15px 0}.ew-i{display:none}.ew-copy{grid-column:1/-1}.ew-pr{grid-column:1}.ew-go{font-size:13px}.tool-access{width:100%}.tool-access .btn{flex:1 1 auto;padding:0 9px;font-size:13px}.ew-review .row{gap:8px}.src-find .pick{flex-basis:100%}.ew-banner{display:block}.ew-banner svg{display:none}.ew-banner .link{display:block;margin:6px 0 0}}
 
 
 </style>
@@ -929,7 +1061,17 @@ out.push([r.week,r.region,r.zone,r.woreda,r.condition,c,d,s].map(cell).join(',')
 }
 return out.join('\r\n')+'\r\n';
 }
-return Object.freeze({conditions, parse, csv, stats, report, duplicate});
+function revise(dataset,old,next){
+const i=dataset.rows.indexOf(old);
+if(i<0)fail('The source changed. Reopen the record.');
+const size=dataset.weeks.length, start=i-i%size;
+const series=dataset.rows.slice(start,start+size);
+series[i-start]=next;
+for(const r of series)r.flags=r.flags.filter(f=>f!=='Outlier');
+append([],series);
+dataset.rows[i]=next;
+}
+return Object.freeze({conditions, parse, csv, stats, report, duplicate,revise});
 })();
 
 
@@ -1080,7 +1222,16 @@ out.push({week:weeks[Math.floor(i/N)],cases:empty?null:cases[i],deaths:empty?nul
 }
 return out
 }
-return {weeks,places,conditions,rowsFor,statsFor,summary,historyFor}
+function revise(i,r){
+if(!Number.isInteger(i)||i<0||i>=cases.length)throw Error('Invalid source row.')
+cases[i]=r.cases??0;deaths[i]=r.deaths??0
+bits[i]=r.status==='Missing'?MISSING:r.status==='Late'?LATE:0
+for(let j=i;j<=i+8*N&&j<bits.length;j+=N){
+bits[j]&=~ODD
+if(!(bits[j]&(MISSING|BAD))&&isOdd(j,Math.floor(j/N)))bits[j]|=ODD
+}
+}
+return {weeks,places,conditions,rowsFor,statsFor,summary,historyFor,revise}
 }
 
 function bulletin(model, am = false) {
@@ -1170,7 +1321,7 @@ return `<article class="paper" lang="${am?'am':'en'}">
 </style>
 <div class="epb-row epb-line">
 <div class="epb-brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#067b73"/><path d="M5 17h5l3-9 5 16 3-10 2 3h4" stroke="white" fill="none" stroke-width="2.2" stroke-linejoin="round"/></svg>EpiWatch <span style="color:#067b73">Ethiopia</span></div>
-<div class="epb-badge">${t('Draft','ረቂቅ')} · ${origin}</div>
+<div class="epb-badge">${t('Draft','ረቂቅ')} · ${origin}${model.sourceVersion?' · '+model.sourceVersion:''}</div>
 </div>
 <div class="epb-row">
 <div class="epb-title" role="heading" aria-level="2">${title}</div>
@@ -1625,6 +1776,7 @@ return alert(up?'rise':'drop',up?'Unusual increase':'Unusual decrease',distance/
 
 const qualityScans = new WeakMap()
 function applyPatterns(m){
+flowSync()
 if(m.patternScan)return m
 const weeksBack=Math.min(12,raw.weeks.indexOf(week))
 let state=qualityScans.get(raw)
@@ -1670,12 +1822,220 @@ return `<section class="pattern-card" aria-label="Pattern analysis">
 <div class="pattern-summary"><div><h2>Pattern analysis</h2><p>${text}</p></div>
 ${q.weeksBack<8?'':`<div class="pattern-stats">${[[q.neighbors,'Unusual shifts'],[q.repeat,'Repeated values'],[q.delivery,'Reporting gaps']].map(([count,label])=>`<div><b>${n(count)}</b><small>${label}</small></div>`).join('')}</div>`}</div>
 <details><summary>How the pattern scan works</summary><p>Each report is compared with up to 12 preceding weeks for the same local unit and condition. A nearest-neighbor model looks for unusual changes across consecutive usable counts. It requires six earlier transitions. Separate rules check four or more repeated positive counts and death totals after earlier variation, runs of three missing or late reports, and sudden drops in on-time reporting.</p>
-<p>A score of 1× meets the review cutoff. Signals appear first, sorted by the ratio to each check’s cutoff. Scores are not probabilities. Check the source records before drawing conclusions. Only this review queue includes added pattern flags. Counts, maps and bulletins stay unchanged.</p></details></section>`
+<p>A score of 1× meets the review cutoff. Within each priority and due date, stronger pattern scores appear first. Scores are not probabilities. Check the source records before drawing conclusions. Only this review queue includes added pattern flags. Counts, maps and bulletins stay unchanged.</p></details></section>`
 }
 function qualityEvidence(r){
 if(!r.pattern)return ''
 const a=r.pattern,rule=a.reason==='rise'||a.reason==='drop'?'Nearest neighbors':'Persistence check'
 return `<div class="pattern-reason"><small>${rule} · ${a.score.toFixed(2)}× review cutoff</small><h3>${esc(a.title)}</h3><p>${esc(a.detail)}</p></div>`
+}
+
+
+const flowRoles=['Facility reporter','Woreda supervisor','Zonal reviewer','Regional data steward']
+const flowResolutions=['Source correction confirmed','Original entry verified','Submission delay explained','Missing submission explained','Duplicate reconciled']
+const flowFilter=[['all','Any status'],['open','Unresolved'],['overdue','Overdue'],['urgent','High priority'],['recheck','Recheck revisions'],['assigned','In follow-up'],['unassigned','Unassigned'],['feedback','Feedback pending'],['done','Closed']]
+let flowSource,flowVersion,flowEditing
+const flowLedger=new Map()
+function flowSync(){
+const key=typeof getRevisionKey==='function'?getRevisionKey():''
+if(raw!==flowSource||flowVersion?.split('-')[0]!==key.split('-')[0]){
+flowLedger.clear();reviewed.clear();flowEditing=null
+}
+if(flowVersion!==key)qualityScans.delete(raw)
+flowSource=raw;flowVersion=key
+}
+function flowIdentity(r){
+return r.id??[r.week,r.region,r.zone,r.woreda,r.condition].join('\u001f')
+}
+function flowSignature(r){
+return JSON.stringify([Engine.csv([r.original||r]),r.flags,r.pattern])
+}
+
+function flowDay(date=Date.now()){return new Date(+date+10800000).toISOString().slice(0,10)}
+function flowPriority(r){
+if(r.flags.includes('Inconsistent')||r.flags.includes('Outlier')||r.pattern?.score>=2||r.pattern?.reason==='missing-run')return 0
+if(r.flags.includes('Missing')||r.flags.includes('Duplicate')||r.pattern)return 1
+return 2
+}
+function flowItem(r,today){
+const task=flowLedger.get(flowIdentity(r)),closed=!!task?.closed,overdue=!!task?.due&&!closed&&task.due<today
+const level=r.flags.length?flowPriority(r):1
+const priority=['High','Medium','Routine'][level]
+const state=closed?'Closed':task?.stale?'Recheck':task?.feedback?'Receipt verified':task?.owner?'In follow-up':task?'Inspected':'Open'
+return {r,task,closed,overdue,level,priority,state}
+}
+function flowList(rows,today){
+const stats={open:0,overdue:0,closed:0,assigned:0,due:0,onTime:0,high:0,stale:0}
+const list=[],q=search.trim().toLowerCase()
+for(const r of rows){
+
+
+const previous=flowLedger.size&&flowLedger.get(flowIdentity(r))
+if(!previous&&flowEditing&&flowEditing.version!==flowVersion&&flowEditing.key===flowIdentity(r)&&flowEditing.signature!==flowSignature(r)){
+flowWrite(r,{stale:true},'Recheck after source change',new Date())
+flowEditing=null
+}
+else if(!r.flags.length&&!previous)continue
+if(previous&&previous.version!==flowVersion){
+if(previous.signature!==flowSignature(r)){
+flowWrite(r,{stale:true,owner:previous.owner,due:previous.due},'Recheck after source change',new Date())
+}else previous.version=flowVersion
+}
+if(flag&&!r.flags.includes(flag)||q&&!fields.some(k=>r[k].toLowerCase().includes(q)))continue
+const item=flowItem(r,today),{task,closed,overdue,level}=item
+if(closed)stats.closed++
+else {
+stats.open++
+if(overdue)stats.overdue++
+if(task?.stale)stats.stale++
+if(task?.owner)stats.assigned++
+if(level===0)stats.high++
+}
+if(task?.due&&task.due<=today){
+stats.due++
+if(task.feedback&&flowDay(task.feedback)<=task.due)stats.onTime++
+}
+const match=review==='open'||(review==='overdue'&&overdue)||(review==='urgent'&&level===0)||
+(review==='recheck'&&task?.stale)||(review==='assigned'&&task?.owner)||
+(review==='unassigned'&&!task?.owner)||(review==='feedback'&&task?.owner&&!task.feedback)
+if(review==='all'||(closed?review==='done':match))list.push(item)
+}
+list.sort((a,b)=>a.closed-b.closed||b.overdue-a.overdue||Number(!!b.task?.stale)-Number(!!a.task?.stale)||a.level-b.level||
+(a.task?.due||'~').localeCompare(b.task?.due||'~')||(b.r.pattern?.score||0)-(a.r.pattern?.score||0))
+return {list,stats}
+}
+function flowQuality(){
+const m=model.now
+return `<div class="qstats">${queueFlags.map((f,i)=>btn('flag-'+f,`<div>${pill(f)}</div><div class="big">${n(model.flags[f])}</div><small>${desc[i]}</small>`,'','metric '+(flag===f?'chosen':''),`aria-pressed="${flag===f}"`)).join('')}</div>
+${qualityScanPanel(model)}
+<section class="panel"><div class="between viewhead"><h2>Review queue</h2>${btn('help','How checks work','Info','link')}</div>
+<p class="muted">${n(m.flagged)} of ${n(m.expected)} reports have at least one flag. ${n(m.received-m.valid)} received reports were excluded from counts.</p>
+<div class="row queue-tools"><input type="search" id="search" aria-label="Search places" placeholder="Search by place" value="${esc(search)}">
+${pick('flag','Flag',[['','All flags'],...queueFlags.map((f,i)=>[f,flagName[i]])],flag)}
+${pick('review','Review status',flowFilter,review)}
+${btn('resetQueue','Clear filters','','link')}</div>
+<div id="queue"></div>
+<p class="hint line">Follow-up records stay in this tab until reload or data replacement. Export the filtered queue to keep a copy. No messages are sent. Revisions affect only your working copy.</p></section>`
+}
+function flowQueue(){
+flowSync()
+const {list,stats:s}=flowList(model.slice,flowDay())
+visible=list.map(v=>v.r)
+const pages=Math.max(Math.ceil(visible.length/10),1)
+page=Math.max(0,Math.min(page,pages-1))
+const rows=list.slice(page*10,page*10+10)
+$('#queue').innerHTML=`<div class="qflow-stats">
+${[['Unresolved',n(s.open)],['High priority',n(s.high)],['Overdue',n(s.overdue)],['Closed',n(s.closed)],['Feedback on time',n(s.onTime)+' / '+n(s.due)]].map(([k,v])=>`<div><small>${k}</small><strong>${v}</strong></div>`).join('')}</div>
+${s.stale?'<p class="hint qflow-warning">'+n(s.stale)+' revised '+(s.stale===1?'report requires':'reports require')+' a new check. Choose “Recheck revisions” in the status filter.</p>':''}
+<details class="qflow-info"><summary>Overdue first · How priority and feedback are measured</summary>
+<p>Open tasks past their due date come first. Within each group, revised records take precedence. High priority includes unusable counts, unusual counts, repeated missing reports and pattern scores of at least 2×. Other missing reports, duplicates and patterns come next. Late reports alone are routine. Each group is ordered by due date, then pattern score. Closed tasks appear last.</p>
+<p>Totals cover the chosen area, indicator, week, flag and place search across all statuses. Feedback on time counts verified receipts by the due date among all issues due through today in Ethiopia, including open issues. A priority is for data review only. Follow existing urgent notification procedures immediately.</p></details>`+
+(rows.length?`<div class="scroll"><table class="grid queue qflow-table"><thead><tr><th>Local unit</th><th>Follow-up</th><th>Priority</th><th>Condition</th><th>Cases / events</th><th>Deaths</th><th>Checks</th></tr></thead><tbody>
+${rows.map(({r,task,priority,state,overdue,level,closed},i)=>`<tr>
+<td><b>${esc(r.woreda)}</b><small>${esc(r.zone)} · ${esc(r.region)}</small></td>
+<td>${btn('inspect-'+(i+page*10),task?state:'Inspect',closed?'CheckCheck':'ChevronRight','link',`aria-label="${esc(task?state:'Inspect')} · ${esc(r.woreda)} · ${esc(r.condition)}"`)}
+${task?.owner?`<small>${esc(task.owner)}</small><small class="${overdue?'qflow-late':''}">${overdue?'Overdue':'Due'} ${esc(task.due)}</small>`:''}</td>
+<td><span class="qflow-prio qp${level}">${priority}</span></td>
+<td class="qcondition">${esc(r.condition)}</td><td>${isDeath(r.condition)?'–':n(r.cases)}</td><td>${n(r.deaths)}</td>
+<td>${r.flags.map(pill).join(' ')||'<small>Flag cleared</small>'}${r.pattern?`<small class="pattern-rank">${esc(r.pattern.title)} · ${r.pattern.score.toFixed(2)}×</small>`:''}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No flagged reports match these filters.</div>')+
+`<div class="between pager"><small aria-live="polite">${n(visible.length)} matching reports · Page ${page+1} of ${pages}</small><div class="row">${btn('prev','Previous','ChevronLeft','btn',page?'':'disabled')}${btn('next','Next '+icon('ChevronRight'),'','btn',page+1<pages?'':'disabled')}</div></div>`
+$('[data-act="exportFlags"]').disabled=!visible.length
+}
+
+function flowOutcomes(r){
+const a=r.flags
+return flowResolutions.filter((s,j)=>j<2||(j===2&&a.includes('Late'))||(j===3&&a.includes('Missing'))||(j===4&&a.includes('Duplicate')))
+}
+function flowInspect(i){
+const r=visible[i]
+if(!r)return
+const {state,task:t,closed,priority,level}=flowItem(r,flowDay())
+flowEditing={r,i,version:flowVersion,key:flowIdentity(r),signature:flowSignature(r)}
+const why={Missing:'Confirm whether the report is still due. Record a zero only if explicitly reported.',Late:'Check the submission date and ask about the delay.',Duplicate:'Compare submissions and confirm which entry to retain.',Inconsistent:isDeath(r.condition)?'Check missing or conflicting death counts. Both fields must agree.':'Reconcile conflicting submissions, blank counts, negative values or deaths above cases.',Outlier:'Check the count against the register and recent weeks.',Pattern:r.pattern?.detail}
+const intro=`${r.woreda} / ${r.zone} / ${r.region} · ${week} · ${r.condition}`
+const text=`Please review this weekly submission for ${intro}. ${r.flags.length?r.flags.map(f=>why[f]).join(' '):'The original flag cleared. Confirm the revised submission.'}`
+modal('Inspect report',`<div class="qflow-modal"><p>${esc(intro)}</p>
+<span class="qflow-prio qp${level}">${priority} priority</span> ${r.flags.map(pill).join(' ')||'<small>No current flag</small>'}
+${qualityEvidence(r)}
+<details><summary>Source rows · ${esc(flowVersion)}</summary><pre>${esc(Engine.csv([r.original||r]))}</pre></details>
+<div class="between"><h3>Suggested feedback</h3>${btn('copy','Copy feedback','Files','link')}</div>
+<textarea readonly aria-label="Suggested feedback">${esc(text)}</textarea>
+<div class="between"><h3>Follow-up · ${state}</h3>${btn('sourceEdit-'+i,'Revise counts','FileText','link')}</div>
+<p class="hint">Local exercise. Copying feedback does not send it. A correction needs a new review.</p>
+${t?.stale?'<p class="qflow-changed">The source or its checks changed. Verify the latest record and feedback again.</p>':''}
+${closed?`<p><strong>${esc(t.outcome)}</strong><br>${esc(t.owner)} · Due ${esc(t.due)}<br>Receipt verified ${flowDay(t.feedback)} · Closed ${flowDay(t.closed)}</p>
+${btn('mark-'+i,'Reopen issue','RotateCcw')}`:
+`<form id="qflow-form">
+<div class="qflow-pair"><div><label for="qflow-owner">Owner role</label>${pick('qflow-owner','Owner role',[['','Select a role'],...flowRoles],t?.owner||'')}</div>
+<label>Due date<input type="date" id="qflow-due" min="1900-01-01" max="2100-12-31" value="${esc(t?.due||flowDay(Date.now()+2*86400000))}"></label></div>
+<div><label for="qflow-outcome">Resolution</label>${pick('qflow-outcome','Resolution',[['','Awaiting a response'],...flowOutcomes(r)],t?.outcome||'')}</div>
+<label class="qflow-check"><input type="checkbox" id="qflow-feedback" ${t?.feedback?'checked':''}>The reporting team confirmed receipt of the feedback.</label>
+<label class="qflow-check"><input type="checkbox" id="qflow-verified" ${t?.verified?'checked':''}>I checked the correction or explanation against the source.</label>
+<p id="qflow-error" role="alert"></p>
+<div class="row"><button class="btn" type="submit" value="save">Save follow-up</button><button class="btn primary" type="submit" value="close">Close issue</button>
+${!t?btn('mark-'+i,'Mark inspected','','link','type="button"'):''}</div>
+</form>`}
+${t?`<details><summary>Review history · ${t.log.length}</summary><ol>${t.log.map(entry=>'<li>'+esc(entry)+'</li>').join('')}</ol></details>`:''}</div>`)
+}
+function flowWrite(r,task,action,now){
+const key=flowIdentity(r),prev=flowLedger.get(key)
+const stamp=now.toISOString()
+const log=[...(prev?.log||[]),[stamp,flowVersion,action,task.owner,task.due,task.outcome,task.feedback?'Receipt verified':'',task.verified?'Source verified':''].filter(Boolean).join(' · ')]
+const next={...task,version:flowVersion,signature:flowSignature(r),log,updated:stamp}
+flowLedger.set(key,next)
+if(task.stale)reviewed.delete(key)
+else reviewed.add(key)
+}
+function flowSave(r,values,closing,now=new Date()){
+const prev=flowLedger.get(flowIdentity(r))
+if(prev?.closed)return 'Reopen this issue before editing.'
+const {owner,due,outcome,feedback,verified}=values
+if(!flowRoles.includes(owner))return 'Select the role responsible for follow-up.'
+const date=new Date(due+'T00:00Z')
+if(!/^\d{4}-\d{2}-\d{2}$/.test(due)||!Number.isFinite(+date)||date.toISOString().slice(0,10)!==due||due<'1900-01-01'||due>'2100-12-31')return 'Choose a valid due date.'
+if((outcome&&!flowOutcomes(r).includes(outcome))||(!outcome&&(verified||closing)))return 'Select the verified correction or explanation.'
+if(closing&&(!feedback||!verified))return 'Confirm feedback receipt and verify the source before closing.'
+flowWrite(r,{owner,due,outcome,feedback:feedback?(prev?.feedback||+now):null,verified,closed:closing?+now:null},closing?'Closed':'Saved',now)
+return ''
+}
+function flowFinish(message){
+flowEditing=null
+dialog.close()
+queue()
+if(typeof setTimeout==='function')toast(message)
+}
+function flowReopen(i){
+const r=visible[i]
+if(!r||r!==flowEditing?.r)return
+const t=flowLedger.get(flowIdentity(r))
+if(t&&!t.closed)return
+flowWrite(r,{owner:t?.owner,due:t?.due},t?'Reopened':'Inspected',new Date())
+flowFinish(t?'Issue reopened for verification.':'Marked inspected. Follow-up remains open.')
+}
+if(typeof document!=='undefined')document.addEventListener('change',e=>{
+if(e.target.id==='qflow-outcome')$('#qflow-verified').checked=false
+if(e.target.id==='qflow-owner')$('#qflow-feedback').checked=false
+})
+if(typeof document!=='undefined')document.addEventListener('submit',e=>{
+if(e.target.id!=='qflow-form')return
+e.preventDefault()
+flowSync()
+if(!flowEditing||flowEditing.version!==flowVersion||flowEditing.r!==visible[flowEditing.i]){
+dialog.close();draw();toast('The source changed. Inspect the report again.');return
+}
+const close=e.submitter?.value==='close'
+const error=flowSave(flowEditing.r,{owner:$('#qflow-owner').value,due:$('#qflow-due').value,outcome:$('#qflow-outcome').value,feedback:$('#qflow-feedback').checked,verified:$('#qflow-verified').checked},close)
+if(error){$('#qflow-error').textContent=error;return}
+flowFinish(close?'Issue closed after verification.':'Follow-up saved in this tab.')
+})
+function flowExportQueue(){
+const today=flowDay(),stamp=v=>v?new Date(v).toISOString():''
+const columns=['Source','Week','Region','Zone','Woreda','Condition','Usable cases or events','Usable deaths','Status','Flags','Review','Pattern','Pattern score','Pattern evidence','Source version','Review priority','Owner role','Due date EAT','Overdue','Receipt verified UTC','Receipt by due date','Resolution','Source checked','Closed UTC','Review updated UTC','History']
+const rows=visible.map(r=>{
+const {task:t,state,overdue,priority}=flowItem(r,today)
+return [demo?'Simulation':'Local CSV',week,r.region,r.zone,r.woreda,r.condition,isDeath(r.condition)?null:r.cases,r.deaths,r.status,r.flags.join(' | '),state,r.pattern?.title,r.pattern?.score,r.pattern?.detail,flowVersion,priority,t?.owner,t?.due,overdue?'Yes':'No',stamp(t?.feedback),!t?.due?'':t.feedback?(flowDay(t.feedback)<=t.due?'Yes':'No'):t.due<today?'No':'Pending',t?.outcome,t?.verified?'Yes':'No',stamp(t?.closed),t?.updated,t?.log.join(' | ')]
+})
+save('review.csv',csvRows([columns,...rows]))
 }
 
 let horizon=1
@@ -1777,17 +2137,17 @@ function forecastView(){
 const f=model.forecast,r=f.results[horizon-1]
 const info=`<div class="between fc-info"><span>${esc(f.method)} · ${n(f.usable)} of ${n(f.history)} weeks usable${r.ok?' · '+n(r.train)+' training pairs':''}</span><div class="row" style="flex-wrap:wrap">${btn('quality','Review data quality','ListChecks','link')}${btn('analyze-evaluation','Compare models','ChartSpline','link')}${btn('analyze-planning','Plan resources','Layers','link')}${btn('weeklyDraft','Weekly draft','FileText','link')}</div></div>`
 const caveat=`<p class="hint">Forecasts estimate reported counts. Changes in reporting can shift totals. These estimates cannot establish infection risk or confirm an outbreak. Expert review is required.</p>`
-if(!f.ok)return `<section class="panel fc-hold"><h2>Forecast unavailable</h2><p>${esc(f.reason)}</p>${info}${caveat}</section>`
+if(!f.ok)return `<div class="fc-view">${forecastCards(f)}<section class="panel fc-hold" style="margin-top:16px"><h2>Forecast unavailable</h2><p>${esc(f.reason)}</p>${info}${caveat}</section>${fcDecision(r)}</div>`
 const outlook=r.ok?(r.low>f.baseline?'The full range is above the recent average.':r.high<f.baseline?'The full range is below the recent average.':'The range includes the recent average, so the direction is uncertain.'):''
 const change=r.ok?`${forecastSigned(r.change)}${r.changePct===null?'':` (${forecastSigned(r.changePct)}%)`}`:''
-return `<div class="fc-view">${forecastCards(f)}<div class="panels">
+return `<div class="fc-view">${forecastCards(f)}<div class="fc-jump"><button type="button" class="link" id="fc-jump">${icon("ClipboardCheck")}Decision &amp; follow-up${icon("ChevronDown")}</button></div><div class="panels">
 <section class="panel"><div class="between viewhead"><h2>${esc(metrics.cases)}</h2><strong class="fc-date">${esc(r.week)}</strong></div>
 ${r.ok?`<p class="fc-change"><b>${change}</b> vs. the latest four-week mean of ${forecastNumber(f.baseline)}</p>`:'<p class="hint">Forecast withheld for this week.</p>'}
 ${forecastPlot(f)}
 <div class="insight">${icon('Info')}<div><strong>${outlook}</strong> The shading uses the 80th percentile of historical absolute errors at each horizon. Future counts can fall outside this range.</div></div>
 </section>
 ${r.ok?forecastFactors(r):`<section class="panel fc-hold"><h2>Forecast withheld for ${esc(r.week)}</h2><p>${esc(r.reason)}</p><small>Select another horizon to review its estimate.</small></section>`}
-</div>${r.ok?forecastTests(r):''}${info}${caveat}</div>`
+</div>${fcDecision(r)}${r.ok?forecastTests(r):''}${info}${caveat}</div>`
 }
 
 function exportForecast(){
@@ -1802,6 +2162,107 @@ return [a?.value,a?.mean,a?.contribution]
 })].map(safe))
 save('forecast.csv',csvRows([header,...rows]))
 }
+
+
+let fcSource,fcRecords=[]
+function fcContext(m,r) {
+if(fcSource!==raw){fcSource=raw;fcRecords=[]}
+const source=typeof getRevisionKey==='function'?getRevisionKey():'Current source'
+const key=JSON.stringify([area,m.condition,m.cutoff,r.h])
+const prior=fcRecords.filter(x=>x.key===key)
+const last=prior.filter(x=>x.source===source&&x.rule===evRulePct).at(-1)
+const baseline=m.forecast.baseline,line=r.ok?evRuleLine(baseline):null
+const signal=!r.ok?'Forecast withheld':line==null?'Zero baseline':r.prediction>line?'Above threshold':'At or below threshold'
+const band=!r.ok?'No estimate available.':line==null?'A relative threshold needs a positive baseline.':r.low>line?'The whole range is above the threshold.':r.high<=line?'The whole range is at or below the threshold.':'The range spans both outcomes.'
+const strongest=r.ok?r.factors.slice().sort((a,b)=>Math.abs(b.contribution)-Math.abs(a.contribution))[0]:null
+const driver=strongest?strongest.label+' ('+forecastSigned(strongest.contribution)+')':''
+return {key,source,prior,last,baseline,line,signal,band,driver}
+}
+function fcDateFor(week){
+const jan4=new Date(Date.UTC(+week.slice(0,4),0,4))
+return new Date(+jan4+(+week.slice(6)*7-((jan4.getUTCDay()+6)%7))*86400000).toISOString().slice(0,10)
+}
+const fcOwners=['Woreda surveillance officer','Regional epidemiologist','Data quality lead','Programme lead']
+const fcDecisions=['Verify reports','Defer decision','Continue monitoring','Request supervisor review']
+const fcProgress=['Open','Feedback requested','Review completed','Data corrected','Escalation acknowledged']
+function fcEvidence(r,c){
+return [!r.ok?'Forecast withheld':c.line==null?'Zero baseline':c.signal,...(r.ok?['Uncertainty in estimate','Model comparison','Main forecast driver']:[]),'Reporting coverage','Source revision']
+}
+function fcField(title,key,items,value){
+return `<label>${title}<select name="${key}" required><option value="">Choose…</option>${items.map(s=>`<option ${s===value?'selected':''}>${esc(s)}</option>`).join('')}</select></label>`
+}
+function fcDecision(r){
+const m=model,c=fcContext(m,r),last=c.last,day=fcDateFor(m.cutoff),valid=m.now.valid,expected=m.now.expected
+const status=last?(last.confirmed?'Closed · feedback verified':'Open · '+last.decision):c.prior.some(x=>x.source!==c.source)?'Source revised · review again':'Awaiting review'
+return `<section class="panel fc-decision" id="fc-decision" aria-labelledby="fc-title">
+<div class="between viewhead"><div><h2 id="fc-title" tabindex="-1">Decision &amp; follow-up</h2><p class="hint">${esc(m.meta.name)} · ${esc(m.cutoff)} → ${esc(r.week)} · ${esc(c.source)}</p></div>
+${r.ok?evRuleSelect('fc-threshold'):''}</div>
+<div class="fc-note"><div><strong>${c.signal}${c.line==null?'':' · '+forecastNumber(c.line)}</strong>
+<p>${c.band} ${r.ok?'Largest contribution: '+esc(c.driver)+'.':esc(r.reason)} ${n(valid)} of ${n(expected)} reports usable.</p></div>
+<b>${esc(status)}</b></div>
+${r.ok?'<p class="hint">Compare the unrounded prediction with a threshold based on the four weeks through the reference week. The same rule applies in Model evaluation.</p>':''}
+<form id="fc-form">
+<div class="fc-form">
+${fcField('Decision','decision',r.ok?fcDecisions:fcDecisions.slice(0,2),last?.decision)}
+${fcField('Reason','reason',fcEvidence(r,c),last?.reason)}
+${fcField('Responsible role','owner',fcOwners,last?.owner)}
+<label>Follow-up due<input name="due" type="date" min="${day}" max="9999-12-31" value="${last?.due||day}" required></label>
+${fcField('Outcome','outcome',fcProgress,last?.outcome||fcProgress[0])}
+<label class="fc-feedback"><input type="checkbox" name="feedback" ${last?.confirmed?'checked':''} ${!last||fcProgress.indexOf(last.outcome)<2?'disabled':''}>Reporting team received feedback</label>
+</div>
+<div class="between fc-buttons"><div class="row"><button class="btn primary" type="submit">${icon('ClipboardCheck')}${last?'Save follow-up':'Record decision'}</button>
+${fcRecords.length?'<button class="link" type="button" id="fc-download">'+icon('Download')+'Export log ('+fcRecords.length+')</button>':''}</div>
+<small>Close only after recording an outcome and confirming receipt.</small></div></form>
+${c.prior.length?`<details class="line"><summary>Review history for this forecast (${c.prior.length})</summary><div class="scroll"><table class="grid">
+<thead><tr><th>Source version</th><th>Threshold</th><th>Estimate and range</th><th>Decision</th><th>Reason</th><th>Responsible role</th><th>Due</th><th>Outcome</th><th>Feedback</th></tr></thead>
+<tbody>${c.prior.reverse().map(x=>`<tr><td>${esc(x.source)}<small>${esc(x.at.slice(0,16).replace('T',' '))} UTC</small></td><td>${x.line==null?'–':x.rule+'%'}</td><td>${x.estimate==null?'Withheld':forecastNumber(x.estimate)+' ('+forecastNumber(x.low)+'–'+forecastNumber(x.high)+')'}</td><td>${esc(x.decision)}</td><td>${esc(x.reason)}</td><td>${esc(x.owner)}</td><td>${x.due}</td><td>${esc(x.outcome)}</td><td>${x.confirmed?'Verified':'Pending'}</td></tr>`).join('')}</tbody>
+</table></div></details>`:''}
+<p class="hint fc-foot">Practice only. No messages, orders or alerts are sent. The log includes all filter selections for this dataset and clears on reload or data replacement.</p>
+</section>`
+}
+function fcLogCSV(){
+const head=['Source','Version','Saved UTC','Region','Zone','Woreda','Condition','Reference week','Target week','Lead weeks','Estimate','Range low','Range high','Withheld reason','Largest contribution','Usable','Expected','Four-week mean','Threshold % above mean','Threshold','Signal','Range assessment','Decision','Reason','Owner','Due','Outcome','Feedback verified','Status']
+const rows=fcRecords.map(x=>[x.dataset,x.source,x.at,...x.scope,x.indicator,x.origin,x.target,x.h,x.estimate,x.low,x.high,x.withheld,x.driver,x.valid,x.expected,x.baseline,x.rule,x.line,x.signal,x.band,x.decision,x.reason,x.owner,x.due,x.outcome,x.confirmed?'Yes':'No',x.confirmed?'Closed':'Open'].map(v=>typeof v==='string'&&/^\s*[=+@-]/.test(v)?"'"+v:v))
+return csvRows([head,...rows])
+}
+function fcRecord(m,r,data){
+const c=fcContext(m,r),{decision,reason,owner,due,outcome,confirmed}=data
+if(!(r.ok?fcDecisions:fcDecisions.slice(0,2)).includes(decision)||!fcEvidence(r,c).includes(reason)||!fcOwners.includes(owner)||!fcProgress.includes(outcome))return false
+if(!/^\d{4}-\d{2}-\d{2}$/.test(due)||due<fcDateFor(m.cutoff)||!Number.isFinite(Date.parse(due))||new Date(due).toISOString().slice(0,10)!==due)return false
+if(confirmed&&fcProgress.indexOf(outcome)<2)return false
+const {key,source,baseline,line,signal,band,driver}=c
+fcRecords.push({key,source,baseline,line,signal,band,driver,rule:evRulePct,at:new Date().toISOString(),dataset:m.simulated?'Simulation':'Local CSV',
+scope:[area[0],area[1],area[2]],indicator:m.meta.name,origin:m.cutoff,target:r.week,h:r.h,estimate:r.prediction,low:r.low,high:r.high,withheld:r.reason,
+valid:m.now.valid,expected:m.now.expected,decision,reason,owner,due,outcome,confirmed:!!confirmed})
+return true
+}
+function fcRefresh(focus){
+$('#fc-decision').outerHTML=fcDecision(model.forecast.results[horizon-1])
+$(focus)?.focus({preventScroll:true})
+}
+document.addEventListener('change',e=>{
+if(e.target.id==='fc-threshold'&&evChoices.includes(+e.target.value)){
+evRulePct=+e.target.value
+fcRefresh('#fc-threshold')
+}else if(e.target.matches('#fc-form select[name="outcome"]')){
+const field=e.target.form.elements.feedback
+field.disabled=fcProgress.indexOf(e.target.value)<2
+if(field.disabled)field.checked=false
+}
+})
+document.addEventListener('submit',e=>{
+if(e.target.id!=='fc-form')return
+e.preventDefault()
+const fields=e.target.elements
+const data={decision:fields.decision.value,reason:fields.reason.value,owner:fields.owner.value,due:fields.due.value,outcome:fields.outcome.value,confirmed:fields.feedback.checked}
+if(!fcRecord(model,model.forecast.results[horizon-1],data))return toast('Check the decision, due date and outcome.')
+fcRefresh('#fc-title')
+toast(data.confirmed?'Follow-up closed. Feedback verified.':'Decision saved in this tab. Follow-up open.')
+})
+document.addEventListener('click',e=>{
+if(e.target.closest('#fc-jump'))$('#fc-title').focus()
+if(e.target.closest('#fc-download'))save('forecast-review-log.csv',fcLogCSV())
+})
 
 let monthly=false
 const sectionReviews=new Set()
@@ -1854,7 +2315,7 @@ if(singleDeath&&trendMetric==='deaths')trendMetric='cases'
 const periodName=a=>a.length>1?a[0]+' – '+a.at(-1):a[0]||''
 const period=(month?month.selected.name+' · ':'')+periodName(span)
 const previousPeriod=(month?.prev?month.prev.name+' · ':'')+periodName(previous)
-return {...result,meta,singleDeath,place:locationName(),condition,period,cutoff,simulated:demo,prev,series,forecast,history,windowSize:L,previousWindowSize:previous.length,previousPeriod,
+return {...result,span,previous,sourceVersion:getRevisionKey(),meta,singleDeath,place:locationName(),condition,period,cutoff,simulated:demo,prev,series,forecast,history,windowSize:L,previousWindowSize:previous.length,previousPeriod,
 monthly:!!month,fullMonth:month?.selected.complete,monthLabel:month?.selected.label,slice:view==='quality'?selectedRows(week):[]}
 }
 function reviewId(language,key){
@@ -1863,10 +2324,15 @@ return JSON.stringify([area,condition,model.period,model.monthly,language,key])
 function reportLanguage(am){
 return am?{...model,place:locationName(true),groups:model.groups.map(s=>({...s,name:ref([...area,s.name])?.am||s.name}))}:model
 }
-function draftPage(m,am){
-const l=am?'am':'en',t=(en,et)=>am?et:en
+function reportParts(m,am){
+const t=(en,et)=>am?et:en
 const parts=narrative(m,am),finding=learnedLead(m,am)
 if(finding)parts.splice(1,0,{key:'model',title:t('Largest model discrepancy','ከሞዴሉ ግምት ትልቁ ልዩነት'),...finding})
+return parts
+}
+function draftPage(m,am){
+const l=am?'am':'en',t=(en,et)=>am?et:en
+const parts=reportParts(m,am)
 const selected=key=>sectionReviews.has(reviewId(l,key))
 const reviewedCount=parts.filter(p=>selected(p.key)).length
 const title=m.monthly?t('Monthly narrative','ወርሃዊ ትንታኔ'):m.windowSize===1?t('Weekly narrative','ሳምንታዊ ትንታኔ'):t(m.windowSize+'-week narrative','የ'+m.windowSize+' ሳምንታት ትንታኔ')
@@ -1875,16 +2341,16 @@ const measure=am?m.meta.am:m.meta.name
 const month=m.monthly?t('Weeks are assigned to the month containing Thursday.','እያንዳንዱ ሳምንት የሚቆጠረው ሐሙስ በሚውልበት ወር ውስጥ ነው።'):''
 const noForecast=!parts.some(x=>x.key==='forecast')?t('Insufficient evidence for a weekly projection.','ለሳምንታዊ ትንበያ በቂ መረጃ የለም።'):''
 const source=m.simulated?t('Simulated data','የማሳያ መረጃ'):t('Local CSV','ከፋይል የገባ መረጃ')
-return `<section class="paper narrative${finding?' extended':''}" lang="${l}">
-<div class="epb-row epb-line"><div class="epb-brand">EpiWatch <span style="color:#067b73">Ethiopia</span></div><div class="epb-badge">${t('Draft','ረቂቅ')} · ${source}</div></div>
+return `<section class="paper narrative${parts.some(p=>p.key==='model')?' extended':''}" lang="${l}">
+<div class="epb-row epb-line"><div class="epb-brand">EpiWatch <span style="color:#067b73">Ethiopia</span></div><div class="epb-badge">${t('Draft','ረቂቅ')} · ${source} · ${m.sourceVersion}</div></div>
 <div class="epb-row"><h2 class="epb-title">${title}</h2><strong>${esc(m.period)}</strong></div>
 <div class="epb-scope">${esc(m.place)} &nbsp; / &nbsp; ${esc(measure)}</div>
 <div class="reviewline">${icon('ClipboardCheck')}<strong>${status}</strong><span>${t('For expert review','ለባለሙያ ግምገማ')}</span></div>
 ${m.monthly&&!m.fullMonth?'<b>'+t('Partial month only.','የወሩ ከፊል መረጃ ብቻ።')+'</b>':''}
 ${parts.map((s,i)=>{
 const done=selected(s.key),label=t('Checked','ተገምግሟል')
-return `<div class="evidence"><div class="epb-row"><h3><span>0${i+1}</span> ${esc(s.title)}</h3>
-${btn('verify-'+l+'-'+s.key,done?label:t('Mark checked','ገምግሜያለሁ'),done?'CheckCheck':'Check','verify'+(done?' done':''),`aria-pressed="${done}" aria-label="${esc(s.title)} · ${done?t('Reopen','እንደገና ክፈት'):t('Mark checked','ገምግሜያለሁ')}"`)}
+return `<div class="evidence${needsRecheck(l,s.key)?' recheck':''}"><div class="epb-row"><h3><span>0${i+1}</span> ${esc(s.title)}</h3>
+${btn('verify-'+l+'-'+s.key,done?label:needsRecheck(l,s.key)?t('Recheck','እንደገና ይገምግሙ'):t('Mark checked','ገምግሜያለሁ'),done?'CheckCheck':'Check','verify'+(done?' done':''),`aria-pressed="${done}" aria-label="${esc(s.title)} · ${done?t('Reopen','እንደገና ክፈት'):t('Mark checked','ገምግሜያለሁ')}"`)}
 ${done?`<span class="checkedPrint">✓ ${label}</span>`:''}</div>
 <p>${esc(s.text)}</p><div class="basis">${esc(s.evidence)}</div></div>`
 }).join('')}
@@ -1897,10 +2363,12 @@ if(sectionReviews.has(id))sectionReviews.delete(id)
 else sectionReviews.add(id)
 const el=$('.narrative[lang="'+l+'"]')
 el.outerHTML=draftPage(reportLanguage(l==='am'),l==='am')
+refreshReviewSummary()
 fitSheets()
 $('[data-act="'+a+'"]').focus({preventScroll:true})
 }
 function reports(){
+syncDraft()
 const sizes=[1,4,13].filter(l=>l<=raw.weeks.indexOf(week)+1).map(l=>[l,l===1?'Weekly':l+' weeks'])
 sizes.splice(1,0,['month','Monthly'])
 const wrap=content=>`<div class="holder"><div class="sheet">${content}</div></div>`
@@ -1909,6 +2377,7 @@ return `<div class="panel between reporttools"><div class="row">${pick('span','R
 <div class="tabs">${['en','am','both'].map((l,i)=>btn('lang-'+l,['English','አማርኛ','Both'][i],'',l===lang?'selected':'',`aria-pressed="${l===lang}"`)).join('')}</div></div>
 <div class="row">${btn('forecast','View forecast','ChartSpline','link')}${btn('save','Download report','Download','btn','title="Save a standalone HTML report"')}</div></div>
 ${monthly?`<p class="monthnote"><strong>${esc(model.monthLabel)}${model.fullMonth?'':' · Partial month'}</strong> · ${model.windowSize} reporting weeks. Each week belongs to the month containing Thursday. ${model.fullMonth?'The default is the last complete month through the selected week.':'No full month is available through the selected week.'}</p>`:''}
+${revisionPanel()}
 <p class="hint" style="margin-top:12px">Drafts use bilingual templates. When history permits, a fitted model identifies the largest gap between observed and expected counts, and a second model estimates next week. Check each section against its evidence. Review marks appear in downloads and clear when you reload or replace the data.</p>
 <div class="preview">${lang!=='am'?sheet(false):''}${lang!=='en'?sheet(true):''}</div>`
 }
@@ -1979,12 +2448,20 @@ const evidence=am?'ሞዴሉ የተማረው እስከ '+cut+' ከነበረው �
 return {text,evidence}
 }
 
+const askMonthlyEn='Which woredas in my zone submitted all their weekly reports last month?'
+const askMonthlyAm='ባለፈው ወር በዞኔ ውስጥ ሁሉንም ሳምንታዊ ሪፖርቶች ያቀረቡት የትኞቹ ወረዳዎች ናቸው?'
+function askPriorMonth(){
+
+const month=monthsThrough(week).at(-2)
+return month?.complete?month:null
+}
 function askPlan(input){
 const am=/[\u1200-\u137f]/.test(input), t=(en,et)=>am?et:en
 const fail=(en='Try a suggested question. Use one measure and the exact place or indicator name.',et='ከታች ካሉት ጥያቄዎች አንዱን ይሞክሩ። አንድ መለኪያ ይጠቀሙ።')=>({am,error:t(en,et)})
 if(input.length>200||/[<>=@#%$]|[0-9][.,][0-9]/.test(input))return fail()
 const clean=s=>s.normalize('NFKC').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()
 let q=' '+clean(input)+' '
+if(/ (?:patients?|names?|addresses?|records?|personal|identifiers?|individuals?|phones?|line list|id|ids|ስም|ስሞች|ስልክ|አድራሻ|የግል|የታካሚዎች) /.test(q))return fail('Only aggregate questions are supported. Do not enter personal details.','የተጠቃለለ መረጃ ብቻ ይጠይቁ። የግል መረጃ አያስገቡ።')
 const use=s=>{
 const re=new RegExp(' (?:'+s+')(?= )','g')
 let match
@@ -2002,6 +2479,18 @@ const conditions=identify(catalogue.flatMap(c=>[c.name,c.am,...c.aliases].map(x=
 if(conditions.length>1)return fail('Ask about one condition at a time.','አንድ አመልካች ይምረጡ።')
 const name=conditions[0]||condition,meta=byCondition.get(name)
 if(name!==ALL&&!available.includes(name))return fail('This indicator is missing from your file.','ይህ አመልካች በፋይሉ ውስጥ የለም።')
+const previousMonth=use('(?:last|previous) (?:calendar )?month|ባለፈው ወር|ያለፈው ወር')
+const allDistricts=/^(?:which|list|show)(?: the)? (?:districts|woredas)(?: in (?:my|this|the selected) zone)? (?:that )?(?:submitted|sent|provided) all (?:their )?(?:weekly )?reports$/.test(q.trim())||
+/^(?:በዞኔ ውስጥ |በዞኔ )?ሁሉንም (?:ሳምንታዊ )?ሪፖርቶች (?:ያቀረቡት|የላኩት) የትኞቹ ወረዳዎች ናቸው$/.test(q.trim())
+if(allDistricts&&area.length!==2)return fail('Select a region and one zone, leave the woreda filter at All, then ask again. “My zone” means the selected zone.','ክልልና አንድ ዞን ይምረጡ። የወረዳውን ማጣሪያ ሁሉም ላይ ያድርጉና እንደገና ይጠይቁ።')
+if(allDistricts&&!previousMonth||/ (?:month|months|recently|ወር|ወራት) /.test(q))return fail('Which period? Use “last month” for the full Gregorian month before the selected week, or specify ISO weeks.','የትኛው ጊዜ? በጎርጎርዮሳዊ አቆጣጠር ከተመረጠው ሳምንት ወር በፊት ላለው ወር “ባለፈው ወር” ይበሉ።')
+const month=previousMonth?askPriorMonth():null
+if(previousMonth&&!month)return fail('A full previous month is unavailable. Select a later week or specify the weeks to compare.','ያለፈው ወር ሙሉ መረጃ የለም። የኋለኛ ሳምንት ይምረጡ።')
+if(allDistricts){
+const names=name===ALL?core.filter(x=>byCondition.get(x)?.group==='Weekly'):[name]
+if(!names.length||meta&&meta.group!=='Weekly')return fail('Select a weekly indicator such as Malaria, or National priorities to check its weekly indicators.','እንደ ወባ ያለ ሳምንታዊ አመልካች ወይም ብሔራዊ አመልካቾችን ይምረጡ።')
+return {am,name,names,places:[],mode:'complete',key:'valid',weeks:month.span,month:month.name}
+}
 const loc=model.groups.map(g=>g.name)
 const places=identify(loc.flatMap(x=>[[x,x],[ref([...area,x])?.am,x]]))
 if(places.length>2)return fail()
@@ -2045,7 +2534,8 @@ for(const d of dates)q=q.replace(d,'')
 if(interval)use('through')
 const split=use('and|እና')
 use('how|many|show|me|the|what|across|overall|us|tell|recorded|been|was|is|were|are|has|had|have|did|do|which|arrived|in|at|of|for|please|reporting|reported|reports?|to|over|from|this|total|number|during|with|there|give|list|as|between|areas?|እባክህ|ስንት|ነው|ስንት|ነበር|ነበሩ|ነበረው|አሳይ|አሳየኝ|ያለው|ያለውን|ብዛት|በ|የ|ሪፖርት|ሪፖርቶች|ተመዘገቡ|የተመዘገቡ|የተመዘገበው|የትኛው|የትኛዎቹ|ያሉት|የትኛው ነው')
-if(q.trim()||low&&high||limit<1||limit>20||places.length&&rank||area.length===3&&rank||rank&&trend||rank&&compare&&!levels.some(Boolean)||split&&!prev&&places.length<2&&dates.length<2)return fail()
+if(q.trim())return fail('Use one supported measure and places inside the selected area. Change the filters to ask about another area.','አንድ መለኪያና በተመረጠው አካባቢ ውስጥ ያሉ ቦታዎችን ብቻ ይጠቀሙ።')
+if(low&&high||limit<1||limit>20||places.length&&rank||area.length===3&&rank||rank&&trend||rank&&compare&&!levels.some(Boolean)||split&&!prev&&places.length<2&&dates.length<2)return fail()
 const end=raw.weeks.indexOf(week),len=range?+range.match(/\d+/)[0]:trend?Math.min(end+1,8):1
 if(dates.length>2||dates.length&&(range||prev||now)||range&&(prev||now)||len>13||len<1||len>end+1)return fail()
 const pos=dates.map(d=>{
@@ -2054,6 +2544,10 @@ return raw.weeks.indexOf((y.trim()||week.slice(0,4))+'-W'+w.padStart(2,'0'))
 }).sort((a,b)=>a-b)
 const explicitRange=interval&&!compare
 const mode=rank?'rank':places.length===2?'places':trend?'trend':dates.length===2&&!explicitRange||compare||prev&&now?'compare':'total'
+if(month){
+if(range||prev||now||dates.length||mode==='compare'||mode==='places'&&trend)return fail()
+return {am,name,places,key,mode,low:!!low,limit,weeks:month.span,month:month.name}
+}
 if(explicitRange&&(pos[0]===pos[1]||pos[1]-pos[0]>=13))return fail()
 if(mode==='compare'&&(range||trend||dates.length===1||!end)||mode==='places'&&trend||dates.length===2&&!explicitRange&&mode!=='compare'||prev&&now&&mode!=='compare'||trend&&(len<2||prev||dates.length&&!explicitRange))return fail()
 const indices=explicitRange?Array.from({length:pos[1]-pos[0]+1},(_,i)=>pos[0]+i):pos.length?pos:mode==='compare'?[end-1,end]:prev?[end-1]:Array.from({length:len},(_,i)=>end-len+i+1)
@@ -2062,72 +2556,126 @@ return {am,name,places,key,mode,low:!!low,limit,weeks:indices.map(i=>raw.weeks[i
 }
 
 
-function askAnswer(input){
+let askAudit=null,askOutputAm=null
+function askAnswer(input,outputAm=null){
+askAudit=null
 const plan=askPlan(input)
-const {am,error,name,key,weeks,mode,places,limit,low}=plan,t=(en,et)=>am?et:en
+const {error,name,key,weeks,mode,places,limit,low}=plan,am=outputAm??plan.am,t=(en,et)=>am?et:en
 const alert=text=>`<div class="notice" lang="${am?'am':'en'}">${esc(text)}</div>`
 if(error)return alert(error)
 const meta=byCondition.get(name)
-const labels={cases:name===ALL?t('Cases and events','ሕመምና ክስተቶች'):meta.kind==='event'?t('Events','ክስተቶች'):t('Reported cases','የሕመም ብዛት'),deaths:t('Reported deaths','የሞት ብዛት'),missing:t('Missing reports','ያልደረሱ ሪፖርቶች'),late:t('Late reports','የዘገዩ ሪፖርቶች'),expected:t('Expected reports','የሚጠበቁ ሪፖርቶች'),flagged:t('Reports with standard flags','የተለዩ ሪፖርቶች'),received:t('Reports received','የደረሱ ሪፖርቶች'),completeness:t('Completeness','የሪፖርት ሙሉነት'),timeliness:t('Timeliness','ወቅታዊነት')}
+const metricLabels=useAm=>{const t=(en,et)=>useAm?et:en; return {valid:t('Woredas with all valid reports','ሁሉንም ትክክለኛ ሪፖርቶች ያቀረቡ ወረዳዎች'),cases:name===ALL?t('Cases and events','ሕመምና ክስተቶች'):meta.kind==='event'?t('Events','ክስተቶች'):t('Reported cases','የሕመም ብዛት'),deaths:t('Reported deaths','የሞት ብዛት'),missing:t('Missing reports','ያልደረሱ ሪፖርቶች'),late:t('Late reports','የዘገዩ ሪፖርቶች'),expected:t('Expected reports','የሚጠበቁ ሪፖርቶች'),flagged:t('Reports with standard flags','የተለዩ ሪፖርቶች'),received:t('Reports received','የደረሱ ሪፖርቶች'),completeness:t('Completeness','የሪፖርት ሙሉነት'),timeliness:t('Timeliness','ወቅታዊነት')}
+}
+const labels=metricLabels(am),completed=mode==='complete'
 const label=labels[key],rate=['completeness','timeliness'].includes(key),fmt=rate?pct:n
 const city=x=>(am&&ref([...area,x])?.am)||x
-const compute=span=>name===condition?rollup(span):collect(span,[name],fields[area.length])
+const names=plan.names||(name===ALL?core:[name])
+const compute=span=>!completed&&name===condition?rollup(span):collect(span,names,fields[area.length])
 const result=compute(weeks)
 const val=s=>key==='missing'?s.expected-s.received:key==='late'?s.received-s.ontime:s[key]
 const local=r=>places.length?r.groups.find(g=>g.name===places[0]):r.now
-const series=mode==='trend'||mode==='compare',rank=mode==='rank',geo=rank||mode==='places'
+const series=mode==='trend'||mode==='compare',rank=mode==='rank',geo=rank||mode==='places'||completed
 const period=weeks.length===1?weeks[0]:weeks.join(mode==='compare'?' / ':' – ')
 const span=weeks.length>2?weeks[0]+' – '+weeks.at(-1):period
-const rows=(series?weeks.map(w=>({...local(compute([w])),name:w})):rank?result.groups:mode==='places'?places.map(x=>result.groups.find(g=>g.name===x)):[local(result)])
+const rows=(series?weeks.map(w=>({...local(compute([w])),name:w})):rank||completed?result.groups:mode==='places'?places.map(x=>result.groups.find(g=>g.name===x)):[local(result)])
 .map(s=>({...s,v:s?.expected?val(s):null}))
 const usable=rows.filter(r=>r.v!=null)
 if(!usable.length||mode==='places'&&usable.length<2)return alert(t('No usable comparison or count for this selection. Missing values are unavailable.','ለዚህ ምርጫ በቂ መረጃ የለም።'))
-const order=rank?usable.sort((a,b)=>(low?1:-1)*(a.v-b.v)||a.name.localeCompare(b.name)).slice(0,limit):rows
+const order=completed?usable.filter(g=>g.expected>0&&g.valid===g.expected).sort((a,b)=>a.name.localeCompare(b.name)):rank?usable.sort((a,b)=>(low?1:-1)*(a.v-b.v)||a.name.localeCompare(b.name)).slice(0,limit):rows
 const left=order[0],right=order.at(-1)
-const diff=left.v==null||right.v==null?null:right.v-left.v
+const diff=left?.v==null||right?.v==null?null:right.v-left.v
 const change=diff==null?t('Change unavailable','ለውጡ አይታወቅም'):(diff>0?'+':'')+(rate?diff.toFixed(1)+t(' percentage points',' የመቶኛ ነጥብ'):n(diff))
-const title=rank?(low?t('Lowest first','ከዝቅተኛ ጀምሮ'):t('Highest first','ከከፍተኛ ጀምሮ'))+' · '+t(`${order.length} of ${rows.length} areas`,`ከ${rows.length} አካባቢዎች ${order.length}`):mode==='places'?t('Area comparison','የአካባቢ ንጽጽር'):series?t('Weekly comparison','ሳምንታዊ ንጽጽር'):t('Summary','ማጠቃለያ')
-const primary=rank?city(left.name)+' · '+fmt(left.v):mode==='total'?fmt(left.v):fmt(left.v)+' → '+fmt(right.v)+' ('+change+')'
+const title=completed?t('Weekly submissions','ሳምንታዊ ሪፖርቶች'):rank?(low?t('Lowest first','ከዝቅተኛ ጀምሮ'):t('Highest first','ከከፍተኛ ጀምሮ'))+' · '+t(`${order.length} of ${rows.length} areas`,`ከ${rows.length} አካባቢዎች ${order.length}`):mode==='places'?t('Area comparison','የአካባቢ ንጽጽር'):series?t('Weekly comparison','ሳምንታዊ ንጽጽር'):t('Summary','ማጠቃለያ')
+const primary=completed?t(order.length+' of '+usable.length+' woredas','ከ'+usable.length+' ወረዳዎች '+order.length):rank?city(left.name)+' · '+fmt(left.v):mode==='total'?fmt(left.v):fmt(left.v)+' → '+fmt(right.v)+' ('+change+')'
 const origin=demo?t('Simulated data','የማሳያ መረጃ'):t('Local CSV','የፋይል መረጃ')
-const path=[origin,locationName(am),...(places.length?[places.map(city).join(' → ')]:[]),meta?(am?meta.am:meta.name):t('National priorities','ብሔራዊ አመልካቾች'),span].map(esc).join(' · ')
-const max=Math.max(1,...usable.map(r=>r.v))
+const indicator=meta?(am?meta.am:meta.name):(completed?t('Weekly priorities','ሳምንታዊ አመልካቾች'):t('National priorities','ብሔራዊ አመልካቾች'))+' ('+names.length+')'
+const scope=area.length?area.map((x,i)=>am&&ref(area.slice(0,i+1))?.am||x).join(' / '):locationName(am)
+const path=[origin,scope,...(places.length?[places.map(city).join(' → ')]:[]),indicator,plan.month?plan.month+' · '+span:span].map(esc).join(' · ')
+const revision=typeof getRevisionKey==='function'?getRevisionKey():''
+const codes=names.map(x=>byCondition.get(x)).map(c=>({catalogue:c.number,en:c.name,am:c.am}))
+const calculation=language=>{const t=(en,et)=>language?et:en;return {
+cases:t('Sum of usable case or event counts','ጥቅም ላይ የዋሉ የሕመም ወይም የክስተት ቁጥሮች ድምር'),
+deaths:t('Sum of usable death counts','ጥቅም ላይ የዋሉ የሞት ቁጥሮች ድምር'),
+completeness:t('Received ÷ expected × 100','የደረሱ ÷ የሚጠበቁ × 100'),
+timeliness:t('On time ÷ expected × 100','በወቅቱ የደረሱ ÷ የሚጠበቁ × 100'),
+missing:t('Expected − received','የሚጠበቁ − የደረሱ'),
+late:t('Received − on time','የደረሱ − በወቅቱ የደረሱ'),
+received:t('On time + late','በወቅቱ የደረሱ + የዘገዩ'),
+flagged:t('Distinct reports with at least one standard flag','ቢያንስ አንድ ምልክት ያላቸው ሪፖርቶች'),
+expected:t('All scheduled reports, including missing reports','ያልደረሱትን ጨምሮ የሚጠበቁ ሪፖርቶች'),
+valid:t('Usable reports = expected reports > 0. Late reports count once.','ጥቅም ላይ የዋሉ ሪፖርቶች = የሚጠበቁ ሪፖርቶች > 0። የዘገዩ ሪፖርቶች አንድ ጊዜ ይቆጠራሉ።')
+}[key]}
+const basis=calculation(am)
+
+askAudit={review:'Pending bilingual review',source:demo?'Simulation':'Local CSV',revision,area:[...area],places,weeks,month:plan.month||null,calendar:'ISO weeks, Gregorian month containing Thursday',indicators:codes,metric:key,calculation:{en:calculation(false),am:calculation(true)},labels:{en:metricLabels(false)[key],am:metricLabels(true)[key]},mode,eligible:usable.length,rows:order.map(r=>({area:geo?r.name:places[0]||locationName(),period:series?r.name:span,value:r.v,expected:r.expected,received:r.received,usable:r.valid,unusable:r.received-r.valid,late:r.received-r.ontime}))}
+const context=mode==='total'?left:null
+const quality=context?'<div class="askProof">'+[
+[t('Reports received','የደረሱ ሪፖርቶች'),n(context.received)+' / '+n(context.expected)+' · '+pct(context.completeness)],
+[t('Reports with usable counts','ጥቅም ላይ የዋሉ ሪፖርቶች'),n(context.valid)+' / '+n(context.expected)+' · '+pct(context.valid*100/context.expected)],
+[t('Received but unusable','የደረሱ ግን ጥቅም ላይ ያልዋሉ'),n(context.received-context.valid)]
+].map(([cap,v])=>'<div><small>'+cap+'</small><b>'+v+'</b></div>').join('')+'</div>':''
+const monthLine=plan.month?'<p class="askMonth">'+t('Previous Gregorian month relative to '+week+'. Each ISO week belongs to the month containing Thursday.','ከ'+week+' በፊት ያለው ወር በጎርጎርዮሳዊ አቆጣጠር። ሳምንቱ የሚቆጠረው ሐሙስ በሚውልበት ወር ነው።')+'</p>':''
+const toolbar='<div class="askActions"><button class="link" data-ask-language="'+(am?'en':'am')+'" lang="'+(am?'en':'am')+'">'+(am?'View in English':'በአማርኛ ይመልከቱ')+'</button><button class="link" data-ask-review>'+icon('Download')+t('Save for bilingual review','ለሁለት ቋንቋ ግምገማ ያስቀምጡ')+'</button></div>'
+
+const max=usable.reduce((largest,r)=>Math.max(largest,r.v),1)
 return `<section class="panel askReply" lang="${am?'am':'en'}">
 <div class="between viewhead"><h2>${label}</h2><strong>${title}</strong></div>
 <p class="muted">${path}</p><p class="big">${esc(primary)}</p>
-<div class="scroll"><table class="grid"><thead><tr><th>${geo?t('Area','አካባቢ'):t('Week','ሳምንት')}</th><th>${label}</th>
-<th>${t('Received / expected','የደረሱ / የሚጠበቁ')}</th><th>${t('On time','በወቅቱ')}</th><th>${t('Usable counts','ትክክለኛ ሪፖርቶች')}</th></tr></thead>
-<tbody>${order.map(r=>`<tr><td>${esc(geo?city(r.name):series?r.name:span)}</td><td><div class="row"><span class="rankbar"><i style="width:${100*r.v/max}%"></i></span><b>${fmt(r.v)}</b></div></td><td>${n(r.received)} / ${n(r.expected)}</td><td>${n(r.ontime)}</td><td>${n(r.valid)}</td></tr>`).join('')}</tbody></table></div>
+${quality}${monthLine}<p class="askBasis">${basis}</p>
+${order.length?'':'<p class="notice">'+t('No eligible woreda submitted valid counts for every expected weekly report.','ለሚጠበቁት ሳምንታዊ ሪፖርቶች ሁሉ ትክክለኛ ቁጥር ያቀረበ ወረዳ የለም።')+'</p>'}
+<div class="scroll"><table class="grid"><thead><tr><th>${geo?t('Area','አካባቢ'):t('Week','ሳምንት')}</th><th>${completed?t('Usable / expected','ጥቅም ላይ የዋሉ / የሚጠበቁ'):label}</th>
+<th>${t('Received / expected','የደረሱ / የሚጠበቁ')}</th><th>${t('On time','በወቅቱ')}</th><th>${completed?t('Late','የዘገዩ'):t('Usable counts','ጥቅም ላይ የዋሉ ሪፖርቶች')}</th></tr></thead>
+<tbody>${order.map(r=>`<tr><td>${esc(geo?city(r.name):series?r.name:span)}</td><td><div class="row"><span class="rankbar"><i style="width:${100*r.v/max}%"></i></span><b>${completed?n(r.valid)+' / '+n(r.expected):fmt(r.v)}</b></div></td><td>${n(r.received)} / ${n(r.expected)}</td><td>${n(r.ontime)}</td><td>${n(completed?r.received-r.ontime:r.valid)}</td></tr>`).join('')}</tbody></table></div>
 <p class="hint line">${t('Each report covers one unit, indicator and week. Rates use expected reports. Missing or inconsistent counts are excluded. A dash means unavailable.','አንድ ሪፖርት አንድ አካባቢ፣ አመልካችና ሳምንት ይመለከታል። መቶኛው ከሚጠበቁ ሪፖርቶች ይሰላል። ሰረዝ መረጃ አለመኖሩን ያሳያል።')}
-${name===ALL?t('Combined counts exclude standalone maternal and perinatal deaths and may include overlapping conditions.','ድምሩ የእናቶችንና በወሊድ ዙሪያ የሚከሰትን ሞት የሚያሳዩ አመልካቾችን አያካትትም።'):''}${rank?t(' Areas with unavailable values are omitted. Equal values are ordered by name.',' መረጃ የሌላቸው አካባቢዎች አይካተቱም።'):''}</p></section>`
+${name===ALL&&!completed?t('Combined counts exclude standalone maternal and perinatal deaths and may include overlapping conditions.','ድምሩ የእናቶችንና በወሊድ ዙሪያ የሚከሰትን ሞት የሚያሳዩ አመልካቾችን አያካትትም።'):''}${rank?t(' Areas with unavailable values are omitted. Equal values are ordered by name.',' መረጃ የሌላቸው አካባቢዎች አይካተቱም።'):''}</p>
+<details class="askTrace"><summary>${t('Check the source and calculation','ምንጩንና ስሌቱን ይመልከቱ')}</summary>
+<p>${esc(origin)}${revision?' · '+esc(revision):''} · ${esc(scope)} · ${weeks.join(' · ')}</p>
+<p>${t('Catalogue number and indicator','የማውጫ ቁጥርና አመልካች')} · ${codes.map(c=>esc(c.catalogue+' — '+(am?c.am:c.en))).join(' · ')}</p>
+<p>${t('One record per unit, indicator and week. Identical duplicates count once. Conflicting counts are excluded. The review file contains both language labels and the displayed aggregate evidence. Share only through approved channels.','ለአንድ አካባቢ፣ አመልካችና ሳምንት አንድ ሪፖርት ይቆጠራል። የሚጋጩ ቁጥሮች አይካተቱም። ፋይሉን በተፈቀደው መንገድ ብቻ ያጋሩ።')}</p></details>
+${toolbar}</section>`
 }
 let askText=''
-function resetAsk(){askText=''}
+function resetAsk(){askText='';askOutputAm=null;askAudit=null}
 function askView(){
 const groupName=['regions','zones','woredas'][area.length]
 const size=Math.min(8,raw.weeks.indexOf(week)+1)
 const samples=[groupName?'Which '+groupName+' had the lowest completeness?':'How many reports were missing?',size>1?'Show the timeliness trend for '+size+' weeks':'How many reports arrived late?',available.includes('Malaria')?'ስንት የወባ ታማሚዎች ተመዘገቡ?':'የሪፖርት ሙሉነት ስንት ነው?',size>1?'የሪፖርት ሙሉነት ለውጥ':'ስንት ሪፖርቶች ደረሱ?']
+if(area.length===2&&askPriorMonth()&&(condition===ALL?core.some(x=>byCondition.get(x)?.group==='Weekly'):byCondition.get(condition)?.group==='Weekly')){
+samples[1]=askMonthlyEn
+samples[3]=askMonthlyAm
+}
 const prompt=askText||samples[0]
 return `<section class="panel askBox"><div class="between viewhead"><h2>Ask about reports</h2><strong lang="am">ጥያቄ ይጠይቁ</strong></div>
-<p class="muted">Ask in English or Amharic. Use the filters above or name one indicator, a week up to ${week} and up to two areas within your selection.</p>
+<p class="muted">Ask in English or Amharic. Use a week through ${week} and up to two places inside your selection. Only use authorised aggregate data. Leave out personal details.</p>
 <form id="askForm" autocomplete="off"><input type="search" id="askQuery" aria-label="Question about aggregate reports" maxlength="200" required value="${esc(prompt)}"><button class="btn primary">${icon('Search')}Ask</button></form>
 <div class="askSamples">${samples.map(q=>`<button data-ask="${esc(q)}">${esc(q)}</button>`).join('')}</div>
-<details><summary>Supported questions and limits</summary><p>Use counts, deaths, missing or late reports, reports received or expected, standard flags, completeness or timeliness. Ask for one week (W01), a total or trend for up to 13 weeks ending at the filter, compare two weeks or ask for a range such as W40 to W45. Rank up to 20 areas or compare two by name at the next level. Explicit indicators override the condition filter for that answer only.</p><p>This local rule-based tool uses aggregate data. Only open files you are authorized to use. Do not enter personal details. It cannot explain causes or provide clinical advice.</p></details></section>
-<div id="askResult" aria-live="polite">${askAnswer(prompt)}</div>`
+<details><summary>Supported questions and limits</summary><p>Use counts, deaths, missing or late reports, reports received or expected, standard flags, completeness or timeliness. Ask for one week (W01), a total or trend for up to 13 weeks ending at the filter, compare two weeks or ask for a range such as W40 to W45. Rank up to 20 areas or compare two by name at the next level. Explicit indicators override the condition filter for that answer only.</p><p>For the previous Gregorian month, select a region and zone, leave the woreda filter at All, and choose a weekly indicator or National priorities. Try “${askMonthlyEn}” National priorities includes only available weekly indicators for that question. The demo resolves “my zone” from the filter. It cannot verify user permissions. Questions are processed locally with fixed rules.</p></details></section>
+<div id="askResult" aria-live="polite">${askAnswer(prompt,askOutputAm)}</div>`
 }
-function askRun(){
+function askRun(outputAm=null){
+askOutputAm=outputAm
 askText=$('#askQuery').value.trim()
-$('#askResult').innerHTML=askAnswer(askText)
+$('#askResult').innerHTML=askAnswer(askText,askOutputAm)
+if(!askAudit){askText='';askOutputAm=null}
 }
 document.addEventListener('input',e=>{
 if(e.target.id==='askQuery'){
 $('#askResult').innerHTML=''
-askText=''
+resetAsk()
 }
 })
 document.addEventListener('submit',e=>{if(e.target.id==='askForm'){e.preventDefault();askRun()}})
 document.addEventListener('click',e=>{
 const b=e.target.closest('[data-ask]')
-if(b){$('#askQuery').value=b.dataset.ask;askRun()}
+if(b){$('#askQuery').value=b.dataset.ask;askRun();return}
+const sw=e.target.closest('[data-ask-language]')
+if(sw){askRun(sw.dataset.askLanguage==='am');$('#askResult [data-ask-language]')?.focus?.({preventScroll:true});return}
+if(e.target.closest('[data-ask-review]')&&askAudit){
+const snapshot=askAudit
+
+askRun(askOutputAm)
+if(JSON.stringify(snapshot)===JSON.stringify(askAudit))save('answer-review.json',JSON.stringify(askAudit,null,2),'application/json')
+}
 })
 
 
@@ -2180,7 +2728,7 @@ return `<div><small>${title}</small>${pick('lk'+k,title,options,lk[k])}</div>`
 }
 function linkagesView(){
 const scope=JSON.stringify(area)
-if(!lk||lk.raw!==raw||lk.scope!==scope)lk={raw,scope,met:new Map(),L:26,D:0,T:0,E:0}
+if(!lk||lk.raw!==raw||lk.scope!==scope)lk={raw,scope,met:new Map(),nutrition:new Map(),L:26,D:0,T:0,E:0}
 return `<section id="lkRoot" class="panel">${lkInside()}</section>`
 }
 function lkInside(){
@@ -2206,11 +2754,25 @@ const layers=series.map((s,i)=>lkSeries(i===2?s:s.map(r=>r.valid>=.8*r.expected?
 const climateOn=demo||z.met.size>0
 const place=area.join(' / ')||locationName(),source=demo?'Simulated health and weather':climateOn?'Local health and weather':'Local health only'
 const weekAt=i=>weeks[i-z.D]||''
-const head=['Health week','Earlier or same week','A usable / expected','B usable / expected','A','B',weather]
-const frac=r=>r?r.valid+' / '+r.expected:''
-const rows=weeks.map((w,i)=>[w,weekAt(i),frac(series[0][i]),frac(series[1][i-z.D]),...layers.map(y=>y[i])])
+const roster=demo?'simulation':units(A)
+const screeningOn=demo||z.nutrition.size>0
+const screening=weeks.map((w,i)=>demo?lkSimScreen(w,series[0][i].expected):z.nutrition.get(w))
+const compatible=demo||z.roster===roster
+layers.push(lkSeries(screening.map(r=>compatible?r?.rate:null),z.D,z.T))
 const mode=z.T?'Weekly changes':'Weekly values'
-z.csv=[['Source','Scope','First indicator','Second indicator','Mode','Lag weeks',...head],...rows.map(r=>[source,place,A,B,mode,z.D,...r])]
+const frac=r=>r?r.valid+' / '+r.expected:''
+const head=['Health week','Earlier or same week','A usable / expected','B usable / expected','A','B','Unit lists match']
+if(screeningOn)head.push('Screening units','Visits','Repeat visits','Missing first results','Known first results','First positives',z.T?'Screening change (pp)':'Screening share (%)','Screening status')
+head.push(weather)
+const rows=weeks.map((w,i)=>{
+const j=i-z.D,s=screening[j],a=series[0][i],b=series[1][j]
+const row=[w,weekAt(i),frac(a),frac(b),layers[0][i],layers[1][i],B?(mismatch?'No':'Yes'):'–']
+if(screeningOn)row.push(s?.units,s?.visits,s?.repeats,s?.missing,s?.known,s?.positive,layers[3][i],!compatible?'Unit lists differ':s?.status||'No screening record')
+row.push(layers[2][i])
+return row
+})
+z.csv=[['Source','Scope','First indicator','Second indicator','Mode','Lag weeks',...head],...rows.map(r=>[(screeningOn?source.replace(' and weather',', weather').replace(' only','')+' and screening':source),place,A,B,mode,z.D,...r])]
+const check=lkCheck(layers,series,screening,!!B&&!mismatch,climateOn,screeningOn&&compatible,weather,place,source)
 function strip(i,label,color){
 const x=layers[i],vals=x.filter(Number.isFinite)
 const span=vals.length?n(Math.min(...vals))+' to '+n(Math.max(...vals)):'–'
@@ -2220,7 +2782,7 @@ return `<div class="lkRow"><div><h3 style="color:${color}">${esc(label)}</h3><sm
 }
 const first=condition===ALL?lkOptions('A','Reference',names):`<div><small>Reference from condition filter</small><strong>${esc(A)}</strong></div>`
 return `<div class="between viewhead"><h2>Multi-disease relationships</h2><button id="lkExport" class="link">${icon('Download')}Export aligned CSV</button></div>
-<p class="muted">Compare weekly counts across health indicators and environmental conditions for ${esc(place)}.</p>
+<p class="muted">Compare health reports, nutrition screening and weather for ${esc(place)}.</p>
 <div class="lkControls">${first}${B?lkOptions('B','Compare with',other):'<div><small>Only one indicator in this area</small></div>'}
 ${lkOptions('E','Environment',[[0,'Rainfall'],[1,'Temperature']])}
 ${lkOptions('L','Look back',[13,26,52].map(l=>[l,l+' weeks']))}
@@ -2230,13 +2792,16 @@ ${demo?'<p class="hint">The rainfall and temperature curves are fictional exampl
 <p>Paste aggregate weekly totals for rain in mm and mean temperatures in °C for <b>${esc(place)}</b>. Enter one row per ISO week. Leave missing values blank. Changing area or replacing the health file clears this series.</p>
 <textarea id="lkInput" aria-label="Weekly weather CSV" maxlength="48000" rows="5" placeholder="week,rain_mm,temp_c&#10;${weeks[0]},,">week,rain_mm,temp_c${[...z.met].map(([w,v])=>'\n'+[w,...v].join(',')).join('')}</textarea>
 <div id="lkMsg" role="alert"></div><button class="btn" id="lkApply">Apply weather data</button> <button class="btn" id="lkClear">Clear</button></details>`}
+${demo?'':lkScreenForm(place,series[0][0].expected,A)}
 <div class="between lkTime"><b>${mode}</b><span>${weeks[0]} – ${week} · ${weeks.length} weeks</span></div>
-<div aria-live="polite">${strip(0,'A. '+A,'#1262ab')}${B?strip(1,'B. '+B,'#01786b'):''}${climateOn?strip(2,weather,'#a45913'):''}</div>
+<div aria-live="polite">${strip(0,'A. '+A,'#1262ab')}${B?strip(1,'B. '+B,'#01786b'):''}${screeningOn&&compatible?strip(3,z.T?'Positive screens · change (pp)':'Positive screens (%)','#7752ac'):''}${climateOn?strip(2,weather,'#a45913'):''}</div>
 ${mismatch?'<p class="notice">The selected indicators cover different local units. Their correlation is withheld.</p>':''}
 <p class="hint">Each row has its own scale. Left to right follows reference weeks. ${z.D?'Other rows are shifted to match measurements '+z.D+' week'+(z.D===1?'':'s')+' earlier.':'Weeks line up directly.'} ${z.T?'Changes subtract the preceding week in the window.':''}</p>
 <div class="insight">${icon('Info')}<div>Pearson’s r compares each row with A on at least eight paired weeks with variation. Positive values indicate similar movement and negative values indicate opposite movement. Seasonality, overlapping categories and reporting gaps can influence these patterns. Correlation cannot establish a cause.</div></div>
+${screeningOn?lkAudit(screening,compatible):''}
+${check}
 <details class="line"><summary>Inspect aligned values and coverage</summary><p class="hint">Counts use valid submissions. A week needs at least 80% usable reports for that indicator. Gaps are excluded from pairs. A dash marks unavailable values. Coverage relates to each listed week.</p>
-<div class="scroll"><table class="grid"><thead><tr>${head.map(s=>'<th>'+s+'</th>').join('')}</tr></thead><tbody>${rows.slice().reverse().map(r=>'<tr>'+r.map((v,i)=>'<td>'+(i<4?v||'–':n(v))+'</td>').join('')+'</tr>').join('')}</tbody></table></div></details>`
+<div class="scroll"><table class="grid"><thead><tr>${head.map(s=>'<th>'+s+'</th>').join('')}</tr></thead><tbody>${rows.slice().reverse().map(r=>'<tr>'+r.map((v,i)=>'<td>'+(typeof v==='string'?esc(v||'–'):n(v))+'</td>').join('')+'</tr>').join('')}</tbody></table></div></details>`
 }
 function lkRefresh(focus){
 $('#lkRoot').innerHTML=lkInside()
@@ -2249,16 +2814,137 @@ lk[k]='AB'.includes(k)?e.target.value:+e.target.value
 lkRefresh(k)
 })
 document.addEventListener('click',e=>{
-const id=e.target.closest('#lkApply,#lkClear,#lkExport')?.id
+const id=e.target.closest('#lkApply,#lkClear,#lkExport,#lkScreenApply,#lkScreenClear,#lkAuditExport')?.id
 if(!id||!lk)return
+if(id==='lkAuditExport')return save('comparison-checks.csv',csvRows(lk.audit))
+if(id==='lkScreenApply'||id==='lkScreenClear'){
+if(demo)return
+if(id==='lkScreenClear'){lk.nutrition.clear();lk.roster=null}
+else try{
+if(!$('#lkConfirmed').checked)throw Error('Confirm the roster and screening definition first.')
+const roster=rowsOf(week,[lk.A]).map(r=>fields.map(k=>r[k]).join('\u001f')).sort()
+lk.nutrition=lkReadScreen($('#lkScreenData').value,raw.weeks,roster.length)
+lk.roster=roster.join('\u001e')
+}catch(err){$('#lkScreenMsg').textContent=err.message;return}
+return lkRefresh('ScreenSummary')
+}
 if(id==='lkExport')return save('linkages.csv',csvRows(lk.csv))
 try{lk.met=id==='lkApply'?lkRead($('#lkInput').value,raw.weeks):new Map()}
 catch(err){$('#lkMsg').textContent=err.message;return}
 lkRefresh('E')
 })
 
-let planState=null
-function resetPlan(){planState=null}
+
+const lkScreenHeader='week,units_reporting,visits,repeat_visits,missing_first_results,positive_first'
+function lkScreen(week,expected,units,visits,repeats,missing,positive){
+const first=visits-repeats,known=first-missing
+if(units>expected||!units&&visits||first<0||known<0||positive>known)
+throw Error(week+' • Check reporting units, repeat visits, missing first results and positive counts.')
+const status=!first?'No first visits':!known?'No known results':units<.8*expected?'Low unit coverage':known<.8*first?'Low result coverage':'Eligible'
+return {week,expected,units,visits,repeats,first,missing,known,positive,status,rate:status==='Eligible'?positive*100/known:null}
+}
+function lkReadScreen(text,weeks,expected){
+const rows=text.trim().split(/\r?\n/).filter(s=>s.trim()),out=new Map()
+if((rows.shift()||'').toLowerCase()!==lkScreenHeader)throw Error('Use the six screening columns in the order shown.')
+for(const line of rows){
+const [w,...values]=line.split(',').map(v=>v.trim())
+if(!weeks.includes(w)||out.has(w))throw Error('Enter each ISO week only once within the health file period.')
+if(values.length!==5||!values.every(t=>/^\d{1,9}$/.test(t)))throw Error(w+' • Use five non-negative whole counts. Omit weeks without data.')
+out.set(w,lkScreen(w,expected,...values.map(Number)))
+}
+if(!out.size)throw Error('Add at least one weekly row below the header.')
+return out
+}
+function lkSimScreen(w,expected){
+const t=+w.slice(6)
+const units=Math.max(1,Math.round(expected*(.9+.06*Math.sin(t*.38))))
+const first=units*Math.round(50+12*Math.sin(t*.31)+5*Math.cos(t*1.43))
+const visits=first+Math.round(first*(.09+.03*Math.cos(t*.57)))
+const missing=Math.round(first*(t===32?.24:.03+.02*Math.sin(t*.7)))
+const positive=Math.round((first-missing)*(.09+.024*Math.cos(t*.38)+.011*Math.sin(t*1.54)))
+return lkScreen(w,expected,units,visits,visits-first,missing,positive)
+}
+function lkScreenForm(place,expected,name){
+const z=lk.nutrition
+return `<details class="lkWeather lkScreen"><summary id="lkScreenSummary">${z.size?n(z.size)+' screening weeks loaded · Replace or clear':'Add weekly nutrition screening data'}</summary>
+<p>Use approved aggregate totals for ${esc(place)}. Count each child once per ISO week. Record extra visits as repeats. Include only first visits in the missing-result and positive counts. Omit absent weeks. No names or individual records.</p>
+<textarea id="lkScreenData" aria-label="Weekly nutrition screening CSV" maxlength="48000" rows="5">${lkScreenHeader}${[...z.values()].map(s=>'\n'+[s.week,s.units,s.visits,s.repeats,s.missing,s.positive].join(',')).join('')}</textarea>
+<label><input id="lkConfirmed" type="checkbox"> I confirmed the same ${n(expected)} expected reporting units as ${esc(name)}, a consistent screening definition and matching weekly boundaries.</label>
+<div role="alert" id="lkScreenMsg"></div><button class="btn" id="lkScreenApply">Apply screening data</button> <button class="btn" id="lkScreenClear">Clear</button>
+<p class="hint">Local to this tab. Changing area, replacing the health file or reloading clears these figures.</p></details>`
+}
+function lkAudit(screening,compatible){
+if(!compatible)return '<p class="notice">The reference unit list changed. Screening comparisons are withheld until you confirm matching data for this reference.</p>'
+const k=screening.length-1-lk.D,s=screening[k],eligible=screening.slice(0,Math.max(0,k+1)).filter(v=>v?.rate!=null)
+const intro=demo?'The screening example is simulated separately from health counts.':'These figures describe the separate screening file.'
+const start=eligible[0],delta=(a,b,d=0)=>{const diff=+(a-b).toFixed(d);return (diff>0?'+':'')+n(diff)}
+const comparison=s?.rate!=null&&eligible.length>1?`<p>Since ${esc(start.week)}, first screens changed by <b>${delta(s.first,start.first)}</b>, positives by <b>${delta(s.positive,start.positive)}</b> and the positive share by <b>${delta(s.rate,start.rate,2)} percentage points</b>.</p>`:''
+return `<div class="line lkAudit">
+<div class="between"><h3>Nutrition screening denominators</h3><b>${s?esc(s.week):'No aligned record'}</b></div>
+${s?`<div class="lkCounts">
+<div><small>Visits</small><strong>${n(s.visits)}</strong><small>${n(s.repeats)} repeats excluded</small></div>
+<div><small>First screens</small><strong>${n(s.first)}</strong><small>${n(s.missing)} results missing</small></div>
+<div><small>Positive / known</small><strong>${n(s.positive)} / ${n(s.known)}</strong><small>${n(s.units)} of ${n(s.expected)} units reporting</small></div>
+<div><small>Positive share</small><strong>${s.rate==null?'Withheld':pct(s.rate)}</strong><small>${esc(s.status)}</small></div></div>`:''}
+${comparison}<p class="hint">${intro} Exclude repeat visits and first screens without results. Both unit and result coverage must reach 80%. ${eligible.length} of ${Math.max(k+1,0)} aligned weeks qualify. The share describes screened children only and is distinct from reported malnutrition cases. Inspect all denominators below.</p>
+</div>`
+}
+
+
+function lkPartial(x,y,time,controls){
+const m=x.length
+if(m<20||time[m-1]-time[0]<23)return {note:'Need 20 weeks spanning 24'}
+const dot=(a,b)=>a.reduce((s,v,i)=>s+v*b[i],0)
+const vectors=[]
+function residual(x){
+const scale=Math.sqrt(dot(x,x))
+if(!scale)return null
+const r=x.map(v=>v/scale)
+for(const basis of vectors){
+const coef=dot(r,basis)
+for(let i=0;i<m;i++)r[i]-=coef*basis[i]
+}
+const norm=Math.sqrt(dot(r,r))
+return norm<1e-9?null:r.map(v=>v/norm)
+}
+const phase=time.map(i=>i*2*Math.PI/52.18)
+for(const col of [time.map(()=>1),time,phase.map(Math.sin),phase.map(Math.cos),...controls]){
+const u=residual(col)
+if(u)vectors.push(u)
+}
+const a=residual(x),b=residual(y)
+return !a||!b?{note:'No residual variation'}:lkCorr(a,b)
+}
+function lkCheck(layers,series,screening,includeB,weatherOn,screenOn,weather,place,source){
+const z=lk
+const chosen=[0,...(includeB?[1]:[]),...(screenOn?[3]:[]),...(weatherOn?[2]:[])]
+if(chosen.length<2){z.audit=[];return ''}
+const ids=z.weeks.map((_,i)=>i).filter(i=>chosen.every(j=>Number.isFinite(layers[j][i])))
+const labels=['A','B',weather,'Screening %']
+const coverage=i=>series[i].map(s=>s.expected?s.valid/s.expected:null)
+const controls=[lkSeries(coverage(0),0,z.T)]
+if(includeB)controls.push(lkSeries(coverage(1),z.D,z.T))
+if(screenOn)for(const f of [s=>s.units/s.expected,s=>s.known/s.first,s=>s.known]){
+controls.push(lkSeries(screening.map(s=>s?.rate!=null?f(s):null),z.D,z.T))
+}
+const matched=c=>ids.map(i=>c[i]),adjust=controls.map(matched)
+const text=c=>c.note||c.r.toFixed(2)
+const split=Math.floor(ids.length/2),entries=[]
+for(let j=0;j<chosen.length;j++)for(let k=j+1;k<chosen.length;k++){
+const a=chosen[j],b=chosen[k],x=matched(layers[a]),y=matched(layers[b])
+entries.push([labels[a]+' × '+labels[b],lkCorr(x,y),lkPartial(x,y,ids,adjust),lkCorr(x.slice(0,split),y.slice(0,split)),lkCorr(x.slice(split),y.slice(split))])
+}
+const columns=['Comparison','Raw r','Adjusted r','Earlier r','Later r']
+z.audit=[['Health and weather source','Screening','Area','A','B','Environment','Mode','Lag weeks','Matched weeks','Earlier weeks','Later weeks',...columns],
+...entries.map(([pair,...values])=>[source,screenOn?demo?'Simulated':'Local':'Excluded',place,z.A,includeB?z.B:'',weatherOn?weather:'',z.T?'Changes':'Levels',z.D,ids.length,ids.slice(0,split).map(i=>z.weeks[i]).join(' '),ids.slice(split).map(i=>z.weeks[i]).join(' '),pair,...values.map(v=>v.r??v.note)])]
+return `<div class="line lkCheck"><div class="between"><h3>Compare the same weeks</h3><button id="lkAuditExport" class="link">${icon('Download')}Export comparison CSV</button></div>
+<p class="muted"><b>${ids.length} of ${z.weeks.length} weeks</b> have all selected values. ${z.weeks.length-ids.length} excluded for gaps, timing or coverage.${z.B&&!includeB?' B excluded because unit lists differ.':''}</p>
+${ids.length<8?'<p class="hint">Choose a longer window or review gaps in the aligned values below. Eight matched weeks are required.</p>':`<div class="scroll"><table class="grid"><thead><tr>${columns.map(h=>'<th>'+h+'</th>').join('')}</tr></thead><tbody>${entries.map(([label,...vals])=>'<tr><td>'+esc(label)+'</td>'+vals.map(v=>'<td>'+(v.note?'<small>'+v.note+'</small>':text(v))+'</td>').join('')+'</tr>').join('')}</tbody></table></div>
+<p class="hint">Raw and adjusted correlations use the same matched weeks. Adjustment removes a linear trend, a single annual cycle and reporting coverage${screenOn?', screening volume and result coverage':''}. ${z.T?'Coverage and volume controls use weekly changes.':''} At least 20 weeks spanning 24 are required. Short histories may not capture seasonality. Earlier and later columns split the matched weeks chronologically (${split} and ${ids.length-split}) and show unadjusted correlations. ${z.D?'Only A uses the reference week. All other series share the earlier date.':''} Check unstable patterns in another period or area. These exploratory comparisons cannot establish causation.</p>`}</div>`
+}
+
+let planState=null,planReviewState=null
+function resetPlan(){planState=null;planReviewState=null}
 const planCases={low:'Lower',prediction:'Central',high:'Upper'}
 const planFields=[
 ['units','Supply units per count',0,10000,.01],
@@ -2309,6 +2995,7 @@ if(!limit)return `<section class="panel plan-empty"><h2>Resource projection with
 const a=planState??=planDefaults(f)
 return `<div id="planBox">
 <section class="panel"><div class="between viewhead"><h2>Supply and staffing scenarios</h2>${btn('forecast','Explain forecast','ChartSpline','link')}</div>
+<button type="button" id="planJump" class="link">${icon('ChartNoAxesCombined')}Compare with past demand and plans</button>
 <p class="muted">${esc(metrics.cases)} for ${esc(condition)} in ${esc(model.place)} drive this exercise. Assumptions are illustrative. Validate locally before any resource decisions.</p>
 ${limit<4?`<p class="notice">Planning stops before ${esc(f.results[limit].week)}. ${esc(f.results[limit].reason)}</p>`:''}
 <div class="plan-settings"><div class="between"><h3>Planning assumptions</h3><button class="link" id="planReset">${icon('RotateCcw')}Reset</button></div>
@@ -2318,7 +3005,7 @@ ${planFields.map(([k,label,min,max,step])=>`<label>${label}<input type="number" 
 <p>Each week, multiply the unrounded count by units per count, then add the buffer percentage. Round up to whole units. Start with stock plus arrivals once. Negative balances show accumulated unmet demand.</p>
 <p>Multiply the count by minutes and divide by minutes per shift. Round up to whole staff shifts. Unused shifts expire each week. A shift is one person working for the chosen hours.</p>
 <p>The example starts with two units on hand per latest observed count and enough shifts to cover that week at 10 minutes per count and eight hours per shift. Supply and staffing assumptions are hypothetical, including for local files. Changing filters resets them.</p></details>
-</section><div id="planResults">${planResults()}</div></div>`
+</section><div id="planResults">${planResults()}</div><section id="planReview" tabindex="-1" class="panel" aria-label="Four-week resource comparison">${planReview()}</section></div>`
 }
 function planResults(a=planState){
 let scenarios
@@ -2342,22 +3029,36 @@ return `<div class="plan-scenarios" role="group" aria-label="Choose a demand sce
 }
 function planCSV(){
 const a=planState
-const clean=x=>typeof x==='string'&&/^\s*[=+\-@]/.test(x)?"'"+x:x
 return csvRows([['Source','Use','Region','Zone','Woreda','Scope','Condition','Measure','Reference week','Window weeks','Scenario','Target week','Projected count',...planFields.map(x=>x[1]),'Units incl buffer','End balance','Shifts needed','Uncovered shifts','Model beat persistence'],
-...planCalculate(model.forecast,a).flatMap(s=>s.rows.map(r=>[demo?'Simulation':'Local CSV','Hypothetical planning only',area[0],area[1],area[2],model.place,condition,metrics.cases,week,a.weeks,s.name,r.week,r.c,...planFields.map(([k])=>a[k]),r.units,r.balance,r.shifts,r.open,r.better?'Yes':'No'].map(clean)))])
+...planCalculate(model.forecast,a).flatMap(s=>s.rows.map(r=>[demo?'Simulation':'Local CSV','Hypothetical planning only',area[0],area[1],area[2],model.place,condition,metrics.cases,week,a.weeks,s.name,r.week,r.c,...planFields.map(([k])=>a[k]),r.units,r.balance,r.shifts,r.open,r.better?'Yes':'No'].map(planClean)))])
 }
 function planEdit(e){
+if(e.target.dataset?.recordIndex!=null&&e.target.closest?.('#planReview')){
+planReviewState.fields[+e.target.dataset.recordIndex]=e.target.validity.valid?e.target.valueAsNumber:null
+$('#planScore').innerHTML=planScore()
+return
+}
 if(!e.target.closest?.('#planBox')||!e.target.matches('input,select'))return
 const a={weeks:+$('#planWeeks').value,scenario:planState.scenario}
 for(const [k] of planFields)a[k]=$('#plan_'+k).valueAsNumber
-$('#planResults').innerHTML=planResults(a)
+const html=planResults(a)
+$('#planResults').innerHTML=html
+$('#planReview').innerHTML=planState===a?planReview():'<p class="muted">Correct the planning assumptions above to compare demand.</p>'
 }
 document.addEventListener('input',planEdit)
 document.addEventListener('change',planEdit)
 document.addEventListener('click',e=>{
 const b=e.target.closest?.('button')
 if(!b)return
-if(b.dataset.planUse){
+if(b.id==='planJump'){
+$('#planReview').focus({preventScroll:true})
+$('#planReview').scrollIntoView({block:'start'})
+}else if(b.dataset.planMode){
+planReviewState.manual=b.dataset.planMode==='records'
+$('#planReview').innerHTML=planReview()
+$('[data-plan-mode="'+b.dataset.planMode+'"]').focus({preventScroll:true})
+}else if(b.id==='planAuditExport')save('resource-comparison.csv',planAuditCSV())
+else if(b.dataset.planUse){
 const select=$('#condition');select.value=b.dataset.planUse
 select.dispatchEvent(new Event('change',{bubbles:true}))
 }else if(b.id==='planReset'){
@@ -2367,6 +3068,150 @@ planState.scenario=b.dataset.planScenario
 $('#planResults').innerHTML=planResults()
 $('[data-plan-scenario="'+planState.scenario+'"]').focus({preventScroll:true})
 }else if(b.id==='planExport')save('resource-planning.csv',planCSV())
+})
+
+function planClean(x){return typeof x==='string'&&/^\s*[=+\-@]/.test(x)?"'"+x:x}
+
+function planReplay(series){
+if(!series||series.length<28)return null
+const issued=forecastSeries(series.slice(0,-4)),targets=series.slice(-4)
+if(planLimit(issued)!==4||targets.some((r,i)=>r.week!==issued.results[i].week))return null
+const usable=targets.every(r=>r.expected>0&&r.valid/r.expected>=.6&&r.valid<=r.expected&&Number.isSafeInteger(r.cases)&&r.cases>=0)
+return {issue:series.at(-5).week,targets,issued,usable}
+}
+const planRecords=['Unit demand','Planned units','Units available¹','Hours needed','Planned hours','Hours available']
+function planUsage(count,a){
+return [Math.ceil(count*Math.round(a.units*100)/100),Math.round(count*Math.round(a.minutes*10)/60)/10]
+}
+function planComparison(replay,a,fields){
+if(!replay||fields.length!==24||!fields.every((v,i)=>Number.isFinite(v)&&v>=0&&v<=1e12&&Number.isInteger(v*(i%6<3?1:10))))return null
+const outcomes=[]
+for(const kind of [0,1]){
+const rows=[]
+const stock=[0,0,0]
+for(let i=0;i<4;i++){
+const offset=6*i+kind*3,available=fields[offset+2]
+const needs=[fields[offset],planUsage(replay.issued.results[i].prediction,a)[kind],fields[offset+1]]
+if(needs.some(v=>!Number.isFinite(v)||v<0||v>1e12))return null
+const gaps=needs.map((need,j)=>{
+const margin=Math.round((available+stock[j]-need)*10)/10
+if(!kind)stock[j]=Math.max(0,margin)
+return Math.max(0,-margin)
+})
+rows.push({week:replay.targets[i].week,available,needs,gaps})
+}
+const sum=fn=>rows.reduce((s,r)=>s+fn(r),0)
+const estimates=[0,1,2].map(j=>({
+total:sum(r=>r.needs[j]),short:sum(r=>r.gaps[j]),
+mae:sum(r=>Math.abs(r.needs[j]-r.needs[0]))/4,
+gapMae:sum(r=>Math.abs(r.gaps[j]-r.gaps[0]))/4,
+missed:sum(r=>+(r.gaps[0]>0&&r.gaps[j]===0)),
+extra:sum(r=>+(r.gaps[0]===0&&r.gaps[j]>0))
+}))
+outcomes.push({label:kind?'Staff hours':'Supply units',rows,estimates})
+}
+return outcomes
+}
+function planAudit(){
+const {replay,fields,manual}=planReviewState
+if(manual)return planComparison(replay,planState,fields)
+if(!demo||!replay.usable)return null
+const [units,hours]=planUsage(replay.issued.latest,planState)
+const example=replay.targets.flatMap((t,i)=>{
+const [observed,worked]=planUsage(t.cases,planState)
+return [observed,units,i===0?units*2:0,worked,hours,hours]
+})
+return planComparison(replay,planState,example)
+}
+function planReview(){
+const id=JSON.stringify([area,condition,week,typeof getRevisionKey==='function'?getRevisionKey():''])
+if(planReviewState?.id!==id||planReviewState.source!==raw){
+const replay=planReplay(model.history)
+planReviewState={id,source:raw,replay,manual:!demo||!replay?.usable,fields:Array(24).fill(null)}
+}
+const {replay,manual,fields}=planReviewState
+const title='<h2>Four-week resource comparison</h2>'
+if(!replay)return title+'<p class="muted">Comparison withheld. Choose a later week with four observed weeks after an eligible four-week forecast. At least 28 weeks of history are required.</p>'
+return `<div class="between viewhead">${title}
+${demo&&replay.usable?`<div class="tabs" role="group" aria-label="Comparison source">
+<button type="button" data-plan-mode="demo" class="${manual?'':'selected'}" aria-pressed="${!manual}">Simulation</button>
+<button type="button" data-plan-mode="records" class="${manual?'selected':''}" aria-pressed="${manual}">Enter records</button></div>`:''}</div>
+<p class="muted">Using data through <b>${replay.issue}</b>, we recreated the central forecast for ${replay.targets[0].week} to ${replay.targets[3].week} in ${esc(model.place)}. Compare it with a plan for the same period.</p>
+${manual?`<p><strong>Aggregate records only.</strong> Enter weekly demand including unmet requests, the estimates in your plan at ${replay.issue}, and the resources available. Use the same units and area throughout. Entries stay in this tab and clear on reset, filter change or reload.</p>
+<div class="plan-records">${replay.targets.map((r,i)=>`<fieldset><legend>${r.week}</legend>${planRecords.map((title,k)=>{
+const j=i*6+k
+return `<label>${title}<input type="number" data-record-index="${j}" aria-label="${r.week} ${title}" min="0" max="1000000000000" step="${k<3?1:.1}" value="${fields[j]??''}" required></label>`
+}).join('')}</fieldset>`).join('')}</div>
+<p class="hint">¹ In week 1 include opening stock plus deliveries. In later weeks enter only new deliveries. Use zero only if you verified a zero. Leave unknown values blank.</p>`:
+`<p><strong>Simulated demand.</strong> Reported counts stand in for workload. The example plan repeats the last count at issue. It starts with two weeks of supplies, no deliveries and one week of staff capacity each week. Use “Enter records” for actual demand, available resources and the existing plan.</p>`}
+<div id="planScore" aria-live="polite">${planScore()}</div>
+<details class="line"><summary>How this test works</summary><p>Each projected count represents ${n(planState.units)} supply units and ${n(planState.minutes)} staff minutes. We compare demand before any safety buffer, rounding units up and hours to one decimal. The planning window, stock and shifts above only affect future scenarios.</p>
+<p>Each method starts with the same available resources. Unused stock carries forward. Unfilled requests and unused staff hours expire each week. A missed week has a shortage that the estimate did not flag. A false alarm flags a shortage when none occurred.</p>
+<p>We average four absolute weekly errors for demand and for shortages separately. The relative difference uses the plan’s demand error as its denominator and is omitted if that error is zero. This single replay can include later source corrections and cannot establish performance across sites or seasons.</p></details>`
+}
+function planScore(){
+const scores=planAudit(),manual=planReviewState.manual
+if(!scores)return '<p class="notice">'+(manual?'Enter all 24 nonnegative values to compare. Supply units must be whole numbers. Hours may have one decimal place. ':'')+'The limit is one trillion per quantity.</p>'
+const fmt=v=>n(+v.toFixed(2))
+return `<div class="plan-score-grid">${scores.map(s=>{
+const [obs,fit,plan]=s.estimates
+const diff=plan.mae-fit.mae,relative=plan.mae>0?' ('+pct(Math.abs(diff)*100/plan.mae)+')':''
+return `<section><h3>${s.label}</h3>
+<p><strong>${fmt(obs.short)} uncovered</strong> · ${fmt(obs.total)} ${manual?'actual':'simulated'} demand</p>
+<div class="scroll"><table class="grid" aria-label="${s.label} forecast and plan comparison"><thead><tr><th>Four weeks</th><th>Forecast</th><th>${manual?'Current plan':'Last count'}</th></tr></thead><tbody>
+${[['Demand','total'],['Uncovered','short'],['Demand error (MAE)','mae'],['Shortage error (MAE)','gapMae'],['Missed weeks','missed'],['False alarms','extra']].map(([label,k])=>`<tr><td>${label}</td><td>${fmt(fit[k])}</td><td>${fmt(plan[k])}</td></tr>`).join('')}
+</tbody></table></div>
+<p class="hint">${Math.abs(diff)<.005?'Weekly errors were equal on average.':`The forecast’s mean absolute demand error was ${fmt(Math.abs(diff))} ${s.label.toLowerCase()}${relative} ${diff>0?'lower':'higher'} than the ${manual?'current plan':'last-count estimate'}.`}</p></section>`
+}).join('')}</div>
+<div class="between"><details><summary>Weekly demand and shortages</summary>
+${scores.map(s=>`<h3>${s.label}</h3><div class="scroll"><table class="grid" aria-label="Weekly ${s.label.toLowerCase()}"><thead><tr><th>Week</th><th>${manual?'Actual':'Simulated'}</th><th>Forecast</th><th>Plan</th><th>Observed gap</th><th>Forecast gap</th><th>Plan gap</th></tr></thead><tbody>
+${s.rows.map(r=>`<tr><td>${r.week}</td>${[...r.needs,...r.gaps].map(v=>`<td>${fmt(v)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`).join('')}</details>
+<button type="button" class="btn" id="planAuditExport">${icon('Download')}Export comparison</button></div>`
+}
+function planAuditCSV(){
+const base=[demo?'Simulated reports':'Local reports',planReviewState.manual?'Entered aggregates':'Simulated proxy with last-count plan',...fields.map((_,i)=>area[i]),condition,planReviewState.replay.issue,planState.units,planState.minutes]
+return csvRows([['Source','Demand basis','Region','Zone','Woreda','Condition','Forecast through','Units per count','Minutes per count','Resource','Week','Opening stock plus deliveries in week 1 then new deliveries, or weekly staff hours','Demand','Forecast','Plan','Observed gap','Forecast gap','Plan gap','Absolute forecast error','Absolute plan error','Absolute forecast gap error','Absolute plan gap error'],
+...planAudit().flatMap(s=>s.rows.map(r=>[...base,s.label,r.week,r.available,...r.needs,...r.gaps,Math.abs(r.needs[1]-r.needs[0]),Math.abs(r.needs[2]-r.needs[0]),Math.abs(r.gaps[1]-r.gaps[0]),Math.abs(r.gaps[2]-r.gaps[0])].map(x=>planClean(typeof x==='number'?+x.toFixed(2):x))))])
+}
+
+
+let evRulePct=10
+const evChoices=[0,5,10,20,50]
+function evRuleSelect(id) {
+return '<label class="ev-rule-label">Illustrative threshold<select id="'+id+'">'+evChoices.map(p=>'<option value="'+p+'" '+(p===evRulePct?'selected':'')+'>'+(p?p+'% above':'At')+' four-week mean</option>').join('')+'</select></label>'
+}
+function evRuleLine(baseline,p=evRulePct) {
+return Number.isFinite(baseline)&&baseline>0?baseline*(100+p)/100:null
+}
+function evDecisionTest(row,k,p=evRulePct) {
+const line=evRuleLine(row.base,p)
+if(line==null||!row.canIssue)return {line,result:'Not scored'}
+const above=row.p[k]>line,observed=row.y>line
+return {line,result:above?(observed?'Hit':'False flag'):(observed?'Miss':'Below')}
+}
+function evDecisionCounts(t,k,p=evRulePct){
+const counts={Hit:0,'False flag':0,Miss:0,Below:0,'Not scored':0}
+for(const row of t.rows)counts[evDecisionTest(row,k,p).result]++
+return counts
+}
+function evThresholdPanel(t){
+const lines=t.methods.map(s=>evDecisionCounts(t,s.k)),scored=t.rows.length-lines[0]['Not scored']
+return `<section class="ev-threshold line">
+<div class="between viewhead"><h3>Would the signal have been useful?</h3>${evRuleSelect('ev-threshold')}</div>
+<p class="hint">This exercise flags a predicted count strictly above the selected threshold. Each comparison uses the four weeks ending at its own reference week. A miss means only the observed count exceeded the threshold. A false flag means only the prediction did.</p>
+${scored?`<div class="scroll"><table class="grid"><thead><tr><th>Method</th><th>Hits</th><th>Misses</th><th>False flags</th><th>Both at or below</th></tr></thead><tbody>${t.methods.map((s,k)=>`<tr><td>${s.name}</td><td>${lines[k].Hit}</td><td>${lines[k].Miss}</td><td>${lines[k]['False flag']}</td><td>${lines[k].Below}</td></tr>`).join('')}</tbody></table></div>`:''}
+<p class="hint"><b>${scored} of ${t.rows.length} matched tests scored.</b> Excludes weeks when the ridge forecast would have been withheld or the baseline was zero. This tests count changes only. No official alert or action is triggered.</p>
+${scored?`<details><summary>Check the threshold week by week</summary><div class="scroll"><table class="grid"><thead><tr><th>Target</th><th>Threshold</th><th>Observed</th>${evNames.map(s=>'<th>'+s+'</th>').join('')}</tr></thead>
+<tbody>${t.rows.map(e=>`<tr><td>${e.week}</td><td>${evRuleLine(e.base)==null?'–':n(+evRuleLine(e.base).toFixed(4))}</td><td>${n(e.y)}</td>${e.p.map((_,k)=>'<td>'+evDecisionTest(e,k).result+'</td>').join('')}</tr>`).join('')}</tbody></table></div></details>`:''}
+</section>`
+}
+document.addEventListener('change',e=>{
+if(e.target.id!=='ev-threshold'||!evChoices.includes(+e.target.value))return
+evRulePct=+e.target.value
+const lead=+$('#ev-panel [data-ev-lead][aria-pressed="true"]').dataset.evLead
+const t=evCompare(model.history,model.forecast)[lead-1]
+$('#ev-panel .ev-threshold').outerHTML=evThresholdPanel(t)
+$('#ev-threshold').focus({preventScroll:true})
 })
 
 const evNames=['Ridge regression','Last count','Four-week mean','Five neighbors']
@@ -2403,7 +3248,7 @@ const d=cal.map(a=>a[k]).sort((a,b)=>a-b)[Math.ceil(.8*cal.length)-1]
 const lo=Math.max(0,v-d),hi=v+d
 return {lo,hi,hit:lo<=e.actual&&e.actual<=hi}
 })
-return {origin:e.origin,week:e.week,y:e.actual,p,intervals,cal:cal.length}
+return {origin:e.origin,week:e.week,y:e.actual,p,intervals,cal:cal.length,base:then.ok?folds.get(i).baseline:null,canIssue:then.ok}
 })
 if(rows.length<6||rows.some(x=>x.p.length!==4||!x.p.every(Number.isFinite)))
 return {ok:false,h:r.h,reason:'At least six matched tests are required across all four methods.'}
@@ -2420,14 +3265,14 @@ return {ok:true,h:r.h,rows,bands,methods,ranked}
 })
 }
 function evCSV(tests,m,scope){
-const head=['Source','Region','Zone','Woreda','Condition','Cutoff week','Horizon weeks','Method','Training through','Target','Observed','Prediction','Absolute error','Calibration tests','Range low','Range high','Observed in range','Matched tests','MAE','RMSE','Mean bias','Tested ranges','Coverage %','Mean width','Withheld reason']
+const head=['Source','Region','Zone','Woreda','Condition','Cutoff week','Horizon weeks','Method','Training through','Target','Observed','Prediction','Absolute error','Calibration tests','Range low','Range high','Observed in range','Matched tests','MAE','RMSE','Mean bias','Tested ranges','Coverage %','Mean width','Illustrative threshold % above mean','Origin four-week mean','Review threshold','Review result','Withheld reason']
 const base=[m.simulated?'Simulation':'Local CSV',scope[0],scope[1],scope[2],m.meta.name,m.cutoff]
 const out=[head]
 for(const t of tests){
 if(!t.ok){out.push([...base,t.h,...Array(head.length-base.length-2).fill(''),t.reason]);continue}
 for(const s of t.methods)for(const e of t.rows){
 const p=e.p[s.k],b=e.intervals[s.k]
-out.push([...base,t.h,s.name,e.origin,e.week,e.y,p,Math.abs(p-e.y),e.cal,b?.lo,b?.hi,b?b.hit?'Yes':'No':'',t.rows.length,s.mae,s.rmse,s.bias,t.bands,s.coverage,s.width,''])
+out.push([...base,t.h,s.name,e.origin,e.week,e.y,p,Math.abs(p-e.y),e.cal,b?.lo,b?.hi,b?b.hit?'Yes':'No':'',t.rows.length,s.mae,s.rmse,s.bias,t.bands,s.coverage,s.width,evRulePct,e.base,evRuleLine(e.base),evDecisionTest(e,s.k).result,''])
 }
 }
 return csvRows(out.map(r=>r.map(v=>typeof v==='string'&&/^\s*[=+\-@]/.test(v)?"'"+v:v)))
@@ -2448,6 +3293,7 @@ return `<div class="ev-split">
 ${coverage?`<div class="scroll"><table class="grid"><thead><tr><th>Method</th><th>Inside range</th><th>Coverage</th><th>Mean width</th></tr></thead><tbody>${t.ranked.map(s=>`<tr><td>${s.name}</td><td>${s.hits} / ${t.bands}</td><td>${pct(s.coverage)}</td><td>${v(s.width)}</td></tr>`).join('')}</tbody></table></div><p class="hint">Read coverage alongside width. A wider range can include more observations. These small samples give an uncertain estimate of future reliability.</p>`:'<p class="notice">Coverage withheld until six ranges can be tested. Each needs at least six prior forecast errors available at its original cutoff.</p>'}
 </div></div>
 <div class="insight">${icon('Info')}<div><strong>${cap}</strong> This comparison covers ${t.rows[0].week} to ${t.rows.at(-1).week} at a ${t.h}-week lead. The Forecasts tab keeps ridge regression as its default. A lower error over this period does not guarantee future performance.</div></div>
+${evThresholdPanel(t)}
 <details class="line"><summary>Compare large errors and bias</summary><p class="hint">Root mean squared error (RMSE) puts more weight on large misses. Positive bias indicates average overprediction and negative bias indicates underprediction.</p>
 <div class="scroll"><table class="grid"><thead><tr><th>Method</th><th>Mean absolute error</th><th>RMSE</th><th>Mean bias</th></tr></thead><tbody>${t.ranked.map(s=>`<tr><td>${s.name}</td><td>${v(s.mae)}</td><td>${v(s.rmse)}</td><td>${v(s.bias)}</td></tr>`).join('')}</tbody></table></div></details>
 <details class="line"><summary>Inspect individual predictions</summary>
@@ -2456,14 +3302,14 @@ ${coverage?`<div class="scroll"><table class="grid"><thead><tr><th>Method</th><t
 }
 function evaluationView(){
 const tests=evCompare(model.history,model.forecast)
-const lead=tests.find(t=>t.ok)?.h||1
+const lead=typeof horizon==='number'&&tests[horizon-1]?horizon:(tests.find(t=>t.ok)?.h||1)
 return `<section class="panel ev-panel" id="ev-panel"><div class="between viewhead"><h2>Model evaluation</h2>
 <button type="button" id="ev-export" class="btn" ${tests.some(t=>t.ok)?'':'disabled'}>${icon('Download')} Export all horizons</button></div>
 <p class="muted">Compare four methods on eligible targets in the last 12 weeks. Choose how far ahead to test.</p>
 <div class="ev-switch" role="group" aria-label="Evaluation lead time">${tests.map(t=>`<button type="button" data-ev-lead="${t.h}" aria-pressed="${lead===t.h}"><b>${t.h} week${t.h===1?'':'s'} ahead</b><small>${t.ok?t.rows.length+' matched tests':'Withheld'}</small></button>`).join('')}</div>
 <div id="ev-results" aria-live="polite">${evDisplay(tests[lead-1])}</div>
 <details class="line"><summary>How the comparison works</summary>
-<p>The reference week precedes the target by the selected lead time. Each method uses information through the reference week only. This replay uses the values currently recorded for past weeks, which may include later corrections.</p>
+<p>The review exercise uses unrounded forecasts. Its threshold setting also applies in Forecasts. The reference week precedes the target by the selected lead time. Each method uses information through the reference week only. This replay uses the values currently recorded for past weeks, which may include later corrections.</p>
 <p>Ridge regression uses recent counts and reporting quality. The two benchmarks repeat the last count or the average of the last four weeks. Five-neighbor regression averages outcomes following the five closest historical four-week sequences using Euclidean distance on square-root counts. Each historical outcome must already be known at the reference week.</p>
 <p>We score the same raw ridge estimates as Forecasts, including any negative fits, alongside the other methods. At least six matched target weeks are required. Only weekly counts with at least 60% usable reports enter the comparison. The Methods panel explains the remaining eligibility checks.</p>
 <p>To test a range, we rerun the forecast as of that reference week. If eligible, each method uses the 80th percentile of its own absolute errors across at least six earlier targets in the preceding 12 weeks, including the reference week. Each range extends this distance both ways from the estimate with a floor of zero. Coverage is the share containing the actual count. We show coverage only after six matched ranges.</p>
@@ -2474,6 +3320,7 @@ const el=e.target.closest('#ev-panel [data-ev-lead],#ev-panel #ev-export')
 if(!el)return
 const tests=evCompare(model.history,model.forecast)
 if(el.id==='ev-export')return save('evaluation.csv',evCSV(tests,model,area))
+if(typeof horizon==='number')horizon=+el.dataset.evLead
 for(const b of $$('#ev-panel [data-ev-lead]'))b.setAttribute('aria-pressed',String(b===el))
 $('#ev-results').innerHTML=evDisplay(tests[+el.dataset.evLead-1])
 })
@@ -2499,6 +3346,162 @@ function analysisShortcuts(){
 return '<div class="intel-nav direct" role="group" aria-label="Open an analysis tool">'+intelChoices.map(([id,title,ic])=>btn('analyze-'+id,title,ic,'')).join('')+'</div>'
 }
 
+let sourceNumber=0, sourceRows=[], sourceEdit=null, revisionLog=[], activeDraft=null
+const draftRegistry=new Map()
+function getRevisionKey(){return 'S'+sourceNumber+'-R'+(revisionLog.length+1)}
+function resetRevisions(){
+sourceNumber++;sourceRows=[];sourceEdit=null;revisionLog=[];activeDraft=null;draftRegistry.clear()
+if(typeof fcSource!=='undefined'){fcSource=undefined;fcRecords=[]}
+}
+const modulesList=[
+['AI-powered epidemiological reporting','Bulletins','FileText','Review weekly and monthly Amharic and English drafts. Correct a source report and trace the changed statements.','bulletins'],
+['Intelligent data quality monitoring','Data quality','ClipboardCheck','Inspect priority flags, assign follow-up and verify feedback before closing an issue.','quality'],
+['Explainable AI forecasting','Forecasts','ChartSpline','Inspect the factors and uncertainty behind a projection. Record a decision, its rationale and outcome.','forecast'],
+['Automated model evaluation','Model evaluation','ChartNoAxesCombined','Replay past forecasts, compare four methods and count missed signals and false alarms.','evaluation'],
+['Natural language analytics','Ask EpiWatch','Search','Ask a question in English or Amharic. Check the figures, scope and evidence behind the answer.','ask'],
+['Multi-disease intelligence','Compare indicators','Layers','Compare conditions with nutrition and weather. Check denominators, coverage and adjusted associations.','linkages'],
+['Predictive resource planning','Resource planning','CalendarRange','Compare four weeks of projected shortages with historical demand, staffing and existing plans.','planning']
+]
+function allModules(){
+return `<section class="panel ew-library"><p class="sub">Choose a task for the current selection. Priorities follow the pilot proposal. This research demo runs locally and sends no alerts.</p>${modulesList.map(([name,link,ico,text],i)=>`<button class="ew-module" data-act="openModule-${i}"><span class="ew-n">0${i+1}</span><span class="ew-i">${icon(ico)}</span><span class="ew-copy"><strong>${name}</strong><small>${text}</small></span><span class="ew-pr p${i<2?1:i<6?2:3}">${i<2?'Very high':i<6?'High':'Medium'} priority</span><span class="ew-go">${link} ${icon('ArrowRight')}</span></button>`).join('')}</section>`
+}
+function startModule(i){
+const item=modulesList[i];if(!item)return
+if(!i){lang='both';windowSize=1;monthly=false}
+if(i<3)return go(item[4])
+intel=item[4];go('intelligence')
+}
+function revisionBanner(){
+return !revisionLog.length?'':`<aside class="ew-banner">${icon('ListChecks')}<span>Working copy · ${getRevisionKey()} · ${revisionLog.length} correction${revisionLog.length===1?'':'s'} in this tab. Reloading discards changes.</span>${btn('sourceHistory','Change log','ArrowRight','link')}</aside>`
+}
+const srcLabels=['Register checked','Delayed submission','Corrected count','Duplicate reconciled','Submission status corrected']
+function openSource(w=model.cutoff){
+if(!raw.weeks.includes(w)||w>model.cutoff)return
+sourceRows=selectedRows(w)
+modal('Source reports',`<p>${esc(locationName())} · ${esc(condition)} · ${getRevisionKey()}</p><p class="hint">Find one aggregate report to check or correct. Each row covers one indicator, woreda and week. Prior weeks can affect comparisons and model estimates.</p>
+<div class="src-find">${pick('src-week','Source week',raw.weeks.filter(x=>x<=model.cutoff).reverse(),w)}<input id="src-filter" type="search" placeholder="Search area or condition" aria-label="Search source reports"></div><div id="src-page"></div>`)
+sourceSearch(0)
+}
+function sourceSearch(p){
+const q=$('#src-filter').value.trim().toLowerCase(),ids=[]
+sourceRows.forEach((r,i)=>{if(!q||[r.woreda,r.zone,r.region,r.condition].some(a=>a.toLowerCase().includes(q)))ids.push(i)})
+const list=ids.slice(p*6,p*6+6)
+$('#src-page').innerHTML=`<div class="src-rows">${list.map(i=>{
+const r=sourceRows[i]
+return `<button data-act="sourceRow-${i}"><span>${esc(r.woreda)} · ${esc(r.condition)}<small>${esc(r.zone)} / ${esc(r.region)} · ${esc(r.status)}</small></span><b>${n(r.cases)}</b>${icon('ChevronRight')}</button>`
+}).join('')}</div><div class="between"><small>${n(ids.length)} reports · Page ${p+1} of ${Math.max(1,Math.ceil(ids.length/6))}</small><div class="row">${btn('sourceMore-'+Math.max(0,p-1),'Previous','','btn',p?'':'disabled')}${btn('sourceMore-'+(p+1),'Next','','btn',ids.length>(p+1)*6?'':'disabled')}</div></div>`
+}
+function editSource(row){
+if(!row)return
+const r=row.original||row, death=isDeath(r.condition)
+sourceEdit={r,version:getRevisionKey()}
+const numInput=(name,label,v)=>`<label>${label}<input id="src-${name}" type="number" min="0" step="1" max="${demo?65534:999999999}" required value="${v??''}"></label>`
+modal('Correct a source report',`<p><strong>${esc(r.condition)} · ${r.week}</strong><br>${esc([r.woreda,r.zone,r.region].join(' / '))}</p>
+<pre>${esc(Engine.csv([r]).trim())}</pre>
+<form id="src-form" class="src-form">
+<label>Reporting status${pick('src-status','Reporting status',['On time','Late','Missing'],r.status)}</label>
+<div class="src-counts">${death?'':numInput('cases','Cases or events',r.cases)}${numInput('deaths','Deaths',r.deaths)}</div>
+<label>Reason for revision${pick('src-reason','Reason for revision',[['','Select a reason'],...srcLabels],'')}</label>
+<p class="hint">This replaces the selected submission${r.flags.includes('Duplicate')?' and its duplicates':''} in the working copy only. It recalculates summaries and reopens affected checks in both languages. The original file stays unchanged.</p>
+<div id="src-error" role="alert"></div><div class="between">${btn('close','Cancel','','link','type="button"')}<button class="btn primary" type="submit">Apply correction</button></div></form>`)
+toggleSourceFields()
+}
+function toggleSourceFields(){
+for(const el of $$('.src-counts input'))el.disabled=$('#src-status').value==='Missing'
+}
+function commitCorrection(edit,values){
+if(!edit||edit.version!==getRevisionKey())throw Error('Source has changed. Select the report again.')
+const {r}=edit,{status,reason}=values
+if(!['On time','Late','Missing'].includes(status)||!srcLabels.includes(reason))throw Error('Choose the status and reason for the correction.')
+const count=v=>{
+if(status==='Missing')return null
+if(!/^\d{1,9}$/.test(String(v))||Number(v)>(demo?65534:999999999))throw Error('Enter a valid whole count, including 0 when reported.')
+return Number(v)
+}
+const d=count(values.deaths),c=isDeath(r.condition)?d:count(values.cases)
+if(d>c)throw Error('Deaths cannot exceed cases. Check both counts.')
+const next=Engine.report(r,r.condition,r.week,c,d,status)
+const before=Engine.csv([r]).trim().split('\r\n').slice(1), after=Engine.csv([next]).trim().split('\r\n').slice(1)
+if(JSON.stringify(before)===JSON.stringify(after))throw Error('Change a value or cancel. No revision was saved.')
+if(demo)raw.revise(r.id,next)
+else{Engine.revise(raw,r,next);byWeek=group(raw.rows,'week')}
+revisionLog.push({previous:edit.version,version:'S'+sourceNumber+'-R'+(revisionLog.length+2),at:new Date().toISOString(),reason,source:demo?'Simulation':'Local CSV',week:r.week,area:fields.map(k=>r[k]),condition:r.condition,before,after})
+sourceEdit=null;sourceRows=[];qualityScans.delete(raw)
+resetAsk();resetQueue()
+return next
+}
+document.addEventListener('submit',e=>{
+if(e.target.id!=='src-form')return
+e.preventDefault()
+try{
+commitCorrection(sourceEdit,{status:$('#src-status').value,reason:$('#src-reason').value,deaths:$('#src-deaths').value,cases:$('#src-cases')?.value})
+}catch(err){$('#src-error').textContent=err.message;return}
+dialog.close();draw()
+toast('Working copy updated. Check the revised figures before sharing.')
+})
+function showRevisions(){
+modal('Change log',`<p>${getRevisionKey()} · ${demo?'Simulation':'Local CSV'} · Current tab only. Previously downloaded files do not update.</p>${btn('sourceDownload','Export change log','Download')}
+${revisionLog.slice().reverse().map(r=>`<div class="rev-entry"><h3>${r.previous} → ${r.version} · ${esc(r.reason)}</h3><small>${r.at} · ${esc(r.condition)}</small><p>Before</p><pre>${esc(r.before.join('\n'))}</pre><p>After</p><pre>${esc(r.after.join('\n'))}</pre></div>`).join('')}`)
+}
+function saveRevisionLog(){save('changes-'+getRevisionKey()+'.json',JSON.stringify(revisionLog,null,2),'application/json')}
+
+
+const claimRules={
+counts:'Sum usable counts. Compare weekly averages if periods differ in length.',
+quality:'Divide received and on-time reports by all expected reports. Excluded counts still count as received.',
+model:'Compare reported counts with the fitted historical rate multiplied by usable reports.',
+areas:'Compare areas with at least 80% usable reports in both periods, otherwise list checks.',
+forecast:'One-week ridge forecast and empirical error range using observations through the cutoff.'
+}
+function syncDraft(){
+const scope=JSON.stringify([area,condition,model.period,model.monthly]),version=getRevisionKey()
+const prev=draftRegistry.get(scope)
+if(prev?.version===version){activeDraft=prev;return}
+const en=reportParts(reportLanguage(false),false),am=reportParts(reportLanguage(true),true)
+const m=model, values=r=>r&&[r.cases,r.deaths,r.valid],quality=r=>r&&[r.received,r.expected,r.ontime,r.valid]
+const historical=m.history.map(r=>[r.cases,r.valid,r.expected])
+const deps={quality:[quality(m.now),quality(m.prev)],counts:[values(m.now),values(m.prev)],model:historical,forecast:m.history.map(r=>[r.cases,r.completeness,r.timeliness,r.valid]),areas:m.groups.map(r=>[r.name,r.cases,r.valid,r.prev?.cases,r.prev?.valid])}
+const sections=en.map(a=>{
+const b=am.find(b=>b.key===a.key)
+const old=prev?.sections.find(s=>s.key===a.key)
+const signature=JSON.stringify([a,b,deps[a.key]])
+const changed=!!prev&&old?.signature!==signature
+if(changed)for(const l of ['en','am'])sectionReviews.delete(reviewId(l,a.key))
+return {key:a.key,en:a,am:b,signature,change:changed?{before:old?{en:old.en,am:old.am}:null,from:prev.version,to:version}:old?.change}
+})
+const removed=prev?.sections.filter(o=>!sections.some(s=>s.key===o.key))||[]
+for(const o of removed)for(const l of ['en','am'])sectionReviews.delete(reviewId(l,o.key))
+activeDraft={version,sections,removed:removed.map(s=>s.en.title)}
+draftRegistry.set(scope,activeDraft)
+}
+function needsRecheck(l,key){return !!activeDraft?.sections.some(s=>s.key===key&&s.change)&&!sectionReviews.has(reviewId(l,key))}
+function reviewSummary(){
+const a=activeDraft.sections, checked=(l,k)=>sectionReviews.has(reviewId(l,k)),count=l=>a.filter(s=>checked(l,s.key)).length
+const pending=a.filter(s=>needsRecheck('am',s.key)||needsRecheck('en',s.key))
+const complete=count('en')===a.length&&count('am')===a.length
+return `<div class="ew-review-status"><b>${complete?'Both drafts checked':'Bilingual review'}</b><span>English ${count('en')}/${a.length}</span><span lang="am">አማርኛ ${count('am')}/${a.length}</span>${lang!=='both'?btn('lang-both','Show both','','link'):''}</div>
+${pending.length?`<p class="rev-warning">Review again · ${pending.map(s=>esc(s.en.title)).join(' · ')}</p>`:''}
+${activeDraft.removed.length?`<p class="rev-warning">Withdrawn after correction · ${activeDraft.removed.map(esc).join(', ')}</p>`:''}`
+}
+function refreshReviewSummary(){const el=$('#rev-summary');if(el)el.innerHTML=reviewSummary()}
+function revisionPanel(){
+const m=model
+return `<section class="panel ew-review"><div class="between"><div><h2>Evidence &amp; corrections</h2><p class="hint">${demo?'Simulation':'Local CSV'} · ${getRevisionKey()} · ${esc(m.period)}</p></div>
+<div class="row">${btn('sourceList','Source reports','FileSpreadsheet')}\u0020${btn('sourceTrace','Export evidence','Download','link')}</div></div>
+<div id="rev-summary" aria-live="polite">${reviewSummary()}</div>
+<details><summary>Trace the calculations and compare revisions</summary>
+<p class="hint">Use Source reports to revise one count or reporting status. Changed inputs reopen the affected section in both drafts. Recheck each language separately. This is a tab-local review exercise.</p>
+${activeDraft.sections.map(s=>`<div class="rev-item"><strong>${esc(s.en.title)}</strong> · ${esc(claimRules[s.key])}<small>${esc(s.en.evidence)}</small>${s.change?`<details><summary>${s.change.from} → ${s.change.to} · Compare both drafts</summary>${['en','am'].map(l=>`<div lang="${l}"><p><b>${s.change.from}</b> ${esc(s.change.before?.[l].text||'—')}</p><p><b>${s.change.to}</b> ${esc(s[l].text)}</p></div>`).join('')}</details>`:''}</div>`).join('')}</details></section>`
+}
+function exportEvidence(){
+const m=model
+const data={source:demo?'Simulation':'Local aggregate CSV',version:getRevisionKey(),at:new Date().toISOString(),status:'Research draft for expert review',area:area.slice(),condition,period:m.period,weeks:m.span,comparisonWeeks:m.previous,totals:m.now,previous:m.prev,groups:m.groups,flags:m.flags,history:m.history,forecast:m.forecast?.results?.[0]||null,
+sections:activeDraft.sections.map(s=>({section:s.key,calculation:claimRules[s.key],en:s.en,am:s.am,englishChecked:sectionReviews.has(reviewId('en',s.key)),amharicChecked:sectionReviews.has(reviewId('am',s.key)),revision:s.change})),
+withdrawn:activeDraft.removed,corrections:revisionLog.filter(r=>r.week<=m.cutoff&&area.every((v,i)=>v===r.area[i])&&openNames().includes(r.condition))}
+save('evidence-'+getRevisionKey()+'.json',JSON.stringify(data,null,2),'application/json')
+}
+
+
 
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s))
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
@@ -2517,11 +3520,11 @@ const group=(rows,key)=>{const m=new Map;for(const r of rows){if(!m.has(r[key]))
 const current=p=>area.every((v,i)=>p[fields[i]]===v)
 const distinct=(a,k)=>[...new Set(a.map(p=>p[k]))].sort((a,b)=>a.localeCompare(b))
 function setup(dataset,isDemo){
-raw=dataset;demo=isDemo;places=raw.places;byWeek=demo?null:group(raw.rows,'week')
+resetRevisions();raw=dataset;demo=isDemo;flowSync();places=raw.places;byWeek=demo?null:group(raw.rows,'week')
 available=demo?raw.conditions:distinct(raw.rows,'condition')
 core=available.filter(isNational);queryText='';directoryFilter=''
 area=[];condition=national();week=raw.weeks.at(-1);windowSize=1
-monthly=false;horizon=1;sectionReviews.clear();reviewed.clear();resetQueue()
+monthly=false;horizon=1;sectionReviews.clear();reviewed.clear();visible=[];resetQueue()
 }
 function ref(path){
 let obj=null,entries=geo
@@ -2540,7 +3543,7 @@ return f(a)+' – '+f(b)+' '+b.getUTCFullYear()
 }
 function route(){
 const [name,query]=location.hash.slice(1).split('?'),q=new URLSearchParams(query)
-view=tabs.includes(name)?name:'overview'
+view=tabs.includes(name)||name==='tools'?name:'overview'
 intel=intelChoices.some(t=>t[0]===q.get('tool'))?q.get('tool'):'ask'
 if(demo){
 week=raw.weeks.includes(q.get('week'))?q.get('week'):raw.weeks.at(-1)
@@ -2572,29 +3575,29 @@ function header(){
 $('header').innerHTML=`<div class="wrap top"><button class="brand" data-act="home" aria-label="EpiWatch Ethiopia home"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#4ae0ca"/><path d="M5 19h6l4-11 5 20 4-14 2 5h5" stroke="#102f42" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>EpiWatch <b>Ethiopia</b></span></button>
 <nav>${tabs.map((key,i)=>btn(key,['Overview','Data quality','Bulletins','Conditions','Forecasts','Intelligence'][i],'',view===key?'active':'',view===key?'aria-current="page"':'')).join('')}</nav>
 <div class="actions">${btn('help','<span>Methods</span>','CircleHelp','plain','aria-label="Methods"')}${btn('data','Data','Database','outline')}</div></div>`
-const index=tabs.indexOf(view),w=raw.weeks.indexOf(week)
+const index=view==='tools'?6:tabs.indexOf(view),w=raw.weeks.indexOf(week)
 const controls=fields.slice(0,Math.min(area.length+1,3)).map((k,i)=>pick(k,['Region or city','Zone or group','Woreda or local unit'][i],[['',i===0?(demo?'All Ethiopia':'All areas'):i===1?'All zones':'All woredas'],...distinct(subset(i),k)],area[i]||'',i===0?'MapPin':'')).join('')
-root.innerHTML=`<div class="pagehead"><div><div class="row"><h1>${titles[index]}</h1><span class="badge ${demo?'':'local'}">${demo?'Simulated data':'Local CSV'}</span></div>
+root.innerHTML=`<div class="pagehead"><div><div class="row"><h1>${titles[index]||'All seven tools'}</h1><span class="badge ${demo?'':'local'}">${demo?'Simulated data':'Local CSV'}</span></div>
 <p class="sub">${esc(locationName())} · ${view==='bulletins'&&(monthly||windowSize>1)?model.period:range(week)} · ${view==='conditions'?available.length+' indicators':n(model.now.expected)+' expected reports'}</p></div>
-${[btn('bulletins','Generate bulletin','FileText','btn primary'),btn('exportFlags','Export review queue','Download','btn primary'),btn('print','Print / Save PDF','Printer','btn primary'),btn('directoryCSV','Export comparison','Download','btn primary'),btn('exportForecast','Export forecasts','Download','btn primary',model.forecast?.ok?'':'disabled'),btn('bulletins','Draft bulletin','FileText','btn primary')][index]}</div>
+<div class="row tool-access">${view==='tools'?'':btn('tools','All 7 tools','Layers','btn')}${[btn('bulletins','Generate bulletin','FileText','btn primary'),btn('exportFlags','Export review queue','Download','btn primary'),btn('print','Print / Save PDF','Printer','btn primary'),btn('directoryCSV','Export comparison','Download','btn primary'),btn('exportForecast','Export forecasts','Download','btn primary',model.forecast?.ok?'':'disabled'),btn('bulletins','Draft bulletin','FileText','btn primary'),btn('overview','Back to overview','ArrowLeft')][index]}</div></div>
 <section class="filters" aria-label="Filters">${controls}<div class="spacer"></div>
 ${view==='conditions'?'':conditionMenu()}
 ${view==='bulletins'&&monthly?monthPicker():pick('week','Week ending period',raw.weeks.slice().reverse().map(w=>[w,'Week '+w.slice(6)+' · '+w.slice(0,4)]),week,'CalendarDays')}
 ${area.length||week!==raw.weeks.at(-1)||condition!==ALL?btn('reset','','RotateCcw','iconbtn','title="Reset filters" aria-label="Reset filters"'):''}</section>
-${cue()}${view!=='conditions'&&!model.now.expected?'<p class="notice">No reports match this area and condition. Select a different condition or reset filters.</p>':''}
+${cue()}${revisionBanner()}${view!=='conditions'&&!model.now.expected?'<p class="notice">No reports match this area and condition. Select a different condition or reset filters.</p>':''}
 <div id="work"></div>`
 $('footer').innerHTML=`<div class="wrap between"><div>Independent research demo · ${demo?'Simulated counts':'Data processed locally'} · No live health alerts<br><a href="https://tsegaye-misikir.github.io/">Tsegaye Misikir Tashu</a></div><div class="row">${btn('help','Methods & sources','','link')}${btn('data','Manage data','','link')}</div></div>`
-document.title=['Overview','Data quality','Bulletin','Conditions','Forecasts','Intelligence'][index]+' · EpiWatch Ethiopia'
+document.title=['Overview','Data quality','Bulletin','Conditions','Forecasts','Intelligence','Seven tools'][index]+' · EpiWatch Ethiopia'
 }
 function draw(){
 if(raw.weeks.indexOf(week)+1<windowSize)windowSize=1
 resetAnalysis();model=compute();if(view==='quality')applyPatterns(model);persist();header()
-$('#work').innerHTML=view==='overview'?overview():view==='quality'?quality():view==='conditions'?choices():view==='forecast'?forecastView():view==='intelligence'?intelPanel():reports()
+$('#work').innerHTML=view==='tools'?allModules():view==='overview'?overview():view==='quality'?quality():view==='conditions'?choices():view==='forecast'?forecastView():view==='intelligence'?intelPanel():reports()
 if(view==='conditions')filterDirectory()
 if(view==='quality')queue()
 if(view==='bulletins'){scale();document.fonts?.ready.then(()=>{if(view==='bulletins')fitSheets()})}
 }
-function go(v){if(view==='bulletins'&&monthly&&v==='forecast'&&model?.monthly)week=model.cutoff;if(v==='conditions'){queryText='';directoryFilter=''}view=v;resetQueue();draw();root.focus({preventScroll:true});scrollTo(0,0)}
+function go(v){if(view==='bulletins'&&monthly&&v!=='bulletins'&&model?.monthly)week=model.cutoff;if(v==='conditions'){queryText='';directoryFilter=''}view=v;resetQueue();draw();root.focus({preventScroll:true});scrollTo(0,0)}
 function linePath(vals,pos){
 return vals.map((x,i)=>x==null?'':(i&&vals[i-1]!=null?'L':'M')+pos(x,i)).join(' ')
 }
@@ -2696,38 +3699,12 @@ return `<div class="between viewhead"><h2>${title}</h2>${btn('summary','Export C
 const queueFlags=[...flags,'Pattern']
 tones.push('#037565');flagName.push('Patterns');desc.push('Recent history')
 function pill(f){const i=queueFlags.indexOf(f);return `<span class="pill" style="--tone:${tones[i]}">${flagName[i]}</span>`}
-function quality(){
-const m=model.now
-return `<div class="qstats">${queueFlags.map((f,i)=>btn('flag-'+f,`<div>${pill(f)}</div><div class="big">${n(model.flags[f])}</div><small>${desc[i]}</small>`,'','metric '+(flag===f?'chosen':''),`aria-pressed="${flag===f}"`)).join('')}</div>
-${qualityScanPanel(model)}
-<section class="panel"><div class="between viewhead"><h2>Review queue</h2>${btn('help','How checks work','Info','link')}</div><p class="muted">${n(m.flagged)} of ${n(m.expected)} reports have at least one flag. ${n(m.received-m.valid)} received reports were excluded from counts.</p>
-<div class="row queue-tools"><input type="search" id="search" aria-label="Search places" placeholder="Search by place" value="${esc(search)}">
-${pick('flag','Flag',[['','All flags'],...queueFlags.map((f,i)=>[f,flagName[i]])],flag)}
-${pick('review','Review status',[['all','Any status'],['open','To review'],['done','Reviewed']],review)}
-${btn('resetQueue','Clear filters','','link')}</div><div id="queue"></div>
-<p class="hint line">Review marks stay in this tab until reload or data replacement. They record what you checked and leave the original counts unchanged. Export the queue to keep your review status.</p></section>`
-}
-function queue(){
-const s=search.trim().toLowerCase()
-visible=model.slice.filter(r=>r.flags.length&&(!flag||r.flags.includes(flag))&&(!s||fields.some(k=>r[k].toLowerCase().includes(s)))&&(review==='all'||reviewed.has(reviewKey(r))===(review==='done')))
-const pages=Math.max(Math.ceil(visible.length/10),1);page=Math.min(page,pages-1)
-const rows=visible.slice(page*10,page*10+10)
-$('#queue').innerHTML=(rows.length?`<div class="scroll"><table class="grid queue"><thead><tr><th>Local unit</th><th>Condition</th><th>Cases / events</th><th>Deaths</th><th>Checks</th><th>Review</th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td><b>${esc(r.woreda)}</b><small>${esc(r.zone)} · ${esc(r.region)}</small></td><td class="qcondition">${esc(r.condition)}</td><td>${isDeath(r.condition)?'–':n(r.cases)}</td><td>${n(r.deaths)}</td><td>${r.flags.map(pill).join(' ')}${r.pattern?`<small class="pattern-rank">${esc(r.pattern.title)} · ${r.pattern.score.toFixed(2)}×</small>`:''}</td><td>${btn('inspect-'+(i+page*10),reviewed.has(reviewKey(r))?'Reviewed':'Inspect',reviewed.has(reviewKey(r))?'CheckCheck':'ChevronRight','link')}</td></tr>`).join('')}</tbody></table></div>`:'<div class="empty">No flagged reports match these filters.</div>')+
-`<div class="between pager"><small aria-live="polite">${n(visible.length)} matching reports · Page ${page+1} of ${pages}</small><div class="row">${btn('prev','Previous','ChevronLeft','btn',page?'':'disabled')}${btn('next','Next '+icon('ChevronRight'),'','btn',page+1<pages?'':'disabled')}</div></div>`
-$('[data-act="exportFlags"]').disabled=!visible.length
-}
+function quality(){return flowQuality()}
+function queue(){return flowQueue()}
 function modal(title,html){
 dialog.innerHTML=`<div class="between"><h2 id="modalTitle">${title}</h2>${btn('close','','X','iconbtn','aria-label="Close"')}</div>${html}`;if(!dialog.open)dialog.showModal();dialog.scrollTop=0
 }
-function inspect(i){
-const r=visible[i]
-const why={Missing:'Confirm whether a report is still due. Submit an explicit zero only if the unit reported a zero count.',Late:'Check the submission date and ask the unit about the delay.',Duplicate:'Compare the source submissions and retain one verified record. Identical copies count once.',Inconsistent:'Reconcile conflicting submissions, blank counts, negative values or deaths above cases. This report is excluded from counts.',Outlier:'Check the count against the original register and recent weeks. A statistical flag alone does not establish an outbreak.'}
-if(isDeath(r.condition))why.Inconsistent='Check for conflicting, missing or invalid death counts. The two count fields must agree when both are present.'
-const intro=`${r.woreda} / ${r.zone} / ${r.region} · ${week} · ${r.condition}`
-if(r.pattern)why.Pattern=r.pattern.detail
-const text=`Please review this weekly submission for ${intro}. ${r.flags.map(f=>why[f]).join(' ')}`
-modal('Inspect report',`<p>${esc(intro)}</p>${r.flags.map(pill).join(' ')}${qualityEvidence(r)}<h3>Source rows</h3><pre>${esc(Engine.csv([r.original||r]))}</pre><h3>Suggested feedback</h3><textarea readonly aria-label="Suggested feedback">${esc(text)}</textarea><div class="between">${btn('copy','Copy feedback','Files')}${btn('mark-'+i,reviewed.has(reviewKey(r))?'Reopen':'Mark reviewed','Check','btn primary')}</div>`)
-}
+function inspect(i){return flowInspect(i)}
 function scale(){
 fitSheets()
 $$('.holder').forEach(h=>{const z=Math.min(1,$('.preview').clientWidth/790);h.style.width=790*z+'px';h.style.height=1094*z+'px';h.firstElementChild.style.transform='scale('+z+')'})
@@ -2737,9 +3714,7 @@ const url=URL.createObjectURL(new Blob([contents],{type})),a=document.createElem
 a.href=url;a.download='EpiWatch-'+(demo?'demo-':'local-')+(model.cutoff||week)+'-'+name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),12000)
 }
 const csvRows=rows=>'\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join('\r\n')
-function exportQueue(){
-save('review.csv',csvRows([['Source','Week','Region','Zone','Woreda','Condition','Usable cases or events','Usable deaths','Status','Flags','Review','Pattern','Pattern score','Pattern evidence'],...visible.map(r=>[demo?'Simulation':'Local CSV',week,r.region,r.zone,r.woreda,r.condition,isDeath(r.condition)?null:r.cases,r.deaths,r.status,r.flags.join(' | '),reviewed.has(reviewKey(r))?'Reviewed':'Open',r.pattern?.title,r.pattern?.score,r.pattern?.detail])]))
-}
+function exportQueue(){return flowExportQueue()}
 function exportStats(){
 const local=area.length===3
 save('summary.csv',csvRows([['Source','Scope','Condition','Week','Area','Cases or events','Deaths','Expected','Received','On time','Usable','Completeness %','Timeliness %','Flagged'],...(local?model.series:model.groups).map(s=>[demo?'Simulation':'Local CSV',locationName(),model.meta.name,s.week||week,s.name||locationName(),model.singleDeath?null:s.cases,s.deaths,s.expected,s.received,s.ontime,s.valid,+s.completeness.toFixed(2),+s.timeliness.toFixed(2),s.flagged])]))
@@ -2747,11 +3722,11 @@ save('summary.csv',csvRows([['Source','Scope','Condition','Week','Area','Cases o
 function dataModal(){
 modal('Reporting data',`<p>${demo?'The demo covers 36 national priority indicators and 15 supplementary series for 1,142 local units. The current selection controls the weekly CSV export.':'This view uses your local file. Reload to clear the data and return to the demo.'}</p>
 <div class="row">${btn('sample','Sample CSV','FileSpreadsheet')}${btn('dictionary','Condition names','BookOpen')}${btn('rows','Selected week CSV','Download')}</div>
-<h3>Open a local CSV</h3><p>Use only synthetic or authorized, non-identifying aggregate counts. Files are processed in this tab. Nothing is uploaded. Replacing data clears review marks.</p>
+<p>Source ${getRevisionKey()} · <strong>${revisionLog.length} corrections</strong> in this working copy. ${revisionLog.length?btn('sourceHistory','View changes','ListChecks','link'):''}</p><h3>Open a local CSV</h3><p>Use only synthetic or authorized, non-identifying aggregate counts. Files are processed in this tab. Nothing is uploaded. Replacing data clears this tab’s corrections, review marks and follow-up. Save any needed exports first.</p>
 <input type="file" id="file" aria-label="Local reporting CSV" accept=".csv,text/csv"><p id="importErr" role="alert"></p>
 <p class="hint">The sample includes 49 simulated weeks for three units. Forecasts need at least 24 weeks. Use the eight columns in the sample. Use ISO weeks, condition names or abbreviations in the dictionary and a status of On time, Late or Missing. Leave both counts empty for missing reports. Use 0 for a reported zero. For maternal and perinatal deaths, enter the number of deaths in the deaths column and leave cases blank or repeat the same value.</p>
 <p class="hint">Every listed unit and condition pair is expected each week from the first to the last week in the file. Include explicit missing rows for units that never reported. Use exact demo place names to match map boundaries.</p>
-<div class="between line">${btn('demo','Restore simulation','RotateCcw','btn',demo?'disabled':'')}${btn('load','Use CSV','Upload','btn primary')}</div>`)
+<div class="between line">${btn('demo','Restore simulation','RotateCcw','btn',demo&&!revisionLog.length?'disabled':'')}${btn('load','Use CSV','Upload','btn primary')}</div>`)
 }
 function help(){
 modal('Methods & sources',`<p>EpiWatch Ethiopia is an independent research demo by Tsegaye Misikir Tashu. It is unaffiliated with EPHI. It provides no live surveillance or official advice.</p>
@@ -2759,6 +3734,9 @@ modal('Methods & sources',`<p>EpiWatch Ethiopia is an independent research demo 
 <h3>Surveillance categories</h3><p>The <a target="_blank" rel="noopener" href="https://eweb.ephi.gov.et/wp-content/uploads/2024/08/PHEM_Guideline_Second_Edition_2023.pdf#page=46">EPHI PHEM guideline, Table 4.1</a> lists 22 immediate and 14 weekly categories. Weekly summaries do not replace immediate notification. Timeliness here refers to the summary only. AFP is a surveillance indicator, not confirmation of polio.</p>
 <p>Supplementary views draw on the <a href="https://ephi.gov.et/public-health-emergency/" target="_blank" rel="noopener">EPHI PHEM list</a>, sentinel and chemical surveillance in the guideline, the <a href="https://ephi.gov.et/wp-content/uploads/2022/07/EPHI_cPHEM_EWISMD_Climate_Sensitive_Diseases_Surveillance_Manual_2022.pdf#page=17" target="_blank" rel="noopener">climate surveillance manual</a>, <a href="https://espen.afro.who.int/sites/default/files/content/document/NTD_PMM2026_Day1.pdf#page=148" target="_blank" rel="noopener">regional surveillance</a> and <a href="https://www.afro.who.int/pt/node/13070" target="_blank" rel="noopener">WHO reporting on vaccine-preventable diseases</a>. These separate series can overlap national categories. They are not included in the national priority totals.</p>
 <p>All sample counts and coverage patterns are fictional, including zero counts. They do not indicate the presence or absence of any disease or actual reporting requirements in any area. Supplementary series are independent examples, not reconciled subsets of a parent series.</p>
+<h3>Review and corrections</h3>
+<p>In Bulletins, open Source reports to inspect a week and revise a count or status in a temporary working copy. You can also revise a record from Data quality. Each correction updates the calculations and reopens affected sections in both languages. A downloaded report remains a static snapshot.</p>
+<p>Reloading or replacing a source ends the session. Save the log and evidence file first. No corrections go to a reporting system. Record receipt of feedback separately before closing a review. Official notifications continue independently.</p>
 <h3>Reporting quality</h3><p>Completeness is the percentage of expected reports received. Timeliness is the percentage of all expected reports received on time. Both include submissions with unusable counts. Missing rows remain missing. Zero is a valid observation. The map bands are illustrative.</p>
 <p>Identical duplicates count once. Conflicting submissions, negative or absent counts and deaths above cases are flagged and excluded from case and death totals. A report can have more than one flag.</p>
 <h3>Unusual counts</h3><p>With at least five usable observations in the prior eight weeks, compare cases with their median. Flag an absolute difference above the largest of 6, four times the square root of the median plus one inside the root, and six times the median absolute deviation. These observations remain in the totals. This is an illustrative statistical check requiring expert review.</p>
@@ -2802,7 +3780,16 @@ case 'prev':page--;return queue()
 case 'next':page++;return queue()
 case 'inspect':return inspect(+id)
 case 'copy':try{await navigator.clipboard.writeText(dialog.querySelector('textarea').value);$('[data-act="copy"]').textContent='Copied'}catch{dialog.querySelector('textarea').select();$('[data-act="copy"]').textContent='Press Ctrl / ⌘ + C'}return
-case 'mark':{const r=visible[+id];reviewed.has(reviewKey(r))?reviewed.delete(reviewKey(r)):reviewed.add(reviewKey(r));dialog.close();return queue()}
+case 'mark':return flowReopen(+id)
+case 'sourceEdit':return editSource(visible[+id])
+case 'sourceList':return openSource()
+case 'sourceRow':return editSource(sourceRows[+id])
+case 'sourceMore':return sourceSearch(+id)
+case 'sourceHistory':return showRevisions()
+case 'sourceDownload':return saveRevisionLog()
+case 'sourceTrace':return exportEvidence()
+case 'openModule':return startModule(+id)
+case 'tools':return go('tools')
 case 'flag':flag=flag===id?'':id;page=0;return draw()
 case 'sort':reverse=sortKey===id?!reverse:false;sortKey=id;$('#breakdown').innerHTML=breakdown();return
 case 'resetQueue':resetQueue();return draw()
@@ -2834,7 +3821,9 @@ else action(t.dataset.act)
 })
 document.addEventListener('change',e=>{
 const {id,value:v}=e.target
-if(fields.includes(id))area=[...area.slice(0,fields.indexOf(id)),...(v?[v]:[])]
+if(id==='src-week'){return openSource(v)}
+else if(id==='src-status'){return toggleSourceFields()}
+else if(fields.includes(id))area=[...area.slice(0,fields.indexOf(id)),...(v?[v]:[])]
 else if(id==='condition')condition=v
 else if(id==='week')week=v
 else if(id==='span'){monthly=v==='month';windowSize=monthly?1:+v}
@@ -2846,7 +3835,7 @@ else if(id==='trendMetric'){trendMetric=v;$('#trendPanel').innerHTML=trendPanel(
 else return
 resetQueue();draw()
 })
-document.addEventListener('input',e=>{if(e.target.id==='findCondition'){queryText=e.target.value;filterDirectory()}else if(e.target.id==='search'){search=e.target.value;page=0;queue()}})
+document.addEventListener('input',e=>{if(e.target.id==='src-filter')sourceSearch(0);else if(e.target.id==='findCondition'){queryText=e.target.value;filterDirectory()}else if(e.target.id==='search'){search=e.target.value;page=0;queue()}})
 document.addEventListener('keydown',e=>{if(e.target.matches('[data-tip]')&&['Enter',' '].includes(e.key)){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}))}})
 function tip(e){
 const t=e.target.closest('[data-tip]'),box=t?.closest('.chartbox,.mapbox')
