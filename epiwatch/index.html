@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="epiwatch-build" content="2026-12-18-r2">
+<meta name="epiwatch-build" content="2026-12-18-r3">
 <meta property="og:title" content="EpiWatch Ethiopia">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="EpiWatch Ethiopia">
@@ -607,6 +607,66 @@ nav button{flex-shrink:0}
 
 .dc-minutes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.dc-minutes label{display:flex;flex-direction:column;justify-content:space-between;gap:6px;font-weight:700}.dc-minutes input{width:100%;height:42px;border:1px solid #a7baca;border-radius:8px;padding:8px}
 .dc-core>.between+.hint{margin-top:16px}.dc-core .between .link{white-space:normal;text-align:left}
+
+.intel-nav{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ix-stack,.ix-panel,.ix-pair{grid-template-columns:minmax(0,1fr);display:grid;gap:16px;min-width:0}
+.ix-panel{align-content:start;gap:12px;overflow-wrap:anywhere}
+.ix-panel>.link,.ix-panel>.pick{justify-self:start}.ix-panel h2{font-size:clamp(19px,2vw,24px)}.ix-panel h3{margin-top:6px}
+.ix-pair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.ix-tag{display:inline-flex;align-items:center;color:#076858;text-transform:uppercase;font-size:12px;font-weight:800;letter-spacing:.08em;gap:6px;margin-bottom:5px}
+.ix-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border:1px solid #d6e3eb;border-radius:12px;background:#f6fafc}
+.ix-stats>div{padding:16px 18px;display:flex;flex-direction:column;align-items:start;gap:4px}
+.ix-stats>div+div{border-left:1px solid var(--line)}.ix-stats strong{font-size:clamp(18px,1.7vw,26px);letter-spacing:-.03em;line-height:1.25}
+.ix-stats span,.ix-panel p{font-size:14px;color:#3f5970}.ix-stats small{font-weight:700}
+.ix-advice{display:flex;align-items:flex-start;gap:10px;background:#e7f7f2;border-radius:10px;color:#09544c;padding:13px 15px;font-size:14px}
+.ix-advice svg{flex-shrink:0;margin-top:2px}.ix-advice b{margin-right:5px}
+.ix-advice.caution{color:#804006;background:#fff4e0}.ix-panel details p{margin:8px 0}
+.ix-panel summary,.ix-details summary{font-weight:700;font-size:14px;color:var(--blue);padding:6px 0}
+.ix-list{max-height:420px;overflow:auto;padding:4px}
+.ix-row{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(60px,1fr) auto;align-items:center;gap:5px 14px;border-bottom:1px solid var(--line);padding:10px 0}
+.ix-row button{text-align:left;justify-content:start;gap:1px;min-height:30px;white-space:normal}.ix-row small{grid-column:1/-1}.ix-row strong{font-size:14px;min-width:58px;text-align:right}
+.ix-bar{height:9px;background:#edf2f6;border-radius:8px;position:relative}
+.ix-bar:after{content:'';height:17px;width:1px;background:#90a9b9;position:absolute;top:-4px;left:50%}.ix-bar i{position:absolute;height:100%;background:#00847a;border-radius:3px}
+@media(min-width:1180px){.intel-nav{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media(max-width:810px){.ix-pair{grid-template-columns:1fr}.intel-nav{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){.ix-stats{grid-template-columns:1fr}.ix-stats>div{padding:12px 14px;gap:3px}.ix-stats>div+div{border:none;border-top:1px solid var(--line)}.ix-row{gap:3px 6px}.ix-panel{grid-template-columns:minmax(0,1fr)}}
+
+.pr-panel{margin-top:16px}.pr-scroll{max-height:520px;overflow:auto;padding:0 7px 0 2px;scrollbar-gutter:stable}
+.pr-row{display:grid;grid-template-columns:34px 1fr auto;gap:16px;align-items:start;border-top:1px solid var(--line);padding:16px 2px}
+.pr-id{width:33px;height:33px;display:grid;place-items:center;border-radius:50%;background:#edf3f8;color:#30526c;font-weight:700;font-size:14px}
+.pr-meta,.pr-actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.pr-meta{margin-bottom:6px}
+.pr-kind{padding:3px 8px;border-radius:5px;font-size:12px;color:#83372d;background:#fff0ea}.pr-kind.k1{color:#82430c;background:#fff3df}.pr-kind.k2{color:#16548d;background:#eaf4ff}
+.pr-actions{flex-direction:column;align-self:center}.pr-actions .link{min-height:32px}.pr-row p{margin-top:5px}
+@media(max-width:720px){.pr-row{grid-template-columns:auto minmax(0,1fr);gap:8px}.pr-actions{grid-column:2;flex-direction:row}.pr-id{width:25px;height:25px}.pr-scroll{max-height:65vh}.pr-actions .btn{height:38px;font-size:13px}}
+
+.b20{position:relative;display:grid;gap:9px;margin:17px 0;padding:17px 21px;border:1px solid #bbdcd7;background:linear-gradient(110deg,#f0fbf8,#fff 75%);overflow-wrap:anywhere}
+.b20.caution{background:linear-gradient(110deg,#fff6e7,#fff 85%);border-color:#e9cea4}
+.b20.caution strong{color:#904314}.b20 h2{display:flex;align-items:center;color:#075c54;gap:8px;font-size:18px}
+.b20>p{max-width:105ch}.b20-language{padding:3px;border:1px solid #c8dadd;border-radius:9px;background:white;display:inline-flex;gap:2px}
+.b20-language button{border-radius:6px;min-height:30px;padding:2px 11px;font-size:13px;color:#395766}.b20-language [aria-pressed=true]{background:#0d615b;color:white}
+.b20-actions{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap}.b20 summary,.b20 button.link{font-weight:700;color:#075d72;font-size:14px;min-height:32px;line-height:1.45}
+.b20 summary{padding-block:5px;width:fit-content}.b20 summary:hover{text-decoration:underline}.b20 .link:hover{color:#06554c}
+.b20-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(265px,100%),1fr));gap:13px;margin:13px 0}
+.b20-grid>div{padding:10px 14px;background:#fff;border:1px solid #d3e4e6;border-radius:10px}.b20-grid p{font-size:14px;color:#415c72}
+@media(min-width:900px){.b20:not(:has(details[open])) .b20-actions{position:absolute;right:20px;bottom:17px}}
+@media(max-width:640px){.b20{padding:14px}.b20 .between{gap:9px}.b20 summary,.b20 button.link{font-size:13px}.b20 .link{white-space:normal;text-align:left}}
+
+.af-panel{margin-top:17px}.af-weights>div{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}
+.af-weights>div strong:first-child{color:#185c9c}.af-weights>div strong:last-child{color:#07675e}.af-weights span{display:block;background:#078576;border-radius:8px;height:10px;overflow:hidden;margin:7px 0 2px}.af-weights i{display:block;height:100%;background:#2469b1}
+
+.lab-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 16px;margin:6px 0}
+.lab-fields label:not(.pick),.lab-fields>div{font-size:14px;font-weight:700;display:flex;flex-direction:column;gap:6px;justify-content:space-between;min-width:0}
+.lab-fields .pick,.lab-fields input{width:100%;font-weight:500;height:42px;border-radius:9px;border:1px solid #becdda;background:white;color:var(--ink);font-size:16px}
+.lab-fields input{padding:7px 10px}.lab-fields input:disabled{color:#657687;background:#f2f5f7}
+.lab-fields input:invalid{border-color:#b5352b;background:#fff1e6}#labError{color:#942e18}
+#lab .ix-panel,#lab .ix-stack{grid-template-columns:minmax(0,1fr)}
+@media(max-width:920px){.lab-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:585px){.lab-fields{grid-template-columns:1fr;gap:10px}#lab .btn{padding:0 12px}.lab-fields input{height:44px}}
+
+
+.tool-strip{margin:14px 0 22px}.tool-strip button{max-width:100%}.fc-jump{flex-wrap:wrap}#advice{scroll-margin:12px}
+#lab input:focus-visible{outline:3px solid #c87c24;outline-offset:1px}
+@media(max-width:720px){.pr-panel .row .pick{width:auto}.ix-panel .btn{white-space:normal;height:auto;min-height:40px}.ix-panel .ew-flex,.pr-panel .row{max-width:100%}.ix-panel .row .link,.ix-panel .link{white-space:normal;min-height:30px}.ix-panel .pick{max-width:100%}.ix-panel .pick select{max-width:100%}.ix-row>button{overflow-wrap:anywhere}.ix-row>button svg{display:none}}
 
 </style>
 </head>
@@ -2062,7 +2122,7 @@ const m=model.now
 return `<div class="qstats">${queueFlags.map((f,i)=>btn('flag-'+f,`<div>${pill(f)}</div><div class="big">${n(model.flags[f])}</div><small>${desc[i]}</small>`,'','metric '+(flag===f?'chosen':''),`aria-pressed="${flag===f}"`)).join('')}</div>
 ${qualityScanPanel(model)}
 <div id="qflow-backlog"></div>
-<section class="panel"><div class="between viewhead"><h2>Review queue</h2>${btn('help','How checks work','Info','link')}</div>
+<section class="panel"><div class="between viewhead ew-flex"><h2>Review queue</h2>${btn('analyze-investigate','Investigate','Search','link')}${btn('help','How checks work','Info','link')}</div>
 <p class="muted">${n(m.flagged)} of ${n(m.expected)} reports have at least one flag. ${n(m.received-m.valid)} received reports were excluded from counts.</p>
 <div class="row queue-tools"><input type="search" id="search" aria-label="Search places" placeholder="Search by place" value="${esc(search)}">
 ${pick('flag','Flag',[['','All flags'],...queueFlags.map((f,i)=>[f,flagName[i]])],flag)}
@@ -2445,20 +2505,20 @@ return `<section class="panel fc-tests"><div class="fc-testrow">
 
 function forecastView(){
 const f=model.forecast,r=f.results[horizon-1]
-const info=`<div class="between fc-info"><span>${esc(f.method)} · ${n(f.usable)} of ${n(f.history)} weeks usable${r.ok?' · '+n(r.train)+' training pairs':''}</span><div class="row" style="flex-wrap:wrap">${btn('quality','Review data quality','ListChecks','link')}${btn('analyze-evaluation','Compare models','ChartSpline','link')}${btn('analyze-planning','Plan resources','Layers','link')}${btn('weeklyDraft','Weekly draft','FileText','link')}</div></div>`
+const info=`<div class="between fc-info"><span>${esc(f.method)} · ${n(f.usable)} of ${n(f.history)} weeks usable${r.ok?' · '+n(r.train)+' training pairs':''}</span><div class="row" style="flex-wrap:wrap">${btn('analyze-investigate','Investigate','Search','link')}${btn('quality','Review data quality','ListChecks','link')}${btn('analyze-evaluation','Compare models','ChartSpline','link')}${btn('analyze-planning','Plan resources','Layers','link')}${btn('weeklyDraft','Weekly draft','FileText','link')}</div></div>`
 const ready=fcReadiness(),archive=fcArchive(model,horizon)
 const caveat=`<p class="hint">Forecasts estimate reported counts. Changes in reporting can shift totals. These estimates cannot establish infection risk or confirm an outbreak. Expert review is required.</p>`
-if(!f.ok)return `<div class="fc-view">${forecastCards(f)}<section class="panel fc-hold" style="margin-top:16px"><h2>Forecast unavailable</h2><p>${esc(f.reason)}</p>${info}${caveat}</section>${ready}${fcDecision(r)}${archive}</div>`
+if(!f.ok)return `<div class="fc-view">${forecastCards(f)}<section class="panel fc-hold" style="margin-top:16px"><h2>Forecast unavailable</h2><p>${esc(f.reason)}</p>${info}${caveat}</section>${advicePanel()}${ready}${fcDecision(r)}${archive}</div>`
 const outlook=r.ok?(r.low>f.baseline?'The full range is above the recent average.':r.high<f.baseline?'The full range is below the recent average.':'The range includes the recent average, so the direction is uncertain.'):''
 const change=r.ok?`${forecastSigned(r.change)}${r.changePct===null?'':` (${forecastPercent(r.changePct)})`}`:''
-return `<div class="fc-view">${forecastCards(f)}<div class="fc-jump"><button type="button" class="link" id="fc-rdy-jump">${icon("MapPin")}Readiness map</button><button type="button" class="link" id="fc-jump">${icon("ClipboardCheck")}Decision &amp; follow-up${icon("ChevronDown")}</button></div><div class="panels">
+return `<div class="fc-view">${forecastCards(f)}<div class="fc-jump">${btn('adviceJump','Model recommendation','Layers','link')}<button type="button" class="link" id="fc-rdy-jump">${icon("MapPin")}Readiness map</button><button type="button" class="link" id="fc-jump">${icon("ClipboardCheck")}Decision &amp; follow-up${icon("ChevronDown")}</button></div><div class="panels">
 <section class="panel"><div class="between viewhead"><h2>${esc(metrics.cases)}</h2><strong class="fc-date">${esc(r.week)}</strong></div>
 ${r.ok?`<p class="fc-change"><b>${change}</b> vs. the latest four-week mean of ${forecastNumber(f.baseline)}</p>`:'<p class="hint">Forecast withheld for this week.</p>'}
 ${forecastPlot(f)}
 <div class="insight">${icon('Info')}<div><strong>${outlook}</strong> The shading uses the 80th percentile of historical absolute errors at each horizon. Future counts can fall outside this range.</div></div>
 </section>
 ${r.ok?forecastFactors(r):`<section class="panel fc-hold"><h2>Forecast withheld for ${esc(r.week)}</h2><p>${esc(r.reason)}</p><small>Select another horizon to review its estimate.</small></section>`}
-</div>${ready}${fcDecision(r)}${r.ok?forecastTests(r):''}${archive}${info}${caveat}</div>`
+</div>${advicePanel()}${ready}${fcDecision(r)}${r.ok?forecastTests(r):''}${archive}${info}${caveat}</div>`
 }
 
 function exportForecast(){
@@ -2728,7 +2788,7 @@ if(!m.history?.length||!m.forecast?.ok)return false
 const scope=fcArchiveKey(m)
 if(issuedForecasts.some(x=>x.scope===scope&&x.origin===m.cutoff))return false
 const inputs=m.history.map(({week,cases,expected,valid,completeness,timeliness})=>Object.freeze({week,cases,expected,valid,completeness,timeliness}))
-const estimates=m.forecast.results.map(({h,week,prediction,low,high,reason})=>Object.freeze({h,week,prediction,low,high,reason}))
+const estimates=m.forecast.results.map(({h,week,prediction,low,high,reason})=>Object.freeze({h,week,prediction,low,high,reason,adaptive:freezeAdvice(m,h)}))
 issuedForecasts.push(Object.freeze({scope,area:Object.freeze([...area]),indicator:m.meta.name,version:m.sourceVersion,origin:m.cutoff,saved:new Date().toISOString(),method:m.forecast.method,rule:evRulePct,baseline:m.forecast.baseline,inputs:Object.freeze(inputs),estimates:Object.freeze(estimates)}))
 return true
 }
@@ -2740,7 +2800,7 @@ const observed=fcUsableWeek(outcome)?outcome.cases:null
 const recalculated=forecastSeries(m.history.slice(0,byWeek.get(x.origin)+1)).results[h-1]
 const replay=recalculated.ok?recalculated.prediction:null
 const error=v=>observed!=null&&Number.isFinite(v)?Math.abs(observed-v):null
-return {x,f,replay,observed,status:index==null?'Pending':observed==null?'Insufficient coverage':'Observed',issuedError:error(f.prediction),replayError:error(replay)}
+return {x,f,replay,observed,status:index==null?'Pending':observed==null?'Insufficient coverage':'Observed',issuedError:error(f.prediction),replayError:error(replay),adaptiveError:error(f.adaptive?.prediction)}
 })
 }
 function fcArchive(m,h){
@@ -2754,9 +2814,9 @@ return `<section class="panel fc-archive" id="fc-archive"><div class="between">
 ${m.forecast.ok?locked?'<b>Saved · '+esc(m.cutoff)+'</b>':'<button id="fc-freeze" type="button" class="btn">Save all leads</button>':''}</div></div>
 <p class="hint">Keep each reference week’s first saved estimate, its inputs and source version. Recording a decision saves an available forecast. Change to a later week to compare it with observed counts. Earlier weeks are retrospective exercises. Only estimates saved before a target occurs qualify for prospective evaluation.</p>
 ${scores.length?`<div class="fc-ready-stats"><span><b>${h}-week</b> lead</span><span><b>${pairs.length}</b> paired outcomes</span>${pairs.length?'<span>As saved MAE <b>'+mean('issuedError')+'</b></span><span>Replay MAE <b>'+mean('replayError')+'</b></span>':''}</div>
-<div class="scroll" tabindex="0" aria-label="Saved and recalculated estimates"><table class="grid"><thead><tr><th>Reference · version</th><th>Target</th><th>Saved estimate</th><th>Replay</th><th>Observed</th><th>Saved error</th><th>Replay error</th></tr></thead>
-<tbody>${scores.map(({x,f,replay,observed,status,issuedError,replayError})=>`<tr><td>${esc(x.origin)} · ${esc(x.version)}<small>${esc(x.saved.slice(0,16).replace('T',' '))} UTC</small></td><td>${esc(f.week)}</td><td>${f.prediction==null?'Withheld':n(f.prediction)+' ('+n(f.low)+'–'+n(f.high)+')'}</td><td>${replay==null?'Withheld':n(replay)}</td><td>${observed==null?status:n(observed)}</td><td>${n(issuedError)}</td><td>${n(replayError)}</td></tr>`).join('')}</tbody></table></div>
-<p class="hint">Replays use current revisions through the original reference week. Both errors use the same current observation. Scores include only paired estimates with a usable target. Export includes saved inputs for the selected area and indicator through ${esc(m.cutoff)}.</p>`:'<p class="hint">No snapshots through '+esc(m.cutoff)+' for this selection. Try saving a week with subsequent observations.</p>'}
+<div class="scroll" tabindex="0" aria-label="Saved and recalculated estimates"><table class="grid"><thead><tr><th>Reference · version</th><th>Target</th><th>Saved ridge</th><th>Replay</th><th>Observed</th><th>Saved error</th><th>Replay error</th><th>Saved blend</th><th>Blend error</th></tr></thead>
+<tbody>${scores.map(({x,f,replay,observed,status,issuedError,replayError,adaptiveError})=>`<tr><td>${esc(x.origin)} · ${esc(x.version)}<small>${esc(x.saved.slice(0,16).replace('T',' '))} UTC</small></td><td>${esc(f.week)}</td><td>${f.prediction==null?'Withheld':n(f.prediction)+' ('+n(f.low)+'–'+n(f.high)+')'}</td><td>${replay==null?'Withheld':n(replay)}</td><td>${observed==null?status:n(observed)}</td><td>${n(issuedError)}</td><td>${n(replayError)}</td><td>${n(f.adaptive?.prediction)}</td><td>${n(adaptiveError)}</td></tr>`).join('')}</tbody></table></div>
+<p class="hint">Replays use current revisions through the original reference week. All errors use the same current observation. Older snapshots without an adaptive estimate show a dash. Scores include only paired estimates with a usable target. Export includes saved inputs for the selected area and indicator through ${esc(m.cutoff)}.</p>`:'<p class="hint">No snapshots through '+esc(m.cutoff)+' for this selection. Try saving a week with subsequent observations.</p>'}
 </section>`
 }
 document.addEventListener('click',e=>{
@@ -2806,7 +2866,7 @@ const reporting=view==='bulletins',month=reporting&&monthly?calendarWindow():nul
 const cutoff=month?month.selected.span.at(-1):week
 const ix=raw.weeks.indexOf(cutoff),L=month?month.selected.span.length:reporting?windowSize:1
 const span=raw.weeks.slice(ix-L+1,ix+1)
-const result=rollup(span),needsModel=reporting||view==='forecast'||view==='intelligence'||view==='decisions'
+const result=rollup(span),needsModel=reporting||view==='overview'||view==='forecast'||view==='intelligence'||view==='decisions'
 const weeks=raw.weeks.slice(needsModel?0:Math.max(ix-11,0),ix+1)
 const allHistory=weeks.map(w=>({week:w,...(w===cutoff&&L===1?result.now:rollup([w],true).now)}))
 const series=allHistory.slice(-12)
@@ -4293,9 +4353,11 @@ ${z.seasonal==null?'<p class="notice">More history is needed. Include at least o
 }
 
 const intelChoices=[
+['investigate','Investigate','Search',investigationView],
 ['ask','Ask EpiWatch','Search',askView],
 ['linkages','Compare indicators','Layers',linkagesView],
 ['planning','Resource planning','ClipboardCheck',planView],
+['scenario','Scenario Lab','Layers',scenarioView],
 ['evaluation','Model evaluation','ChartSpline',evaluationView]
 ]
 let intel='ask',lastAreaKey='',lastAnalysisKey='',dataSourceRef=null
@@ -4329,7 +4391,7 @@ const modulesList=[
 ['Predictive resource planning','Resource planning','CalendarRange','Compare four weeks of projected shortages with historical demand, staffing and existing plans.','planning']
 ]
 function allModules(){
-return `<section class="panel ew-library"><p class="sub">Choose a task for the current selection. Priorities follow the pilot proposal. This research demo runs locally and sends no alerts.</p>${modulesList.map(([name,link,ico,text],i)=>`<button class="ew-module" data-act="openModule-${i}"><span class="ew-n">0${i+1}</span><span class="ew-i">${icon(ico)}</span><span class="ew-copy"><strong>${name}</strong><small>${text}</small></span><span class="ew-pr p${i<2?1:i<6?2:3}">${i<2?'Very high':i<6?'High':'Medium'} priority</span><span class="ew-go">${link} ${icon('ArrowRight')}</span></button>`).join('')}</section>`
+return `<section class="panel ew-library"><h2>Weekly review tools</h2><div class="row ew-flex tool-strip">${btn('overview','Weekly brief','NotebookTabs')}${btn('analyze-investigate','Investigate','Search')}${btn('decisions','Priorities','ListChecks')}${btn('forecast','Adaptive forecasting','ChartSpline')}${btn('analyze-scenario','Scenario Lab','Layers')}</div><h2>Seven core capabilities</h2><p class="sub">Choose a task for the current selection. Priorities follow the pilot proposal. This research demo runs locally and sends no alerts.</p>${modulesList.map(([name,link,ico,text],i)=>`<button class="ew-module" data-act="openModule-${i}"><span class="ew-n">0${i+1}</span><span class="ew-i">${icon(ico)}</span><span class="ew-copy"><strong>${name}</strong><small>${text}</small></span><span class="ew-pr p${i<2?1:i<6?2:3}">${i<2?'Very high':i<6?'High':'Medium'} priority</span><span class="ew-go">${link} ${icon('ArrowRight')}</span></button>`).join('')}</section>`
 }
 function startModule(i){
 const item=modulesList[i];if(!item)return
@@ -4778,7 +4840,7 @@ const dcStates=['Review assigned','Awaiting feedback','Deferred','Reviewed']
 const dcReasons=['Check reporting coverage','Reconcile source values','Review language and figures','Compare forecast errors','Confirm planning assumptions','Insufficient evidence','Evidence reviewed']
 let dcRole='',dcQueue=[],dcItems=[],dcHistory=[]
 function clearCentre(){
-dcRole='';dcQueue=[];dcItems=[];dcHistory=[]
+prItems=[];prFilter='all';dcRole='';dcQueue=[];dcItems=[];dcHistory=[]
 workTimes=[];issuedForecasts.length=0;scopedPopulations.clear()
 }
 function centreShortcut(){
@@ -4809,9 +4871,9 @@ const old=previous.get(g.name)
 if(!old||g.cases==null||old.cases==null)return []
 const z=matchedTrend({...m,prev:old,now:g,condition:g.name})
 return z?.reversed?[{...z,name:g.name}]:[]
-}).sort((a,b)=>Math.abs(b.prior-b.current)-Math.abs(a.prior-a.current))
+}).sort((a,b)=>Math.abs(b.currentOnly-b.priorOnly)-Math.abs(a.currentOnly-a.priorOnly))
 const a=discrepancies[0]
-if(a)add('mix',a.name+' · opposing trends',n(discrepancies.length)+(discrepancies.length===1?' indicator changed':' indicators changed')+' direction after matching reporters. '+a.name+' changed '+matchRate(a.allPct)+' overall and '+matchRate(a.matchedPct)+' among '+n(a.matched)+' matched units.','Review the largest count discrepancy before interpreting the combined trend.',0,'focus','Check reporting mix',true,a.name)
+if(a)add('mix',a.name+' · opposing trends',n(discrepancies.length)+(discrepancies.length===1?' indicator changed':' indicators changed')+' direction after matching reporters. '+a.name+' changed '+matchRate(a.allPct)+' overall and '+matchRate(a.matchedPct)+' among '+n(a.matched)+' matched units.','Review the largest reporting-mix discrepancy before interpreting the combined trend.',0,'focus','Check reporting mix',true,a.name)
 }
 const s=readinessSummary(m,horizon),r=m.forecast.results[horizon-1]
 add('reliability',horizon+'-week forecast review',n(s.eligible)+' of '+n(s.total)+' areas eligible. Ridge beat the last count in '+n(s.wins)+(s.wins===1?' comparison.':' comparisons.')+(r.ok?' Selected scope error (MAE): '+n(r.mae)+' vs '+n(r.naiveMae)+'.':' Selected forecast withheld.'),
@@ -4842,7 +4904,7 @@ const filter=t=>!dcRole||dcRole===t.owner
 const records=[...last.values()].filter(filter),due=records.filter(t=>t.due<=today)
 const completed=records.filter(t=>t.state==='Reviewed'&&t.version===getRevisionKey())
 const onTime=due.filter(t=>completed.includes(t)&&flowDay(Date.parse(t.at))<=t.due)
-const prior=records.filter(t=>!completed.includes(t)&&!dcItems.some(x=>x.name===t.name)).sort((a,b)=>a.due.localeCompare(b.due))
+const prior=records.filter(t=>!completed.includes(t)&&![...dcItems,...prItems].some(x=>x.name===t.name)).sort((a,b)=>a.due.localeCompare(b.due))
 const backlog=qualityBacklog().filter(filter)
 dcQueue=[...prior.map(t=>({...t,source:'Decision'})),...backlog.map(t=>({...t,source:'Quality',c:t.condition,title:t.condition}))].sort((a,b)=>(a.due||'~').localeCompare(b.due||'~'))
 const dueQ=flowTasks().filter(t=>filter(t)&&t.firstDue&&t.firstDue<=today)
@@ -4863,7 +4925,7 @@ dcItems=dcFindings(model)
 return `<section class="dc-intro"><div><small>${esc(model.period)} &nbsp; / &nbsp; ${getRevisionKey()}</small><h2>${esc(model.place)} · ${esc(model.meta.name)}</h2>
 <p>Check what changed, identify gaps and agree who will follow up.</p></div>
 <div class="dc-lead">${pick('dcLead','Forecast lead for review',[1,2,3,4].map(h=>[h,h+' week'+(h===1?'':'s')+' ahead']),horizon,'CalendarRange')}</div></section>
-<div class="dc-grid"><section class="panel dc-core"><div class="between ew-flex"><h2>Review agenda</h2><small>${n(dcItems.length)} items · ${n(dcItems.filter(x=>x.changed).length)} to recheck</small></div>
+${prPanel()}<div class="dc-grid"><section class="panel dc-core"><div class="between ew-flex"><h2>Review agenda</h2><small>${n(dcItems.length)} items · ${n(dcItems.filter(x=>x.changed).length)} to recheck</small></div>
 ${dcItems.map(dcCard).join('')}<div class="between ew-flex"><small>Source ${getRevisionKey()} · ${esc(model.period)}</small><button class="link" data-dc="drafts">Open both language drafts ${icon('ArrowRight')}</button></div><p class="hint">Illustrative priorities for expert review. Nothing is sent. Never wait for a review here to make an official notification.</p></section>
 <aside class="dc-aside"><section class="panel" id="dcMonitor">${dcDashboard()}</section>${effortPanel()}${checkpointBox()}</aside></div>
 ${matchedPanel(model)}`
@@ -4881,7 +4943,7 @@ if(x.target==='focus'){go('overview');return $('.match-panel')?.scrollIntoView?.
 go(x.target)
 }
 function dcUpdate(i){
-const x=dcItems[i],v=x.previous
+const x=prDecision(i),v=x.previous
 const select=(id,label,options,value)=>`<div><b>${label}</b>${pick(id,label,options,value)}</div>`
 const history=dcHistory.filter(t=>t.name===x.name)
 modal('Review assignment',`<p><b>${esc(x.title)}</b> · ${week} · ${getRevisionKey()}</p><p>${esc(x.description)}</p>
@@ -4898,7 +4960,7 @@ function recordDecision(x,v){
 const {state,reason,due,owner,ack}=v
 if(!x||!dcStates.includes(state)||!dcReasons.includes(reason)||!dcRoles.includes(owner)||!/^(19|20|21)\d\d-\d\d-\d\d$/.test(due)||!Number.isFinite(Date.parse(due))||new Date(due).toISOString().slice(0,10)!==due)return 'Select a valid role, status, reason and due date.'
 if(state==='Reviewed'&&!ack)return 'Confirm the evidence and receipt before marking this item reviewed.'
-dcHistory.push({week,area:[...area],scope:condition,lead:horizon,version:getRevisionKey(),at:new Date().toISOString(),name:x.name,c:x.c,title:x.title,description:x.description,task:x.task,owner,state,reason,due,ack:!!ack})
+dcHistory.push({week,area:[...(x.path||area)],scope:condition,lead:horizon,version:getRevisionKey(),at:new Date().toISOString(),name:x.name,c:x.c,title:x.title,description:x.description,task:x.task,owner,state,reason,due,ack:!!ack})
 return ''
 }
 function exportDecisions(){
@@ -4978,9 +5040,13 @@ if(e.target.id==='timeForm'&&view==='decisions'){e.preventDefault();return saveT
 if(e.target.id!=='dcForm'||view!=='decisions')return
 e.preventDefault()
 const i=+e.target.dataset.i
-const error=recordDecision(dcItems[i],{state:$('#dcState').value,owner:$('#dcOwner').value,due:$('#dcDue').value,reason:$('#dcReason').value,ack:$('#dcAck').checked})
+const error=recordDecision(prDecision(i),{state:$('#dcState').value,owner:$('#dcOwner').value,due:$('#dcDue').value,reason:$('#dcReason').value,ack:$('#dcAck').checked})
 if(error){$('#dcErr').textContent=error;return}
-dialog.close();draw();$('[data-dc="update"][data-i="'+i+'"]')?.focus();toast('Review recorded in this tab.')
+const name=prDecision(i).name
+dialog.close();draw()
+if(i<0)$('[data-pr-assign="'+prItems.findIndex(t=>t.name===name)+'"]')?.focus()
+else $('[data-dc="update"][data-i="'+i+'"]')?.focus()
+toast('Review recorded in this tab.')
 })
 document.addEventListener('change',e=>{
 if(e.target.id==='dcRole'){dcRole=e.target.value;$('#dcMonitor').innerHTML=dcDashboard();$('#dcRole')?.focus()}
@@ -5018,6 +5084,592 @@ save('review-minutes.csv',csvRows([['Dataset','Version','Week','Area','Indicator
 }
 
 
+let ixCache=null
+const ixLabel=m=>m.condition===ALL?'unit–indicator pairs':'reporting units'
+const ixCount=m=>m.condition===ALL?'cases and events':m.singleDeath?'deaths':m.meta.kind==='event'?'events':'cases'
+const ixSigned=v=>!Number.isFinite(v)?'–':(v>=.5?'+':v<=-.5?'−':'')+n(Math.abs(v))
+const ixKey=r=>unitKey(r)+'\u001f'+r.condition
+const ixRate=(a,b)=>a>0?100*(b-a)/a:null
+function investigate(m=model){
+const key=JSON.stringify([m.scope,m.condition,m.cutoff,getRevisionKey()])
+if(ixCache&&ixCache.data===raw&&ixCache.key===key)return ixCache.value
+const names=m.condition===ALL?core.filter(c=>!isDeath(c)):[m.condition]
+const scope=m.scope,belongs=r=>scope.every((p,i)=>r[fields[i]]===p)
+const weeks=raw.weeks.slice(0,raw.weeks.indexOf(m.cutoff)+1).slice(-3)
+const subsetAt=i=>weeks.at(i)?rowsOf(weeks.at(i),names,belongs):[]
+const lookup=list=>new Map(list.map(r=>[ixKey(r),r]))
+const older=lookup(subsetAt(-3)),prior=lookup(subsetAt(-2))
+const blank=name=>({name,prior:0,current:0,matched:0,before:0,after:0,priorOnly:0,currentOnly:0,
+joined:0,lost:0,missing:0,invalid:0,late:0,odd:0,duplicates:0,previousMissing:0,previousInvalid:0,
+priorDue:0,due:0,rising:0,falling:0,repeatedGap:0,stable:0,first:0,middle:0,last:0,
+joins:[0,0,0],losses:[0,0,0]})
+const result=blank(m.place),areas=new Map()
+function tally(x,a,b,c){
+const yes=Number.isFinite(a?.cases),now=Number.isFinite(b?.cases)
+if(a){
+x.priorDue++
+if(yes)x.prior+=a.cases
+else if(a.status==='Missing')x.previousMissing++
+else x.previousInvalid++
+}
+if(b){
+x.due++
+if(now)x.current+=b.cases
+else if(b.status==='Missing')x.missing++
+else x.invalid++
+if(b.status==='Late')x.late++
+if(b.flags.includes('Outlier'))x.odd++
+if(b.flags.includes('Duplicate'))x.duplicates++
+if(a&&!yes&&!now)x.repeatedGap++
+}
+if(yes&&now){
+x.matched++;x.before+=a.cases;x.after+=b.cases
+if(b.cases>a.cases)x.rising++
+if(b.cases<a.cases)x.falling++
+if(Number.isFinite(c?.cases)){
+x.stable++;x.first+=c.cases;x.middle+=a.cases;x.last+=b.cases
+}
+}else if(now){x.currentOnly+=b.cases;x.joined++;x.joins[!a?2:a.status==='Missing'?0:1]++}
+else if(yes){x.priorOnly+=a.cases;x.lost++;x.losses[!b?2:b.status==='Missing'?0:1]++}
+}
+function visit(a,b,k){
+const r=b||a,o=older.get(k)
+tally(result,a,b,o)
+if(scope.length===fields.length)return
+const name=r[fields[scope.length]]
+if(!areas.has(name))areas.set(name,blank(name))
+tally(areas.get(name),a,b,o)
+}
+for(const b of subsetAt(-1)){const k=ixKey(b);visit(prior.get(k),b,k);prior.delete(k)}
+for(const [k,a] of prior)visit(a,null,k)
+function finish(x){
+x.valid=x.matched+x.joined;x.priorValid=x.matched+x.lost
+x.why=weeks.length<2?'Select a later week to compare two weeks.':!x.valid?'No usable counts this week.':!x.priorValid?'No usable counts in the previous week.':''
+x.ok=!x.why
+if(!x.priorValid)x.prior=null
+if(!x.valid)x.current=null
+x.net=x.ok?x.current-x.prior:null
+x.within=x.after-x.before
+x.mix=x.ok?x.currentOnly-x.priorOnly:null
+x.reversed=x.ok&&x.net*x.within<0
+x.allPct=x.ok?ixRate(x.prior,x.current):null
+x.matchedPct=x.matched?ixRate(x.before,x.after):null
+x.overlap=x.matched/Math.max(1,x.due,x.priorDue)
+x.persistent=!!(x.matched&&x.stable>=x.matched*.6&&(x.middle-x.first)*x.within>0&&(x.last-x.middle)*x.within>0)
+return x
+}
+result.areas=Array.from(areas.values(),finish)
+result.weeks=weeks;finish(result)
+
+
+if(result.ok)for(const a of result.areas)if(!a.ok&&(a.valid||a.priorValid)){
+a.net=a.mix=a.currentOnly-a.priorOnly
+}
+ixCache={data:raw,key,value:result}
+return result
+}
+function ixHeading(x){
+if(!x.ok)return 'Weekly comparison unavailable'
+if(!x.matched)return 'No common reporters'
+if(x.reversed)return 'The trend reverses among the same reporters'
+if(Math.abs(x.mix)>Math.abs(x.within))return 'Reporting changes dominate the difference'
+if(!x.net&&!x.within)return 'The totals are unchanged'
+if(!x.within)return 'The matched total is unchanged'
+return 'Matched counts '+(x.within>0?'increased':'decreased')+' by '+n(Math.abs(x.within))
+}
+function ixNext(x){
+if(!x.ok)return x.why
+if(!x.matched)return 'Verify the roster and missing reports. No within-group trend can be estimated.'
+if(x.reversed||Math.abs(x.mix)>Math.abs(x.within)||x.overlap<.6)return 'Verify which reports were missing, inconsistent or outside the schedule before interpreting the trend.'
+if(x.odd||x.invalid)return 'Inspect flagged values and confirm the source totals before drafting a conclusion.'
+return x.within?'Compare the largest changes with earlier weeks and confirm local reporting conditions.':'Review remaining gaps and confirm the reporting schedule.'
+}
+function ixTop(x,k){
+return x.areas.filter(a=>Math.abs(a[k])>0).sort((a,b)=>Math.abs(b[k])-Math.abs(a[k])||a.name.localeCompare(b.name))[0]
+}
+function ixWeather(m){
+if(m.condition===ALL||m.singleDeath||(!demo&&!lk?.met?.size))
+return 'Select one non-mortality indicator and use Compare indicators for a weather check. Local weather requires a matching upload.'
+const w=raw.weeks.slice(0,raw.weeks.indexOf(m.cutoff)+1).slice(-13)
+const fixed=lkCohort(w,m.condition,'',unitKey,0,1,false)
+if(fixed.held)return 'Too few comparable reporting units or weeks to check rainfall alongside changes.'
+const rain=w.map(d=>demo?+(28+18*Math.cos(+d.slice(6)/4)+9*Math.sin(+d.slice(6)*.9)).toFixed(1):lk.met.get(d)?.[0]??null)
+const delta=lkSeries(rain,0,1)
+const ids=w.map((_,i)=>i).filter(i=>Number.isFinite(fixed.values[0][i])&&Number.isFinite(delta[i]))
+if(ids.length<8)return 'Fewer than eight paired weekly changes. Rainfall comparison withheld.'
+const {r}=lkCorr(ids.map(i=>fixed.values[0][i]),ids.map(i=>delta[i]))
+return Number.isFinite(r)?(demo?'Simulated':'Local')+' rainfall and reported counts · r = '+r.toFixed(2)+' across '+ids.length+' same-week changes for '+n(fixed.size)+' fixed reporting units. Exploratory association only. Trends, reporting changes and seasonality may distort it.':'Rainfall comparison withheld because one series has insufficient variation.'
+}
+function ixRows(z,k){
+const list=z.areas.map((x,i)=>({...x,i})).sort((a,b)=>(Math.abs(b[k]??0)-Math.abs(a[k]??0))||a.name.localeCompare(b.name))
+const top=Math.max(1,...list.map(a=>Math.abs(a[k]??0)))
+return list.map(x=>`<div class="ix-row"><button class="link" data-ixplace="${x.i}">${esc(x.name)} ${icon('ChevronRight')}</button>
+<div class="ix-bar" aria-hidden="true"><i style="${x[k]<0?'right:50%;background:#1864ab':'left:50%'};width:${Math.abs(x[k]||0)*50/top}%"></i></div>
+<strong>${k==='within'&&!x.matched?'–':ixSigned(x[k])}</strong>
+<small>${n(x.matched)} matched · ${n(x.joined)} current only · ${n(x.lost)} prior only</small></div>`).join('')
+}
+function ixExport(){
+const x=investigate()
+const lines=[['Source','Version','Area','Indicator','Previous week','Current week','Previous','Current','Net','Matched contributors','Matched previous','Matched current','Within','Previous only','Current only','Mix','Missing','Inconsistent','Late','Repeated gaps','Comparison']]
+for(const r of [x,...x.areas])lines.push([demo?variedReporting?'Simulated varied':'Simulated':'Local',getRevisionKey(),r===x?model.place:[...area,r.name].join(' / '),model.meta.name,x.weeks.at(-2)||'',week,r.prior,r.current,r.net,r.matched,r.matched?r.before:null,r.matched?r.after:null,r.matched?r.within:null,x.ok?r.priorOnly:null,x.ok?r.currentOnly:null,r.mix,r.missing,r.invalid,r.late,r.repeatedGap,r.why||ixHeading(r)].map(v=>v??''))
+save('investigation-'+week+'.csv',csvRows(lines))
+}
+function investigationView(){
+const x=investigate(),top=ixTop(x,'mix'),label=ixLabel(model)
+const number=(v,p)=>ixSigned(v)+(Number.isFinite(p)?' ('+matchRate(p)+')':'')
+const part=(key,val,sub)=>`<div><small>${key}</small><strong>${val}</strong><span>${sub}</span></div>`
+const why=(arr)=>n(arr[0])+' missing, '+n(arr[1])+' inconsistent, '+n(arr[2])+' outside the schedule'
+const past=model.history.slice(-9,-1).filter(r=>r.expected&&r.valid>=r.expected*.8&&Number.isFinite(r.cases))
+const mean=past.length>=4?past.reduce((sum,v)=>sum+v.cases,0)/past.length:null
+const q=x.ok&&x.matched
+return `<div class="ix-stack">
+<section class="panel ix-panel"><div class="between ew-flex"><div><span class="ix-tag">Weekly investigation · ${esc(getRevisionKey())}</span><h2>${ixHeading(x)}</h2></div>${btn('ixExport','Export evidence','Download')}</div>
+<p>${esc(model.meta.name)} · ${esc(model.place)} · ${x.weeks.slice(-2).join(' → ')} · ${ixCount(model)}</p>
+${x.ok?`<div class="ix-stats">
+${part('All usable counts',number(x.net,x.allPct),n(x.prior)+' → '+n(x.current))}
+${part('Same reporters',q?number(x.within,x.matchedPct):'–',q?n(x.before)+' → '+n(x.after):'No overlap')}
+${part('Reporting mix',ixSigned(x.mix),n(x.currentOnly)+' current only − '+n(x.priorOnly)+' prior only')}
+</div>`:''}
+<div class="ix-advice${x.reversed||!q?' caution':''}">${icon(x.reversed||!q?'TriangleAlert':'Search')}<div><b>Next check</b> ${ixNext(x)} ${top?'The largest absolute reporting-mix contribution came from '+esc(top.name)+' ('+ixSigned(top.mix)+').':''}</div></div>
+${x.ok?`<p>${n(x.matched)} ${label} had usable counts in both weeks. ${q?n(x.rising)+' rose, '+n(x.falling)+' fell and '+n(x.matched-x.rising-x.falling)+' were unchanged.':''} ${x.matched&&x.overlap<.8?'The matched group covers less than 80% of the larger schedule.':''}</p>
+<details><summary>Trace the reporting difference</summary><p>${n(x.joined)} ${label} contributed only this week. In the previous week, they were ${why(x.joins)}. ${n(x.lost)} contributed only in the previous week. This week, they were ${why(x.losses)}.</p><p>Matched change plus the difference between the two unmatched totals equals the overall change. Percentages use different denominators and cannot be added. A reported zero is usable. Missing values stay unknown. A percentage from zero is undefined.</p></details>`:''}
+<p class="hint">These counts cannot establish a cause or a change in incidence. ${model.condition===ALL?'Standalone mortality indicators are excluded from this analysis.':''}</p></section>
+<div class="ix-pair">
+<section class="panel ix-panel"><div class="between ew-flex"><h2>Where did the change occur?</h2></div>
+${x.areas.length?`${pick('ixBy','Rank areas by absolute contribution',[['mix','Reporting mix'],['within','Same reporters'],['net','Overall change']],top?'mix':'within')}
+<small>Largest absolute contribution first. Select an area to investigate it. One-sided contributions count toward the parent total. A local trend needs both weeks. A dash indicates insufficient data.</small>
+<div class="ix-list" id="ixRows">${ixRows(x,top?'mix':'within')}</div>`:'<p>There is no lower geographic level in this selection.</p>'}
+${area.length?btn('ixParent','Up one level','ArrowLeft','link'):''}</section>
+<section class="panel ix-panel"><h2>Evidence checks</h2>
+<h3>Report quality</h3><p>${n(x.valid)} of ${n(x.due)} scheduled counts usable · ${n(x.missing)} missing · ${n(x.invalid)} inconsistent · ${n(x.late)} late · ${n(x.odd)} unusual · ${n(x.duplicates)} duplicate. Flags may overlap. ${n(x.repeatedGap)} lacked usable counts in both weeks.</p>
+${btn('quality','Review flagged reports','ListChecks','link')}
+<h3>Recent history</h3><p>${mean!=null?'Earlier mean of '+n(mean)+' across '+past.length+' of the previous eight weeks with at least 80% usable reports.':'Fewer than four of the previous eight weeks had at least 80% usable reports.'} ${x.stable?'Same '+n(x.stable)+' contributors over three weeks · '+[x.first,x.middle,x.last].map(n).join(' → ')+'.':''}</p>
+<h3>Environmental context</h3><p>${ixWeather(model)}</p>
+<div class="row ew-flex">${btn('analyze-linkages','Compare indicators','Layers','link')}${btn('decisions','Review priorities','ClipboardCheck','link')}</div></section></div></div>`
+}
+document.addEventListener('change',e=>{if(e.target.id==='ixBy')$('#ixRows').innerHTML=ixRows(investigate(),e.target.value)})
+document.addEventListener('click',e=>{
+const el=e.target.closest('[data-ixplace]')
+if(!el)return
+const info=investigate().areas[+el.dataset.ixplace]
+if(info&&area.length<3){area=[...area,info.name];intel='investigate';go('intelligence')}
+})
+
+let prItems=[],prFilter='all'
+const prKinds=['Epidemiological','Data quality','Operational']
+function prOpen(m){
+const within=t=>t.week<=m.cutoff&&m.scope.every((p,i)=>p===t.area[i])&&(m.condition===ALL?core.includes(t.condition):m.condition===t.condition)
+return qualityBacklog().filter(within)
+}
+function prBuild(m=model){
+const z=investigate(m),selected=z.areas.length?z.areas:[z],items=[],open=prOpen(m)
+const fc=new Map(readinessSummary(m,horizon).rows.map(r=>[r.name,r]))
+const absolute=selected.reduce((s,r)=>s+Math.abs(r.within),0)
+const nonzero=v=>Math.max(0,Math.min(1,v))
+for(const a of selected){
+if(!a.due&&!a.priorDue)continue
+const path=z.areas.length?[...area,a.name]:[...area]
+const f=fc.get(a.name),diff=f?.ok&&a.valid?Math.abs(f.prediction-a.current):null
+const tasks=open.filter(t=>path.every((p,i)=>p===t.area[i]))
+const total=a.due||1,miss=a.missing+a.invalid,old=a.previousInvalid+a.previousMissing
+function add(kind,id,owner,target,description,task,factors){
+const name=JSON.stringify(['rank',path,condition,week,kind,...(kind===2?[horizon]:[])])
+const previous=dcHistory.findLast(d=>d.name===name)
+const changed=!!previous&&(previous.version!==getRevisionKey()||previous.description!==description)
+const status=previous&&!changed&&previous.state==='Reviewed'?'Reviewed':changed?'Recheck revision':previous?.state||'Unassigned'
+const points=factors.map(([label,pts])=>[label,Math.round(pts)])
+const score=points.reduce((s,t)=>s+t[1],0)
+const title=a.name+' · '+prKinds[kind]+' review'
+items.push({id,kind,title,name,path,description,task,owner,target,c:condition,score,points,previous,changed,status,place:a.name})
+}
+if(a.matched&&a.overlap>=.6&&a.within){
+const share=Math.abs(a.within)/absolute
+const size=nonzero(Math.abs(a.within)/Math.max(10,a.before*.3))
+add(0,'change',1,'investigate',n(a.matched)+' matched · '+n(a.before)+' → '+n(a.after)+' ('+ixSigned(a.within)+'). '+pct(100*share)+' of absolute matched changes. '+(a.reversed?'Overall direction reverses. ':'')+(a.persistent?'Same direction over three weeks in the stable group.':''),
+a.reversed?'Check reporting changes before interpreting the matched trend.':'Verify the change with local reviewers and check reporting gaps.',
+[['Magnitude',30*size],['Concentration',25*share],['Persistence',a.persistent?20:0],['Overlap',15*a.overlap],['Unusual counts',a.odd?10:0]])
+}
+if(miss||a.duplicates||a.late||a.odd||a.reversed||z.weeks.length>1&&(a.joined||a.lost)||tasks.length||a.previousMissing||a.previousInvalid){
+const mix=a.mix==null?'':(' Reporting mix '+ixSigned(a.mix)+'.')
+add(1,'checks',2,'quality',n(a.missing)+' missing · '+n(a.invalid)+' inconsistent · '+n(a.late)+' late · '+n(a.duplicates)+' duplicate · '+n(a.odd)+' unusual. '+n(a.repeatedGap)+' gaps in both weeks. '+n(tasks.length)+' open tasks.'+mix+(a.reversed?' Opposite trends.':''),
+miss?'Check missing and inconsistent reports against the roster.':old?'Check gaps in the previous week and confirm any changes in who reported.':'Check flags and the reporting schedule.',
+[['Missing or inconsistent',30*nonzero(miss/total*4)],['Persistent gaps',15*nonzero(a.repeatedGap/total*6)],['Flags',15*nonzero((a.late+a.odd+a.duplicates)/total*5)],['Mix',z.weeks.length<2?0:a.reversed?20:20*nonzero((a.joined+a.lost)/Math.max(1,a.due,a.priorDue)*2)],['Open tasks',20*nonzero(tasks.length/3)]])
+}
+if(a.due&&f&&(!f.ok||!f.beatsNaive||diff>=Math.max(1,.1*a.current))){
+add(2,'reliability',3,'forecast',horizon+'-week lead · '+(f.ok?'Ridge '+n(f.prediction)+' vs last count '+n(a.current)+'. Mean absolute errors '+n(f.mae)+' vs '+n(f.naiveMae)+'.':'Forecast withheld. '+f.reason),
+f.ok?'Check which model supports a planning assumption and compare demand scenarios.':'Review eligibility and data history before using forecasts.',
+[['Forecast withheld',f.ok?0:40],['Model gap',diff==null?0:40*nonzero(diff/Math.max(10,.3*a.current))],['Baseline at least as accurate',f.ok&&!f.beatsNaive?25:0],['Reporting gaps',20*nonzero(miss/total*4)],['Open tasks',15*nonzero(tasks.length/3)]])
+}
+}
+return items.sort((a,b)=>Number(a.status==='Reviewed')-Number(b.status==='Reviewed')||b.score-a.score||a.place.localeCompare(b.place)||a.kind-b.kind)
+}
+function prRows(){
+const list=prItems.map((x,i)=>({...x,i})).filter(x=>prFilter==='all'||String(x.kind)===prFilter)
+return `<small role="status">${n(list.length)} review suggestions · reviewed items appear last</small><div class="pr-scroll">${list.map((r,j)=>`<article class="pr-row"><div class="pr-id">${j+1}</div>
+<div><div class="pr-meta"><b class="pr-kind k${r.kind}">${prKinds[r.kind]}</b><small>${esc(r.status)}</small></div><h3>${esc(r.place)}</h3>
+<p>${esc(r.description)}</p><p class="hint">${esc(r.task)}</p><details><summary>${r.score} points · Why this rank?</summary><p>${r.points.map(([k,v])=>esc(k)+' +'+v).join(' · ')}</p></details></div>
+<div class="pr-actions"><button class="btn" data-pr-open="${r.i}">${['Investigate','Check reports','See forecast'][r.kind]} ${icon('ArrowRight')}</button>
+<button class="link" data-pr-assign="${r.i}">${r.previous?'Update':'Assign'} review</button></div></article>`).join('')||'<p class="hint">No eligible findings for this filter. Check report availability before drawing conclusions.</p>'}</div>`
+}
+function prPanel(){
+prItems=prBuild()
+return `<section class="panel ix-panel pr-panel"><div class="between ew-flex"><div><span class="ix-tag">Experimental · for review</span><h2>Investigation priorities</h2></div>
+<div class="row ew-flex">${pick('prKind','Filter by review type',[['all','All review types'],...prKinds.map((v,i)=>[i,v])],prFilter,'ListFilter')}${btn('prExport','Export ranks','Download','link')}</div></div>
+<p>Use these points to organise follow-up. They do not measure disease risk or replace immediate notification. Select a finding to see the underlying evidence.</p>
+<details><summary>How are points assigned?</summary><p>Each factor is rounded separately. Higher scores come first, then area name and review type. These illustrative weights require local evaluation.</p>
+<p><b>Epidemiological.</b> Requires a matched change and at least 60% overlap with the larger roster. Magnitude reaches 30 points at a 30% change or 10 counts, whichever is larger. Share of absolute changes adds up to 25, overlap up to 15 and unusual counts 10. Consistent direction over three weeks adds 20 if at least 60% of matches reported in all three.</p>
+<p><b>Data quality.</b> Missing or inconsistent reports reach 30 points at 25%, recurring gaps reach 15 at one sixth and late, unusual or duplicate flags reach 15 at 20%. Flags can overlap. A reversal or 50% turnover earns 20. Up to three open quality tasks contribute 20.</p>
+<p><b>Operational.</b> Withheld forecasts earn 40. Otherwise the difference from the last count reaches 40 at 30% or 10 counts, whichever is larger. A competitive baseline adds 25. Reporting gaps earn up to 20 at 25% and three open tasks earn 15. Each factor scales linearly to its limit.</p>
+<p>Open quality tasks use this selection through the chosen week. For combined counts, standalone mortality is excluded from the trend. A rank is a prompt for expert review.</p></details>
+<div id="prResults">${prRows()}</div></section>`
+}
+function prExport(){
+save('priorities-'+week+'.csv',csvRows([['Dataset','Version','Week','Scope','Area','Indicator','Lead','Rank','Type','Points','Factors','Evidence','Next check','Status'],...prItems.map((r,i)=>[demo?(variedReporting?'Simulated varied':'Simulated'):'Local',getRevisionKey(),week,area.join(' / ')||'All',r.place,model.meta.name,horizon,i+1,prKinds[r.kind],r.score,r.points.map(([k,v])=>k+' '+v).join(' | '),r.description,r.task,r.status])]))
+}
+function prDecision(i){return i<0?prItems[-i-1]:dcItems[i]}
+document.addEventListener('change',e=>{
+if(e.target.id==='prKind'){prFilter=e.target.value;$('#prResults').innerHTML=prRows()}
+})
+document.addEventListener('click',e=>{
+const a=e.target.closest('[data-pr-open],[data-pr-assign]')
+if(!a||view!=='decisions')return
+if(a.dataset.prAssign!=null)return dcUpdate(-1-Number(a.dataset.prAssign))
+const x=prItems[Number(a.dataset.prOpen)]
+if(!x)return
+area=x.path.slice()
+if(x.target==='investigate'){intel='investigate';return go('intelligence')}
+go(x.target)
+})
+
+let briefAm=false
+function briefContent(m=model,am=briefAm){
+const t=(en,et)=>am?et:en
+const z=investigate(m),g=ixTop(z,'within'),mix=ixTop(z,'mix')
+const count=t(ixCount(m),m.singleDeath?'ሞቶች':m.meta.kind==='event'?'ክስተቶች':m.condition===ALL?'የሕመም ጉዳዮችና ክስተቶች':'የሕመም ጉዳዮች')
+const place=a=>am?ref([...area,a.name])?.am||a.name:a.name
+const pair=(a,b)=>n(a)+' → '+n(b)+(a>0?' ('+matchRate(ixRate(a,b))+')':'')
+const broad=z.ok?pair(z.prior,z.current):n(z.current)
+const trend=z.ok&&z.matched?pair(z.before,z.after):''
+const lead=z.ok?t('Reported '+count+' '+broad+'. '+(trend?'Same reporters '+trend+'.':'There are no common reporters.'),
+'የተመዘገቡ '+count+' '+broad+'። '+(trend?'በተመሳሳይ ሪፖርት አቅራቢዎች '+trend+'።':'በሁለቱም ሳምንታት ሪፖርት ያቀረቡ የሉም።')):
+t((z.valid?n(z.current)+' reported '+count+'. ':'No usable counts this week. ')+'A comparison needs usable counts in both weeks.',(z.valid?n(z.current)+' '+count+'። ':'በዚህ ሳምንት ለትንተና የሚውል መረጃ የለም። ')+'ለንጽጽር ከሁለቱም ሳምንታት መረጃ ያስፈልጋል።')
+const check=!z.ok||!z.matched||z.overlap<.6||z.reversed||Math.abs(z.mix)>Math.abs(z.within)
+const next=check?t('Verify reporting gaps and the schedule before interpreting the change.','ለውጡን ከመተንተን በፊት ያልደረሱ ሪፖርቶችንና የሪፖርት መርሐ ግብሩን ያረጋግጡ።'):t('Check local source reports before clearing the bulletin.','ማጠቃለያውን ከማጽደቅ በፊት የአካባቢውን ዋና ሪፖርቶች ያረጋግጡ።')
+const entries=[]
+const add=(a,b,c)=>entries.push({label:a,text:b,action:c})
+const missing=m.now.expected-m.now.received,invalid=m.now.received-m.now.valid
+const l=[...new Map(dcHistory.map(d=>[d.name,d])).values()].filter(d=>d.week<m.cutoff&&m.scope.every((a,i)=>d.area[i]===a)&&(condition===ALL?core.includes(d.c)||d.c===ALL:d.c===condition)&&(d.state!=='Reviewed'||d.version!==getRevisionKey()))
+const backlog=prOpen(m).filter(a=>a.week<m.cutoff)
+const r=m.forecast?.results[0]
+if(z.ok){
+add(t('Reporting mix','የሪፖርት አቅራቢዎች ለውጥ'),t(n(z.matched)+' matched '+ixLabel(m)+'. Unmatched counts contributed '+ixSigned(z.mix)+' to the difference.'+(mix?' Largest contribution by magnitude · '+place(mix)+' ('+ixSigned(mix.mix)+').':''),
+n(z.matched)+' ተመሳሳይ '+(m.condition===ALL?'የአካባቢና የአመልካች ጥምረቶች':'አካባቢዎች')+'። በአንዱ ሳምንት ብቻ የቀረቡ ሪፖርቶች ለልዩነቱ ያበረከቱት '+ixSigned(z.mix)+' ነው።'+(mix?' ከፍተኛው ድርሻ የ'+place(mix)+' ነው ('+ixSigned(mix.mix)+')።':'')),'analyze-investigate')
+if(g)add(t('Local change','የአካባቢ ለውጥ'),t(place(g)+' had the largest absolute change among matched reporters ('+ixSigned(g.within)+').', 'በተመሳሳይ ሪፖርት አቅራቢዎች ትልቁ ለውጥ በ'+place(g)+' ታይቷል ('+ixSigned(g.within)+')።'),'analyze-investigate')
+}
+add(t('Report quality','የሪፖርት ጥራት'),t(n(missing)+' missing and '+n(invalid)+' inconsistent out of '+n(m.now.expected)+' scheduled reports. '+n(m.now.received-m.now.ontime)+' arrived late.',
+'ከ'+n(m.now.expected)+' የሚጠበቁ ሪፖርቶች '+n(missing)+' አልደረሱም፣ '+n(invalid)+' ወጥነት የላቸውም። '+n(m.now.received-m.now.ontime)+' ዘግይተው ደርሰዋል።'),'quality')
+add(t('One week ahead','የሚቀጥለው ሳምንት'),r?.ok?t('Ridge projects '+n(r.prediction)+' reported '+count+' for '+r.week+' (historical error range '+n(r.low)+'–'+n(r.high)+'). '+(r.beatsNaive?'Ridge had lower error.':'The last count matched or beat ridge.'),'ለ'+r.week+' የሪጅ ሞዴል ትንበያ '+n(r.prediction)+' '+count+' ነው። ባለፉት ስህተቶች መሠረት ከ'+n(r.low)+' እስከ '+n(r.high)+'። '+(r.beatsNaive?'የሪጅ ሞዴሉ ስህተት ያነሰ ነበር።':'የመጨረሻውን ቁጥር መጠቀም እኩል ወይም የተሻለ ውጤት አሳይቷል።')):t('Estimate withheld. Check history and eligibility.','ትንበያ አልቀረበም። ያለፉትን መረጃዎችና መስፈርቶቹን ይፈትሹ።'),'briefForecast')
+add(t('Earlier follow-up','ያለፉት ሳምንታት ክትትል'),t(n(l.length)+' open or revised decisions and '+n(backlog.length)+' open quality tasks from earlier weeks in this selection. Tracked work only.', 'በተመረጠው ወሰን ካለፉት ሳምንታት '+n(l.length)+' ያልተጠናቀቁ ወይም የተሻሻሉ ውሳኔዎችና '+n(backlog.length)+' ያልተጠናቀቁ የጥራት ሥራዎች አሉ። የተመዘገቡት ብቻ ናቸው።'),'decisions')
+const title=t('Weekly intelligence brief','ሳምንታዊ የክትትል ማጠቃለያ')
+const scope=[demo?variedReporting?t('Varied simulation','የተለያዩ ምናባዊ ሪፖርቶች'):t('Simulated','ምናባዊ መረጃ'):t('Local CSV','የአካባቢ CSV'),locationName(am),am?m.meta.am:m.meta.name,m.period,getRevisionKey()].join(' · ')
+const caution=t('Draft for expert review. Counts cannot establish incidence. No notifications are sent.','ለባለሙያ ግምገማ የቀረበ ረቂቅ። ቁጥሮቹ የአዳዲስ ታማሚዎችን መጠን አያረጋግጡም። ማሳወቂያ አይላክም።')
+const warn=z.reversed?t('Trends disagree. ','የለውጡ አቅጣጫ ይለያያል። '):''
+return {lead,warn,next,entries,title,scope,caution,t}
+}
+function briefView(open=false){
+const {lead,warn,next,entries,title,scope,caution,t}=briefContent()
+return `<section id="brief" class="panel b20${warn?' caution':''}" lang="${briefAm?'am':'en'}">
+<div class="between ew-flex"><h2>${icon('NotebookTabs')} ${title}</h2><div class="b20-language" role="group" aria-label="Brief language">
+<button data-act="briefEN" lang="en" aria-pressed="${!briefAm}">English</button><button data-act="briefAM" lang="am" aria-pressed="${briefAm}">አማርኛ</button></div></div>
+<p><strong>${warn}</strong>${esc(lead)} ${next}</p>
+<details${open?' open':''}><summary>${t('View evidence and follow-up','ማስረጃና ክትትል')}</summary><small>${esc(scope)}</small>
+<div class="b20-grid">${entries.map(a=>`<div><button class="link" data-act="${a.action}">${a.label} ${icon('ArrowRight')}</button><p>${esc(a.text)}</p></div>`).join('')}</div>
+<small>${caution}</small><div class="row ew-flex">${btn('briefSave',t('Save bilingual brief','ባለሁለት ቋንቋ ማጠቃለያ አስቀምጥ'),'Download','link')}${btn('briefDraft',t('Review both bulletins','ሁለቱንም ረቂቆች ይመልከቱ'),'Files','link')}</div></details>
+<div class="b20-actions">${btn('analyze-investigate',t('Investigate','ይመርምሩ'),'Search','link')}${btn('decisions',t('Weekly Decision Centre','ሳምንታዊ የውሳኔ ማዕከል'),'ArrowRight','link')}</div></section>`
+}
+function briefSave(){
+const draft=[false,true].map(am=>{
+const b=briefContent(model,am)
+return [b.title,b.scope,b.caution,b.warn+b.lead,b.next,...b.entries.map(e=>e.label+'\n'+e.text)].join('\n\n')
+})
+save('weekly-brief-'+week+'.txt','\ufeff'+draft.join('\n\n\n'),'text/plain;charset=utf-8')
+}
+function briefToggle(am){
+briefAm=am
+$('#brief').outerHTML=briefView($('#brief details').open)
+$('#brief button[aria-pressed="true"]').focus({preventScroll:true})
+}
+
+
+
+function adaptiveAdvice(history,h){
+const result={ok:false,reason:'',h,week:'',n:0,weight:null,prediction:null,last:null,ridge:null,
+pairs:[],tests:[],mae:null,lastMae:null,ridgeMae:null,radius:null,low:null,high:null}
+const stop=reason=>({...result,reason})
+if(!Number.isInteger(h)||h<1||h>4)return stop('Choose a lead of one to four weeks.')
+if(!Array.isArray(history)||!history.length||history.some(r=>!r||typeof r.week!=='string'))
+return stop('Use a weekly series with consecutive ISO weeks.')
+const end=history.length-1,current=forecastSeries(history),now=current.results[h-1]
+result.week=now.week
+if(!now.ok)return stop(now.reason)
+result.ridge=now.prediction
+result.last=current.latest
+
+
+
+const first=Math.max(0,end-22-2*h),folds=new Map([[end,current]])
+for(let i=first;i<end;i++)folds.set(i,forecastSeries(history.slice(0,i+1)))
+const observed=new Map()
+for(let t=first+h;t<=end;t++){
+const f=folds.get(t-h),r=f.results[h-1],actual=folds.get(t).latest
+if(!r.ok||actual==null)continue
+observed.set(t,{week:r.week,origin:history[t-h].week,actual,ridge:r.prediction,last:f.latest})
+}
+const blend=(p,w)=>w*p.ridge+(1-w)*p.last
+function fit(i){
+const pairs=[]
+for(let t=i-11;t<=i;t++)if(observed.has(t))pairs.push(observed.get(t))
+if(pairs.length<6)return {pairs,weight:null}
+
+let weight=0,best=Infinity
+for(const w of [0,.25,.5,.75,1]){
+const loss=pairs.reduce((s,p)=>s+Math.abs(blend(p,w)-p.actual),0)
+if(loss<best){best=loss;weight=w}
+}
+return {pairs,weight}
+}
+const {pairs,weight}=fit(end)
+Object.assign(result,{pairs,n:pairs.length,weight})
+if(weight==null)return stop('At least six usable outcomes with both forecasts issued in replay are needed in the latest 12 target weeks.')
+result.ok=true
+result.prediction=blend(result,weight)
+
+
+const tests=result.tests
+for(let t=end-11;t<=end;t++){
+const p=observed.get(t)
+if(!p)continue
+const prior=fit(t-h)
+if(prior.weight==null)continue
+tests.push({...p,weight:prior.weight,prediction:blend(p,prior.weight),n:prior.pairs.length})
+}
+if(tests.length>=6){
+const mae=k=>tests.reduce((s,p)=>s+Math.abs(p[k]-p.actual),0)/tests.length
+const errors=tests.map(p=>Math.abs(p.prediction-p.actual)).sort((a,b)=>a-b)
+const radius=errors[Math.ceil(.8*errors.length)-1]
+Object.assign(result,{mae:mae('prediction'),lastMae:mae('last'),ridgeMae:mae('ridge'),
+radius,low:Math.max(0,result.prediction-radius),high:result.prediction+radius})
+}
+return result
+}
+
+
+const adviceCache=new WeakMap()
+function getAdvice(m,h){
+let store=adviceCache.get(m.history)
+if(!store){store=new Map();adviceCache.set(m.history,store)}
+if(!store.has(h))store.set(h,adaptiveAdvice(m.history,h))
+return store.get(h)
+}
+function bestAdvice(a){
+if(!a.ok||a.tests.length<6||!Number.isFinite(a.mae))return null
+const choices=[
+['last','Last count',a.last,a.lastMae],
+['ridge','Ridge regression',a.ridge,a.ridgeMae],
+['blend','Adaptive blend',a.prediction,a.mae]
+]
+return choices.sort((a,b)=>a[3]-b[3])[0]
+}
+function freezeAdvice(m,h){
+const a=getAdvice(m,h)
+return Object.freeze({algorithm:'adaptive-v1',weight:a.weight,prediction:a.prediction,low:a.low,high:a.high,last:a.last,n:a.n,tests:a.tests.length,method:bestAdvice(a)?.[1]||null,reason:a.reason})
+}
+function advicePanel(m=model,h=horizon){
+const a=getAdvice(m,h),k=a.tests.length,winner=bestAdvice(a)
+const evidence='In each area, indicator and lead, test ridge weights of 0%, 25%, 50%, 75% and 100% against the last count. Minimise mean absolute error (MAE) over the latest 12 target weeks with at least six usable outcomes. Ties favour a smaller ridge weight. Refit at each historical issue date using only outcomes known by that week. These replays use the current source revision, so late corrections can differ from information available at the time.'
+const head=`<div class="between ew-flex"><div><span class="ix-tag">Adaptive forecasting · ${h} week${h===1?'':'s'} ahead · ${esc(a.week)}</span><h2>Model recommendation</h2></div>${a.ok?btn('adviceCSV','Export replay','Download','link'):''}</div>`
+if(!a.ok)return `<section class="panel ix-panel af-panel" id="advice" tabindex="-1">${head}<p>Adaptive estimate withheld. ${esc(a.reason)}</p><details><summary>How eligibility works</summary><p>${evidence}</p></details></section>`
+const title=winner?'Lowest replay error · '+winner[1]:'Recommendation withheld'
+const lead=winner?'Its current estimate is '+n(winner[2])+' '+ixCount(m)+'. '+(winner[0]==='blend'?'The adaptive approach had lower error than both single methods.':'The adaptive approach did not outperform both single methods.'):'Only '+k+' eligible replay outcomes. Six are needed before comparing errors or displaying a range.'
+const row=(method,key,mae)=>`<div><small>${method}</small><strong>${n(a[key])}</strong><span>${mae==null?'Error unavailable':'MAE '+n(mae)}</span></div>`
+return `<section class="panel ix-panel af-panel" id="advice" tabindex="-1">${head}
+<div class="ix-advice${winner?'':' caution'}">${icon('ChartSpline')}<div><b>${title}.</b> ${lead}</div></div>
+<div class="ix-stats">${row('Adaptive blend','prediction',a.mae)}${row('Ridge regression','ridge',a.ridgeMae)}${row('Last count','last',a.lastMae)}</div>
+<div class="af-weights"><div><strong>${pct(a.weight*100)} ridge</strong><strong>${pct(100-a.weight*100)} last count</strong></div>
+<span aria-hidden="true"><i style="width:${100*a.weight}%"></i></span></div>
+<p>Weights fitted on ${a.n} completed comparisons. ${a.low!=null?'Adaptive historical error range '+n(a.low)+'–'+n(a.high)+' using the 80th percentile of absolute replay errors. Future values may fall outside this range.':''}</p>
+<p class="hint">${k} paired replay outcomes · ${k>=10?'More historical evidence':k>=6?'Limited historical evidence':'Insufficient historical evidence'}. This comparison uses only forecasts that could have been issued under the eligibility rules. The main chart and decision log retain ridge. Historical performance does not guarantee future accuracy.</p>
+<details><summary>How were weights learned? · ${k} replay results</summary><p>${evidence} Compare all three methods on the same target weeks. Equal errors favour last count, then ridge. The 10-outcome label describes sample size only.</p>
+${k?`<div class="scroll" tabindex="0" aria-label="Adaptive historical forecasts"><table class="grid"><thead><tr><th>Issued</th><th>Target</th><th>Fit pairs</th><th>Ridge share</th><th>Blend</th><th>Ridge</th><th>Last</th><th>Observed</th></tr></thead><tbody>${a.tests.map(t=>`<tr><td>${t.origin}</td><td>${t.week}</td><td>${t.n}</td><td>${pct(100*t.weight)}</td><td>${n(t.prediction)}</td><td>${n(t.ridge)}</td><td>${n(t.last)}</td><td>${n(t.actual)}</td></tr>`).join('')}</tbody></table></div>`:''}</details>
+<div class="row ew-flex">${btn('analyze-evaluation','Compare four base methods','Layers','link')}${btn('analyze-scenario','Test a scenario','ChartSpline','link')}</div></section>`
+}
+function exportAdvice(){
+const a=getAdvice(model,horizon)
+const context=[demo?(variedReporting?'Varied simulation':'Simulation'):'Local CSV',getRevisionKey(),area.join(' / ')||'All areas',model.meta.name,horizon]
+const line=(r,step)=>[...context,step,r.origin||week,r.week,r.n,r.weight,r.prediction,r.ridge,r.last,r.actual,r.low,r.high]
+save('adaptive-replay-'+week+'.csv',csvRows([['Source','Version','Area','Indicator','Lead','Step','Origin','Target','Fit pairs','Ridge share','Adaptive estimate','Ridge','Last','Observed','Adaptive low','Adaptive high'],line(a,'Current'),...a.tests.map(t=>line(t,'Replay'))]))
+}
+
+let labState
+function labBasis(m){
+const z=investigate(m),w=raw.weeks.slice(0,raw.weeks.indexOf(m.cutoff)).slice(-8)
+const names=condition===ALL?core.filter(c=>!isDeath(c)):[condition]
+const gaps=new Map(rowsOf(m.cutoff,names).filter(r=>r.cases===null).map(r=>[ixKey(r),{missing:r.status==='Missing',values:[]}]))
+if(gaps.size)for(const d of w)for(const r of rowsOf(d,names))if(Number.isFinite(r.cases))gaps.get(ixKey(r))?.values.push(r.cases)
+const profile=missing=>{
+let count=0,sum=0
+for(const g of gaps.values()){
+if(g.missing!==missing||g.values.length<3)continue
+const v=g.values.sort((a,b)=>a-b),i=Math.floor(v.length/2)
+sum+=v.length%2?v[i]:(v[i]+v[i-1])/2;count++
+}
+return {count,mean:count?sum/count:null}
+}
+const missing=profile(true),invalid=profile(false),now=z.due-z.missing
+const weeks=planLimit(m.forecast)
+const choices=condition!==ALL&&m.meta.kind==='condition'&&weeks?m.forecast.results.slice(0,weeks).map(r=>({week:r.week,ridge:r.prediction,last:m.forecast.latest,blend:getAdvice(m,r.h)})):[]
+return {z,missing,invalid,now,choices,maximum:weeks}
+}
+function labDefaults(b){
+const z=b.z,qty=Math.max(0,z.current||0)
+return {target:95,fix:z.invalid,method:'history',avg:z.valid?Math.round(z.current/z.valid):0,model:'ridge',weeks:b.choices.length,shock:20,stock:qty*2,delivery:qty,delay:2,units:1,minutes:10,hours:8,staff:Math.ceil(qty/48)}
+}
+function labRun(b,a){
+const z=b.z
+const validate=(x,lo,hi,step=1)=>{if(!Number.isFinite(x)||x<lo||x>hi||Math.abs(x/step-Math.round(x/step))>1e-6)throw Error('Enter a number from '+lo+' to '+hi+' in steps of '+step+'.')}
+const safe=v=>{if(!Number.isSafeInteger(v))throw Error('These assumptions exceed the supported range. Reduce the inputs.');return v}
+validate(a.target,0,100,.1);validate(a.fix,0,z.invalid);validate(a.avg,0,999999999,.1)
+if(!['history','manual'].includes(a.method))throw Error('Choose a method for assigning hypothetical counts.')
+const add=Math.max(0,Math.ceil(Math.round(a.target*10)*z.due/1000)-b.now)
+const coverage=z.due?(b.now+add)/z.due*100:null
+const estimate=(k,p)=>k===0?0:a.method==='manual'?k*a.avg:p.count>=k&&p.count===(p===b.missing?z.missing:z.invalid)?k*p.mean:null
+const added=estimate(add,b.missing),fixed=estimate(a.fix,b.invalid)
+const total=added==null||fixed==null||(!z.valid&&!add&&!a.fix)?null:safe(Math.round((z.current??0)+added+fixed))
+const diff=total!=null&&z.valid?total-z.current:null
+const reporting={add,coverage,added,fixed,total,diff,valid:z.valid+add+a.fix,remaining:z.missing-add,invalid:z.invalid-a.fix}
+if(!b.choices.length)return {reporting}
+validate(a.weeks,1,b.choices.length);validate(a.shock,-100,500,.1);validate(a.stock,0,1e15);validate(a.delivery,0,1e15);validate(a.delay,0,8)
+validate(a.units,0,10000,.01);validate(a.minutes,0,1440,.1);validate(a.hours,.5,24,.5);validate(a.staff,0,1e15)
+if(!['ridge','last','blend'].includes(a.model))throw Error('Choose an available model.')
+const choices=b.choices.slice(0,a.weeks)
+function simulate(method,shock,delay){
+let stock=a.stock,demand=0,shifts=0,gap=0,peak=0,need=0,first=null
+const rows=[]
+for(const [i,r] of choices.entries()){
+const v=method==='blend'?r.blend.prediction:r[method]
+if(!Number.isFinite(v)||method==='blend'&&!bestAdvice(r.blend))return null
+const multiplier=Math.round(1000+shock*10),count=v*multiplier/1000
+const arrival=i===delay?a.delivery:0
+function scaleUp(factor,denom){
+const scaled=multiplier*factor
+if(Number.isSafeInteger(v)){
+const d=BigInt(denom)
+return safe(Number((BigInt(v)*BigInt(scaled)+d-1n)/d))
+}
+return safe(Math.ceil(v*scaled/denom))
+}
+const units=scaleUp(Math.round(a.units*100),100000)
+const required=scaleUp(Math.round(a.minutes*10),600000*a.hours)
+const open=Math.max(0,required-a.staff)
+stock=safe(stock+arrival-units)
+if(stock<0&&!first)first=r.week
+peak=Math.max(peak,-stock);need=safe(need+units);demand+=count;shifts=safe(shifts+required);gap=safe(gap+open)
+rows.push({week:r.week,count,arrival,units,stock,required,open})
+}
+return {method,demand,need,shifts,gap,first,peak,stock,rows}
+}
+const base=simulate('ridge',0,0),test=simulate(a.model,a.shock,a.delay)
+const comparisons=['ridge','last','blend'].map(k=>simulate(k,a.shock,a.delay))
+return {reporting,base,test,comparisons}
+}
+const labNames={ridge:'Ridge',last:'Last count',blend:'Adaptive blend'}
+function labInput(k,label,min,max,step=1){
+return `<label>${label}<input id="lab-${k}" name="${k}" type="number" min="${min}" max="${max}" step="${step}" required value="${labState.a[k]}" inputmode="${step<1?'decimal':'numeric'}"></label>`
+}
+function labPicker(k,label,choices){
+return `<div><span>${label}</span>${pick('lab-'+k,label,choices,labState.a[k])}</div>`
+}
+function labOutput(b,a){
+const {reporting:r,base,test,comparisons}=labRun(b,a),z=b.z
+const metric=(title,value,note)=>`<div><small>${title}</small><strong>${value}</strong><span>${note}</span></div>`
+const trace=r.total==null?(z.due?'Estimate withheld. '+n(b.missing.count)+' of '+n(z.missing)+' missing and '+n(b.invalid.count)+' of '+n(z.invalid)+' inconsistent records have enough history. Try “Enter an average” or reduce the assumptions.':'No scheduled reports for this selection.'):(n(r.added)+' from recovered reports and '+n(r.fixed)+' from corrected reports. '+(r.invalid+r.remaining?n(r.invalid+r.remaining)+' records remain unusable.':'All scheduled counts are included in this scenario.'))
+const coverage=`<div class="ix-stats">${metric('Hypothetical receipt',pct(r.coverage),n(r.add)+' additional reports') +metric('Usable records',n(r.valid)+' / '+n(z.due),n(r.remaining)+' missing · '+n(r.invalid)+' inconsistent')+metric('Revised total',n(r.total),r.diff==null?'Change unavailable':ixSigned(r.diff)+' vs '+n(z.current)+' reported')}</div>
+<p>${trace} ${z.due&&a.target<100*b.now/z.due?'The current receipt rate already exceeds the target. No reports are removed.':''}</p>`
+if(!base)return {coverage,plan:''}
+if(!test)return {coverage,plan:'<p class="ix-advice caution">At least one lead lacks six adaptive replay outcomes. Select a shorter horizon or use ridge or last count.</p>'}
+const delta=(v,u)=>ixSigned(v-u)+' vs reference'
+const summary=`<div class="ix-stats">${metric('Units required',n(test.need),delta(test.need,base.need))+metric('Peak shortfall',n(test.peak),delta(test.peak,base.peak))+metric('Uncovered shifts',n(test.gap),delta(test.gap,base.gap))}</div>
+<div class="ix-advice${test.first?' caution':''}">${icon('CalendarRange')}<div>${test.first?'First negative balance in '+test.first+'.':'No negative balance in the selected period.'} Final balance ${n(test.stock)} units. ${a.delay>=a.weeks&&a.delivery?'Delivery falls outside this period.':''}</div></div>`
+const table=(title,columns,rows)=>`<div class="scroll" tabindex="0" aria-label="${title}"><table class="grid"><thead><tr>${columns.map(s=>'<th>'+s+'</th>').join('')}</tr></thead><tbody>${rows.map(arr=>'<tr>'+arr.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`
+const outcomes=[base,...comparisons].map((t,i)=>[i===0?'Reference · ridge':Object.values(labNames)[i-1],...(t?[n(t.demand),n(t.need),n(t.peak),n(t.stock),n(t.gap)]:['Withheld','–','–','–','–'])])
+return {coverage,plan:summary+'<h3>Compare the same scenario across models</h3>'+table('Compare scenarios',['Method','Counts','Units needed','Peak gap','Final stock','Uncovered shifts'],outcomes)+
+'<h3>'+labNames[a.model]+' · weekly balances</h3>'+table('Weekly balances',['Week','Counts','Arrival','Units used','Balance','Shifts','Uncovered'],test.rows.map(t=>[t.week,...[t.count,t.arrival,t.units,t.stock,t.required,t.open].map(n)]))+
+'<p class="hint">Weekly supply and staffing needs round up before totals. Each balance carries forward. Negative stock is unmet demand. Adaptive comparisons need six eligible replay tests at every selected lead.</p>'}
+}
+function scenarioView(){
+const key=JSON.stringify([area,condition,week,getRevisionKey()])
+if(labState?.raw!==raw||labState.key!==key){
+const b=labBasis(model)
+labState={raw,key,b,a:labDefaults(b)}
+}
+const {a,b}=labState,z=b.z,report=labOutput(b,a)
+const unit=ixCount(model),alt=available.includes('Malaria')?'Malaria':available.find(c=>byCondition.get(c)?.kind==='condition')
+return `<section class="ix-stack" id="lab">
+<div class="panel ix-panel"><div class="between ew-flex"><div><span class="ix-tag">Hypothetical · ${esc(getRevisionKey())}</span><h2>Scenario Lab</h2></div>
+<div class="row ew-flex">${btn('labReset','Reset assumptions','RotateCcw','link')}${btn('labSave','Export scenarios','Download')}</div></div>
+<p>${esc(model.place)} · ${esc(model.meta.name)} · ${week}. Edit the assumptions to recalculate both comparisons. Your source reports, forecasts, bulletin and resource plan stay unchanged.</p></div>
+<form id="labForm" class="ix-stack">
+<div class="panel ix-panel"><h2>What if more usable reports arrived?</h2>
+<p>${n(b.now)} of ${n(z.due)} received · ${n(z.missing)} missing · ${n(z.invalid)} inconsistent. ${condition===ALL?'This count analysis excludes standalone mortality indicators.':''}</p>
+<div class="lab-fields">${labInput('target','Target receipt (%)',0,100,.1)}${labInput('fix','Inconsistent reports to correct',0,z.invalid)}
+${labPicker('method','Counts per recovered report',[['history','Unit history'],['manual','Enter an average']])}
+${labInput('avg','Hypothetical average',0,999999999,.1)}</div>
+<div id="labCoverage" class="ix-stack" aria-live="polite">${report.coverage}</div>
+<details><summary>How are missing counts estimated?</summary><p>Use the minimum number of extra reports to reach the target. Corrections affect usability only. Historical mode averages each affected unit and indicator’s median from the prior eight weeks, separately for missing and inconsistent records. Partial recovery assumes a representative subset. All affected records in each used group need three prior usable weeks. ${n(b.missing.count)} of ${n(z.missing)} missing and ${n(b.invalid.count)} of ${n(z.invalid)} inconsistent records qualify.</p>
+<p>Manual mode uses the same entered average for each recovery or correction. Reported zeros are valid. These assumptions cannot establish true disease burden. Display values round independently.</p></details></div>
+<div class="panel ix-panel"><h2>What if demand or delivery timing changed?</h2>
+${b.choices.length?`<p>This separate simulation uses the original forecasts. The reference uses ridge, unchanged demand and delivery before week one. Stock, consumption and staffing assumptions apply to both.</p>
+<div class="lab-fields">
+${labPicker('model','Forecast method',Object.entries(labNames))}${labInput('weeks','Weeks ahead',1,b.maximum)}${labInput('shock','Change in '+unit+' (%)',-100,500,.1)}${labInput('delay','Delivery delay (weeks)',0,8)}
+${labInput('stock','Opening stock',0,1e15)}${labInput('delivery','Scheduled units',0,1e15)}${labInput('units','Supply units per count',0,10000,.01)}${labInput('minutes','Minutes per count',0,1440,.1)}
+${labInput('hours','Hours per shift',.5,24,.5)}${labInput('staff','Shifts available per week',0,1e15)}</div>
+<div id="labPlan" class="ix-stack" aria-live="polite">${report.plan}</div>
+<div class="row ew-flex">${btn('forecast','Review forecasts','ChartSpline','link','type="button"')}${btn('analyze-planning','Open resource planning','ClipboardCheck','link','type="button"')}</div>`:
+`<p>${condition===ALL||model.meta.kind!=='condition'?'Select a single disease for a supply and staffing simulation.':esc(model.forecast.results[0].reason||'No eligible forecast for the first week.')}</p>${alt&&alt!==condition?btn('labUse','Use '+esc(alt),'ArrowRight','link','type="button"'):btn('forecast','Check forecast eligibility','ChartSpline','link','type="button"')}`}
+</div>
+<p id="labError" role="alert"></p>
+</form></section>`
+}
+function labSync(){
+const {a,b}=labState
+const fields=$$('#labForm input, #labForm select'),input=$('#lab-avg')
+input.disabled=$('#lab-method').value!=='manual'
+const ok=fields.filter(f=>!f.disabled).every(f=>f.checkValidity())
+const next={...a}
+for(const f of fields)if(!f.disabled)next[f.id.slice(4)]=f.tagName==='SELECT'?f.value:f.valueAsNumber
+try{
+if(!ok)throw Error('Check the highlighted input and its allowed range.')
+const o=labOutput(b,next)
+$('#labCoverage').innerHTML=o.coverage
+if($('#labPlan'))$('#labPlan').innerHTML=o.plan
+$('#labError').textContent='';labState.a=next
+$('[data-act="labSave"]').disabled=false
+}catch(e){
+$('#labCoverage').textContent=e.message
+if($('#labPlan'))$('#labPlan').textContent=e.message
+$('#labError').textContent=e.message
+$('[data-act="labSave"]').disabled=true
+}
+}
+function labExport(){
+const {b,a}=labState
+const result=labRun(b,a)
+const fields={dataset:demo?variedReporting?'Varied simulation':'Simulation':'Local CSV',scope:area,week,condition,version:getRevisionKey(),purpose:'Hypothetical exercise only',observed:{scheduled:b.z.due,received:b.now,usable:b.z.valid,reported:b.z.current,missing:b.z.missing,inconsistent:b.z.invalid},history:{missing:b.missing,invalid:b.invalid},assumptions:a,result}
+save('scenarios-'+week+'.json',JSON.stringify(fields,null,2),'application/json')
+}
+document.addEventListener('input',e=>{if(e.target.closest('#labForm'))labSync()})
+document.addEventListener('submit',e=>{if(e.target.id==='labForm'){e.preventDefault();labSync()}})
+
 
 const $=s=>document.querySelector(s), $$=s=>Array.from(document.querySelectorAll(s))
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
@@ -5044,7 +5696,7 @@ function setSimulation(varied){
 setup(simulator(unitList,catalogue,Engine,varied),true,varied)
 }
 function setup(dataset,isDemo,varied=false){
-if(typeof clearCentre==='function'){clearCentre();lastMatchKey=''}
+if(typeof clearCentre==='function'){clearCentre();lastMatchKey='';ixCache=null;labState=null}
 variedReporting=varied;resetDirectorySort()
 resetRevisions();raw=dataset;demo=isDemo;flowSync();places=raw.places;byWeek=demo?null:group(raw.rows.filter(r=>!r.outside),'week')
 available=demo?raw.conditions:distinct(raw.rows,'condition')
@@ -5112,9 +5764,9 @@ $('header').innerHTML=`<div class="wrap top"><button class="brand" data-act="hom
 <div class="actions">${btn('help','<span>Methods</span>','CircleHelp','plain','aria-label="Methods"')}${btn('data','Data','Database','outline')}</div></div>`
 const index=view==='tools'?7:tabs.indexOf(view),w=raw.weeks.indexOf(week)
 const controls=fields.slice(0,Math.min(area.length+1,3)).map((k,i)=>pick(k,['Region or city','Zone or group','Woreda or local unit'][i],[['',i===0?(demo?'All Ethiopia':'All areas'):i===1?'All zones':'All woredas'],...distinct(subset(i),k)],area[i]||'',i===0?'MapPin':'')).join('')
-root.innerHTML=`<div class="pagehead"><div><div class="row"><h1>${titles[index]||'All seven tools'}</h1><span class="badge ${demo?'':'local'}">${demo?variedReporting?'Simulated · Varied reporting':'Simulated data':'Local CSV'}</span></div>
+root.innerHTML=`<div class="pagehead"><div><div class="row"><h1>${titles[index]||'Tools and capabilities'}</h1><span class="badge ${demo?'':'local'}">${demo?variedReporting?'Simulated · Varied reporting':'Simulated data':'Local CSV'}</span></div>
 <p class="sub">${esc(locationName())} · ${view==='bulletins'&&(monthly||windowSize>1)?model.period:range(week)} · ${view==='conditions'?available.length+' indicators':n(model.now.expected)+' expected reports'}</p></div>
-<div class="row tool-access">${view==='tools'?'':btn('tools','All 7 tools','Layers','btn')}${[btn('bulletins','Generate bulletin','FileText','btn primary'),btn('exportFlags','Export review queue','Download','btn primary'),btn('print','Print / Save PDF','Printer','btn primary'),btn('directoryCSV','Export comparison','Download','btn primary'),btn('exportForecast','Export forecasts','Download','btn primary',model.forecast?.ok?'':'disabled'),btn('bulletins','Draft bulletin','FileText','btn primary'),btn('dcExport','Export review','Download','btn primary'),btn('overview','Back to overview','ArrowLeft')][index]}</div></div>
+<div class="row tool-access">${view==='tools'?'':btn('tools','All tools','Layers','btn')}${[btn('bulletins','Generate bulletin','FileText','btn primary'),btn('exportFlags','Export review queue','Download','btn primary'),btn('print','Print / Save PDF','Printer','btn primary'),btn('directoryCSV','Export comparison','Download','btn primary'),btn('exportForecast','Export forecasts','Download','btn primary',model.forecast?.ok?'':'disabled'),btn('bulletins','Draft bulletin','FileText','btn primary'),btn('dcExport','Export review','Download','btn primary'),btn('overview','Back to overview','ArrowLeft')][index]}</div></div>
 <section class="filters" aria-label="Filters">${controls}<div class="spacer"></div>
 ${view==='conditions'?'':conditionMenu()}
 ${view==='bulletins'&&monthly?monthPicker():pick('week','Week ending period',raw.weeks.slice().reverse().map(w=>[w,'Week '+w.slice(6)+' · '+w.slice(0,4)]),week,'CalendarDays')}
@@ -5122,12 +5774,13 @@ ${area.length||week!==raw.weeks.at(-1)||condition!==ALL?btn('reset','','RotateCc
 ${cue()}${revisionBanner()}${view!=='conditions'&&!model.now.expected?'<p class="notice">No reports match this area and condition. Select a different condition or reset filters.</p>':''}
 <div id="work"></div>`
 $('footer').innerHTML=`<div class="wrap between"><div>Independent research demo · ${demo?'Simulated counts':'Data processed locally'} · No live health alerts<br><a href="https://tsegaye-misikir.github.io/">Tsegaye Misikir Tashu</a></div><div class="row">${btn('help','Methods & sources','','link')}${btn('data','Manage data','','link')}</div></div>`
-document.title=['Overview','Data quality','Bulletin','Conditions','Forecasts','Intelligence','Decisions','Seven tools'][index]+' · EpiWatch Ethiopia'
+document.title=['Overview','Data quality','Bulletin','Conditions','Forecasts','Intelligence','Decisions','Tools'][index]+' · EpiWatch Ethiopia'
 }
 function draw(){
 if(raw.weeks.indexOf(week)+1<windowSize)windowSize=1
 resetAnalysis();model=compute();if(view==='quality')applyPatterns(model);persist();header()
 $('#work').innerHTML=view==='decisions'?decisionCentre():view==='tools'?allModules():view==='overview'?overview():view==='quality'?quality():view==='conditions'?choices():view==='forecast'?forecastView():view==='intelligence'?intelPanel():reports()
+if(view==='intelligence'&&intel==='scenario')$('#lab-avg').disabled=labState.a.method!=='manual'
 if(view==='conditions')filterDirectory()
 if(view==='quality')queue()
 if(view==='bulletins'){scale();document.fonts?.ready.then(()=>{if(view==='bulletins')fitSheets()})}
@@ -5152,7 +5805,7 @@ return `<div class="metrics">${[
 ['timeliness','Clock3','#7062bb',n(m.ontime)+' received on time'],
 ['flagged','TriangleAlert','#a45612',n(m.expected-m.received)+' missing + '+n(m.received-m.valid)+' inconsistent']
 ].map(([k,ic,color,note])=>`<div class="metric" style="--tone:${color}"><div class="row">${icon(ic)}${k==='flagged'?'Standard flags':metrics[k]}</div><div class="between"><span class="big">${metricValue(m,k)}</span>${spark(k,color)}</div><small>${note}</small></div>`).join('')}</div>
-${centreShortcut()}<div class="panels"><section class="panel" id="mapPanel">${mapPanel()}</section><section class="panel" id="trendPanel">${trendPanel()}</section></div>
+${briefView()}<div class="panels"><section class="panel" id="mapPanel">${mapPanel()}</section><section class="panel" id="trendPanel">${trendPanel()}</section></div>
 ${matchedPanel(model)}${analysisShortcuts()}${reportingLens(model)}<section class="panel" id="breakdown">${breakdown()}</section>`
 }
 function band(v){
@@ -5231,7 +5884,7 @@ const msg=change==null?'No comparison available for this week.':Math.abs(change)
 return `<div class="between viewhead"><h2>Weekly trend</h2>${pick('trendMetric','Trend measure',Object.entries(metrics).filter(([x])=>!model.singleDeath||x!=='deaths'),k)}</div>
 <small>${l} ${l===1?'week':'weeks'} through ${week} · Select a point to inspect that week.</small>${valid.length?chart:'<div class="empty">No usable observations in this period.</div>'}
 <div class="insight">${icon('Info')}<div><strong>${msg}</strong> ${n(now.expected-now.valid)} of ${n(now.expected)} reports lack usable counts (${n(now.expected-now.received)} missing + ${n(now.received-now.valid)} inconsistent). Coverage changes can affect the trend.</div></div>
-<div class="between line">${btn('forecast','Explain forecast','ChartSpline','link')}${btn('quality','Review data quality '+icon('ArrowRight'),'','link')}</div>`
+<div class="between line"><div class="row ew-flex">${btn('analyze-investigate','Investigate','Search','link')}${btn('forecast','Explain forecast','ChartSpline','link')}${btn('quality','Review data quality '+icon('ArrowRight'),'','link')}</div></div>`
 }
 
 
@@ -5332,6 +5985,9 @@ modal('Methods & sources',`<p>EpiWatch Ethiopia is an independent research demo 
 <h3>Bulletins</h3><p>English and Amharic templates turn the filtered totals, coverage, area comparisons and one-week forecast into draft narratives in this browser. Monthly reporting assigns ISO weeks to the calendar month containing Thursday. Different length months are compared by weekly average. The default uses the latest complete reporting month available by the selected week. Where none is available, a partial month is labeled and excluded from comparisons.</p>
 <p>Review marks apply to one language, area, indicator and period in this tab. They record checks, without authorizing publication. Check the figures and translations with a qualified reviewer. No text is sent to an external model. Nothing is published automatically.</p>
 <h3>Surveillance intelligence</h3>
+<p>The weekly brief uses checked English and Amharic templates. Investigate separates changes among the same reporting units from counts contributed on one side of a weekly comparison. Totals alone cannot determine why reporting changed. Standalone mortality is separate from combined case and event totals.</p>
+<p>Decisions ranks review tasks with visible experimental point rules. The adaptive forecast fits a separate blend of ridge and last count at each lead. It needs six mature comparison pairs and withholds its performance summary until six historical replay tests are available. The original ridge estimates stay visible.</p>
+<p>Scenario Lab tests the effect of recovered reports and corrected counts. A separate planning exercise compares models, demand and delivery delays without modifying the underlying reports. Export assumptions before changing the selection.</p>
 <p>Ask EpiWatch interprets supported English and Amharic questions using local rules. Confirm the measure, period and area shown with the answer. Use only authorized, non-identifying aggregate inputs. Access controls in an operational system would need to be enforced by the data provider.</p>
 <p>Compare indicators pairs weekly series to explore associations. Weather in the simulation is fictional. Correlation can reflect seasonality, population size or reporting coverage. It cannot establish that one indicator caused changes in another.</p>
 <p>Resource planning can use ridge regression or repeat the latest count. Each uses its own historical errors to illustrate uncertainty. Treat estimates as scenarios for review. Model evaluation compares historical errors over the same weeks across methods and checks the performance of past uncertainty ranges. A better historical score does not guarantee future performance or change the active forecast.</p>
@@ -5346,6 +6002,18 @@ async function action(a){
 const [cmd,id]=a.split('-')
 if(tabs.includes(a))return go(a)
 switch(cmd){
+case 'ixParent':area=area.slice(0,-1);return go('intelligence')
+case 'briefAM':case 'briefEN':return briefToggle(a==='briefAM')
+case 'briefForecast':horizon=1;return go('forecast')
+case 'briefDraft':lang='both';monthly=false;windowSize=1;return go('bulletins')
+case 'briefSave':return briefSave()
+case 'prExport':return prExport()
+case 'adviceCSV':return exportAdvice()
+case 'labUse':condition=available.includes('Malaria')?'Malaria':available.find(c=>byCondition.get(c)?.kind==='condition')||condition;return go('intelligence')
+case 'adviceJump':$('#advice')?.focus();return
+case 'labReset':labState=null;draw();$('[data-act="labReset"]')?.focus();return
+case 'labSave':return labExport()
+case 'ixExport':return ixExport()
 case 'registry':return registryModal()
 case 'calendar':return calendarCSV()
 case 'bridge':return bridgeCSV()
