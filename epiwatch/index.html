@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="epiwatch-build" content="2026-12-18-r3">
+<meta name="epiwatch-build" content="2026-12-20-r1">
 <meta property="og:title" content="EpiWatch Ethiopia">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="EpiWatch Ethiopia">
@@ -1860,7 +1860,7 @@ add('areas',t('Area comparison','የአካባቢዎች ንጽጽር'),geo,t(
 }else{
 const labels={Inconsistent:t('inconsistent','የማይጣጣሙ'),Duplicate:t('duplicate','የተደጋገሙ'),Outlier:t('unusual','ያልተለመዱ'),Missing:t('missing','ያልደረሱ'),Late:t('late','ዘግይተው የደረሱ')}
 const issues=Object.entries(model.flags||{}).filter(([k,v])=>labels[k]&&v>0).sort((a,b)=>b[1]-a[1]).slice(0,2)
-const text=groups.length?t('No area had usable counts and at least 80% usable reports in both periods.','በሁለቱም ወቅቶች ለንጽጽር የሚያገለግል ቁጥርና ቢያንስ 80% ተቀባይነት ያላቸው ሪፖርቶች ያሉት አካባቢ የለም።'):
+const text=!model.previous?.length?t('Area comparison unavailable: no preceding reporting period.','የአካባቢ ንጽጽር አይገኝም፦ ቀዳሚ የሪፖርት ወቅት የለም።'):groups.length?t('No area had usable counts and at least 80% usable reports in both periods.','በሁለቱም ወቅቶች ለንጽጽር የሚያገለግል ቁጥርና ቢያንስ 80% ተቀባይነት ያላቸው ሪፖርቶች ያሉት አካባቢ የለም።'):
 s.flagged?t(`Review flagged reports in ${model.place}. A flag alone does not establish a reporting error.`,`በ${model.place} ውስጥ ለግምገማ የተለዩትን ሪፖርቶች ይመርምሩ። ምልክቱ ብቻ ስህተት መኖሩን አያረጋግጥም።`):
 t('No reports were flagged in this selection.','ከተመረጡት ሪፖርቶች መካከል ለግምገማ የተለየ የለም።')
 add('areas',t('Review notes','የግምገማ ማስታወሻ'),text,
@@ -2512,7 +2512,7 @@ if(!f.ok)return `<div class="fc-view">${forecastCards(f)}<section class="panel f
 const outlook=r.ok?(r.low>f.baseline?'The full range is above the recent average.':r.high<f.baseline?'The full range is below the recent average.':'The range includes the recent average, so the direction is uncertain.'):''
 const change=r.ok?`${forecastSigned(r.change)}${r.changePct===null?'':` (${forecastPercent(r.changePct)})`}`:''
 return `<div class="fc-view">${forecastCards(f)}<div class="fc-jump">${btn('adviceJump','Model recommendation','Layers','link')}<button type="button" class="link" id="fc-rdy-jump">${icon("MapPin")}Readiness map</button><button type="button" class="link" id="fc-jump">${icon("ClipboardCheck")}Decision &amp; follow-up${icon("ChevronDown")}</button></div><div class="panels">
-<section class="panel"><div class="between viewhead"><h2>${esc(metrics.cases)}</h2><strong class="fc-date">${esc(r.week)}</strong></div>
+<section class="panel"><p class="hint"><strong>Active forecast: Ridge regression.</strong> The chart and decision log use this method. Model recommendations below are comparisons; they do not switch the active forecast.</p><div class="between viewhead"><h2>${esc(metrics.cases)}</h2><strong class="fc-date">${esc(r.week)}</strong></div>
 ${r.ok?`<p class="fc-change"><b>${change}</b> vs. the latest four-week mean of ${forecastNumber(f.baseline)}</p>`:'<p class="hint">Forecast withheld for this week.</p>'}
 ${forecastPlot(f)}
 <div class="insight">${icon('Info')}<div><strong>${outlook}</strong> The shading uses the 80th percentile of historical absolute errors at each horizon. Future counts can fall outside this range.</div></div>
@@ -2917,7 +2917,7 @@ const parts=reportParts(m,am)
 const selected=key=>sectionReviews.has(reviewId(l,key))
 const reviewedCount=parts.filter(p=>selected(p.key)).length
 const title=m.monthly?t('Monthly narrative','ወርሃዊ ትንታኔ'):m.windowSize===1?t('Weekly narrative','ሳምንታዊ ትንታኔ'):t(m.windowSize+'-week narrative','የ'+m.windowSize+' ሳምንታት ትንታኔ')
-const status=t(`${reviewedCount} of ${parts.length} sections checked`,`ከ${parts.length} ክፍሎች ${reviewedCount} ተገምግመዋል`)
+const status=t(`${reviewedCount} of ${parts.length} narrative sections checked`,`ከ${parts.length} የትንታኔ ክፍሎች ${reviewedCount} ተገምግመዋል`)
 const measure=am?m.meta.am:m.meta.name
 const figureChecked=selected('figures')
 const figureTitle=t('Chart and tables','ገበታና ሰንጠረዦች')
@@ -3034,7 +3034,7 @@ if(!z)return ''
 const type=z.aggregate?'unit–indicator pairs':'local units'
 const row=(title,a,b,p)=>`<div><small>${title}</small><strong>${n(a)} → ${n(b)}</strong><b>${matchRate(p)}</b></div>`
 return `<section class="panel match-panel${z.reversed?' match-alert':''}"><div class="between"><h2>Who reported in both periods?</h2><small>${esc(m.previousPeriod)} → ${esc(m.period)}</small></div>
-<div class="match-figures">${row('All usable counts',z.prior,z.current,z.allPct)}${row(n(z.matched)+' matched '+type,z.before,z.after,z.matchedPct)}</div>
+<div class="match-figures">${row(z.averaged?'All usable counts · weekly average':'All usable counts',z.prior,z.current,z.allPct)}${row(n(z.matched)+' matched '+type+(z.averaged?' · weekly average':''),z.before,z.after,z.matchedPct)}</div>
 ${z.reversed?'<p class="rev-warning"><b>Trends disagree.</b> Check the changing mix of reporting units before interpreting the difference.</p>':!z.matched?'<p class="rev-warning">No contributor supplied usable counts for every week in both periods.</p>':''}
 <details${z.reversed?' open':''}><summary>Reporting changes and calculation</summary><p class="hint">${n(z.joined)} ${type} contributed only in the current period and ${n(z.lost)} only in the previous one.${z.partial?' '+n(z.partial)+' contributed to both with gaps.':''} Outside the matched group, counts totalled ${n(z.priorOnly)} → ${n(z.currentOnly)}.${z.averaged?' All counts are weekly averages because the periods differ in length.':''}</p>
 <p class="hint">The matched group includes usable counts, including reported zeros, in every week of both periods. Missing reports may still bias the comparison. These figures cannot establish a change in incidence. A dash means unavailable, including a percentage change from zero.</p></details></section>`
@@ -4525,7 +4525,7 @@ function reviewSummary(){
 const a=activeDraft.sections, checked=(l,k)=>sectionReviews.has(reviewId(l,k)),count=l=>a.filter(s=>checked(l,s.key)).length
 const pending=a.filter(s=>needsRecheck('am',s.key)||needsRecheck('en',s.key))
 const complete=!activeDraft.mismatch.length&&count('en')===a.length&&count('am')===a.length
-return `<div class="ew-review-status"><b>${complete?'Both drafts checked':'Bilingual review'}</b><span>English ${count('en')}/${a.length}</span><span lang="am">አማርኛ ${count('am')}/${a.length}</span>${lang!=='both'?btn('lang-both','Show both','','link'):''}</div>
+return `<div class="ew-review-status"><b>${complete?'Both drafts checked':'Bilingual review · all items'}</b><span>English ${count('en')}/${a.length}</span><span lang="am">አማርኛ ${count('am')}/${a.length}</span>${lang!=='both'?btn('lang-both','Show both','','link'):''}</div>
 ${activeDraft.mismatch.length?`<p class="rev-warning">Numerical differences · ${activeDraft.mismatch.map(esc).join(' · ')}. Compare both languages before sharing.</p>`:'<p class="hint">English and Amharic figures match by section. This checks displayed numbers only. A reviewer must confirm their meaning, labels and order. Review totals include the chart and tables.</p>'}
 ${pending.length?`<p class="rev-warning">Review again · ${pending.map(s=>esc(s.en.title)).join(' · ')}</p>`:''}
 ${activeDraft.removed.length?`<p class="rev-warning">Withdrawn after correction · ${activeDraft.removed.map(esc).join(', ')}</p>`:''}`
@@ -5947,7 +5947,8 @@ function exportQueue(){return flowExportQueue()}
 function exportStats(){
 const local=area.length===3
 const rows=local?model.series:model.groups.length?model.groups:[{...model.now,name:locationName(),cases:null,deaths:null,completeness:null,timeliness:null}]
-save('summary.csv',csvRows([['Source','Scope','Condition','Week','Area','Cases or events','Deaths','Expected','Received','On time','Usable','Completeness %','Timeliness %','Flagged','Availability'],...rows.map(s=>[demo?variedReporting?'Simulation (varied reporting)':'Simulation':'Local CSV',locationName(),model.meta.name,s.week||week,s.name||locationName(),model.singleDeath?null:s.cases,s.deaths,s.expected,s.received,s.ontime,s.valid,s.completeness?.toFixed(2)??'',s.timeliness?.toFixed(2)??'',s.flagged,s.expected?'':'No scheduled reports'])]))
+const exportedAt=new Date().toISOString(),version=getRevisionKey()
+save('summary-'+version+'.csv',csvRows([['Source','Source version','Exported UTC','Corrections','Scope','Condition','Week','Area','Cases or events','Deaths','Expected','Received','On time','Usable','Completeness %','Timeliness %','Flagged','Availability'],...rows.map(s=>[demo?variedReporting?'Simulation (varied reporting)':'Simulation':'Local CSV',version,exportedAt,revisionLog.length,locationName(),model.meta.name,s.week||week,s.name||locationName(),model.singleDeath?null:s.cases,s.deaths,s.expected,s.received,s.ontime,s.valid,s.completeness?.toFixed(2)??'',s.timeliness?.toFixed(2)??'',s.flagged,s.expected?'':'No scheduled reports'])]))
 }
 function dataModal(){
 modal('Reporting data',`<p>${demo?'The demo covers 36 national priority indicators and 15 supplementary series for 1,142 local units. The current selection controls the weekly CSV export.':'This view uses your local file. Reload to clear the data and return to the demo.'}</p>
