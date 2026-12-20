@@ -21,15 +21,25 @@ let browser,
   passed = 0,
   failed = 0;
 async function test(name, fn) {
+  if (
+    process.env.TEST_FILTER &&
+    !new RegExp(process.env.TEST_FILTER).test(name)
+  )
+    return;
   const context = await browser.newContext({
-    serviceWorkers: "block",
+    serviceWorkers: process.env.TEST_URL ? "allow" : "block",
     acceptDownloads: true,
   });
   const page = await context.newPage();
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   try {
-    await page.goto(url);
+    await page.goto(url, { waitUntil: "domcontentloaded", timeout: 60000 });
+    if (process.env.EXPECTED_BUILD)
+      assert.equal(
+        await page.locator("meta[name=epiwatch-build]").getAttribute("content"),
+        process.env.EXPECTED_BUILD,
+      );
     await page.locator("h1").waitFor();
     await fn(page, context);
     assert.deepEqual(errors, []);
@@ -59,13 +69,11 @@ async function load(p, text) {
     .getByRole("banner")
     .getByRole("button", { name: "Data", exact: true })
     .click();
-  await p
-    .locator("#file")
-    .setInputFiles({
-      name: "synthetic.csv",
-      mimeType: "text/csv",
-      buffer: Buffer.from(text),
-    });
+  await p.locator("#file").setInputFiles({
+    name: "synthetic.csv",
+    mimeType: "text/csv",
+    buffer: Buffer.from(text),
+  });
   await p.getByRole("button", { name: "Use CSV", exact: true }).click();
   await p.waitForFunction(
     () =>
@@ -98,35 +106,38 @@ async function correction(p) {
 }
 (async () => {
   await fs.mkdir(out, { recursive: true });
-  server = http.createServer(async (req, res) => {
-    try {
-      const name = decodeURIComponent(
-        new URL(req.url, "http://localhost").pathname,
-      );
-      const file = path.resolve(
-        root,
-        "." + (name.endsWith("/") ? name + "index.html" : name),
-      );
-      if (!file.startsWith(root + path.sep)) throw Error();
-      res.setHeader(
-        "Content-Type",
-        file.endsWith(".json")
-          ? "application/json"
-          : file.endsWith(".js")
-            ? "text/javascript"
-            : "text/html",
-      );
-      res.end(await fs.readFile(file));
-    } catch {
-      res.statusCode = 404;
-      res.end("Not found");
-    }
-  });
-  await new Promise((resolve, reject) => {
-    server.once("error", reject);
-    server.listen(0, "127.0.0.1", resolve);
-  });
-  url = `http://127.0.0.1:${server.address().port}/`;
+  if (process.env.TEST_URL) url = process.env.TEST_URL;
+  else {
+    server = http.createServer(async (req, res) => {
+      try {
+        const name = decodeURIComponent(
+          new URL(req.url, "http://localhost").pathname,
+        );
+        const file = path.resolve(
+          root,
+          "." + (name.endsWith("/") ? name + "index.html" : name),
+        );
+        if (!file.startsWith(root + path.sep)) throw Error();
+        res.setHeader(
+          "Content-Type",
+          file.endsWith(".json")
+            ? "application/json"
+            : file.endsWith(".js")
+              ? "text/javascript"
+              : "text/html",
+        );
+        res.end(await fs.readFile(file));
+      } catch {
+        res.statusCode = 404;
+        res.end("Not found");
+      }
+    });
+    await new Promise((resolve, reject) => {
+      server.once("error", reject);
+      server.listen(0, "127.0.0.1", resolve);
+    });
+    url = `http://127.0.0.1:${server.address().port}/`;
+  }
   browser = await chromium.launch({
     headless: true,
     ...(process.env.CHROMIUM_PATH
@@ -414,17 +425,15 @@ async function correction(p) {
     await p.evaluate(() => document.fonts.ready);
     await p.emulateMedia({ media: "print" });
     await p.evaluate(() => fitSheets());
-    const layout = await p
-      .locator(".paper")
-      .evaluateAll((ps) =>
-        ps.map((el) => ({
-          lang: el.lang,
-          width: el.clientWidth,
-          height: el.clientHeight,
-          scrollHeight: el.scrollHeight,
-          scrollWidth: el.scrollWidth,
-        })),
-      );
+    const layout = await p.locator(".paper").evaluateAll((ps) =>
+      ps.map((el) => ({
+        lang: el.lang,
+        width: el.clientWidth,
+        height: el.clientHeight,
+        scrollHeight: el.scrollHeight,
+        scrollWidth: el.scrollWidth,
+      })),
+    );
     await fs.writeFile(
       path.join(out, "print-layout.json"),
       JSON.stringify(layout, null, 2),

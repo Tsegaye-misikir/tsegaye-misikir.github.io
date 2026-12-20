@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="epiwatch-build" content="2026-12-20-r1">
+<meta name="epiwatch-build" content="2026-12-20-r2">
 <meta property="og:title" content="EpiWatch Ethiopia">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="EpiWatch Ethiopia">
@@ -4987,10 +4987,60 @@ return `<section class="panel dc-save"><h3>Save demo reviews</h3><p class="hint"
 ${saved?'<small>Saved '+esc(new Date(saved.when).toLocaleString('en-GB'))+' · '+n(saved.dcHistory?.length)+' decision entries</small>':''}
 <div class="row ew-flex"><button data-dc="save" class="btn">${saved?'Update copy':'Save on device'}</button>${saved?'<button class="link" data-dc="restore">Restore</button><button class="link" data-dc="forget">Remove copy</button>':''}</div><p class="hint">Accessible to others using this browser profile. Keep all demo entries fictional.</p></section>`
 }
+// Validate the complete copy before setup() clears any current-session state.
+function dcValidateCopy(s){
+const object=v=>v!==null&&typeof v==='object'&&!Array.isArray(v)
+const text=v=>typeof v==='string',optionalText=v=>v==null||text(v)
+const count=v=>Number.isSafeInteger(v)&&v>=0
+const number=v=>Number.isFinite(v),optionalNumber=v=>v==null||number(v)
+const nonnegative=v=>v==null||number(v)&&v>=0
+const boolean=v=>typeof v==='boolean',optionalBoolean=v=>v==null||boolean(v)
+const stamp=v=>text(v)&&/^\d{4}-\d\d-\d\dT/.test(v)&&Number.isFinite(Date.parse(v))
+const date=v=>text(v)&&/^\d{4}-\d\d-\d\d$/.test(v)&&Number.isFinite(Date.parse(v))&&new Date(v).toISOString().slice(0,10)===v
+const optionalDate=v=>v==null||date(v)
+const instant=v=>v==null||number(v)&&Number.isFinite(+new Date(v))
+const version=v=>text(v)&&/^S[1-9]\d*-R[1-9]\d*$/.test(v)
+const isoWeek=v=>text(v)&&/^(19|20)\d\d-W(0[1-9]|[1-4]\d|5[0-3])$/.test(v)
+const week=v=>raw.weeks.includes(v)
+const scope=v=>Array.isArray(v)&&v.length<=3&&v.every(text)&&(!v.length||unitList.some(p=>v.every((name,i)=>p[fields[i]]===name)))
+const strings=v=>Array.isArray(v)&&v.every(text)
+const lead=v=>[1,2,3,4].includes(v)
+const condition=v=>v===ALL||available.includes(v)
+const require=(ok,message)=>{if(!ok)throw Error(message)}
+require(object(s)&&demo&&s.profile===variedReporting&&count(s.sourceNumber)&&s.sourceNumber>0&&stamp(s.when),'No compatible copy.')
+for(const k of ['dcHistory','workTimes','fcRecords','issuedForecasts','flow','revisionLog'])require(Array.isArray(s[k]),'Invalid copy.')
+for(const r of s.dcHistory){
+require(object(r)&&scope(r.area)&&week(r.week)&&condition(r.scope)&&condition(r.c)&&lead(r.lead)&&version(r.version)&&stamp(r.at)&&date(r.due)&&dcStates.includes(r.state)&&dcRoles.includes(r.owner)&&dcReasons.includes(r.reason)&&boolean(r.ack)&&['name','title','description','task'].every(k=>text(r[k])),'Invalid review.')
+}
+for(const r of s.workTimes){
+require(object(r)&&scope(r.area)&&week(r.week)&&text(r.scope)&&text(r.condition)&&version(r.version)&&stamp(r.at)&&['Existing workflow','EpiWatch'].includes(r.method)&&boolean(r.complete)&&boolean(r.material)&&Array.isArray(r.minutes)&&r.minutes.length===workMeasures.length&&r.minutes.every(v=>count(v)&&v<=10080)&&r.total===r.minutes.reduce((a,b)=>a+b,0),'Invalid review time.')
+}
+for(const r of s.fcRecords){
+require(object(r)&&text(r.key)&&version(r.source)&&stamp(r.at)&&Array.isArray(r.scope)&&r.scope.length===3&&scope(r.scope.filter(v=>v!=null))&&r.scope.every((v,i)=>v!=null||r.scope.slice(i).every(x=>x==null))&&text(r.indicator)&&week(r.origin)&&isoWeek(r.target)&&lead(r.h)&&evChoices.includes(r.rule)&&fcDecisions.includes(r.decision)&&fcOwners.includes(r.owner)&&fcProgress.includes(r.outcome)&&boolean(r.confirmed)&&date(r.due)&&count(r.valid)&&count(r.expected)&&r.valid<=r.expected,'Invalid forecast review.')
+require(['dataset','signal','band','driver','reason'].every(k=>text(r[k]))&&optionalText(r.withheld)&&['baseline','line','estimate','low','high'].every(k=>nonnegative(r[k]))&&optionalNumber(r.contribution),'Invalid forecast review.')
+}
+for(const r of s.issuedForecasts){
+require(object(r)&&text(r.scope)&&scope(r.area)&&text(r.indicator)&&version(r.version)&&week(r.origin)&&stamp(r.saved)&&text(r.method)&&evChoices.includes(r.rule)&&nonnegative(r.baseline)&&Array.isArray(r.inputs)&&r.inputs.length>0&&Array.isArray(r.estimates)&&r.estimates.length===4,'Invalid forecast snapshot.')
+for(const x of r.inputs)require(object(x)&&week(x.week)&&(x.cases===null||count(x.cases))&&count(x.expected)&&count(x.valid)&&x.valid<=x.expected&&['completeness','timeliness'].every(k=>x[k]===null||number(x[k])&&x[k]>=0&&x[k]<=100),'Invalid forecast history.')
+for(const [i,x] of r.estimates.entries()){
+require(object(x)&&x.h===i+1&&isoWeek(x.week)&&['prediction','low','high'].every(k=>nonnegative(x[k]))&&optionalText(x.reason),'Invalid forecast estimate.')
+// Older snapshots legitimately have no adaptive estimate.
+if(x.adaptive!=null){const a=x.adaptive
+require(object(a)&&a.algorithm==='adaptive-v1'&&['prediction','low','high','last'].every(k=>nonnegative(a[k]))&&(a.weight==null||number(a.weight)&&a.weight>=0&&a.weight<=1)&&(a.n==null||count(a.n))&&count(a.tests)&&optionalText(a.method)&&optionalText(a.reason),'Invalid adaptive estimate.')
+}
+}
+}
+for(const e of s.revisionLog)require(object(e)&&scope(e.area)&&e.area.length===3&&week(e.week)&&available.includes(e.condition)&&strings(e.before)&&e.before.length>0&&strings(e.after)&&e.after.length===1&&version(e.previous)&&version(e.version)&&stamp(e.at)&&text(e.reason)&&text(e.source),'Invalid correction.')
+const ids=new Set()
+for(const pair of s.flow){
+require(Array.isArray(pair)&&pair.length===2&&count(pair[0])&&!ids.has(pair[0])&&object(pair[1]),'Invalid task.')
+ids.add(pair[0]);const t=pair[1]
+require(week(t.week)&&scope(fields.map(k=>t[k]))&&available.includes(t.condition)&&version(t.version)&&text(t.signature)&&strings(t.log)&&strings(t.originalFlags)&&stamp(t.opened)&&stamp(t.updated)&&['High','Medium','Routine'].includes(t.priority),'Invalid task.')
+require((t.owner==null||flowRoles.includes(t.owner))&&optionalDate(t.due)&&optionalDate(t.firstDue)&&(t.outcome==null||t.outcome===''||flowResolutions.includes(t.outcome))&&(t.evidence==null||version(t.evidence))&&instant(t.feedback)&&instant(t.closed)&&optionalBoolean(t.verified)&&optionalBoolean(t.stale),'Invalid follow-up.')
+}
+}
 function dcRestore(s){
-if(!s||!demo||s.profile!==variedReporting||!Number.isInteger(s.sourceNumber))throw Error('No compatible copy.')
-for(const list of [s.dcHistory,s.workTimes,s.fcRecords,s.issuedForecasts,s.flow,s.revisionLog])if(!Array.isArray(list))throw Error('Invalid copy.')
-if(s.sourceNumber<1||s.dcHistory.some(r=>!dcStates.includes(r?.state)||!dcRoles.includes(r.owner)||!Array.isArray(r.area)||!raw.weeks.includes(r.week)||!(r.scope===ALL||available.includes(r.scope))||typeof r.due!=='string')||s.workTimes.some(r=>!Array.isArray(r?.minutes)||!Array.isArray(r.area)||!Number.isSafeInteger(r.total)||!r.minutes.every(Number.isSafeInteger)))throw Error('Invalid review.')
+dcValidateCopy(s)
 const restored=simulator(unitList,catalogue,Engine,variedReporting)
 for(const e of s.revisionLog){
 const r=restored.rowsFor(e.week,[e.condition],p=>fields.every((k,i)=>p[k]===e.area[i]))[0]
@@ -4999,7 +5049,10 @@ const row=Engine.parse('week,region,zone,woreda,condition,cases,deaths,status\n'
 if(row.week!==e.week||row.condition!==e.condition||unitKey(row)!==unitKey(r)||row.flags.includes('Inconsistent')||row.cases>65534)throw Error('Invalid correction.')
 restored.revise(r.id,row)
 }
-if(s.flow.some(v=>!Array.isArray(v)||!Number.isInteger(v[0])||!v[1]?.week))throw Error('Invalid task.')
+for(const [id,t] of s.flow){
+const r=restored.rowsFor(t.week,[t.condition],p=>fields.every(k=>p[k]===t[k]))[0]
+if(!r||r.id!==id)throw Error('Invalid task reference.')
+}
 const keep={area,condition,week,horizon}
 setup(restored,true,variedReporting)
 sourceNumber=s.sourceNumber;revisionLog=s.revisionLog;flowSync()
