@@ -1,8 +1,7 @@
 # EpiWatch regression checks
 
-These tests serve the checked-out EpiWatch files on a loopback address and use a fresh,
-isolated Chromium profile for every case. They never change the deployed site or a
-person's saved browser work. All imported counts and corrections are synthetic.
+These tests use isolated Chromium profiles and synthetic data. By default they serve
+this checkout on a loopback address. They do not access a person's saved browser work.
 
 ## Run
 
@@ -10,39 +9,52 @@ Requires Node.js 20 or newer:
 
 ```sh
 cd epiwatch/tests
-npm install
+npm ci
 npx playwright install chromium
 npm test
 ```
 
-For an already installed browser/runtime, set `PLAYWRIGHT_MODULE` to its Playwright
-module directory and `CHROMIUM_PATH` to the Chromium executable. `TEST_OUTPUT`
-overrides the output directory. A local listener and browser process must be allowed
-by the execution environment.
+`npm test` runs the 27 general regression cases and 34 saved-session recovery cases.
+Run only the recovery suite with `npm run test:recovery`.
+
+For an installed browser/runtime, set `PLAYWRIGHT_MODULE` to its Playwright module
+directory and `CHROMIUM_PATH` to the Chromium executable. `TEST_OUTPUT` overrides
+`output/`. The environment must permit a local listener and browser processes.
+
+To verify a deployment directly, set the public URL and expected build:
+
+```sh
+TEST_URL=https://tsegaye-misikir.github.io/epiwatch/ \
+EXPECTED_BUILD=2026-12-20-r2 npm test
+```
+
+Live runs enable service workers. Each test still uses an isolated profile and local
+synthetic inputs. `TEST_FILTER` selects case names by regular expression for a focused
+rerun; the recovery suite always builds its valid saved-copy fixture first.
 
 ## Coverage
 
-- Valid CSVs, explicit zeros, BOM/quoted fields, standalone mortality, implicit gaps.
-- Rejection of malformed headers, quotes, weeks, statuses, conditions, fractional or
-  textual counts, and counts attached to missing reports. Rejections must preserve
-  the previously loaded dataset.
-- Identical versus conflicting duplicates, negative counts, absent counts and deaths
-  greater than cases: unusable counts are excluded and quality flags retained.
-- Source corrections and versioned summary exports.
-- Saving, reloading and restoring corrections, decision assignments, quality follow-up
-  and forecast snapshots. Imported CSV data cannot overwrite saved demo work.
-- Malformed recovery data and browser storage failures must leave current work intact.
-- Monthly-average labels and first-week comparison messages.
-- Weekly/monthly bilingual PDF generation and printing the downloaded HTML bulletin.
+- CSV import, explicit zeros, BOM/quoted fields, standalone mortality and implicit gaps.
+- Atomic rejection of malformed headers, quotes, weeks, statuses, conditions,
+  fractional/text counts and counts attached to missing reports.
+- Identical/conflicting duplicates, negative or absent counts, and deaths above cases:
+  unusable counts are excluded while quality flags remain available.
+- Corrections, revisioned summary exports and weekly/monthly bilingual PDF generation.
+- Saving and restoring decisions, review time, quality follow-up, corrections,
+  forecast decisions and all four forecast snapshot leads.
+- Damaged nested records, forecast inputs/estimates, adaptive estimates, task logs,
+  task references and correction CSVs are rejected before replacing working data.
+  Tests compare the full current snapshot, source object, bulletin review marks and
+  stored copy, then navigate to Forecasts and check the corrected total.
+- Compatibility with snapshots without adaptive estimates, varied simulations and
+  withheld forecast decisions with nullable fields.
+- Complete saved-copy restoration offline after closing and restarting Chromium.
+- Malformed recovery JSON/corrections, storage failures, and imported-data isolation.
 
-The runner exits nonzero on failures or uncaught page errors. Artifacts are written to
-`output/` (ignored by Git). PDFs require visual review in addition to DOM overflow
-checks. For example, use `pdfinfo`, `pdftotext -layout`, and `pdftoppm -png`.
+The runners fail on assertions or uncaught page errors. Outputs and temporary browser
+profiles are kept under the Git-ignored `output/` directory; restart profiles are removed
+when their test completes. PDFs also require visual review when their layout changes.
+Use `pdfinfo`, `pdftotext -layout`, and `pdftoppm -png` to inspect generated reports.
 
-## Verified on this change
-
-27 cases passed in headless Chromium. The weekly, monthly and downloaded-HTML PDFs
-were each four A4 pages; English and Amharic text extracted without replacement
-glyphs. Rendered narrative and bulletin pages were checked for clipped text, missing
-characters, chart/table layout and page breaks. This is functional/rendering testing,
-not a linguistic validation of the translations or a cross-browser certification.
+These are functional Chromium tests, not linguistic validation of translations or
+cross-browser certification.
