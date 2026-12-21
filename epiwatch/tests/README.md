@@ -14,9 +14,10 @@ npx playwright install chromium
 npm test
 ```
 
-`npm test` runs 48 rule, forecast, population, loading and service-worker unit checks,
-13 population/mobile/loading workflow cases, 12 surveillance workflow cases,
+`npm test` runs 76 rule, forecast, population, seasonal, export, loading and service-worker unit checks,
+11 seasonal/district/export workflows, 13 population/mobile/loading workflow cases, 12 surveillance workflow cases,
 27 general regression cases and 34 saved-session recovery cases.
+Run the seasonal/district/export checks with `npm run test:seasonal`.
 Run the population/mobile/loading checks with `npm run test:next`.
 Run the new surveillance checks with `npm run test:surveillance`.
 Run only the recovery suite with `npm run test:recovery`.
@@ -29,10 +30,10 @@ To verify a deployment directly, set the public URL and expected build:
 
 ```sh
 TEST_URL=https://tsegaye-misikir.github.io/epiwatch/ \
-EXPECTED_BUILD=2026-12-21-r1 npm test
+EXPECTED_BUILD=2026-12-21-r2 npm test
 ```
 
-Live regression and recovery runs enable service workers. The two focused feature
+Live regression and recovery runs enable service workers. The focused feature
 suites block them to isolate current files; offline recovery tests exercise the cache.
 Each test uses an isolated profile and local synthetic inputs. `TEST_FILTER` selects case names by regular expression for a focused
 rerun; the recovery suite always builds its valid saved-copy fixture first.
@@ -69,6 +70,17 @@ performance guarantees; compare all samples and retain the browser version used.
 - Population denominators with exact indicator/area/validity matching, provenance,
   atomic CSV validation, partial-reporting rates without adjustment, missing versus
   zero, cumulative period limits, exports and clearing on dataset replacement.
+- Same-ISO-week seasonal references using only the preceding five years, exact unit
+  rosters and complete usable reporting; partial history, unavailable week 53,
+  missing versus zero, raw duplicates and malformed counts. The fictional six-year
+  history downloads and imports, while the 313-week parser limit remains enforced.
+- Region/zone map navigation into a district disease curve, searchable unmapped
+  units, breadcrumbs, shareable demo scope, accessible tables and mobile reflow.
+- Exact DHIS2 data-value JSON and CSV, ISO weekly periods, mandatory target UIDs,
+  mapping collisions and unmapped-value blocking, reviewed metadata, standalone
+  mortality/event semantics and clearing target mappings on dataset replacement.
+  IDSR-oriented exchange retains missingness and records classification as not supplied;
+  tests do not claim compatibility with an unconfigured national reporting form.
 - A small deferred HTML shell, external fonts/directory, visible loading status
   while the application script is delayed, and complete offline asset caching.
 - Keyboard skip-link focus with filters preserved, accessible weekly/forecast

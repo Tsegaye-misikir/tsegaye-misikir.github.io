@@ -1,4 +1,4 @@
-/* EpiWatch build: 2026-12-21-r1 */
+/* EpiWatch build: 2026-12-21-r2 */
 (function (host) {
   'use strict';
   const escape = value => String(value ?? '').replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));

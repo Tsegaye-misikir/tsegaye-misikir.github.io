@@ -1,0 +1,16 @@
+/* EpiWatch build: 2026-12-21-r2 */
+.seasonal-panel{margin-top:20px;padding:24px;min-width:0}
+.seasonal-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;flex-wrap:wrap}
+.seasonal-heading h2{margin:4px 0 8px}.seasonal-heading p{margin:0;color:#526575}
+.seasonal-actions{display:flex;gap:8px;flex-wrap:wrap}.seasonal-actions .btn{min-height:44px;white-space:normal}
+.seasonal-notice{margin:20px 0;padding:16px;background:#f0f5f8;border-left:4px solid #32607c;border-radius:6px}
+.seasonal-notice p{margin:5px 0 0;line-height:1.6}.seasonal-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.seasonal-stats>div{padding:16px;border:1px solid #dbe4e9;border-radius:10px;min-width:0}.seasonal-stats span,.seasonal-stats small{display:block;color:#526575;line-height:1.5}.seasonal-stats strong{display:block;font-size:26px;line-height:1.5;color:#20384b}.seasonal-stats small{font-size:12px}
+.seasonal-comparison{line-height:1.7;background:#edf7f5;padding:12px 16px;border-radius:6px}
+.seasonal-details{margin-top:16px;border-top:1px solid #dbe4e9;padding-top:8px}.seasonal-details summary{min-height:44px;cursor:pointer;font-weight:700;padding:12px 0;line-height:1.5}.seasonal-details p{line-height:1.7;color:#415869}.seasonal-details a{text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
+.seasonal-details .table-scroll{overflow-x:auto}.seasonal-details table{width:100%;border-collapse:collapse;font-size:13px;white-space:normal}.seasonal-details caption{text-align:left;line-height:1.6;padding:8px 0 12px;color:#526575}.seasonal-details th,.seasonal-details td{padding:11px 12px;text-align:left;vertical-align:top;border-bottom:1px solid #dbe4e9}.seasonal-details th{font-weight:700}.seasonal-details thead{background:#f2f6f8}.seasonal-details tbody th{white-space:nowrap}
+.seasonal-chart{margin:12px 0 16px}.seasonal-chart svg{display:block;width:100%;height:auto;max-height:300px}.seasonal-chart text{font:12px sans-serif;fill:#526575}.seasonal-axis{stroke:#c9d6df;stroke-width:1}.seasonal-range{stroke:#b6ddd5;stroke-width:13;stroke-linecap:round}.seasonal-mean-line{stroke:#167466;stroke-width:2;stroke-dasharray:6 4;fill:none}.seasonal-current-line{stroke:#244cad;stroke-width:2.5;fill:none}.seasonal-mean-dot{fill:#167466}.seasonal-current-dot{fill:#244cad}
+.seasonal-legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:#415869;margin:6px 0}.seasonal-legend span{display:flex;align-items:center;gap:6px}.seasonal-legend i{display:inline-block;width:20px;height:4px}.seasonal-key-current{background:#244cad}.seasonal-key-mean{border-top:3px dashed #167466}.seasonal-key-range{background:#b6ddd5;height:10px!important}
+@media(max-width:760px){.seasonal-panel{padding:16px}.seasonal-stats{grid-template-columns:repeat(2,minmax(0,1fr))}.seasonal-actions{width:100%}.seasonal-actions .btn{flex:1 1 180px}.seasonal-details table{min-width:640px}.seasonal-stats strong{font-size:23px}}
+@media(max-width:380px){.seasonal-stats{grid-template-columns:1fr}.seasonal-heading{gap:12px}}
+@media print{.seasonal-actions{display:none}.seasonal-panel{break-inside:avoid}.seasonal-details .table-scroll{overflow:visible}.seasonal-details table{min-width:0}}

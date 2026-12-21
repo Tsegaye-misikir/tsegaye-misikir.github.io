@@ -1,4 +1,4 @@
-/* EpiWatch build: 2026-12-21-r1 */
+/* EpiWatch build: 2026-12-21-r2 */
 /* Loaded after the dashboard styles so mobile navigation has one layout. */
 .chart-data{margin-block:12px;border:1px solid var(--line);border-radius:9px;background:#fff}
 .chart-data>summary{padding:11px 13px;min-height:44px;font-weight:700;color:var(--blue);cursor:pointer}

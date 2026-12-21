@@ -1,4 +1,4 @@
-// EpiWatch build: 2026-12-21-r1
+// EpiWatch build: 2026-12-21-r2
 "use strict";
 const icons={"Activity":"<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\"/>","MapPin":"<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>","CalendarDays":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"M8 14h.01\"/><path d=\"M12 14h.01\"/><path d=\"M16 14h.01\"/><path d=\"M8 18h.01\"/><path d=\"M12 18h.01\"/><path d=\"M16 18h.01\"/>","ChevronDown":"<path d=\"m6 9 6 6 6-6\"/>","ChevronLeft":"<path d=\"m15 18-6-6 6-6\"/>","ChevronRight":"<path d=\"m9 18 6-6-6-6\"/>","Upload":"<path d=\"M12 3v12\"/><path d=\"m17 8-5-5-5 5\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/>","FileChartColumn":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M8 18v-1\"/><path d=\"M12 18v-6\"/><path d=\"M16 18v-3\"/>","ClipboardCheck":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"m9 14 2 2 4-4\"/>","FileText":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>","Files":"<path d=\"M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8\"/><path d=\"M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z\"/><path d=\"M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1\"/>","Info":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","Download":"<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>","ArrowUpRight":"<path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/>","ArrowDownRight":"<path d=\"m7 7 10 10\"/><path d=\"M17 7v10H7\"/>","ArrowRight":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","TriangleAlert":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>","X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","CircleCheck":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","Clock3":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6h4\"/>","ShieldCheck":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>","Search":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>","Printer":"<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"/><path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\"/><rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\"/>","Check":"<path d=\"M20 6 9 17l-5-5\"/>","CircleHelp":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>","RotateCcw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","ListFilter":"<path d=\"M2 5h20\"/><path d=\"M6 12h12\"/><path d=\"M9 19h6\"/>","ZoomIn":"<circle cx=\"11\" cy=\"11\" r=\"8\"/><line x1=\"21\" x2=\"16.65\" y1=\"21\" y2=\"16.65\"/><line x1=\"11\" x2=\"11\" y1=\"8\" y2=\"14\"/><line x1=\"8\" x2=\"14\" y1=\"11\" y2=\"11\"/>","ZoomOut":"<circle cx=\"11\" cy=\"11\" r=\"8\"/><line x1=\"21\" x2=\"16.65\" y1=\"21\" y2=\"16.65\"/><line x1=\"8\" x2=\"14\" y1=\"11\" y2=\"11\"/>","Maximize2":"<path d=\"M15 3h6v6\"/><path d=\"m21 3-7 7\"/><path d=\"m3 21 7-7\"/><path d=\"M9 21H3v-6\"/>","Database":"<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"/><path d=\"M3 5V19A9 3 0 0 0 21 19V5\"/><path d=\"M3 12A9 3 0 0 0 21 12\"/>","FileSpreadsheet":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M8 13h2\"/><path d=\"M14 13h2\"/><path d=\"M8 17h2\"/><path d=\"M14 17h2\"/>","ChartNoAxesCombined":"<path d=\"M12 16v5\"/><path d=\"M16 14v7\"/><path d=\"M20 10v11\"/><path d=\"m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15\"/><path d=\"M4 18v3\"/><path d=\"M8 14v7\"/>","Layers":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","ArrowLeft":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>","NotebookTabs":"<path d=\"M2 6h4\"/><path d=\"M2 10h4\"/><path d=\"M2 14h4\"/><path d=\"M2 18h4\"/><rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"/><path d=\"M15 2v20\"/><path d=\"M15 7h5\"/><path d=\"M15 12h5\"/><path d=\"M15 17h5\"/>","ChartSpline":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M7 16c.5-2 1.5-7 4-7 2 0 2 3 4 3 2.5 0 4.5-5 5-7\"/>","ListChecks":"<path d=\"M13 5h8\"/><path d=\"M13 12h8\"/><path d=\"M13 19h8\"/><path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/>","Share2":"<circle cx=\"18\" cy=\"5\" r=\"3\"/><circle cx=\"6\" cy=\"12\" r=\"3\"/><circle cx=\"18\" cy=\"19\" r=\"3\"/><line x1=\"8.59\" x2=\"15.42\" y1=\"13.51\" y2=\"17.49\"/><line x1=\"15.41\" x2=\"8.59\" y1=\"6.51\" y2=\"10.49\"/>","CheckCheck":"<path d=\"M18 6 7 17l-5-5\"/><path d=\"m22 10-7.5 7.5L13 16\"/>","TrendingUp":"<path d=\"M16 7h6v6\"/><path d=\"m22 7-8.5 8.5-5-5L2 17\"/>","TrendingDown":"<path d=\"M16 17h6v-6\"/><path d=\"m22 17-8.5-8.5-5 5L2 7\"/>","BookOpen":"<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>","Plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","Minus":"<path d=\"M5 12h14\"/>","CalendarRange":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M16 2v4\"/><path d=\"M3 10h18\"/><path d=\"M8 2v4\"/><path d=\"M17 14h-6\"/><path d=\"M13 18H7\"/><path d=\"M7 14h.01\"/><path d=\"M17 18h.01\"/>"};
 
@@ -233,8 +233,8 @@ const weeks=[], rows=[];
 while (true) {
 const week=year+'-W'+String(w).padStart(2,'0');
 weeks.push(week);
-if (weeks.length>260 || weeks.length*series.size>300000)
-fail('Choose a smaller window of up to 260 weeks and 300,000 expected reports.');
+if (weeks.length>313 || weeks.length*series.size>300000)
+fail('Choose a smaller window of up to 313 weeks and 300,000 expected reports.');
 if (week===last) break;
 if (++w>weeksIn(year)) { year++; w=1; }
 }
@@ -3922,7 +3922,7 @@ const dcReasons=['Check reporting coverage','Reconcile source values','Review la
 let dcRole='',dcQueue=[],dcItems=[],dcHistory=[]
 function clearCentre(){
 prItems=[];prFilter='all';dcRole='';dcQueue=[];dcItems=[];dcHistory=[]
-workTimes=[];issuedForecasts.length=0;clearPopulationRates()
+workTimes=[];issuedForecasts.length=0;clearPopulationRates();resetDistrictExplorer();resetInteroperability()
 }
 function centreShortcut(){
 const z=matchedTrend(model),warn=z?.reversed
@@ -4906,7 +4906,7 @@ root.innerHTML=`<div class="pagehead"><div><div class="row"><h1>${titles[index]|
 ${view==='conditions'?'':conditionMenu()}
 ${view==='bulletins'&&monthly?monthPicker():pick('week','Week ending period',raw.weeks.slice().reverse().map(w=>[w,'Week '+w.slice(6)+' · '+w.slice(0,4)]),week,'CalendarDays')}
 ${area.length||week!==raw.weeks.at(-1)||condition!==ALL?btn('reset','','RotateCcw','iconbtn','title="Reset filters" aria-label="Reset filters"'):''}</section>
-${cue()}${revisionBanner()}${view!=='conditions'&&!model.now.expected?'<p class="notice">No reports match this area and condition. Select a different condition or reset filters.</p>':''}
+${districtBreadcrumbs()}${cue()}${revisionBanner()}${view!=='conditions'&&!model.now.expected?'<p class="notice">No reports match this area and condition. Select a different condition or reset filters.</p>':''}
 <div id="work"></div>`
 $('footer').innerHTML=`<div class="wrap between"><div>Independent research demo · ${demo?'Simulated counts':'Data processed locally'} · No live health alerts<br><a href="https://tsegaye-misikir.github.io/">Tsegaye Misikir Tashu</a></div><div class="row">${btn('help','Methods & sources','','link')}${btn('data','Manage data','','link')}</div></div>`
 document.title=['Overview','Data quality','Bulletin','Conditions','Forecasts','Intelligence','Decisions','Tools'][index]+' · EpiWatch Ethiopia'
@@ -4936,14 +4936,14 @@ function metricValue(s,k){return k==='completeness'||k==='timeliness'?pct(s[k]):
 function overview(){
 if(condition===ALL)return qualityOnlyOverview()
 const m=model.now
-return `<div class="metrics">${[
+return `${area.length===3?districtPanel():''}<div class="metrics">${[
 ['cases','Activity','#196cc2',model.singleDeath?n(m.valid)+' usable reports':n(m.deaths)+' deaths reported'],
 ['completeness','ClipboardCheck','#008679',n(m.received)+' of '+n(m.expected)+' received'],
 ['timeliness','Clock3','#7062bb',n(m.ontime)+' received on time'],
 ['flagged','TriangleAlert','#a45612','Including '+n(m.expected-m.received)+' missing and '+n(m.received-m.valid)+' inconsistent']
 ].map(([k,ic,color,note])=>`<div class="metric" style="--tone:${color}"><div class="row">${icon(ic)}${k==='flagged'?'Standard flags':metrics[k]}</div><div class="between"><span class="big">${metricValue(m,k)}</span>${spark(k,color)}</div><small>${note}</small></div>`).join('')}</div>
-${populationRatePanel()}${surveillancePanel()}${briefView()}<div class="panels"><section class="panel" id="mapPanel">${mapPanel()}</section><section class="panel" id="trendPanel">${trendPanel()}</section></div>
-${matchedPanel(model)}${analysisShortcuts()}${reportingLens(model)}<section class="panel" id="breakdown">${breakdown()}</section>`
+${populationRatePanel()}${seasonalPanel()}${surveillancePanel()}${briefView()}<div class="panels"><section class="panel" id="mapPanel">${mapPanel()}</section><section class="panel" id="trendPanel">${trendPanel()}</section></div>
+${area.length<3?districtPanel():''}${matchedPanel(model)}${analysisShortcuts()}${reportingLens(model)}<section class="panel" id="breakdown">${breakdown()}</section>`
 }
 function band(v){
 if(v==null)return '#dce3e8'
@@ -4955,7 +4955,8 @@ heading?.focus({preventScroll:true})
 heading?.scrollIntoView?.({block:'center',behavior:'instant'})
 }
 function moveMap(next){
-area=next;resetQueue();draw();focusMap()
+if(next.length===3)return openDistrict(next)
+districtQuery='';districtPage=0;area=next;resetQueue();draw();focusMap()
 }
 function mapPanel(){
 const {groups,now}=model,focus=ref(area)
@@ -5117,7 +5118,7 @@ save('summary-'+version+'.csv',csvRows([['Source','Source version','Exported UTC
 }
 function dataModal(){
 modal('Reporting data',`<p>${demo?'The demo covers 36 national priority indicators and 15 supplementary series for 1,142 local units. The current selection controls the weekly CSV export.':'This view uses your local file. Reload to clear the data and return to the demo.'}</p>
-<div class="row">${btn('sample','Sample CSV','FileSpreadsheet')}${btn('dictionary','Condition names','BookOpen')}${btn('rows','Selected week CSV','Download')}</div>
+<div class="row">${btn('sample','Sample CSV','FileSpreadsheet')}${btn('dictionary','Condition names','BookOpen')}${btn('rows','Selected week CSV','Download')}${btn('interop','DHIS2 / IDSR exports','Download')}</div>
 <p>Source ${getRevisionKey()} · <strong>${revisionLog.length} corrections</strong> in this working copy. ${revisionLog.length?btn('sourceHistory','View changes','ListChecks','link'):''}</p><h3>Simulation profile</h3><p>Reference reproduces the proposal examples. Varied reporting changes completeness, delays and errors by condition, area and week. Both profiles are fictional.</p>
 <p class="hint">Switching clears this tab’s corrections, reviews, saved forecasts, follow-up and planning entries. A saved demo copy on this device stays separate. Save any exports first.</p>
 <div class="row sim-switch">${btn('reference',demo&&!variedReporting?'Reference · active':'Reference','','btn',demo&&!variedReporting?'disabled':'')}${btn('varied',demo&&variedReporting?'Varied reporting · active':'Varied reporting','','btn',demo&&variedReporting?'disabled':'')}</div>
@@ -5144,6 +5145,8 @@ modal('Methods & sources',`<p>EpiWatch Ethiopia is an independent research demo 
 <h3>Reporting quality</h3><p>Completeness is the percentage of expected reports received. Timeliness is the percentage of all expected reports received on time. Both include submissions with unusable counts. Missing rows remain missing. Zero is a valid observation. The map bands are illustrative.</p>
 <p>Identical duplicates count once. Conflicting submissions, negative or absent counts and deaths above cases are flagged and excluded from case and death totals. A report can have more than one flag.</p>
 <h3>Population-based rates</h3><p>Weekly and cumulative rates divide usable reported cases by a population at risk, then multiply by 100,000. Denominators must match one case indicator, exact geographic scope and the entire period; source and reference year are shown. The simulation uses fictional populations of 100,000 per listed local unit. Imported reporting data requires population entries through Manage populations. Missing or invalid reports are not imputed, partial reporting is labelled, and a missing or expired denominator leaves the rate unavailable. Cumulative rates use available weeks and can include repeat episodes; they are not incidence or attack rates. Population entries remain in this tab and are not included in saved decision copies.</p>
+<h3>Seasonal references and district profiles</h3><p>A district profile shows one disease by reporting week with a table and CSV export. The searchable explorer includes local units without boundaries. Seasonal references compare the same ISO week in up to five previous years. Current and historical observations require complete usable reporting and the same expected reporting-unit roster; at least three historical years are required. Three or four years are labelled a partial reference. The observed range is descriptive, not an alert threshold. The 49-week demo has insufficient seasonal history; a fictional multi-year CSV is available in the seasonal panel. <a href="SEASONAL.md">Seasonal methods</a>.</p>
+<h3>Aggregate exchange exports</h3><p>DHIS2 dataValueSets exports require explicit destination metadata mappings for organisation units, data elements and category/attribute option combinations. Review missing mappings and exclusions before downloading; no server connection or upload occurs. The IDSR-oriented CSV contains weekly aggregate measures and reporting status for adaptation to the receiving programme, rather than a certified national form. <a href="INTEROPERABILITY.md">Formats and integration guide</a>.</p>
 <h3>Unusual counts</h3><p>With at least five usable observations in the prior eight weeks, compare cases with their median. Flag an absolute difference above the largest of 6, four times the square root of the median plus one inside the root, and six times the median absolute deviation. These observations remain in the totals. This is an illustrative statistical check requiring expert review.</p>
 <h3>Pattern monitoring</h3><p>Data quality adds a separate scan to the five standard checks shown elsewhere. Each indicator is compared with its own history in the same local unit over 8 to 12 prior weeks. A nearest-neighbor model checks whether the count and its change look unusual together. Duration rules also flag repeated positive values or disrupted reporting. Scores show how far a pattern exceeds its review threshold. Please verify these signals against source records. Original counts stay unchanged.</p>
 <h3>Explainable forecasting</h3><p>For each of the next four weeks we fit a separate ridge regression with standardized inputs and a penalty of 4. The features are the last count, the one-week change, the four-week mean, the count four weeks earlier, completeness and timeliness. The contributions and training target mean give the prediction before rounding. Counts are displayed as whole numbers and percentages to one decimal. Rounded parts can differ slightly from the displayed total. Correlated features can share predictive information. Contributions do not establish causality.</p>
@@ -5184,6 +5187,7 @@ case 'ixExport':return ixExport()
 case 'registry':return registryModal()
 case 'calendar':return calendarCSV()
 case 'bridge':return bridgeCSV()
+case 'interop':return openInteroperability()
 case 'dcExport':return exportDecisions()
 case 'analyze':if(!intelChoices.some(t=>t[0]===id))return;intel=id;if(view!=='intelligence')return go('intelligence');draw();$('[data-act="'+a+'"]')?.focus({preventScroll:true});return
 case 'horizon':horizon=+id;draw();$('[data-act="'+a+'"]')?.focus({preventScroll:true});return
@@ -5194,11 +5198,11 @@ case 'catalog':directoryFilter=id;if(!id)queryText='';return draw()
 case 'choose':case 'issues':case 'sheet':condition=catalogue[+id-1].name;windowSize=1;monthly=false;return go(cmd==='choose'?'overview':cmd==='issues'?'quality':'bulletins')
 case 'directoryCSV':return exportConditions()
 case 'dictionary':return dictionary()
-case 'home': intel='ask';monthly=false;windowSize=1;horizon=1;area=[];condition=national();week=raw.weeks.at(-1);return go('overview')
+case 'home': districtQuery='';districtPage=0;intel='ask';monthly=false;windowSize=1;horizon=1;area=[];condition=national();week=raw.weeks.at(-1);return go('overview')
 case 'retryMap':boundaryError=false;$('#mapPanel').innerHTML=mapPanel();return focusMap()
 case 'up':return moveMap(area.slice(0,-1))
 case 'dirsort':return sortDirectory(id)
-case 'reset':resetDirectorySort();horizon=1;area=[];condition=national();directoryFilter='';queryText='';week=raw.weeks.at(-1);resetQueue();return draw()
+case 'reset':resetDirectorySort();districtQuery='';districtPage=0;horizon=1;area=[];condition=national();directoryFilter='';queryText='';week=raw.weeks.at(-1);resetQueue();return draw()
 case 'help':return help()
 case 'data':return dataModal()
 case 'close':return dialog.close()
@@ -5268,7 +5272,7 @@ document.addEventListener('change',e=>{
 const {id,value:v}=e.target
 if(id==='src-week'){return openSource(v)}
 else if(id==='src-status'){return toggleSourceFields()}
-else if(fields.includes(id))area=[...area.slice(0,fields.indexOf(id)),...(v?[v]:[])]
+else if(fields.includes(id)){area=[...area.slice(0,fields.indexOf(id)),...(v?[v]:[])];districtQuery='';districtPage=0}
 else if(id==='condition')condition=v
 else if(id==='week')week=v
 else if(id==='span'){monthly=v==='month';windowSize=monthly?1:+v}
@@ -5332,10 +5336,10 @@ if(active)(wasUp?panel.querySelector('[data-act="up"]'):$('#mapTitle'))?.focus({
 })
 }
 async function init(){
-const response=await fetch('./directory-v1.json?v=2026-12-21-r1',{credentials:'same-origin'})
+const response=await fetch('./directory-v1.json?v=2026-12-21-r2',{credentials:'same-origin'})
 if(!response.ok)throw Error('Reporting directory unavailable')
 const directory=await response.json()
-if(directory.build!=='2026-12-21-r1'||!Array.isArray(directory.data)||!Array.isArray(directory.data[0]))throw Error('Reporting directory version mismatch')
+if(directory.build!=='2026-12-21-r2'||!Array.isArray(directory.data)||!Array.isArray(directory.data[0]))throw Error('Reporting directory version mismatch')
 ;[geo,geometry,mapData]=directory.data
 // Let the loading shell paint before generating and summarizing the simulation.
 await new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0)))

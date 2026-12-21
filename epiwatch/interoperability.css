@@ -1,0 +1,21 @@
+/* EpiWatch build: 2026-12-21-r2 */
+.interop{max-width:100%;overflow-wrap:anywhere}
+.interop section{border-top:1px solid var(--line,#dbe4e8);margin-top:1.25rem;padding-top:1rem}
+.interop h3,.interop h4{margin:.5rem 0}
+.interop .row{flex-wrap:wrap;gap:.55rem}
+.interop .btn,.interop .link{min-height:44px;white-space:normal}
+.interop-import{display:flex;align-items:flex-end;flex-wrap:wrap;gap:.8rem;margin:1rem 0}
+.interop-import label{display:flex;flex-direction:column;gap:.4rem;flex:1 1 240px;min-width:0}
+.interop-import input{max-width:100%;min-height:44px}
+.interop-counts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.75rem;margin:1rem 0}
+.interop-counts div{border:1px solid var(--line,#dbe4e8);border-radius:8px;padding:.75rem}
+.interop-counts dt{font-size:.8rem}
+.interop-counts dd{font-weight:700;font-size:1.3rem;margin:.3rem 0 0}
+.interop-confirm{display:flex;align-items:flex-start;gap:.65rem;margin:1rem 0;cursor:pointer}
+.interop-confirm input{flex:none;width:24px;height:24px;margin:0}
+.interop details{margin:.8rem 0}
+.interop summary{min-height:44px;cursor:pointer;padding:.5rem 0}
+.interop table{min-width:520px}
+.interop #interop-error{color:var(--red,#ae2735)}
+.interop button:disabled{opacity:.55;cursor:not-allowed}
+@media(max-width:600px){.interop-counts{grid-template-columns:repeat(2,minmax(0,1fr))}.interop .row>*{flex:1 1 150px}.interop-import button{width:100%}}

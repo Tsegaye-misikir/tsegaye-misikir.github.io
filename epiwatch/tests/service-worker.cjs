@@ -13,6 +13,8 @@ const scope = 'https://example.test/epiwatch/';
 const names = ['', 'boundaries-v1.json', 'surveillance-rules.js', 'surveillance-ui.js', 'surveillance.css',
   'directory-v1.json', 'app.js', 'styles.css', 'population-rates.js', 'population-ui.js', 'population.css',
   'mobile-accessibility.js', 'mobile-accessibility.css',
+  'seasonal-baselines.js', 'seasonal-ui.js', 'seasonal.css',
+  'interoperability.js', 'interoperability-ui.js', 'interoperability.css', 'district-ui.js', 'district.css',
   'fonts/dm-400.woff2', 'fonts/dm-700.woff2', 'fonts/eth-400.woff2', 'fonts/eth-700.woff2'];
 const assets = new Map(names.map(name => [scope + name, fs.readFileSync(path.join(root, name || 'index.html'))]));
 

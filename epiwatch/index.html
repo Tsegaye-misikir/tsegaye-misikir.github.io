@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="epiwatch-build" content="2026-12-21-r1">
+<meta name="epiwatch-build" content="2026-12-21-r2">
 <style>body{margin:0;background:#f5f8fa;color:#14354a;font-family:system-ui,sans-serif}.startup{max-width:44rem;margin:15vh auto;padding:24px;line-height:1.6}.skip{position:absolute;left:12px;top:-90px}.skip:focus{top:12px;z-index:100;background:white;padding:12px}</style>
-<link rel="stylesheet" href="surveillance.css?v=2026-12-21-r1">
+<link rel="stylesheet" href="surveillance.css?v=2026-12-21-r2">
 <meta property="og:title" content="EpiWatch Ethiopia">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="EpiWatch Ethiopia">
@@ -21,10 +21,13 @@
 <meta name="application-name" content="EpiWatch Ethiopia">
 <title>EpiWatch Ethiopia · Epidemiological reporting and data quality</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234ae0ca'/%3E%3Cpath d='M4 17h6l3-10 5 18 3-12 2 4h5' stroke='%230e293e' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
-<link rel="preload" href="directory-v1.json?v=2026-12-21-r1" as="fetch" crossorigin="anonymous">
-<link rel="stylesheet" href="styles.css?v=2026-12-21-r1">
-<link rel="stylesheet" href="population.css?v=2026-12-21-r1">
-<link rel="stylesheet" href="mobile-accessibility.css?v=2026-12-21-r1">
+<link rel="preload" href="directory-v1.json?v=2026-12-21-r2" as="fetch" crossorigin="anonymous">
+<link rel="stylesheet" href="styles.css?v=2026-12-21-r2">
+<link rel="stylesheet" href="population.css?v=2026-12-21-r2">
+<link rel="stylesheet" href="seasonal.css?v=2026-12-21-r2">
+<link rel="stylesheet" href="district.css?v=2026-12-21-r2">
+<link rel="stylesheet" href="interoperability.css?v=2026-12-21-r2">
+<link rel="stylesheet" href="mobile-accessibility.css?v=2026-12-21-r2">
 </head>
 <body>
 <a href="#content" class="skip">Skip to content</a>
@@ -269,11 +272,16 @@ OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 </template>
 
-<script defer src="surveillance-rules.js?v=2026-12-21-r1"></script>
-<script defer src="surveillance-ui.js?v=2026-12-21-r1"></script>
-<script defer src="population-rates.js?v=2026-12-21-r1"></script>
-<script defer src="population-ui.js?v=2026-12-21-r1"></script>
-<script defer src="mobile-accessibility.js?v=2026-12-21-r1"></script>
-<script defer src="app.js?v=2026-12-21-r1" onerror="document.querySelector('.startup').textContent='EpiWatch could not load. Reconnect and reload to try again.'"></script>
+<script defer src="surveillance-rules.js?v=2026-12-21-r2"></script>
+<script defer src="surveillance-ui.js?v=2026-12-21-r2"></script>
+<script defer src="population-rates.js?v=2026-12-21-r2"></script>
+<script defer src="population-ui.js?v=2026-12-21-r2"></script>
+<script defer src="mobile-accessibility.js?v=2026-12-21-r2"></script>
+<script defer src="seasonal-baselines.js?v=2026-12-21-r2"></script>
+<script defer src="seasonal-ui.js?v=2026-12-21-r2"></script>
+<script defer src="district-ui.js?v=2026-12-21-r2"></script>
+<script defer src="interoperability.js?v=2026-12-21-r2"></script>
+<script defer src="interoperability-ui.js?v=2026-12-21-r2"></script>
+<script defer src="app.js?v=2026-12-21-r2" onerror="document.querySelector('.startup').textContent='EpiWatch could not load. Reconnect and reload to try again.'"></script>
 </body>
 </html>
