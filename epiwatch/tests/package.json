@@ -1,7 +1,8 @@
 {
   "private": true,
   "scripts": {
-    "test": "node regression.cjs && node recovery.cjs",
+    "test": "node --test alert-rules.cjs forecast-skill.cjs service-worker.cjs && node surveillance.cjs && node regression.cjs && node recovery.cjs",
+    "test:surveillance": "node --test alert-rules.cjs forecast-skill.cjs service-worker.cjs && node surveillance.cjs",
     "test:recovery": "node recovery.cjs"
   },
   "devDependencies": {

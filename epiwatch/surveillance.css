@@ -1,0 +1,13 @@
+/* EpiWatch build: 2026-12-20-r3 */
+.disease-summary,.surveillance-signals{margin-block:18px}
+.disease-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-block:18px}
+.disease-card{border:1px solid #dbe5ec;border-radius:12px;padding:16px;background:#f8fbfc;min-width:0}
+.disease-card h3{font-size:15px;margin:0 0 12px}.disease-card h3 button{text-align:left;white-space:normal}
+.disease-card>strong{font-size:28px;display:block;line-height:1.2}.disease-card>span,.disease-card small{display:block;color:#526775;font-size:13px}
+.disease-card p{margin:8px 0;font-size:14px}.disease-summary summary,.signal-item summary{padding-block:10px;cursor:pointer}
+.disease-summary .link,.signal-item button{min-height:44px}.signal-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.signal-item{padding:14px 16px;border:1px solid #dbe5ec;border-radius:10px;min-width:0}.signal-item h3{font-size:16px;margin:0}.signal-item .badge{white-space:normal}
+.signal-item p{margin:8px 0}.signal-item details{font-size:13px}.signal-item details a{overflow-wrap:anywhere}
+#single-condition-gate{margin-bottom:18px}.metrics>.metric>small{display:block}
+@media(max-width:760px){.disease-cards,.signal-list{grid-template-columns:repeat(2,minmax(0,1fr))}.signal-list{grid-template-columns:1fr}}
+@media(max-width:480px){.disease-cards{grid-template-columns:1fr}.disease-card>strong{font-size:26px}}
