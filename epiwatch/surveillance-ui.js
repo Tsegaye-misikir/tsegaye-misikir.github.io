@@ -1,4 +1,4 @@
-// EpiWatch build: 2026-12-21-r1
+// EpiWatch build: 2026-12-21-r2
 // Disease-specific presentation over EpiWatch's existing, revision-aware summaries.
 // Weekly inputs do not contain suspected/confirmed classifications or onset dates.
 function diseaseSummaryRows() {
@@ -85,9 +85,9 @@ function qualityOnlyOverview() {
   if (!['completeness','timeliness','flagged'].includes(trendMetric)) trendMetric='completeness';
   const m=model.now;
   const cards=[['Expected reports',n(m.expected),'One local unit, indicator and week'],['Completeness',pct(m.completeness),n(m.received)+' / '+n(m.expected)+' received'],['Timeliness',pct(m.timeliness),n(m.ontime)+' / '+n(m.expected)+' on time'],['Reports with standard flags',n(m.flagged),'Including '+n(m.expected-m.received)+' missing and '+n(m.received-m.valid)+' inconsistent; flags can overlap']];
-  return `<div class="metrics">${cards.map(([label,value,note])=>`<div class="metric"><div>${label}</div><span class="big">${value}</span><small>${note}</small></div>`).join('')}</div>
+  return `${area.length===3?districtPanel():''}<div class="metrics">${cards.map(([label,value,note])=>`<div class="metric"><div>${label}</div><span class="big">${value}</span><small>${note}</small></div>`).join('')}</div>
     ${diseaseSummaryPanel()}${surveillancePanel()}<div class="panels"><section class="panel" id="mapPanel">${mapPanel()}</section><section class="panel" id="trendPanel">${trendPanel()}</section></div>
-    ${analysisShortcuts()}${reportingLens(model)}<section class="panel" id="breakdown">${breakdown()}</section>`;
+    ${area.length<3?districtPanel():''}${analysisShortcuts()}${reportingLens(model)}<section class="panel" id="breakdown">${breakdown()}</section>`;
 }
 
 function qualityBreakdown() {

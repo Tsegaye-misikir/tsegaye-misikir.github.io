@@ -1,5 +1,17 @@
 # EpiWatch changes
 
+## 2026-12-21-r2
+
+- Added disease-specific same-ISO-week seasonal references, year-by-year eligibility,
+  historical ranges, accessible comparison tables and evidence exports.
+- Added a fictional six-year training CSV and extended imports to 313 weeks, keeping
+  the expected-report limit and withholding references when coverage is insufficient.
+- Added searchable district drill-down, map-to-profile navigation, geographic
+  breadcrumbs, disease-specific epi curves, curve exports and demo view links.
+- Added explicit DHIS2 metadata mapping, validated aggregate exchange exports,
+  an IDSR-oriented weekly CSV and a documented integration workflow.
+- Extended coherent offline caching and regression checks to the new runtime modules.
+
 ## 2026-12-21-r1
 
 - Added weekly and cumulative reported-case rates per 100,000, with exact-scope

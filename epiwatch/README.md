@@ -48,7 +48,7 @@ Measles **alert** and **action** thresholds remain distinct. The monthly action 
 is documented but is not evaluated from weekly totals. A four-week sum is not used
 as a calendar month. The malaria seasonal rule is also documented but unassessed:
 the app does not manufacture a five-year baseline from its 49-week simulation.
-CFR, attack rates, automatic notifications and new event-level import fields are
+CFR, attack rates, automatic notifications and new event-level import fields remain
 outside this release.
 
 ## Population-based rates
@@ -72,6 +72,50 @@ changes or the page reloads. They are not included in saved decision copies. Exp
 them for reuse. See [POPULATIONS.md](POPULATIONS.md) for the CSV schema, formulas,
 denominator rules and reproducible examples. Weekly aggregate inputs cannot identify
 unique new cases, so cumulative reported-case rates are not labelled attack rates.
+
+## Seasonal comparisons
+
+Single-disease overviews compare the selected ISO week with the same week in the
+preceding five years. Current and historical observations must have complete usable
+reporting and exactly the same expected reporting-unit roster. At least three prior
+years are required; three or four years are explicitly labelled a partial reference.
+The mean, median, observed range and year-by-year exclusions are visible and
+exportable. This descriptive reference does not establish an outbreak threshold.
+
+The built-in 49-week simulation has insufficient seasonal history. Download the
+clearly labelled fictional six-year CSV from a disease overview, then import it
+through **Data** to try the feature. Standard reporting imports now support up to
+313 weeks while retaining the 300,000 expected-report limit. See
+[SEASONAL.md](SEASONAL.md) for eligibility, ISO week 53 and data limitations.
+
+## District drill-down
+
+Use the map to select a region, zone and district, or search the **District explorer**.
+The searchable, sortable and paginated list includes local units without boundaries.
+District profiles preserve the selected disease and week, and show a reporting-week
+epi curve with a 12-, 26- or 52-week window, accessible table and CSV export. Missing
+counts remain distinct from reported zeros. Breadcrumbs return to the parent scope.
+
+The disease selector switches the whole district view, including its population
+rates and seasonal reference. Demo links preserve geography, indicator and week;
+they do not carry local corrections or population entries. Imported CSV data stays
+in the tab, so its district view cannot be reconstructed from a shared link.
+
+## DHIS2 and IDSR-oriented exports
+
+Open **Data → DHIS2 / IDSR exports**, or use the district profile's export button.
+Review the selected reference week, geographic scope, reporting status and exclusions
+before downloading. DHIS2 exports use explicit destination metadata mappings and
+produce aggregate `dataValueSets` files. The app does not guess destination IDs or
+send data to a server. A receiving DHIS2 administrator must validate metadata and
+import behavior in a test instance.
+
+The IDSR-oriented CSV is a documented weekly aggregate exchange format for local
+adaptation. It is not a certified national submission template and does not invent
+case classification, ages or onset dates absent from the source. Missing/unusable
+values remain blank with reporting status; valid zeros remain zero. See
+[INTEROPERABILITY.md](INTEROPERABILITY.md) for schemas, mapping requirements,
+provenance and the integration workflow.
 
 ## Forecast skill
 
