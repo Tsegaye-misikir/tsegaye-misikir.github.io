@@ -14,7 +14,9 @@ npx playwright install chromium
 npm test
 ```
 
-`npm test` runs the 27 general regression cases and 34 saved-session recovery cases.
+`npm test` runs 33 rule, forecast and service-worker unit checks, 12 surveillance workflow cases,
+27 general regression cases and 34 saved-session recovery cases.
+Run the new surveillance checks with `npm run test:surveillance`.
 Run only the recovery suite with `npm run test:recovery`.
 
 For an installed browser/runtime, set `PLAYWRIGHT_MODULE` to its Playwright module
@@ -25,7 +27,7 @@ To verify a deployment directly, set the public URL and expected build:
 
 ```sh
 TEST_URL=https://tsegaye-misikir.github.io/epiwatch/ \
-EXPECTED_BUILD=2026-12-20-r2 npm test
+EXPECTED_BUILD=2026-12-20-r3 npm test
 ```
 
 Live runs enable service workers. Each test still uses an isolated profile and local
@@ -34,6 +36,12 @@ rerun; the recovery suite always builds its valid saved-copy fixture first.
 
 ## Coverage
 
+- Separate disease summaries when malaria falls while measles rises, scope/week
+  filtering, and missing versus zero counts.
+- Versioned single-case alert rules, unclassified review candidates, and explicit
+  non-evaluation of calendar-month/seasonal rules unsupported by weekly inputs.
+- Single-indicator gates and separate forecast eligibility versus paired baseline
+  skill, including ties, zero baseline error and insufficient evaluation.
 - CSV import, explicit zeros, BOM/quoted fields, standalone mortality and implicit gaps.
 - Atomic rejection of malformed headers, quotes, weeks, statuses, conditions,
   fractional/text counts and counts attached to missing reports.
@@ -49,6 +57,8 @@ rerun; the recovery suite always builds its valid saved-copy fixture first.
 - Compatibility with snapshots without adaptive estimates, varied simulations and
   withheld forecast decisions with nullable fields.
 - Complete saved-copy restoration offline after closing and restarting Chromium.
+- Version-matched public-asset caching, failed-install preservation, immutable
+  cached releases and exclusion of user-data requests from the service worker.
 - Malformed recovery JSON/corrections, storage failures, and imported-data isolation.
 
 The runners fail on assertions or uncaught page errors. Outputs and temporary browser

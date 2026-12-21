@@ -59,6 +59,12 @@ async function test(name, fn) {
   }
 }
 async function nav(p, name) {
+  // Count workflows now require one indicator. Keep recovery tests on the same
+  // explicit disease, while surveillance.cjs verifies the aggregate-view gate.
+  if (["Forecasts", "Bulletins"].includes(name) &&
+      await p.getByRole("combobox", { name: "Condition", exact: true }).inputValue() === "All conditions") {
+    await p.getByRole("combobox", { name: "Condition", exact: true }).selectOption("Malaria");
+  }
   await p
     .getByRole("navigation")
     .getByRole("button", { name, exact: true })
@@ -124,7 +130,9 @@ async function correction(p) {
             ? "application/json"
             : file.endsWith(".js")
               ? "text/javascript"
-              : "text/html",
+              : file.endsWith(".css")
+                ? "text/css"
+                : "text/html",
         );
         res.end(await fs.readFile(file));
       } catch {
@@ -356,6 +364,7 @@ async function correction(p) {
     ])
       assert.deepEqual(after[k], before[k], k);
     await nav(p, "Overview");
+    await p.getByRole("combobox", { name: "Condition", exact: true }).selectOption("All conditions");
     assert.equal((await stats(p)).cases, 112380);
     assert.equal((await stats(p)).version, "S1-R2");
   });
