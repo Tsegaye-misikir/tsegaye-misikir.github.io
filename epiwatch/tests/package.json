@@ -1,9 +1,10 @@
 {
   "private": true,
   "scripts": {
-    "test": "node --test alert-rules.cjs forecast-skill.cjs service-worker.cjs && node surveillance.cjs && node regression.cjs && node recovery.cjs",
+    "test": "node --test alert-rules.cjs forecast-skill.cjs population-rates.cjs loading.cjs service-worker.cjs && node next-batch.cjs && node surveillance.cjs && node regression.cjs && node recovery.cjs",
     "test:surveillance": "node --test alert-rules.cjs forecast-skill.cjs service-worker.cjs && node surveillance.cjs",
-    "test:recovery": "node recovery.cjs"
+    "test:recovery": "node recovery.cjs",
+    "test:next": "node --test population-rates.cjs loading.cjs service-worker.cjs && node next-batch.cjs"
   },
   "devDependencies": {
     "playwright": "1.62.1"

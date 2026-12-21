@@ -132,7 +132,11 @@ async function correction(p, value = "100") {
               ? "text/javascript"
               : file.endsWith(".css")
                 ? "text/css"
-                : "text/html",
+                : file.endsWith(".woff2")
+                  ? "font/woff2"
+                  : file.endsWith(".gz")
+                    ? "application/gzip"
+                    : "text/html",
         );
         res.end(await fs.readFile(file));
       } catch {

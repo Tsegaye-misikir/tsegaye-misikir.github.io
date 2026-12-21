@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const path = require('node:path');
 const vm = require('node:vm');
-const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+const html = fs.readFileSync(path.join(__dirname, '..', 'app.js'), 'utf8');
 function section(start, end) {
   const a = html.indexOf(start), b = html.indexOf(end, a + start.length);
   assert.ok(a >= 0 && b > a, `Production section exists: ${start}`);
