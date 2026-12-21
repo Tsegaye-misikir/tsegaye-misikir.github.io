@@ -1,0 +1,20 @@
+/* EpiWatch build: 2026-12-21-r4 */
+@media(min-width:890px){.intel-nav{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.intel-nav button {min-height:44px;white-space:normal}
+.sa-local{background:#e0f6f1;color:#075e55;padding:4px 9px;font-size:13px;border-radius:10px}
+.sa-gate,.sa-card,.sa-note{margin:16px 0;overflow-wrap:anywhere;border-left:4px solid var(--teal)}
+.sa-gate select{display:block;max-width:100%;min-height:44px;border:1px solid var(--line);border-radius:8px;padding:4px 8px}
+.sa-note p,.sa-gate p,.sa-card p{margin:8px 0}
+.sa-card .between,.sa-note .between,.sa-gate .sa-bar label{flex-wrap:wrap;gap:6px;max-width:100%}
+.sa-bar{display:flex;align-items:center;gap:4px 22px;flex-wrap:wrap}
+.sa-card button,.sa-note button,.sa-chips button,.sa-gate button{min-height:44px}
+.sa-card .sa-lead{font-size:18px;max-width:76ch;margin:16px 0;line-height:1.58}
+.sa-card dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:10px}
+.sa-card dl div{padding:13px 16px;border-radius:10px;background:#f1f6f9}
+.sa-card dt,.sa-card .sa-why,.sa-card small{font-size:14px;color:var(--muted)}
+.sa-card dd{font-weight:bold;margin:4px 0 0;font-size:21px}
+.sa-card hr{margin:10px 0 18px;border:0;border-top:1px solid var(--line)}
+.sa-chips button{font-size:14px}
+.sa-more{margin-bottom:6px}
+@media (max-width:520px){.sa-card .sa-lead{font-size:16px}.sa-card dl div{padding:8px 12px}.sa-card dd{font-size:18px}.sa-chips{gap:6px}.sa-chips button{text-align:left}}
+@media print{.sa-note{display:none!important}}

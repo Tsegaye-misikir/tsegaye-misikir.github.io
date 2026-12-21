@@ -1,4 +1,4 @@
-// EpiWatch build: 2026-12-21-r2
+// EpiWatch build: 2026-12-21-r4
 // Denominators are local to this dataset/tab; they are never inferred from case counts.
 let populationRecords = Object.freeze([]), populationRevision = 0, populationWindow = '12', populationEditor = null;
 function clearPopulationRates() {

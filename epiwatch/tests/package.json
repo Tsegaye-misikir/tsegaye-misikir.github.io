@@ -1,11 +1,12 @@
 {
   "private": true,
   "scripts": {
-    "test": "node --test alert-rules.cjs forecast-skill.cjs population-rates.cjs seasonal-baselines.cjs interoperability.cjs loading.cjs service-worker.cjs && node seasonal-district.cjs && node next-batch.cjs && node surveillance.cjs && node regression.cjs && node recovery.cjs",
+    "test": "node --test alert-rules.cjs forecast-skill.cjs population-rates.cjs seasonal-baselines.cjs interoperability.cjs loading.cjs service-worker.cjs && node seasonal-district.cjs && node next-batch.cjs && node surveillance.cjs && node regression.cjs && node recovery.cjs && node language.cjs && node map-layers.cjs && node forecast-choice.cjs && node review-flow.cjs && node weekly-checks.cjs && node insights.cjs && node cause-analysis.cjs && node nowcasting.cjs",
     "test:surveillance": "node --test alert-rules.cjs forecast-skill.cjs service-worker.cjs && node surveillance.cjs",
     "test:recovery": "node recovery.cjs",
     "test:next": "node --test population-rates.cjs loading.cjs service-worker.cjs && node next-batch.cjs",
-    "test:seasonal": "node --test seasonal-baselines.cjs interoperability.cjs loading.cjs service-worker.cjs && node seasonal-district.cjs"
+    "test:seasonal": "node --test seasonal-baselines.cjs interoperability.cjs loading.cjs service-worker.cjs && node seasonal-district.cjs",
+    "test:workflow": "node language.cjs && node map-layers.cjs && node forecast-choice.cjs && node review-flow.cjs && node weekly-checks.cjs && node insights.cjs && node cause-analysis.cjs && node nowcasting.cjs"
   },
   "devDependencies": {
     "playwright": "1.62.1"

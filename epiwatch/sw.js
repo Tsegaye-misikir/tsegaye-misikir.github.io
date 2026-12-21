@@ -1,5 +1,5 @@
 // Public assets only. A source report, a CSV or an export is never cached.
-const prefix='epiwatch-public-', build='2026-12-21-r2', label=prefix+build
+const prefix='epiwatch-public-', build='2026-12-21-r4', label=prefix+build
 const entry=new URL('./',self.registration.scope).href
 const file=new URL('index.html',entry).href
 const boundaries=new URL('boundaries-v1.json',entry).href
@@ -9,7 +9,7 @@ const style=new URL('surveillance.css',entry).href
 const directory=new URL('directory-v1.json',entry).href
 const app=new URL('app.js',entry).href
 const styles=new URL('styles.css',entry).href
-const modules=['population-rates.js','population-ui.js','population.css','mobile-accessibility.js','mobile-accessibility.css','seasonal-baselines.js','seasonal-ui.js','seasonal.css','district-ui.js','district.css','interoperability.js','interoperability-ui.js','interoperability.css'].map(name=>new URL(name,entry).href)
+const modules=['population-rates.js','population-ui.js','population.css','mobile-accessibility.js','mobile-accessibility.css','seasonal-baselines.js','seasonal-ui.js','seasonal.css','district-ui.js','district.css','language.js','language.css','map-layers.js','map-layers.css','forecast-choice.js','forecast-choice.css','review-flow.js','review-flow.css','weekly-checks.js','insights.js','insights.css','cause-analysis.js','cause-analysis.css','nowcasting.js','nowcasting.css','interoperability.js','interoperability-ui.js','interoperability.css'].map(name=>new URL(name,entry).href)
 // These extracted font files are immutable; a changed font must get a new URL.
 const fonts=new Map([['fonts/dm-400.woff2',12756],['fonts/dm-700.woff2',12944],['fonts/eth-400.woff2',45268],['fonts/eth-700.woff2',45304]].map(([name,size])=>[new URL(name,entry).href,size]))
 const assets=[entry,boundaries,rules,ui,style,directory,app,styles,...modules,...fonts.keys()]

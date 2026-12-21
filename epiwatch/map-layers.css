@@ -1,0 +1,32 @@
+/* EpiWatch build: 2026-12-21-r4 */
+#mapPanel .ml-head {flex-wrap:wrap;gap:7px 14px;overflow-wrap:anywhere}
+#mapPanel .ml-head .pick {max-width:100%}
+#mapPanel .ml-head select {max-width:100%;min-width:0}
+#mapPanel .ml-period {display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#f2f7fa;padding:6px 10px;border-radius:9px;margin:10px 0}
+#mapPanel .ml-period .pick {height:34px;max-width:100%;font-size:13px}
+#mapPanel .ml-period select {min-width:0}
+#ml-slider {flex:1 1 70px;min-width:55px;accent-color:var(--teal);cursor:pointer;height:44px}
+#ml-week {font-weight:700;font-size:13px;color:var(--navy)}
+#ml-play {min-width:50px;min-height:34px;justify-content:start}
+.ml-frames {display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin:7px 0}
+.ml-frames section {min-width:0}
+.ml-frames h3 {text-align:center;font-size:14px;color:var(--teal);margin:8px 0}
+.ml-frames [data-ml-before] {cursor:pointer}
+.ml-pair {grid-template-columns:repeat(2,minmax(0,1fr))}
+.panels:has(.ml-pair) {grid-template-columns:minmax(0,1fr)}
+.panels:has(.ml-pair) #trendPanel .plot {max-width:800px;margin:auto}
+#mapPanel .ml-note {margin-top:9px;font-size:13px}
+#mapPanel .ml-key {margin-top:4px}
+.ml-actions {display:flex;align-items:center;flex-wrap:wrap;gap:14px;margin:5px 0}
+.ml-actions .link {min-height:32px}
+#ml-table {max-width:100%}
+#ml-table summary {color:var(--blue);font-weight:bold;font-size:14px;padding:5px 0}
+#ml-table .scroll {max-height:340px}
+#ml-table th:first-child {text-align:left}
+@media (max-width:700px) {
+  .ml-pair {grid-template-columns:minmax(0,1fr)}
+  #mapPanel .ml-period .pick {flex:1 1 100%;height:44px}
+  #mapPanel .ml-period select {width:100%}
+  #mapPanel .ml-head .pick {flex:1 1 100%}
+  #mapPanel .ml-head select {width:100%}
+}

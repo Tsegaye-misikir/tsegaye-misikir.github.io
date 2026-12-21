@@ -1,4 +1,4 @@
-// EpiWatch build: 2026-12-21-r2
+// EpiWatch build: 2026-12-21-r4
 // Reported-case rates, not incidence or attack rates. No imputation for missing reports.
 (function (root, factory) {
   const api = factory();

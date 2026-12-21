@@ -1,4 +1,4 @@
-/* EpiWatch build: 2026-12-21-r2 */
+/* EpiWatch build: 2026-12-21-r4 */
 (function (host) {
   'use strict';
   const escape = value => String(value ?? '').replace(/[&<>"']/g, character => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[character]));
@@ -15,7 +15,7 @@
   function forecastTable({series, results, label, scope = '', format}) {
     const title = `${label}: observed and forecast${scope ? ' · ' + scope : ''}`;
     const past = series.map(row => `<tr><th scope="row">${escape(row.week)}</th><td>Observed</td><td>${valueText(row.cases, format)}</td><td>Not applicable</td><td>${Number.isFinite(row.cases) ? 'Reported' : 'No usable count'}</td></tr>`);
-    const future = results.map(row => `<tr><th scope="row">${escape(row.week)}</th><td>${row.h}-week forecast</td><td>${row.ok ? valueText(row.prediction, format) : 'Withheld'}</td><td>${row.ok ? valueText(row.low, format) + '–' + valueText(row.high, format) : 'Unavailable'}</td><td>${escape(row.ok ? 'Estimate, not an observed count' : row.reason || 'Insufficient eligible data')}</td></tr>`);
+    const future = results.map(row => `<tr><th scope="row">${escape(row.week)}</th><td>${row.h}-week forecast${row.methodLabel?' · '+escape(row.methodLabel):''}</td><td>${row.ok ? valueText(row.prediction, format) : 'Withheld'}</td><td>${row.ok ? valueText(row.low, format) + '–' + valueText(row.high, format) : 'Unavailable'}</td><td>${escape(row.ok ? 'Estimate, not an observed count' : row.reason || 'Insufficient eligible data')}</td></tr>`);
     return `<details id="forecast-chart-data" class="chart-data"><summary>View forecast as table</summary>
 <div class="scroll" tabindex="0" role="region" aria-label="Forecast data table"><table class="grid" data-chart-table="forecast">
 <caption>${escape(title)}</caption><thead><tr><th scope="col">Week</th><th scope="col">Series</th><th scope="col">Count</th><th scope="col">Historical error range</th><th scope="col">Availability</th></tr></thead><tbody>${past.concat(future).join('')}</tbody></table></div>

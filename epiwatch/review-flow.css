@@ -1,0 +1,26 @@
+/* EpiWatch build: 2026-12-21-r4 */
+.rv-open{max-width:100%;margin:4px 0;white-space:normal;color:var(--ink);height:auto;min-height:42px;line-height:1.35;padding:8px 14px}
+.dc-lead:has(.rv-open){display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
+@media(max-width:640px){.dc-lead .rv-open{width:100%}}
+#rv-impact,.rv-preview,.rv-timeline{min-width:0;overflow-wrap:anywhere;font-size:14px;line-height:1.5}
+.rv-preview{padding:12px;border:1px solid #b5ddd6;border-radius:12px;background:#f4fbf9}
+.rv-preview h3,.rv-preview h4{margin:8px 0;color:#104841}
+.rv-preview table{border-collapse:collapse;table-layout:fixed;min-width:0;width:100%;margin:10px 0;font-variant-numeric:tabular-nums}
+.rv-preview table :is(th,td){font-size:13px;white-space:normal;text-align:right;vertical-align:top;line-height:1.45;padding:5px;border-bottom:1px solid #cfdfdd;height:auto;position:static}
+.rv-preview table th:first-child{width:44%;text-align:left;font-weight:500}
+.rv-preview :is(thead th,.rv-delta){color:#06564e;background:#def4ee;font-weight:700}
+.rv-preview small,.rv-timeline small{display:block;color:#425e65;line-height:1.5;font-size:12px}
+.rv-preview summary{padding:9px 0;cursor:pointer;font-weight:650;color:#07584e}
+.rv-preview details{border-bottom:1px solid #cddfdb}
+.rv-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.rv-filters label{min-width:0;max-width:100%}
+.rv-filters :is(select,input){width:100%;min-height:40px}
+.rv-filters label:last-child{width:100%;display:grid;gap:4px}
+#rv-events{list-style:none;padding-left:10px}
+#rv-events li{border-left:2px solid #bfdfda;padding:0 0 12px 17px;position:relative}
+#rv-events li:before{content:'';position:absolute;left:-6px;top:4px;width:10px;height:10px;background:#09695e;border-radius:50%}
+#rv-events li b,#rv-events li span{display:block;margin:3px 0}
+#rv-events li p{margin:4px 0;color:#344d5e}
+#rv-more[hidden]{display:none}
+@media(max-width:480px){.rv-preview{padding:7px}.rv-filters>label{width:100%}.rv-preview table :is(th,td){font-size:12px;padding:4px 2px}}
+@media print{.rv-open{display:none!important}}

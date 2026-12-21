@@ -1,5 +1,19 @@
 # EpiWatch changes
 
+## 2026-12-21-r4
+
+- Connected the bilingual AI Surveillance Assistant to the dashboard with
+  source details, follow-up questions, exports and local expert review notes.
+- Added Root Cause Analysis for weekly reporting changes and Nowcasting for
+  the effect of late reports, including sensitivity checks and history guards.
+
+## 2026-12-21-r3
+
+- Added the bilingual interface, map comparisons, review timeline, correction
+  previews and selective rechecking of affected work.
+- Added scoped forecast choices with a reason, four scenario comparisons,
+  lead-aware questions and additional bilingual bulletin checks.
+
 ## 2026-12-21-r2
 
 - Added disease-specific same-ISO-week seasonal references, year-by-year eligibility,

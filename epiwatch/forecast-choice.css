@@ -1,0 +1,17 @@
+/* EpiWatch build: 2026-12-21-r4 */
+.fc-view .fc-choice{margin:14px 0;padding-block:15px}
+.fc-choice form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr) auto;align-items:end;gap:14px;margin-bottom:9px}
+.fc-choice form>div{align-self:center}
+.fc-choice strong{color:var(--teal)}
+.fc-choice label,.fc-choice small{display:block;min-width:0}
+.fc-choice label{font-size:14px;font-weight:700}
+.fc-choice select{display:block;width:100%;min-height:44px;background:#fff;border:1px solid var(--line);border-radius:8px;padding:8px;font-weight:400;margin-top:4px}
+.fc-choice button{height:auto;min-height:44px;white-space:normal}
+.fc-cards .fc-method-tag{font-weight:700;color:var(--ink);margin-top:6px}
+@media(max-width:960px){.fc-choice form{grid-template-columns:1fr 1fr}}
+@media(max-width:570px){.fc-choice form{grid-template-columns:100%;gap:9px}}
+@media(max-width:760px){
+  #labPlan .grid :is(th,td):first-child{position:sticky;left:0;z-index:1;background:#fff;box-shadow:2px 0 2px #102b4712;white-space:normal;min-width:110px;max-width:136px}
+  #labPlan .grid th:first-child{background:#f3f7fa}
+  #labPlan .grid :is(th,td){padding:10px 8px}
+}

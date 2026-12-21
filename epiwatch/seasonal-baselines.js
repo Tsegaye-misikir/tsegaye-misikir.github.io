@@ -1,4 +1,4 @@
-/* EpiWatch build: 2026-12-21-r2 */
+/* EpiWatch build: 2026-12-21-r4 */
 /* Descriptive same-week seasonal references. No outbreak thresholds. */
 (function (root, factory) {
   const api = factory();

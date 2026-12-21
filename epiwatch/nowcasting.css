@@ -1,0 +1,26 @@
+/* EpiWatch build: 2026-12-21-r4 */
+.nc-wrap{display:grid;gap:16px;min-width:0;grid-template-columns:minmax(0,1fr);overflow-wrap:anywhere}
+.nc-wrap .between,.nc-line{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.nc-wrap p{line-height:1.55;margin:12px 0 0}
+.nc-wrap h2{margin:3px 0}
+.nc-wrap small{color:#445e71;display:block}
+.nc-wrap .nc-metrics,.nc-out{display:grid;gap:16px;margin-top:18px}
+.nc-wrap .nc-metrics{grid-template-columns:repeat(4,minmax(0,1fr))}
+.nc-metrics b{font-size:20px;display:block;font-variant-numeric:tabular-nums}
+.nc-out{grid-template-columns:minmax(0,2fr) minmax(0,3fr);align-items:center;padding:18px;background:#edf7f7;border-radius:12px}
+.nc-out strong{color:#095e59;display:block;font-size:32px;margin:2px 0}
+.nc-line{font-size:14px;gap:5px}
+.nc-line+.nc-line{margin-top:14px}
+.nc-line>div{width:100%;border-radius:4px;background:#d3e4e7;overflow:hidden}
+.nc-line i{height:8px;background:#2e6a9e;display:block;border-radius:4px}
+.nc-line i.estimate{background:#0a7b70}
+.nc-line i.comparison{background:#637586}
+.nc-wrap details{border-top:1px solid var(--line);margin-top:16px;padding-top:8px}
+.nc-wrap summary{color:#165783;font-weight:bold;cursor:pointer;padding-block:7px}
+.nc-wrap .grid th[scope=row]{background:white;color:var(--ink)}
+@media(max-width:720px){
+  .nc-out{grid-template-columns:minmax(0,1fr);padding:14px}
+  .nc-wrap .nc-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .nc-wrap .panel{padding:15px}
+  .nc-wrap h2{font-size:19px}
+}

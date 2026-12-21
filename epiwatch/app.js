@@ -1,4 +1,4 @@
-// EpiWatch build: 2026-12-21-r2
+// EpiWatch build: 2026-12-21-r4
 "use strict";
 const icons={"Activity":"<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\"/>","MapPin":"<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>","CalendarDays":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"M8 14h.01\"/><path d=\"M12 14h.01\"/><path d=\"M16 14h.01\"/><path d=\"M8 18h.01\"/><path d=\"M12 18h.01\"/><path d=\"M16 18h.01\"/>","ChevronDown":"<path d=\"m6 9 6 6 6-6\"/>","ChevronLeft":"<path d=\"m15 18-6-6 6-6\"/>","ChevronRight":"<path d=\"m9 18 6-6-6-6\"/>","Upload":"<path d=\"M12 3v12\"/><path d=\"m17 8-5-5-5 5\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/>","FileChartColumn":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M8 18v-1\"/><path d=\"M12 18v-6\"/><path d=\"M16 18v-3\"/>","ClipboardCheck":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"m9 14 2 2 4-4\"/>","FileText":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>","Files":"<path d=\"M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8\"/><path d=\"M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z\"/><path d=\"M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1\"/>","Info":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","Download":"<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>","ArrowUpRight":"<path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/>","ArrowDownRight":"<path d=\"m7 7 10 10\"/><path d=\"M17 7v10H7\"/>","ArrowRight":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","TriangleAlert":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>","X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","CircleCheck":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","Clock3":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6h4\"/>","ShieldCheck":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>","Search":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>","Printer":"<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"/><path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\"/><rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\"/>","Check":"<path d=\"M20 6 9 17l-5-5\"/>","CircleHelp":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>","RotateCcw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","ListFilter":"<path d=\"M2 5h20\"/><path d=\"M6 12h12\"/><path d=\"M9 19h6\"/>","ZoomIn":"<circle cx=\"11\" cy=\"11\" r=\"8\"/><line x1=\"21\" x2=\"16.65\" y1=\"21\" y2=\"16.65\"/><line x1=\"11\" x2=\"11\" y1=\"8\" y2=\"14\"/><line x1=\"8\" x2=\"14\" y1=\"11\" y2=\"11\"/>","ZoomOut":"<circle cx=\"11\" cy=\"11\" r=\"8\"/><line x1=\"21\" x2=\"16.65\" y1=\"21\" y2=\"16.65\"/><line x1=\"8\" x2=\"14\" y1=\"11\" y2=\"11\"/>","Maximize2":"<path d=\"M15 3h6v6\"/><path d=\"m21 3-7 7\"/><path d=\"m3 21 7-7\"/><path d=\"M9 21H3v-6\"/>","Database":"<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"/><path d=\"M3 5V19A9 3 0 0 0 21 19V5\"/><path d=\"M3 12A9 3 0 0 0 21 12\"/>","FileSpreadsheet":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M8 13h2\"/><path d=\"M14 13h2\"/><path d=\"M8 17h2\"/><path d=\"M14 17h2\"/>","ChartNoAxesCombined":"<path d=\"M12 16v5\"/><path d=\"M16 14v7\"/><path d=\"M20 10v11\"/><path d=\"m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15\"/><path d=\"M4 18v3\"/><path d=\"M8 14v7\"/>","Layers":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","ArrowLeft":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>","NotebookTabs":"<path d=\"M2 6h4\"/><path d=\"M2 10h4\"/><path d=\"M2 14h4\"/><path d=\"M2 18h4\"/><rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"/><path d=\"M15 2v20\"/><path d=\"M15 7h5\"/><path d=\"M15 12h5\"/><path d=\"M15 17h5\"/>","ChartSpline":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M7 16c.5-2 1.5-7 4-7 2 0 2 3 4 3 2.5 0 4.5-5 5-7\"/>","ListChecks":"<path d=\"M13 5h8\"/><path d=\"M13 12h8\"/><path d=\"M13 19h8\"/><path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/>","Share2":"<circle cx=\"18\" cy=\"5\" r=\"3\"/><circle cx=\"6\" cy=\"12\" r=\"3\"/><circle cx=\"18\" cy=\"19\" r=\"3\"/><line x1=\"8.59\" x2=\"15.42\" y1=\"13.51\" y2=\"17.49\"/><line x1=\"15.41\" x2=\"8.59\" y1=\"6.51\" y2=\"10.49\"/>","CheckCheck":"<path d=\"M18 6 7 17l-5-5\"/><path d=\"m22 10-7.5 7.5L13 16\"/>","TrendingUp":"<path d=\"M16 7h6v6\"/><path d=\"m22 7-8.5 8.5-5-5L2 17\"/>","TrendingDown":"<path d=\"M16 17h6v-6\"/><path d=\"m22 17-8.5-8.5-5 5L2 7\"/>","BookOpen":"<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>","Plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","Minus":"<path d=\"M5 12h14\"/>","CalendarRange":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M16 2v4\"/><path d=\"M3 10h18\"/><path d=\"M8 2v4\"/><path d=\"M17 14h-6\"/><path d=\"M13 18H7\"/><path d=\"M7 14h.01\"/><path d=\"M17 18h.01\"/>"};
 
@@ -1196,7 +1196,7 @@ function flowQuality(){
 const m=model.now
 return `<div class="qstats">${queueFlags.map((f,i)=>btn('flag-'+f,`<div>${pill(f)}</div><div class="big">${n(model.flags[f])}</div><small>${desc[i]}</small>`,'','metric '+(flag===f?'chosen':''),`aria-pressed="${flag===f}"`)).join('')}</div>
 ${qualityScanPanel(model)}
-<div id="qflow-backlog"></div>
+${rvTimelineButton()}<div id="qflow-backlog"></div>
 <section class="panel"><div class="between viewhead ew-flex"><h2>Review queue</h2>${btn('analyze-investigate','Investigate','Search','link')}${btn('help','How checks work','Info','link')}</div>
 <p class="muted">${n(m.flagged)} of ${n(m.expected)} reports have at least one flag. ${n(m.received-m.valid)} received reports were excluded from counts.</p>
 <div class="row queue-tools"><input type="search" id="search" aria-label="Search places" placeholder="Search by place" value="${esc(search)}">
@@ -1493,8 +1493,8 @@ const evaluated=Number.isSafeInteger(r?.tests)&&r.tests>0&&Number.isFinite(r.mae
 const lower=evaluated&&r.mae<r.naiveMae
 return {evaluated,lower,tests:evaluated?r.tests:0,
 eligibility:r?.ok?'Eligible · sufficient data':'Withheld',
-label:!evaluated?'Insufficient evaluation':lower?'Lower historical error than last count':'No demonstrated skill over last count',
-comparison:!evaluated?'No comparable historical errors available.':lower?'Ridge had lower mean absolute error.':r.mae===r.naiveMae?'Mean absolute errors were equal.':'Repeating the last count had lower mean absolute error.',
+label:!evaluated?'Insufficient evaluation':r.choice==='last'?ewText('Last count baseline','የመጨረሻ ቆጠራ መነሻ'):lower?'Lower historical error than last count':'No demonstrated skill over last count',
+comparison:!evaluated?'No comparable historical errors available.':r.choice==='last'?ewText('This is the reference method.','ይህ የንጽጽር መነሻ ዘዴ ነው።'):lower?r.choice==='blend'?ewText('The blend had lower mean absolute error.','የቅንጅቱ አማካይ ፍጹም ስህተት ዝቅተኛ ነበር።'):'Ridge had lower mean absolute error.':r.mae===r.naiveMae?'Mean absolute errors were equal.':'Repeating the last count had lower mean absolute error.',
 improvement:evaluated&&r.naiveMae>0?100*(1-r.mae/r.naiveMae):null}
 }
 function forecastSkillNotice(r){
@@ -1507,7 +1507,7 @@ return `<div class="metrics fc-cards" role="group" aria-label="Choose a forecast
 const title=`${r.h} week${r.h===1?'':'s'} ahead`
 const skill=forecastSkill(r)
 const card=`<span class="between"><span>${title}</span>${r.h===horizon?icon('CircleCheck'):''}</span>
-<small>${esc(r.week)}</small>
+<small>${esc(r.week)}</small>${r.methodLabel?'<small class="fc-method-tag">'+esc(r.methodLabel)+'</small>':''}
 ${r.ok?`<span class="big">${forecastNumber(r.prediction)}</span><small>Range ${forecastNumber(r.low)}–${forecastNumber(r.high)}</small>`:'<span class="fc-none">Withheld</span><small>View reason</small>'}<small>${esc(skill.label)}</small><small>${skill.tests} historical comparisons</small>`
 return btn('horizon-'+r.h,card,'','metric fc-card',`aria-pressed="${r.h===horizon}"`)
 }).join('')}</div>`
@@ -1548,7 +1548,7 @@ const isFuture=i>last,v=isFuture?future[i-last-1]:seen[i]
 const show=i===0||i===last||i===total||(!isFuture&&i%3===0&&last-i>=2)||i===last+2
 const label=show?`<span aria-hidden="true" class="fc-week ${i===last?'fc-origin':''} ${i!==0&&i!==last&&i!==total&&i!==6?'fc-thin':''}" style="left:${X(i)}%">${esc(r.week.slice(5))}</span>`:''
 if(!Number.isFinite(v))return label
-const tip=esc(`${r.week} · ${isFuture?'Forecast':'Observed'} ${forecastNumber(v)}${isFuture?` · Range ${forecastNumber(r.low)}–${forecastNumber(r.high)}`:''}`)
+const tip=esc(`${r.week} · ${isFuture?'Forecast · '+r.methodLabel:'Observed'} ${forecastNumber(v)}${isFuture?` · Range ${forecastNumber(r.low)}–${forecastNumber(r.high)}`:''}`)
 const control=isFuture?`data-act="horizon-${r.h}"`:`data-week="${esc(r.week)}"`
 const whisker=isFuture?`<span class="fc-whisker" style="left:${X(i)}%;top:${Y(r.high)}%;height:${Y(r.low)-Y(r.high)}%"></span>`:''
 return `${label}${whisker}<button ${control} class="fc-point ${isFuture?'fc-future':''} ${i===last+horizon?'fc-highlight':''}" style="left:${X(i)}%;top:${Y(v)}%" data-tip="${tip}" aria-label="${tip} · ${isFuture?'Explain this forecast':'Select this week'}"></button>`
@@ -1583,7 +1583,7 @@ return `<section class="panel fc-factors"><h2>What shapes the forecast?</h2>
 function forecastTests(r){
 const skill=forecastSkill(r)
 return `<section class="panel fc-tests"><div class="fc-testrow">
-<div><h2>Historical performance</h2><p class="hint">${r.h}-week forecast · ${r.tests} tests in the latest 12 weeks</p></div>
+<div><h2>Historical performance</h2><p class="hint">${r.methodLabel} · ${r.h}-week forecast · ${r.tests} tests in the latest 12 weeks</p></div>
 <div><small>Model MAE</small><b>${forecastNumber(r.mae)}</b></div>
 <div><small>Last count MAE</small><b>${forecastNumber(r.naiveMae)}</b></div>
 <strong class="${skill.lower?'':'fc-caution'}">${skill.label}</strong></div>
@@ -1596,31 +1596,31 @@ return `<section class="panel fc-tests"><div class="fc-testrow">
 
 function forecastView(){
 if(condition===ALL)return singleConditionGate()
-const f=model.forecast,r=f.results[horizon-1]
-const info=`<div class="between fc-info"><span>${esc(f.method)} · ${n(f.usable)} of ${n(f.history)} weeks usable${r.ok?' · '+n(r.train)+' training pairs':''}</span><div class="row" style="flex-wrap:wrap">${btn('analyze-investigate','Investigate','Search','link')}${btn('quality','Review data quality','ListChecks','link')}${btn('analyze-evaluation','Compare models','ChartSpline','link')}${btn('analyze-planning','Plan resources','Layers','link')}${btn('weeklyDraft','Weekly draft','FileText','link')}</div></div>`
+const f=activeForecast(model),r=f.results[horizon-1]
+const info=`<div class="between fc-info"><span>${esc(r.choice==='ridge'?f.method:r.methodLabel)} · ${n(f.usable)} of ${n(f.history)} weeks usable${r.ok&&Number.isFinite(r.train)?' · '+n(r.train)+' training pairs':''}</span><div class="row" style="flex-wrap:wrap">${btn('analyze-investigate','Investigate','Search','link')}${btn('quality','Review data quality','ListChecks','link')}${btn('analyze-evaluation','Compare models','ChartSpline','link')}${btn('analyze-planning','Plan resources','Layers','link')}${btn('weeklyDraft','Weekly draft','FileText','link')}</div></div>`
 const ready=fcReadiness(),archive=fcArchive(model,horizon)
 const caveat=`<p class="hint">Forecasts estimate reported counts. Changes in reporting can shift totals. These estimates cannot establish infection risk or confirm an outbreak. Expert review is required.</p>`
-if(!f.ok)return `<div class="fc-view">${forecastCards(f)}<section class="panel fc-hold" style="margin-top:16px"><h2>Forecast unavailable</h2><p>${esc(f.reason)}</p>${forecastSkillNotice(r)}${info}${caveat}</section>${advicePanel()}${ready}${fcDecision(r)}${archive}</div>`
+if(!f.ok)return `<div class="fc-view">${forecastCards(f)}${fcModelForm(r)}<section class="panel fc-hold" style="margin-top:16px"><h2>Forecast unavailable</h2><p>${esc(f.reason)}</p>${forecastSkillNotice(r)}${info}${caveat}</section>${advicePanel()}${ready}${fcDecision(r)}${archive}</div>`
 const outlook=r.ok?(r.low>f.baseline?'The full range is above the recent average.':r.high<f.baseline?'The full range is below the recent average.':'The range includes the recent average, so the direction is uncertain.'):''
 const change=r.ok?`${forecastSigned(r.change)}${r.changePct===null?'':` (${forecastPercent(r.changePct)})`}`:''
-return `<div class="fc-view">${forecastCards(f)}<div class="fc-jump">${btn('adviceJump','Model recommendation','Layers','link')}<button type="button" class="link" id="fc-rdy-jump">${icon("MapPin")}Readiness map</button><button type="button" class="link" id="fc-jump">${icon("ClipboardCheck")}Decision &amp; follow-up${icon("ChevronDown")}</button></div><div class="panels">
-<section class="panel"><p class="hint"><strong>Active forecast: Ridge regression.</strong> The chart and decision log use this method. Model recommendations below are comparisons; they do not switch the active forecast.</p>${forecastSkillNotice(r)}<div class="between viewhead"><h2>${esc(metrics.cases)}</h2><strong class="fc-date">${esc(r.week)}</strong></div>
+return `<div class="fc-view">${forecastCards(f)}${fcModelForm(r)}<div class="fc-jump">${btn('adviceJump','Model recommendation','Layers','link')}<button type="button" class="link" id="fc-rdy-jump">${icon("MapPin")}Readiness map</button><button type="button" class="link" id="fc-jump">${icon("ClipboardCheck")}Decision &amp; follow-up${icon("ChevronDown")}</button></div><div class="panels">
+<section class="panel"><p class="hint"><strong>${ewText('Active forecast','የተመረጠ ትንበያ')} · ${r.methodLabel}</strong> ${ewText('The chart and decision log use the method selected for each lead.','ገበታውና የውሳኔ መዝገቡ ለየጊዜው የተመረጠውን ዘዴ ይጠቀማሉ።')}</p>${forecastSkillNotice(r)}<div class="between viewhead"><h2>${esc(metrics.cases)}</h2><strong class="fc-date">${esc(r.week)}</strong></div>
 ${r.ok?`<p class="fc-change"><b>${change}</b> vs. the latest four-week mean of ${forecastNumber(f.baseline)}</p>`:'<p class="hint">Forecast withheld for this week.</p>'}
 ${forecastPlot(f)}
 <div class="insight">${icon('Info')}<div><strong>${outlook}</strong> The shading uses the 80th percentile of historical absolute errors at each horizon. Future counts can fall outside this range.</div></div>
 </section>
-${r.ok?forecastFactors(r):`<section class="panel fc-hold"><h2>Forecast withheld for ${esc(r.week)}</h2><p>${esc(r.reason)}</p><small>Select another horizon to review its estimate.</small></section>`}
+${r.ok?(r.choice==='ridge'?forecastFactors(r):fcAlternativeFactors(r)):`<section class="panel fc-hold"><h2>Forecast withheld for ${esc(r.week)}</h2><p>${esc(r.reason)}</p><small>Select another horizon to review its estimate.</small></section>`}
 </div>${advicePanel()}${ready}${fcDecision(r)}${r.ok?forecastTests(r):''}${archive}${info}${caveat}</div>`
 }
 
 function exportForecast(){
 if(condition===ALL)return
-const f=model.forecast
+const f=typeof activeForecast==='function'?activeForecast(model):model.forecast
 if(!f.ok)return
-const factors=f.results.find(r=>r.ok).factors
+const factors=model.forecast.results.find(r=>r.ok).factors
 const safe=v=>typeof v==='string'&&/^\s*[=+\-@]/.test(v)?"'"+v:v
-const header=['Source','Scope','Region','Zone','Woreda','Condition','Measure','Reference week','Horizon weeks','Target week','Selected','Method','History weeks','Usable weeks','Latest count','Four-week mean','Status','Reason','Forecast','Indicative lower','Indicative upper','80th percentile absolute error','Change vs four-week mean','Change %','Training pairs','Training target mean','Tests','Model MAE','Last count MAE','Eligibility','Skill status','Relative MAE improvement %','Evaluation type',...factors.flatMap(x=>[x.label+' input',x.label+' training mean',x.label+' contribution'])]
-const rows=f.results.map(r=>[model.simulated?model.varied?'Simulation (varied reporting)':'Simulation':'Local CSV',model.place,area[0],area[1],area[2],model.meta.name,metrics.cases,week,r.h,r.week,r.h===horizon?'Yes':'No',f.method,f.history,f.usable,f.latest,f.baseline,r.ok?'For expert review':'Withheld',r.reason,r.prediction,r.low,r.high,r.radius,r.change,r.changePct,r.train,r.intercept,r.tests,r.mae,r.naiveMae,forecastSkill(r).eligibility,forecastSkill(r).label,forecastSkill(r).improvement,'Retrospective paired comparisons; not prospective validation',...factors.flatMap((_,i)=>{
+const header=['Source','Scope','Region','Zone','Woreda','Condition','Measure','Reference week','Horizon weeks','Target week','Selected','Method','Method selection reason','Ridge share','Source version','History weeks','Usable weeks','Latest count','Four-week mean','Status','Reason','Forecast','Indicative lower','Indicative upper','80th percentile absolute error','Change vs four-week mean','Change %','Training pairs','Training target mean','Tests','Model MAE','Last count MAE','Eligibility','Skill status','Relative MAE improvement %','Evaluation type',...factors.flatMap(x=>[x.label+' input',x.label+' training mean',x.label+' contribution'])]
+const rows=f.results.map(r=>[model.simulated?model.varied?'Simulation (varied reporting)':'Simulation':'Local CSV',model.place,area[0],area[1],area[2],model.meta.name,metrics.cases,week,r.h,r.week,r.h===horizon?'Yes':'No',r.choice?fcModelNames[r.choice][0]:f.method,r.motive?fcMotives[r.motive][0]:'',r.weight??(r.ok?1:null),model.sourceVersion,f.history,f.usable,f.latest,f.baseline,r.ok?'For expert review':'Withheld',r.reason,r.prediction,r.low,r.high,r.radius,r.change,r.changePct,r.train,r.intercept,r.tests,r.mae,r.naiveMae,forecastSkill(r).eligibility,forecastSkill(r).label,forecastSkill(r).improvement,'Retrospective paired comparisons; not prospective validation',...factors.flatMap((_,i)=>{
 const a=r.factors?.[i]
 return [a?.value,a?.mean,a?.contribution]
 })].map(safe))
@@ -1634,12 +1634,12 @@ if(fcSource!==raw){fcSource=raw;fcRecords=[]}
 const source=typeof getRevisionKey==='function'?getRevisionKey():'Current source'
 const key=JSON.stringify([area,m.condition,m.cutoff,r.h])
 const prior=fcRecords.filter(x=>x.key===key)
-const last=prior.filter(x=>x.source===source&&x.rule===evRulePct).at(-1)
+const last=prior.filter(x=>!fcChoiceStale(x,source)&&x.rule===evRulePct&&(x.choice||'ridge')===(r.choice||'ridge')&&(x.motive||'default')===(r.motive||'default')).at(-1)
 const baseline=m.forecast.baseline,line=r.ok?evRuleLine(baseline):null
 const signal=!r.ok?'Forecast withheld':line==null?'Zero baseline':r.prediction>line?'Above threshold':'At or below threshold'
 const band=!r.ok?'No estimate available.':line==null?'A relative threshold needs a positive baseline.':r.low>line?'The whole range is above the threshold.':r.high<=line?'The whole range is at or below the threshold.':'The range spans both outcomes.'
 const strongest=r.ok?r.factors.slice().sort((a,b)=>Math.abs(b.contribution)-Math.abs(a.contribution))[0]:null
-const driver=strongest?strongest.label+' ('+forecastSigned(strongest.contribution)+')':''
+const driver=strongest?strongest.label+' ('+forecastSigned(strongest.contribution)+')':r.ok?r.methodLabel:''
 return {key,source,prior,last,baseline,line,signal,band,driver,contribution:strongest?.contribution}
 }
 function fcDateFor(week){
@@ -1657,12 +1657,12 @@ return `<label>${title}<select name="${key}" required><option value="">Choose…
 }
 function fcDecision(r){
 const m=model,c=fcContext(m,r),last=c.last,day=fcDateFor(m.cutoff),valid=(m.now.target||m.now).valid,expected=(m.now.target||m.now).expected
-const status=last?(last.confirmed?'Closed · feedback verified':'Open · '+last.decision):c.prior.some(x=>x.source!==c.source)?'Source revised · review again':'Awaiting review'
+const status=last?(last.confirmed?'Closed · feedback verified':'Open · '+last.decision):c.prior.some(x=>fcChoiceStale(x,c.source))?'Source revised · review again':'Awaiting review'
 return `<section class="panel fc-decision" id="fc-decision" aria-labelledby="fc-title">
-<div class="between viewhead"><div><h2 id="fc-title" tabindex="-1">Decision &amp; follow-up</h2><p class="hint">${esc(m.meta.name)} · ${esc(m.cutoff)} → ${esc(r.week)} · ${esc(c.source)}</p></div>
+<div class="between viewhead"><div><h2 id="fc-title" tabindex="-1">Decision &amp; follow-up</h2><p class="hint">${esc(m.meta.name)} · ${esc(m.cutoff)} → ${esc(r.week)} · ${esc(c.source)} · ${r.methodLabel} · ${fcMotiveName(r.motive)}</p></div>
 ${r.ok?evRuleSelect('fc-threshold'):''}</div>
 <div class="fc-note"><div><strong>${c.signal}${c.line==null?'':' · '+forecastNumber(c.line)}</strong>
-<p>${c.band} ${r.ok?'Largest contribution: '+esc(c.driver)+'.':esc(r.reason)} ${n(valid)} of ${n(expected)} target records usable.</p>
+<p>${c.band} ${r.ok?r.choice==='ridge'?'Largest contribution: '+esc(c.driver)+'.':esc(c.driver)+'.':esc(r.reason)} ${n(valid)} of ${n(expected)} target records usable.</p>
 <p><b>${forecastSkill(r).label}.</b> ${forecastSkill(r).tests} paired historical comparisons at this lead. ${r.ok&&!forecastSkill(r).lower?'Review the baseline and alternatives before using this estimate.':''}</p>
 ${!r.ok||c.line==null||r.low<=c.line&&r.high>c.line?'<p>Consider deferring interpretation until coverage and uncertainty have been reviewed.</p>':''}</div>
 <b>${esc(status)}</b></div>
@@ -1680,15 +1680,15 @@ ${fcField('Outcome','outcome',fcProgress,last?.outcome||fcProgress[0])}
 ${fcRecords.length?'<button class="link" type="button" id="fc-download">'+icon('Download')+'Export log ('+fcRecords.length+')</button>':''}</div>
 <small>Close only after recording an outcome and confirming receipt.</small></div></form>
 ${c.prior.length?`<details class="line"><summary>Review history for this forecast (${c.prior.length})</summary><div class="scroll"><table class="grid">
-<thead><tr><th>Source version</th><th>Threshold</th><th>Estimate and range</th><th>Decision</th><th>Reason</th><th>Responsible role</th><th>Due</th><th>Outcome</th><th>Feedback</th></tr></thead>
-<tbody>${c.prior.reverse().map(x=>`<tr><td>${esc(x.source)}<small>${esc(x.at.slice(0,16).replace('T',' '))} UTC</small></td><td>${x.line==null?'–':pct(x.rule)}</td><td>${x.estimate==null?'Withheld':forecastNumber(x.estimate)+' ('+forecastNumber(x.low)+'–'+forecastNumber(x.high)+')'}</td><td>${esc(x.decision)}</td><td>${esc(x.reason)}</td><td>${esc(x.owner)}</td><td>${x.due}</td><td>${esc(x.outcome)}</td><td>${x.confirmed?'Verified':'Pending'}</td></tr>`).join('')}</tbody>
+<thead><tr><th>Source version</th><th>${ewText('Method and rationale','ዘዴ እና ምክንያት')}</th><th>Threshold</th><th>Estimate and range</th><th>Decision</th><th>Reason</th><th>Responsible role</th><th>Due</th><th>Outcome</th><th>Feedback</th></tr></thead>
+<tbody>${c.prior.reverse().map(x=>`<tr><td>${esc(x.source)}<small>${esc(x.at.slice(0,16).replace('T',' '))} UTC</small></td><td>${fcChoiceName(x.choice)}<small>${fcMotiveName(x.motive)}</small></td><td>${x.line==null?'–':pct(x.rule)}</td><td>${x.estimate==null?'Withheld':forecastNumber(x.estimate)+' ('+forecastNumber(x.low)+'–'+forecastNumber(x.high)+')'}</td><td>${esc(x.decision)}</td><td>${esc(x.reason)}</td><td>${esc(x.owner)}</td><td>${x.due}</td><td>${esc(x.outcome)}</td><td>${x.confirmed?'Verified':'Pending'}</td></tr>`).join('')}</tbody>
 </table></div></details>`:''}
 <p class="hint fc-foot">Practice only. No messages, orders or alerts are sent. The log includes all selections for this dataset. Export the log and archive before changing data or leaving the tab.</p>
 </section>`
 }
 function fcLogCSV(){
-const head=['Source','Version','Saved UTC','Region','Zone','Woreda','Condition','Reference week','Target week','Lead weeks','Estimate','Range low','Range high','Withheld reason','Largest contribution','Contribution (unrounded)','Usable','Expected','Four-week mean','Threshold % above mean','Threshold','Signal','Range assessment','Decision','Reason','Owner','Due','Outcome','Feedback verified','Status']
-const rows=fcRecords.map(x=>[x.dataset,x.source,x.at,...x.scope,x.indicator,x.origin,x.target,x.h,x.estimate,x.low,x.high,x.withheld,x.driver,x.contribution,x.valid,x.expected,x.baseline,x.rule,x.line,x.signal,x.band,x.decision,x.reason,x.owner,x.due,x.outcome,x.confirmed?'Yes':'No',x.confirmed?'Closed':'Open'].map(v=>typeof v==='string'&&/^\s*[=+@-]/.test(v)?"'"+v:v))
+const head=['Source','Version','Saved UTC','Region','Zone','Woreda','Condition','Reference week','Target week','Lead weeks','Estimate','Range low','Range high','Withheld reason','Largest contribution','Contribution (unrounded)','Usable','Expected','Four-week mean','Threshold % above mean','Threshold','Signal','Range assessment','Decision','Reason','Owner','Due','Outcome','Feedback verified','Status','Method','Method selection reason']
+const rows=fcRecords.map(x=>[x.dataset,x.source,x.at,...x.scope,x.indicator,x.origin,x.target,x.h,x.estimate,x.low,x.high,x.withheld,x.driver,x.contribution,x.valid,x.expected,x.baseline,x.rule,x.line,x.signal,x.band,x.decision,x.reason,x.owner,x.due,x.outcome,x.confirmed?'Yes':'No',x.confirmed?'Closed':'Open',fcModelNames[x.choice||'ridge'][0],fcMotives[x.motive||'default'][0]].map(v=>typeof v==='string'&&/^\s*[=+@-]/.test(v)?"'"+v:v))
 return csvRows([head,...rows])
 }
 function fcRecord(m,r,data){
@@ -1697,13 +1697,13 @@ if(!(r.ok?fcDecisions:fcDecisions.slice(0,2)).includes(decision)||!fcEvidence(r,
 if(!/^\d{4}-\d{2}-\d{2}$/.test(due)||due<fcDateFor(m.cutoff)||!Number.isFinite(Date.parse(due))||new Date(due).toISOString().slice(0,10)!==due)return false
 if(confirmed&&fcProgress.indexOf(outcome)<2)return false
 const {key,source,baseline,line,signal,band,driver,contribution}=c
-fcRecords.push({key,source,baseline,line,signal,band,driver,contribution,rule:evRulePct,at:new Date().toISOString(),dataset:m.simulated?m.varied?'Simulation (varied reporting)':'Simulation':'Local CSV',
+fcRecords.push({key,source,choice:r.choice||'ridge',motive:r.motive||'default',baseline,line,signal,band,driver,contribution,rule:evRulePct,at:new Date().toISOString(),dataset:m.simulated?m.varied?'Simulation (varied reporting)':'Simulation':'Local CSV',
 scope:[area[0],area[1],area[2]],indicator:m.meta.name,origin:m.cutoff,target:r.week,h:r.h,estimate:r.prediction,low:r.low,high:r.high,withheld:r.reason,
 valid:(m.now.target||m.now).valid,expected:(m.now.target||m.now).expected,decision,reason,owner,due,outcome,confirmed:!!confirmed})
 return true
 }
 function fcRefresh(focus){
-$('#fc-decision').outerHTML=fcDecision(model.forecast.results[horizon-1])
+$('#fc-decision').outerHTML=fcDecision(activeForecast(model).results[horizon-1])
 $(focus)?.focus({preventScroll:true})
 }
 document.addEventListener('change',e=>{
@@ -1722,7 +1722,7 @@ if(e.target.id!=='fc-form')return
 e.preventDefault()
 const fields=e.target.elements
 const data={decision:fields.decision.value,reason:fields.reason.value,owner:fields.owner.value,due:fields.due.value,outcome:fields.outcome.value,confirmed:fields.feedback.checked}
-if(!fcRecord(model,model.forecast.results[horizon-1],data))return toast('Check the decision, due date and outcome.')
+if(!fcRecord(model,activeForecast(model).results[horizon-1],data))return toast('Check the decision, due date and outcome.')
 if(fcFreeze(model)) $('#fc-archive').outerHTML=fcArchive(model,horizon)
 persist()
 fcRefresh('#fc-title')
@@ -1764,7 +1764,7 @@ series.set(name,weeks.map(week=>byDate.get(week)||{week,expected:0,valid:0,cases
 const rows=Array.from(series,([name,history])=>{
 const f=leaf?m.forecast:forecastSeries(history)
 const last=history.findLast(fcUsableWeek)?.week
-return {name,last,results:f.results.map(({h,ok,reason,mae,naiveMae,beatsNaive,tests,prediction})=>({h,ok,reason:history.some(w=>w.expected)?reason:'No scheduled records for this indicator.',mae,naiveMae,beatsNaive,tests,prediction}))}
+return {name,last,results:f.results.map(({h,ok,reason,mae,naiveMae,beatsNaive,tests,prediction,low,high})=>({h,ok,low,high,reason:history.some(w=>w.expected)?reason:'No scheduled records for this indicator.',mae,naiveMae,beatsNaive,tests,prediction}))}
 }).sort((a,b)=>a.name.localeCompare(b.name))
 fcReadinessCache={key,rows}
 fcReadyCacheByData.set(raw,fcReadinessCache)
@@ -1881,7 +1881,8 @@ if(!m.history?.length||!m.forecast?.ok)return false
 const scope=fcArchiveKey(m)
 if(issuedForecasts.some(x=>x.scope===scope&&x.origin===m.cutoff))return false
 const inputs=m.history.map(({week,cases,expected,valid,completeness,timeliness})=>Object.freeze({week,cases,expected,valid,completeness,timeliness}))
-const estimates=m.forecast.results.map(({h,week,prediction,low,high,reason})=>Object.freeze({h,week,prediction,low,high,reason,adaptive:freezeAdvice(m,h)}))
+const selected=activeForecast(m).results
+const estimates=m.forecast.results.map(({h,week,prediction,low,high,reason})=>Object.freeze({h,week,prediction,low,high,reason,adaptive:freezeAdvice(m,h),review:fcReviewCapture(selected[h-1])}))
 issuedForecasts.push(Object.freeze({scope,area:Object.freeze([...area]),indicator:m.meta.name,version:m.sourceVersion,origin:m.cutoff,saved:new Date().toISOString(),method:m.forecast.method,rule:evRulePct,baseline:m.forecast.baseline,inputs:Object.freeze(inputs),estimates:Object.freeze(estimates)}))
 return true
 }
@@ -1906,9 +1907,9 @@ return `<section class="panel fc-archive" id="fc-archive"><div class="between">
 <div class="row">${scores.length?'<button type="button" class="link" id="fc-archive-export">'+icon('Download')+'Export archive</button>':''}
 ${m.forecast.ok?locked?'<b>Saved · '+esc(m.cutoff)+'</b>':'<button id="fc-freeze" type="button" class="btn">Save all leads</button>':''}</div></div>
 <p class="hint">Keep each reference week’s first saved estimate, its inputs and source version. Recording a decision saves an available forecast. Change to a later week to compare it with observed counts. Earlier weeks are retrospective exercises. Only estimates saved before a target occurs qualify for prospective evaluation.</p>
-${scores.length?`<div class="fc-ready-stats"><span><b>${h}-week</b> lead</span><span><b>${pairs.length}</b> paired outcomes</span>${pairs.length?'<span>As saved MAE <b>'+mean('issuedError')+'</b></span><span>Replay MAE <b>'+mean('replayError')+'</b></span>':''}</div>
-<div class="scroll" tabindex="0" aria-label="Saved and recalculated estimates"><table class="grid"><thead><tr><th>Reference · version</th><th>Target</th><th>Saved ridge</th><th>Replay</th><th>Observed</th><th>Saved error</th><th>Replay error</th><th>Saved blend</th><th>Blend error</th></tr></thead>
-<tbody>${scores.map(({x,f,replay,observed,status,issuedError,replayError,adaptiveError})=>`<tr><td>${esc(x.origin)} · ${esc(x.version)}<small>${esc(x.saved.slice(0,16).replace('T',' '))} UTC</small></td><td>${esc(f.week)}</td><td>${f.prediction==null?'Withheld':n(f.prediction)+' ('+n(f.low)+'–'+n(f.high)+')'}</td><td>${replay==null?'Withheld':n(replay)}</td><td>${observed==null?status:n(observed)}</td><td>${n(issuedError)}</td><td>${n(replayError)}</td><td>${n(f.adaptive?.prediction)}</td><td>${n(adaptiveError)}</td></tr>`).join('')}</tbody></table></div>
+${scores.length?`<div class="fc-ready-stats"><span><b>${h}-week</b> lead</span><span><b>${pairs.length}</b> paired outcomes</span>${pairs.length?'<span>Saved ridge MAE <b>'+mean('issuedError')+'</b></span><span>Replay MAE <b>'+mean('replayError')+'</b></span>':''}</div>
+<div class="scroll" tabindex="0" aria-label="Saved and recalculated estimates"><table class="grid"><thead><tr><th>Reference · version</th><th>Target</th><th>${ewText("First saved selection","መጀመሪያ የተረጋገጠ ምርጫ")}</th><th>Saved ridge</th><th>Replay</th><th>Observed</th><th>Saved error</th><th>Replay error</th><th>Saved blend</th><th>Blend error</th></tr></thead>
+<tbody>${scores.map(({x,f,replay,observed,status,issuedError,replayError,adaptiveError})=>`<tr><td>${esc(x.origin)} · ${esc(x.version)}<small>${esc(x.saved.slice(0,16).replace('T',' '))} UTC</small></td><td>${esc(f.week)}</td><td>${f.review?fcChoiceName(f.review.choice)+' · '+n(f.review.prediction)+'<small>'+fcMotiveName(f.review.motive)+'</small>':'–'}</td><td>${f.prediction==null?'Withheld':n(f.prediction)+' ('+n(f.low)+'–'+n(f.high)+')'}</td><td>${replay==null?'Withheld':n(replay)}</td><td>${observed==null?status:n(observed)}</td><td>${n(issuedError)}</td><td>${n(replayError)}</td><td>${n(f.adaptive?.prediction)}</td><td>${n(adaptiveError)}</td></tr>`).join('')}</tbody></table></div>
 <p class="hint">Replays use current revisions through the original reference week. All errors use the same current observation. Older snapshots without an adaptive estimate show a dash. Scores include only paired estimates with a usable target. Export includes saved inputs for the selected area and indicator through ${esc(m.cutoff)}.</p>`:'<p class="hint">No snapshots through '+esc(m.cutoff)+' for this selection. Try saving a week with subsequent observations.</p>'}
 </section>`
 }
@@ -1954,43 +1955,45 @@ const choices=monthsThrough(raw.weeks.at(-1)).filter(m=>m.complete).map(m=>[m.sp
 if(!model.fullMonth)choices.push([model.cutoff,model.monthLabel+' · partial'])
 return pick('month','Reporting month',choices.reverse(),model.cutoff,'CalendarDays')
 }
-function compute(){
-const reporting=view==='bulletins',month=reporting&&monthly?calendarWindow():null
+function compute(projection){
+const read=projection?.read||rollup, indicator=projection?.indicator||condition
+const previewWeek=projection&&view!=='bulletins'
+const reporting=!!projection||view==='bulletins',month=reporting&&!previewWeek&&monthly?calendarWindow():null
 const cutoff=month?month.selected.span.at(-1):week
-const ix=raw.weeks.indexOf(cutoff),L=month?month.selected.span.length:reporting?windowSize:1
+const ix=raw.weeks.indexOf(cutoff),L=month?month.selected.span.length:reporting&&!previewWeek?windowSize:1
 const span=raw.weeks.slice(ix-L+1,ix+1)
-const result=rollup(span),needsModel=reporting||view==='overview'||view==='forecast'||view==='intelligence'||view==='decisions'
+const result=read(span),needsModel=reporting||view==='overview'||view==='forecast'||view==='intelligence'||view==='decisions'
 const weeks=raw.weeks.slice(needsModel?0:Math.max(ix-11,0),ix+1)
-const allHistory=weeks.map(w=>({week:w,...(w===cutoff&&L===1?result.now:rollup([w],true).now)}))
+const allHistory=weeks.map(w=>({week:w,...(w===cutoff&&L===1?result.now:read([w],true).now)}))
 const series=allHistory.slice(-12)
 
 
 const history=allHistory.map(r=>r.target?{...r.target,week:r.week}:r)
 const forecast=needsModel?forecastSeries(history):null
 const previous=month?month.prev?.span||[]:ix+1<2*L?[]:raw.weeks.slice(ix-2*L+1,ix-L+1)
-const earlier=reporting&&previous.length?rollup(previous):null
+const earlier=reporting&&previous.length?read(previous):null
 const prev=reporting?earlier?.now||null:series.at(-2)||null
 if(earlier){
 const groups=new Map(earlier.groups.map(g=>[g.name,g]))
 for(const g of result.groups)g.prev=groups.get(g.name)
 }
-const meta=byCondition.get(condition)||{name:`National priorities (${core.length})`,am:`ብሔራዊ ቅድሚያ የተሰጣቸው አመልካቾች (${core.length})`,kind:'aggregate',group:'National'}
+const meta=byCondition.get(indicator)||{name:`National priorities (${core.length})`,am:`ብሔራዊ ቅድሚያ የተሰጣቸው አመልካቾች (${core.length})`,kind:'aggregate',group:'National'}
 const singleDeath=meta.kind==='death'
-metrics.cases=singleDeath?'Reported deaths':meta.kind==='event'?'Reported events':condition===ALL?'Cases and events':'Reported cases'
-if(singleDeath&&trendMetric==='deaths')trendMetric='cases'
+if(!projection)metrics.cases=singleDeath?'Reported deaths':meta.kind==='event'?'Reported events':condition===ALL?'Cases and events':'Reported cases'
+if(!projection&&singleDeath&&trendMetric==='deaths')trendMetric='cases'
 const periodName=a=>a.length>1?a[0]+' – '+a.at(-1):a[0]||''
 const period=(month?month.selected.name+' · ':'')+periodName(span)
 const previousPeriod=(month?.prev?month.prev.name+' · ':'')+periodName(previous)
-const output={...result,scope:area.slice(),span,previous,sourceVersion:getRevisionKey(),meta,singleDeath,place:locationName(),condition,period,cutoff,simulated:demo,varied:demo&&variedReporting,prev,series,forecast,history,windowSize:L,previousWindowSize:previous.length,previousPeriod,
-monthly:!!month,fullMonth:month?.selected.complete,monthLabel:month?.selected.label,slice:view==='quality'?selectedRows(week):[]}
-if(reporting)output.match=matchedTrend(output)
+const output={...result,scope:area.slice(),span,previous,sourceVersion:getRevisionKey(),meta,singleDeath,place:locationName(),condition:indicator,period,cutoff,simulated:demo,varied:demo&&variedReporting,prev,series,forecast,history,windowSize:L,previousWindowSize:previous.length,previousPeriod,
+monthly:!!month,fullMonth:month?.selected.complete,monthLabel:month?.selected.label,slice:!projection&&view==='quality'?selectedRows(week):[]}
+if(reporting)output.match=matchedTrend(output,projection?.reader)
 return output
 }
 function reviewId(language,key){
 return JSON.stringify([area,condition,model.period,model.monthly,language,key])
 }
-function reportLanguage(am){
-return am?{...model,place:locationName(true),groups:model.groups.map(s=>({...s,name:ref([...area,s.name])?.am||s.name}))}:model
+function reportLanguage(am,m=model){
+return am?{...m,place:locationName(true),groups:m.groups.map(s=>({...s,name:ref([...area,s.name])?.am||s.name}))}:m
 }
 function reportParts(m,am){
 const t=(en,et)=>am?et:en
@@ -2015,7 +2018,7 @@ const measure=am?m.meta.am:m.meta.name
 const figureChecked=selected('figures')
 const figureTitle=t('Chart and tables','ገበታና ሰንጠረዦች')
 const figureLabel=figureChecked?t('Checked','ተገምግሟል'):needsRecheck(l,'figures')?t('Recheck','እንደገና ይገምግሙ'):t('Mark checked','ገምግሜያለሁ')
-const mismatch=activeDraft?.mismatch?.length
+const mismatch=activeDraft?.mismatch?.length||activeDraft?.languageIssues?.length
 const month=m.monthly?t('Weeks are assigned to the month containing Thursday.','እያንዳንዱ ሳምንት የሚቆጠረው ሐሙስ በሚውልበት ወር ውስጥ ነው።'):''
 const noForecast=!parts.some(x=>x.key==='forecast')?t('Insufficient evidence for a weekly projection.','ለሳምንታዊ ትንበያ በቂ መረጃ የለም።'):''
 const source=m.simulated?m.varied?t('Simulated · Varied reporting','የማሳያ መረጃ · የተለያየ የሪፖርት አቀራረብ'):t('Simulated data','የማሳያ መረጃ'):t('Local CSV','ከፋይል የገባ መረጃ')
@@ -2035,7 +2038,7 @@ ${done?`<span class="checkedPrint">✓ ${label}</span>`:''}</div>
 <div class="epb-row figure-check"><strong>${figureTitle}</strong>
 ${btn('verify-'+l+'-figures',figureLabel,figureChecked?'CheckCheck':'Check','verify'+(figureChecked?' done':''),`aria-pressed="${figureChecked}" aria-label="${figureTitle} · ${figureLabel}"`)}
 <span class="checkedPrint">${figureChecked?'✓ '+figureLabel:t('Review pending','ግምገማ ይጠበቃል')}</span></div>
-${mismatch?`<p class="rev-warning">${t('Numerical differences in language drafts. Reconcile before use.','በሁለቱ ረቂቆች መካከል የቁጥር ልዩነት አለ። ከመጠቀምዎ በፊት ያረጋግጡ።')}</p>`:''}
+${mismatch?`<p class="rev-warning">${t('Drafts disagree. Check figures, meaning and reporting periods.','በረቂቆቹ መካከል ልዩነት አለ። ቁጥሮቹን፣ ትርጉሙንና የሪፖርት ጊዜውን ያረጋግጡ።')}</p>`:''}
 <div class="epb-note">${month} ${noForecast} ${t('Check the source figures and interpretation before sharing. Estimates describe reported counts only.','ከማጋራት በፊት ዋናውን መረጃና ትንታኔውን ያረጋግጡ። ግምቶቹ የሚመለከቱት የተመዘገቡ ቁጥሮችን ብቻ ነው።')}</div>
 <div class="epb-row epb-end"><span>${t('Independent research demo · No operational decisions','ገለልተኛ የምርምር ማሳያ · ለተግባራዊ ውሳኔ አይጠቀሙበት')}</span>${source}</div></section>`
 }
@@ -2043,6 +2046,7 @@ function verifyPart(a){
 const [,l,key]=a.split('-'),id=reviewId(l,key)
 if(sectionReviews.has(id))sectionReviews.delete(id)
 else sectionReviews.add(id)
+rvBulletinEvent(l,key,sectionReviews.has(id)?"checked":"reopened")
 const el=$('.narrative[lang="'+l+'"]')
 el.outerHTML=draftPage(reportLanguage(l==='am'),l==='am')
 refreshReviewSummary()
@@ -2060,6 +2064,7 @@ return `<div class="panel between reporttools"><div class="row">${pick('span','R
 <div class="tabs">${['en','am','both'].map((l,i)=>btn('lang-'+l,['English','አማርኛ','Both'][i],'',l===lang?'selected':'',`aria-pressed="${l===lang}"`)).join('')}</div></div>
 <div class="row">${btn('forecast','View forecast','ChartSpline','link')}${btn('save','Download report','Download','btn','title="Save a standalone HTML report"')}</div></div>
 ${monthly?`<p class="monthnote"><strong>${esc(model.monthLabel)}${model.fullMonth?'':' · Partial month'}</strong> · ${model.windowSize} reporting weeks. Each week belongs to the month containing Thursday. ${model.fullMonth?'The default is the last complete month through the selected week.':'No full month is available through the selected week.'}</p>`:''}
+${ewAssistant.note()}
 ${revisionPanel()}
 ${matchedPanel(model)}
 <p class="hint" style="margin-top:12px">Drafts use bilingual templates. When history permits, a fitted model highlights a gap only if it reaches both 5 counts and 5.0% of the estimate. This reporting rule does not trigger alerts. A second model estimates next week. Check each section against its evidence. Review marks appear in downloads and clear when you reload or replace the data.</p>
@@ -2075,18 +2080,18 @@ if(p.scrollHeight>p.clientHeight+2)p.classList.add('compactPrint')
 
 
 let lastMatchKey='',lastMatchValue=null
-function matchedTrend(m){
+function matchedTrend(m,reader=rowsOf){
 if(!m?.previous?.length||!m.span?.length||!Number.isFinite(m.prev?.cases)||!Number.isFinite(m.now?.cases))return null
 const scope=m.scope||area,aggregate=m.condition===ALL
 const cacheKey=JSON.stringify([getRevisionKey(),scope,m.condition,m.span,m.previous])
-if(cacheKey===lastMatchKey)return lastMatchValue
+if(reader===rowsOf&&cacheKey===lastMatchKey)return lastMatchValue
 const names=aggregate?core.filter(c=>!isDeath(c)):[m.condition]
 const inScope=r=>scope.every((x,i)=>r[fields[i]]===x)
 const stride=demo?raw.places.length*raw.conditions.length:0
 const units=new Map()
 for(const [side,weeks] of [m.previous,m.span].entries()){
 for(const w of weeks){
-for(const row of rowsOf(w,names,inScope)){
+for(const row of reader(w,names,inScope)){
 if(!Number.isFinite(row.cases))continue
 const key=stride?row.id%stride:[row.region,row.zone,row.woreda,row.condition].join('\u001f')
 let entry=units.get(key)
@@ -2106,10 +2111,10 @@ else partial++
 const prior=m.prev.cases/(averaged?a:1),current=m.now.cases/(averaged?b:1)
 if(averaged){before/=a;after/=b}
 const rate=(x,y)=>x>0?(y-x)*100/x:null
-lastMatchKey=cacheKey
-lastMatchValue={matched,before:matched?before:null,after:matched?after:null,prior,current,joined,lost,partial,priorOnly:prior-before,currentOnly:current-after,
+const result={matched,before:matched?before:null,after:matched?after:null,prior,current,joined,lost,partial,priorOnly:prior-before,currentOnly:current-after,
 allPct:rate(prior,current),matchedPct:rate(before,after),reversed:matched>0&&(current-prior)*(after-before)<0,aggregate,averaged}
-return lastMatchValue
+if(reader===rowsOf){lastMatchKey=cacheKey;lastMatchValue=result}
+return result
 }
 function matchRate(value){
 return !Number.isFinite(value)?'–':Math.abs(value)<.05?(value?'≈0.0%':'0.0%'):(value>0?'+':'')+pct(value).replace('-','−')
@@ -2228,6 +2233,7 @@ if(conditions.length>1)return fail('Ask about one condition at a time.','አን�
 const name=conditions[0]||condition,meta=byCondition.get(name)
 if(name!==ALL&&!available.includes(name))return fail('This indicator is missing from your file.','ይህ አመልካች በፋይሉ ውስጥ የለም።')
 
+// Resolve a future horizon separately from a report's ISO week.
 const future=/ (?:forecasts?|forecasting|predictions?|predict(?:ed|ing)?|projections?|projected|future|tomorrow|will|(?:next|coming|upcoming|following)(?: \d+)? (?:weeks?|months?|years?)|ትንበያ(?:ው|ዎች)?|ይተንብዩ|ይተነብዩ|[በለየ]?(?:ሚቀጥለው|ሚቀጥሉት|መጪው|መጪዎቹ|ቀጣዩ)|ነገ) /.test(q)
 const loc=model.groups.map(g=>g.name)
 const places=identify(loc.flatMap(x=>[[x,x],[ref([...area,x])?.am,x],...(x==='Somali'?[['ሶማሊ',x]]:[])]))
@@ -2236,6 +2242,9 @@ if(future){
 
 
 const target=[...area,...places]
+const request=ewForecastRequest(q,week)
+if(request.error)return fail(...request.error)
+q=request.rest
 if(!places.length&&area.length)identify([[area.at(-1),1],[ref(area)?.am,1]])
 if(!target.length&&demo)use('ethiopia|national|nationwide|nationally|በኢትዮጵያ|ኢትዮጵያ')
 const level=use('region|city|zone|woreda|district|ክልል|ዞን|ወረዳ')
@@ -2245,8 +2254,8 @@ else use('cases?|events?|ታማሚዎች|ሕመምተኞች|ክስተቶች')
 use('forecasts?|forecasting|predictions?|predict(?:ed|ing)?|projections?|projected|future|tomorrow|will|next|coming|upcoming|following|[1-4]|weeks?|months?|years?|how|many|what|is|the|are|of|for|in|at|be|there|show|me|please|expected|reported|counts?|number|ትንበያ(?:ው|ዎች)?|ይተንብዩ|ይተነብዩ|[በለየ]?(?:ሚቀጥለው|ሚቀጥሉት|መጪው|መጪዎቹ|ቀጣዩ)|ነገ|ሳምንት|ሳምንታት|ወር|ወራት|ስንት|ይኖራሉ|ይኖራል|ይሆናል|ነው|እባክህ|አሳይ|ብዛት|ውስጥ|በ')
 if(q.trim())return fail('Check the place and measure. Choose one place within the current filters and ask for its weekly count forecast.','ቦታውንና መለኪያውን ያረጋግጡ። በተመረጠው አካባቢ ውስጥ ለአንድ ቦታ ሳምንታዊ ትንበያ ይጠይቁ።')
 
-const info=fail('Ask EpiWatch covers observed reports only. The Forecasts tab estimates reported counts 1–4 weeks after '+week+' when the history is sufficient. It does not predict a calendar month.','እዚህ የሚታዩት የተመዘገቡ ሪፖርቶች ብቻ ናቸው። በቂ መረጃ ካለ ከ'+week+' በኋላ ላሉት ከ1 እስከ 4 ሳምንታት ትንበያ ማየት ይቻላል። ወርሃዊ ትንበያ አይቀርብም።')
-return places.length<2?{...info,forecast:{name,path:[...area,...places]}}:info
+const info=fail('For future periods use a weekly forecast. The Forecasts tab estimates reported counts 1–4 weeks after '+week+' when the history is sufficient. It does not predict a calendar month.','እዚህ የሚታዩት የተመዘገቡ ሪፖርቶች ብቻ ናቸው። በቂ መረጃ ካለ ከ'+week+' በኋላ ላሉት ከ1 እስከ 4 ሳምንታት ትንበያ ማየት ይቻላል። ወርሃዊ ትንበያ አይቀርብም።')
+return places.length<2?{...info,forecast:{name,path:target,lead:request.lead,week:request.week}}:info
 }
 const previousMonth=use('(?:last|previous) (?:calendar )?month|ባለፈው ወር|ያለፈው ወር')
 const allDistricts=/^(?:which|list|show)(?: the)? (?:districts|woredas)(?: in (?:my|this|the selected) zone)? (?:that )?(?:submitted|sent|provided) all (?:their )?(?:weekly )?reports$/.test(q.trim())||
@@ -2364,6 +2373,9 @@ return {am,name,names:weeklyNames,scopePath,places,key,mode,low:!!low,limit,basi
 
 let askAudit=null,askOutputAm=null,askChoice=null
 function askAnswer(input,outputAm=null,choice=null){
+return ewAssistant.answer(input,outputAm,choice)
+}
+function askReports(input,outputAm=null,choice=null){
 askAudit=null
 const plan=askPlan(input,choice)
 const {error,name,key,weeks,mode,places,limit,low}=plan,am=outputAm??plan.am,t=(en,et)=>am?et:en
@@ -2372,7 +2384,7 @@ if(plan.forecast){
 const f=plan.forecast,ind=byCondition.get(f.name)
 const scope=(am&&ref(f.path)?.am)||f.path.at(-1)||locationName(am)
 const label=ind?(am?ind.am:ind.name):t('National priorities','ብሔራዊ ቅድሚያዎች')
-return alert(error)+'<button class="link" data-ask-forecast lang="'+(am?'am':'en')+'">'+t('Open weekly forecasts','ሳምንታዊ ትንበያ ይመልከቱ')+' · '+esc(scope)+' · '+esc(label)+'</button>'
+return alert(error)+'<button class="link" data-ask-forecast lang="'+(am?'am':'en')+'">'+t('Open weekly forecasts','ሳምንታዊ ትንበያ ይመልከቱ')+' · '+esc(scope)+' · '+esc(label)+' · '+esc(f.week)+' ('+f.lead+t(f.lead===1?' week':' weeks',' ሳምንት')+')</button>'
 }
 if(error)return alert(error)
 if(name===ALL&&['cases','deaths'].includes(key))return alert(t('Choose one indicator for case or death counts. All priorities supports reporting-quality questions. Name a disease in your question or select it in the Condition filter.','የሕመም ወይም የሞት ብዛት ለማየት አንድ አመልካች ይምረጡ። በጥያቄዎ የበሽታውን ስም ይግለጹ።'))
@@ -2496,18 +2508,18 @@ samples[1]=askMonthlyEn
 samples[3]=askMonthlyAm
 }
 const prompt=askText||samples[0]
-return `<section class="panel askBox"><div class="between viewhead"><h2>Ask about reports</h2><strong lang="am">ጥያቄ ይጠይቁ</strong></div>
-<p class="muted">Ask in English or Amharic. Use a week through ${week} and up to two places inside your selection. Only use authorised aggregate data. Leave out personal details.</p>
+return `<section class="panel askBox"><div class="between viewhead"><h2>${ewText('AI Surveillance Assistant','የክትትል ረዳት')}</h2><span class="sa-local">${ewText('On this device','በዚህ መሣሪያ')}</span></div>
+<p class="muted">${ewText('Ask about the selected week or compare reports through '+week+'. Use authorised aggregates only. Leave out personal details.','ስለተመረጠው ሳምንት ይጠይቁ ወይም እስከ '+week+' ያሉ ሪፖርቶችን ያነጻጽሩ። የተፈቀደ አጠቃላይ መረጃ ብቻ ይጠቀሙ። የግል መረጃ አያስገቡ።')}</p>
 <form id="askForm" autocomplete="off"><input type="search" id="askQuery" aria-label="Question about aggregate reports" maxlength="200" required value="${esc(prompt)}"><button class="btn primary">${icon('Search')}Ask</button></form>
-<div class="askSamples">${samples.map(q=>`<button lang="${/[\u1200-\u137f]/.test(q)?'am':'en'}" data-ask="${esc(q)}">${esc(q)}</button>`).join('')}</div>
-<details><summary>Supported questions and limits</summary><p>Use counts, deaths, missing or late reports, reports received or expected, standard flags, completeness or timeliness. Ask for one week (W01), a total or trend for up to 13 weeks ending at the filter, compare two weeks or ask for a range such as W40 to W45. Rank up to 20 areas or compare two by name at the next level. From the national view, try “Zones in Somali” to rank zones by completeness or “Malaria cases by zone in Somali” to rank by reported count. A named parent area narrows this answer only. Explicit indicators override the condition filter for this answer only. Use Forecasts for future weeks. Try “Top 3 regions by change in malaria cases” and choose signed, absolute or percentage change. By default, this compares the selected and preceding weeks. Use “highest increase” or “largest decrease” for one direction. For missing reports, “worst” ranks the most missing first. Switch from counts to the share of expected reports to compare areas of different sizes.</p><p>For the previous Gregorian month, select a region and zone, leave the woreda filter at All, and choose a weekly indicator or National priorities. Try “${askMonthlyEn}” National priorities includes only available weekly indicators for that question. The demo resolves “my zone” from the filter. It cannot verify user permissions. Questions are processed locally with fixed rules.</p></details></section>
+${ewAssistant.prompts()}<details class="sa-more"><summary>${ewText("More sample questions","ተጨማሪ የጥያቄ ምሳሌዎች")}</summary><div class="askSamples">${samples.map(q=>`<button lang="${/[\u1200-\u137f]/.test(q)?'am':'en'}" data-ask="${esc(q)}">${esc(q)}</button>`).join('')}</div></details>
+<details><summary>Supported questions and limits</summary><p>Use counts, deaths, missing or late reports, reports received or expected, standard flags, completeness or timeliness. Ask for one week (W01), a total or trend for up to 13 weeks ending at the filter, compare two weeks or ask for a range such as W40 to W45. Rank up to 20 areas or compare two by name at the next level. From the national view, try “Zones in Somali” to rank zones by completeness or “Malaria cases by zone in Somali” to rank by reported count. A named parent area narrows this answer only. Explicit indicators override the condition filter for this answer only. Use Forecasts for future weeks. Try “Top 3 regions by change in malaria cases” and choose signed, absolute or percentage change. By default, this compares the selected and preceding weeks. Use “highest increase” or “largest decrease” for one direction. For missing reports, “worst” ranks the most missing first. Switch from counts to the share of expected reports to compare areas of different sizes.</p><p>For the previous Gregorian month, select a region and zone, leave the woreda filter at All, and choose a weekly indicator or National priorities. Try “${askMonthlyEn}” National priorities includes only available weekly indicators for that question. The demo resolves “my zone” from the filter. It cannot verify user permissions. The assistant matches your question to bilingual examples on this device. Rules check the scope. Dashboard calculations supply the figures. Clarify unfamiliar questions using the filters or suggested prompts.</p></details></section>
 <div id="askResult" aria-live="polite">${askAnswer(prompt,askOutputAm,askChoice)}</div>`
 }
 function askRun(outputAm=null){
 askOutputAm=outputAm
 askText=$('#askQuery').value.trim()
 $('#askResult').innerHTML=askAnswer(askText,askOutputAm,askChoice)
-if(!askAudit){askText='';askOutputAm=null}
+if(!askAudit&&!ewAssistant.active()){askText='';askOutputAm=null}
 }
 document.addEventListener('input',e=>{
 if(e.target.id==='askQuery'){
@@ -2519,7 +2531,7 @@ document.addEventListener('submit',e=>{if(e.target.id==='askForm'){e.preventDefa
 document.addEventListener('click',e=>{
 if(e.target.closest('[data-ask-forecast]')){
 const target=askPlan($('#askQuery').value.trim()).forecast
-if(target){area=target.path;condition=target.name;horizon=1;go('forecast')}
+if(target){area=target.path;condition=target.name;horizon=target.lead;go('forecast')}
 return
 }
 const b=e.target.closest('[data-ask]')
@@ -3450,6 +3462,8 @@ ${z.seasonal==null?'<p class="notice">More history is needed. Include at least o
 const intelChoices=[
 ['investigate','Investigate','Search',investigationView],
 ['ask','Ask EpiWatch','Search',askView],
+['causes','Root Cause Analysis','Search',ewCauseView],
+['nowcast','Nowcasting','ChartSpline',ewNowcastView],
 ['linkages','Compare indicators','Layers',linkagesView],
 ['planning','Resource planning','ClipboardCheck',planView],
 ['scenario','Scenario Lab','Layers',scenarioView],
@@ -3459,7 +3473,7 @@ let intel='ask',lastAreaKey='',lastAnalysisKey='',dataSourceRef=null
 function resetAnalysis(){
 const here=JSON.stringify(area),key=JSON.stringify([week,condition,...area])
 if(dataSourceRef!==raw||here!==lastAreaKey)resetLinkages()
-if(dataSourceRef!==raw||key!==lastAnalysisKey){resetPlan();resetAsk()}
+if(dataSourceRef!==raw||key!==lastAnalysisKey){resetPlan();resetAsk();ewAssistant.reset()}
 lastAnalysisKey=key;lastAreaKey=here;dataSourceRef=raw
 }
 function intelPanel(){
@@ -3473,6 +3487,7 @@ let sourceNumber=0, sourceRows=[], sourceEdit=null, revisionLog=[], activeDraft=
 const draftRegistry=new Map()
 function getRevisionKey(){return 'S'+sourceNumber+'-R'+(revisionLog.length+1)}
 function resetRevisions(){
+rvReset()
 sourceNumber++;sourceRows=[];sourceEdit=null;revisionLog=[];activeDraft=null;draftRegistry.clear()
 if(typeof fcSource!=='undefined'){fcSource=undefined;fcRecords=[]}
 }
@@ -3481,12 +3496,12 @@ const modulesList=[
 ['Intelligent data quality monitoring','Data quality','ClipboardCheck','Inspect priority flags, assign follow-up and verify feedback before closing an issue.','quality'],
 ['Explainable AI forecasting','Forecasts','ChartSpline','Inspect the factors and uncertainty behind a projection. Record a decision, its rationale and outcome.','forecast'],
 ['Automated model evaluation','Model evaluation','ChartNoAxesCombined','Replay past forecasts, compare four methods and count missed signals and false alarms.','evaluation'],
-['Natural language analytics','Ask EpiWatch','Search','Ask a question in English or Amharic. Check the figures, scope and evidence behind the answer.','ask'],
+['Natural language analytics','Ask EpiWatch','Search','The AI Surveillance Assistant explains reported changes and ranks checks in English or Amharic. Inspect the evidence or send a note to weekly review.','ask'],
 ['Multi-disease intelligence','Compare indicators','Layers','Compare conditions with nutrition and weather. Check denominators, coverage and adjusted associations.','linkages'],
 ['Predictive resource planning','Resource planning','CalendarRange','Compare four weeks of projected shortages with historical demand, staffing and existing plans.','planning']
 ]
 function allModules(){
-return `<section class="panel ew-library"><h2>Weekly review tools</h2><div class="row ew-flex tool-strip">${btn('overview','Weekly brief','NotebookTabs')}${btn('analyze-investigate','Investigate','Search')}${btn('decisions','Priorities','ListChecks')}${btn('forecast','Adaptive forecasting','ChartSpline')}${btn('analyze-scenario','Scenario Lab','Layers')}</div><h2>Seven core capabilities</h2><p class="sub">Choose a task for the current selection. Priorities follow the pilot proposal. This research demo runs locally and sends no alerts.</p>${modulesList.map(([name,link,ico,text],i)=>`<button class="ew-module" data-act="openModule-${i}"><span class="ew-n">0${i+1}</span><span class="ew-i">${icon(ico)}</span><span class="ew-copy"><strong>${name}</strong><small>${text}</small></span><span class="ew-pr p${i<2?1:i<6?2:3}">${i<2?'Very high':i<6?'High':'Medium'} priority</span><span class="ew-go">${link} ${icon('ArrowRight')}</span></button>`).join('')}</section>`
+return `<section class="panel ew-library"><h2>Weekly review tools</h2><div class="row ew-flex tool-strip">${btn('overview','Weekly brief','NotebookTabs')}${btn('analyze-investigate','Investigate','Search')}${btn('analyze-ask','AI Surveillance Assistant','Search')}${btn('analyze-causes','Root Cause Analysis','Search')}${btn('analyze-nowcast','Nowcasting','ChartSpline')}${btn('decisions','Priorities','ListChecks')}${btn('forecast','Adaptive forecasting','ChartSpline')}${btn('analyze-scenario','Scenario Lab','Layers')}</div><h2>Seven core capabilities</h2><p class="sub">Choose a task for the current selection. Priorities follow the pilot proposal. This research demo runs locally and sends no alerts.</p>${modulesList.map(([name,link,ico,text],i)=>`<button class="ew-module" data-act="openModule-${i}"><span class="ew-n">0${i+1}</span><span class="ew-i">${icon(ico)}</span><span class="ew-copy"><strong>${name}</strong><small>${text}</small></span><span class="ew-pr p${i<2?1:i<6?2:3}">${i<2?'Very high':i<6?'High':'Medium'} priority</span><span class="ew-go">${link} ${icon('ArrowRight')}</span></button>`).join('')}</section>`
 }
 function startModule(i){
 const item=modulesList[i];if(!item)return
@@ -3526,13 +3541,14 @@ modal('Correct a source report',`<p><strong>${esc(r.condition)} · ${r.week}</st
 <div class="src-counts">${death?'':numInput('cases','Cases or events',r.cases)}${numInput('deaths','Deaths',r.deaths)}</div>
 <label>Reason for revision${pick('src-reason','Reason for revision',[['','Select a reason'],...srcLabels],'')}</label>
 <p class="hint">This replaces the selected submission${r.flags.includes('Duplicate')?' and its duplicates':''} in the working copy only. It recalculates summaries and reopens affected checks in both languages. The original file stays unchanged.</p>
-<div id="src-error" role="alert"></div><div class="between">${btn('close','Cancel','','link','type="button"')}<button class="btn primary" type="submit">Apply correction</button></div></form>`)
+<div id="src-error" role="alert"></div><div id="rv-impact" aria-live="polite"></div><div class="between">${btn('close','Cancel','','link','type="button"')}<button class="btn primary" type="submit" id="rv-apply" disabled>Apply correction</button></div></form>`)
 toggleSourceFields()
+rvAttachPreview()
 }
 function toggleSourceFields(){
 for(const el of $$('.src-counts input'))el.disabled=$('#src-status').value==='Missing'
 }
-function commitCorrection(edit,values){
+function proposedCorrection(edit,values){
 if(!edit||edit.version!==getRevisionKey())throw Error('Source has changed. Select the report again.')
 const {r}=edit,{status,reason}=values
 if(!['On time','Late','Missing'].includes(status)||!srcLabels.includes(reason))throw Error('Choose the status and reason for the correction.')
@@ -3546,6 +3562,10 @@ if(d>c)throw Error('Deaths cannot exceed cases. Check both counts.')
 const next=Engine.report(r,r.condition,r.week,c,d,status)
 const before=Engine.csv([r]).trim().split('\r\n').slice(1), after=Engine.csv([next]).trim().split('\r\n').slice(1)
 if(JSON.stringify(before)===JSON.stringify(after))throw Error('Change a value or cancel. No revision was saved.')
+return {r,status,reason,next,before,after}
+}
+function commitCorrection(edit,values){
+const {r,status,reason,next,before,after}=proposedCorrection(edit,values)
 if(demo)raw.revise(r.id,next)
 else{Engine.revise(raw,r,next);byWeek=group(raw.rows.filter(r=>!r.outside),'week')}
 revisionLog.push({previous:edit.version,version:'S'+sourceNumber+'-R'+(revisionLog.length+2),at:new Date().toISOString(),reason,source:demo?variedReporting?'Simulation (varied reporting)':'Simulation':'Local CSV',week:r.week,area:fields.map(k=>r[k]),condition:r.condition,before,after,priorCount:r.cases,revisedCount:next.cases,priorStatus:r.status,revisedStatus:next.status})
@@ -3557,7 +3577,8 @@ document.addEventListener('submit',e=>{
 if(e.target.id!=='src-form')return
 e.preventDefault()
 try{
-commitCorrection(sourceEdit,{status:$('#src-status').value,reason:$('#src-reason').value,deaths:$('#src-deaths').value,cases:$('#src-cases')?.value})
+if(!rvPreviewCurrent()){rvRefreshPreview();return}
+commitCorrection(sourceEdit,rvFields())
 }catch(err){$('#src-error').textContent=err.message;return}
 dialog.close();draw()
 toast('Working copy updated. Check the revised figures before sharing.')
@@ -3593,35 +3614,40 @@ return {key:'figures',title:t('Chart and tables','ገበታና ሰንጠረዦ�
 function checkDraftNumbers(sections){
 return sections.filter(s=>!s.am||['text','evidence'].some(k=>draftNumbers(s.en[k])!==draftNumbers(s.am[k]))).map(s=>s.en.title)
 }
+function draftInputs(m){
+const en=reportParts(reportLanguage(false,m),false),am=reportParts(reportLanguage(true,m),true)
+en.push(figureClaim(reportLanguage(false,m),false));am.push(figureClaim(reportLanguage(true,m),true))
+const values=r=>r&&[r.cases,r.deaths,(r.target||r).valid],quality=r=>r&&[r.received,r.expected,r.ontime,r.valid]
+const historical=m.history.map(r=>[r.cases,r.valid,r.expected])
+const deps={quality:[quality(m.now),quality(m.prev)],counts:[values(m.now),values(m.prev),m.match],figures:[m.now,m.prev,m.series.map(r=>[r.week,r.cases,r.deaths,r.completeness,r.timeliness]),m.flags,m.groups.map(r=>[r.name,r.cases,r.deaths,r.completeness,r.timeliness])],model:historical,forecast:m.history.map(r=>[r.cases,r.completeness,r.timeliness,r.valid]),areas:m.groups.map(r=>[r.name,values(r),values(r.prev),(r.target||r).expected,(r.prev?.target||r.prev)?.expected])}
+return {en,am,deps}
+}
 function syncDraft(){
 const scope=JSON.stringify([area,condition,model.period,model.monthly]),version=getRevisionKey()
 const prev=draftRegistry.get(scope)
 if(prev?.version===version){activeDraft=prev;return}
-const en=reportParts(reportLanguage(false),false),am=reportParts(reportLanguage(true),true)
-en.push(figureClaim(reportLanguage(false),false));am.push(figureClaim(reportLanguage(true),true))
-const m=model, values=r=>r&&[r.cases,r.deaths,(r.target||r).valid],quality=r=>r&&[r.received,r.expected,r.ontime,r.valid]
-const historical=m.history.map(r=>[r.cases,r.valid,r.expected])
-const deps={quality:[quality(m.now),quality(m.prev)],counts:[values(m.now),values(m.prev),m.match],figures:[m.now,m.prev,m.series.map(r=>[r.week,r.cases,r.deaths,r.completeness,r.timeliness]),m.flags,m.groups.map(r=>[r.name,r.cases,r.deaths,r.completeness,r.timeliness])],model:historical,forecast:m.history.map(r=>[r.cases,r.completeness,r.timeliness,r.valid]),areas:m.groups.map(r=>[r.name,values(r),values(r.prev),(r.target||r).expected,(r.prev?.target||r.prev)?.expected])}
+const {en,am,deps}=draftInputs(model)
 const sections=en.map(a=>{
 const b=am.find(b=>b.key===a.key)
 const old=prev?.sections.find(s=>s.key===a.key)
 const signature=JSON.stringify([a,b,deps[a.key]])
 const changed=!!prev&&old?.signature!==signature
-if(changed)for(const l of ['en','am'])sectionReviews.delete(reviewId(l,a.key))
+if(changed)for(const l of ['en','am'])if(sectionReviews.delete(reviewId(l,a.key)))rvBulletinEvent(l,a.key,'reopened')
 return {key:a.key,en:a,am:b,signature,change:changed?{before:old?{en:old.en,am:old.am}:null,from:prev.version,to:version}:old?.change}
 })
 const removed=prev?.sections.filter(o=>!sections.some(s=>s.key===o.key))||[]
-for(const o of removed)for(const l of ['en','am'])sectionReviews.delete(reviewId(l,o.key))
-activeDraft={version,sections,mismatch:checkDraftNumbers(sections),removed:removed.map(s=>s.en.title)}
+for(const o of removed)for(const l of ['en','am'])if(sectionReviews.delete(reviewId(l,o.key)))rvBulletinEvent(l,o.key,'withdrawn')
+activeDraft={version,sections,mismatch:checkDraftNumbers(sections),languageIssues:ewLanguageChecks(sections),removed:removed.map(s=>s.en.title)}
 draftRegistry.set(scope,activeDraft)
 }
 function needsRecheck(l,key){return !!activeDraft?.sections.some(s=>s.key===key&&s.change)&&!sectionReviews.has(reviewId(l,key))}
 function reviewSummary(){
 const a=activeDraft.sections, checked=(l,k)=>sectionReviews.has(reviewId(l,k)),count=l=>a.filter(s=>checked(l,s.key)).length
 const pending=a.filter(s=>needsRecheck('am',s.key)||needsRecheck('en',s.key))
-const complete=!activeDraft.mismatch.length&&count('en')===a.length&&count('am')===a.length
+const complete=!activeDraft.mismatch.length&&!activeDraft.languageIssues.length&&count('en')===a.length&&count('am')===a.length
 return `<div class="ew-review-status"><b>${complete?'Both drafts checked':'Bilingual review · all items'}</b><span>English ${count('en')}/${a.length}</span><span lang="am">አማርኛ ${count('am')}/${a.length}</span>${lang!=='both'?btn('lang-both','Show both','','link'):''}</div>
-${activeDraft.mismatch.length?`<p class="rev-warning">Numerical differences · ${activeDraft.mismatch.map(esc).join(' · ')}. Compare both languages before sharing.</p>`:'<p class="hint">English and Amharic figures match by section. This checks displayed numbers only. A reviewer must confirm their meaning, labels and order. Review totals include the chart and tables.</p>'}
+${activeDraft.mismatch.length?`<p class="rev-warning">Numerical differences · ${activeDraft.mismatch.map(esc).join(' · ')}. Compare both languages before sharing.</p>`:'<p class="hint">English and Amharic figures match by section.</p>'}
+${ewLanguageStatus(activeDraft.languageIssues)}
 ${pending.length?`<p class="rev-warning">Review again · ${pending.map(s=>esc(s.en.title)).join(' · ')}</p>`:''}
 ${activeDraft.removed.length?`<p class="rev-warning">Withdrawn after correction · ${activeDraft.removed.map(esc).join(', ')}</p>`:''}`
 }
@@ -3630,7 +3656,7 @@ function revisionPanel(){
 const m=model
 return `<section class="panel ew-review"><div class="between"><div><h2>Evidence &amp; corrections</h2><p class="hint">${demo?variedReporting?'Simulation (varied reporting)':'Simulation':'Local CSV'} · ${getRevisionKey()} · ${esc(m.period)}</p></div>
 <div class="row">${btn('sourceList','Source reports','FileSpreadsheet')}\u0020${btn('sourceTrace','Export evidence','Download','link')}</div></div>
-<div id="rev-summary" aria-live="polite">${reviewSummary()}</div>
+${rvTimelineButton()}<div id="rev-summary" aria-live="polite">${reviewSummary()}</div>
 <details class="revision-history"><summary>Late reporting and weekly revisions</summary>
 <p class="hint">The starting extract is the first version opened here. Late contributions include only usable counts marked late in the current version. The edit lag counts reporting weeks between the edited week and this bulletin’s cutoff. ${raw.intakeVersion?'See original receipt delays on Overview.':'Receipt dates are unavailable, so the edit lag cannot measure actual days late.'}</p>
 <div class="rev-lag-data"></div></details>
@@ -3640,7 +3666,7 @@ ${activeDraft.sections.map(s=>`<div class="rev-item"><strong>${esc(s.en.title)}<
 }
 function exportEvidence(){
 const m=model
-const data={source:demo?variedReporting?'Simulation (varied reporting)':'Simulation':'Local aggregate CSV',version:getRevisionKey(),at:new Date().toISOString(),status:'Research draft for expert review',area:area.slice(),condition,period:m.period,weeks:m.span,comparisonWeeks:m.previous,totals:m.now,previous:m.prev,groups:m.groups,flags:m.flags,history:m.history,bulletinSeries:m.series,lateReporting:revisionHistory(m),matchedComparison:m.match,numericalDifferences:activeDraft.mismatch,forecast:m.forecast?.results?.[0]||null,
+const data={source:demo?variedReporting?'Simulation (varied reporting)':'Simulation':'Local aggregate CSV',version:getRevisionKey(),at:new Date().toISOString(),status:'Research draft for expert review',area:area.slice(),condition,period:m.period,weeks:m.span,comparisonWeeks:m.previous,totals:m.now,previous:m.prev,groups:m.groups,flags:m.flags,history:m.history,bulletinSeries:m.series,lateReporting:revisionHistory(m),matchedComparison:m.match,numericalDifferences:activeDraft.mismatch,languageChecks:activeDraft.languageIssues,forecast:m.forecast?.results?.[0]||null,
 sections:activeDraft.sections.map(s=>({section:s.key,calculation:claimRules[s.key],en:s.en,am:s.am,englishChecked:sectionReviews.has(reviewId('en',s.key)),amharicChecked:sectionReviews.has(reviewId('am',s.key)),revision:s.change})),
 withdrawn:activeDraft.removed,corrections:revisionLog.filter(r=>r.week<=m.cutoff&&area.every((v,i)=>v===r.area[i])&&openNames().includes(r.condition))}
 save('evidence-'+getRevisionKey()+'.json',JSON.stringify(data,null,2),'application/json')
@@ -3935,7 +3961,7 @@ const items=q.slice.filter(r=>r.flags.length),teams=new Set(items.map(unitKey)),
 function add(id,title,description,task,owner,target,label,priority=false,c=condition){
 const name=JSON.stringify([area,condition,c,week,id,...(id==='reliability'?[horizon]:[])])
 const previous=dcHistory.findLast(e=>e.name===name)
-const changed=!!previous&&(previous.version!==getRevisionKey()||previous.description!==description)
+const changed=!!previous&&(rvDecisionChanged(previous)||previous.description!==description)
 result.push({name,id,title,description,task,owner,target,label,priority,c,previous,changed})
 }
 if(z)add('change',z.reversed?'Trends disagree':z.matched?'Compare the reporting groups':'No comparable reporting group',
@@ -3957,7 +3983,7 @@ const a=discrepancies[0]
 if(a)add('mix',a.name+' · opposing trends',n(discrepancies.length)+(discrepancies.length===1?' indicator changed':' indicators changed')+' direction after matching reporters. '+a.name+' changed '+matchRate(a.allPct)+' overall and '+matchRate(a.matchedPct)+' among '+n(a.matched)+' matched units.','Review the largest reporting-mix discrepancy before interpreting the combined trend.',0,'focus','Check reporting mix',true,a.name)
 }
 const s=readinessSummary(m,horizon),r=m.forecast.results[horizon-1]
-add('reliability',horizon+'-week forecast review',n(s.eligible)+' of '+n(s.total)+' areas eligible. Ridge beat the last count in '+n(s.wins)+(s.wins===1?' comparison.':' comparisons.')+(r.ok?' Selected scope error (MAE): '+n(r.mae)+' vs '+n(r.naiveMae)+'.':' Selected forecast withheld.'),
+add('reliability',horizon+'-week forecast review',n(s.eligible)+' of '+n(s.total)+' areas eligible. Ridge beat the last count in '+n(s.wins)+(s.wins===1?' comparison.':' comparisons.')+(r.ok?' Selected scope ridge error (MAE): '+n(r.mae)+' vs '+n(r.naiveMae)+'.':' Selected forecast withheld.'),
 r.ok?'Check lead-specific errors and uncertainty before recording a decision.':r.reason||'Review the missing history.',3,'forecast','Review forecasts',!r.ok)
 if(condition!==ALL&&m.meta.kind==='condition'&&planLimit(m.forecast)){
 const a=planDefaults(m.forecast)
@@ -3983,7 +4009,7 @@ function dcDashboard(){
 const today=flowDay(),last=new Map(dcHistory.map(i=>[i.name,i]))
 const filter=t=>!dcRole||dcRole===t.owner
 const records=[...last.values()].filter(filter),due=records.filter(t=>t.due<=today)
-const completed=records.filter(t=>t.state==='Reviewed'&&t.version===getRevisionKey())
+const completed=records.filter(t=>t.state==='Reviewed'&&!rvDecisionChanged(t))
 const onTime=due.filter(t=>completed.includes(t)&&flowDay(Date.parse(t.at))<=t.due)
 const prior=records.filter(t=>!completed.includes(t)&&![...dcItems,...prItems].some(x=>x.name===t.name)).sort((a,b)=>a.due.localeCompare(b.due))
 const backlog=qualityBacklog().filter(filter)
@@ -4006,7 +4032,7 @@ dcItems=dcFindings(model)
 if(condition===ALL)dcItems=dcItems.filter(x=>x.id==='checks'||x.id==='plan')
 return `<section class="dc-intro"><div><small>${esc(model.period)} &nbsp; / &nbsp; ${getRevisionKey()}</small><h2>${esc(model.place)} · ${esc(model.meta.name)}</h2>
 <p>Check what changed, identify gaps and agree who will follow up.</p></div>
-<div class="dc-lead">${pick('dcLead','Forecast lead for review',[1,2,3,4].map(h=>[h,h+' week'+(h===1?'':'s')+' ahead']),horizon,'CalendarRange')}</div></section>
+<div class="dc-lead">${rvTimelineButton()}${pick('dcLead','Forecast lead for review',[1,2,3,4].map(h=>[h,h+' week'+(h===1?'':'s')+' ahead']),horizon,'CalendarRange')}</div></section>
 ${surveillancePanel()}${condition===ALL?'<p class="notice">All priorities ranks reporting-quality follow-up only. Open a disease signal or select one indicator for epidemiological changes and forecasts.</p>':''}${prPanel()}<div class="dc-grid"><section class="panel dc-core"><div class="between ew-flex"><h2>Review agenda</h2><small>${n(dcItems.length)} items · ${n(dcItems.filter(x=>x.changed).length)} to recheck</small></div>
 ${dcItems.map(dcCard).join('')}<div class="between ew-flex"><small>Source ${getRevisionKey()} · ${esc(model.period)}</small><button class="link" data-dc="drafts">Open both language drafts ${icon('ArrowRight')}</button></div><p class="hint">Illustrative priorities for expert review. Nothing is sent. Never wait for a review here to make an official notification.</p></section>
 <aside class="dc-aside"><section class="panel" id="dcMonitor">${dcDashboard()}</section>${effortPanel()}${checkpointBox()}</aside></div>
@@ -4098,7 +4124,7 @@ for(const r of s.workTimes){
 require(object(r)&&scope(r.area)&&week(r.week)&&text(r.scope)&&text(r.condition)&&version(r.version)&&stamp(r.at)&&['Existing workflow','EpiWatch'].includes(r.method)&&boolean(r.complete)&&boolean(r.material)&&Array.isArray(r.minutes)&&r.minutes.length===workMeasures.length&&r.minutes.every(v=>count(v)&&v<=10080)&&r.total===r.minutes.reduce((a,b)=>a+b,0),'Invalid review time.')
 }
 for(const r of s.fcRecords){
-require(object(r)&&text(r.key)&&version(r.source)&&stamp(r.at)&&Array.isArray(r.scope)&&r.scope.length===3&&scope(r.scope.filter(v=>v!=null))&&r.scope.every((v,i)=>v!=null||r.scope.slice(i).every(x=>x==null))&&text(r.indicator)&&week(r.origin)&&isoWeek(r.target)&&lead(r.h)&&evChoices.includes(r.rule)&&fcDecisions.includes(r.decision)&&fcOwners.includes(r.owner)&&fcProgress.includes(r.outcome)&&boolean(r.confirmed)&&date(r.due)&&count(r.valid)&&count(r.expected)&&r.valid<=r.expected,'Invalid forecast review.')
+require(object(r)&&(r.choice===undefined&&r.motive===undefined||fcValidChoice(r))&&text(r.key)&&version(r.source)&&stamp(r.at)&&Array.isArray(r.scope)&&r.scope.length===3&&scope(r.scope.filter(v=>v!=null))&&r.scope.every((v,i)=>v!=null||r.scope.slice(i).every(x=>x==null))&&text(r.indicator)&&week(r.origin)&&isoWeek(r.target)&&lead(r.h)&&evChoices.includes(r.rule)&&fcDecisions.includes(r.decision)&&fcOwners.includes(r.owner)&&fcProgress.includes(r.outcome)&&boolean(r.confirmed)&&date(r.due)&&count(r.valid)&&count(r.expected)&&r.valid<=r.expected,'Invalid forecast review.')
 require(['dataset','signal','band','driver','reason'].every(k=>text(r[k]))&&optionalText(r.withheld)&&['baseline','line','estimate','low','high'].every(k=>nonnegative(r[k]))&&optionalNumber(r.contribution),'Invalid forecast review.')
 }
 for(const r of s.issuedForecasts){
@@ -4106,6 +4132,7 @@ require(object(r)&&text(r.scope)&&scope(r.area)&&text(r.indicator)&&version(r.ve
 for(const x of r.inputs)require(object(x)&&week(x.week)&&(x.cases===null||count(x.cases))&&count(x.expected)&&count(x.valid)&&x.valid<=x.expected&&['completeness','timeliness'].every(k=>x[k]===null||number(x[k])&&x[k]>=0&&x[k]<=100),'Invalid forecast history.')
 for(const [i,x] of r.estimates.entries()){
 require(object(x)&&x.h===i+1&&isoWeek(x.week)&&['prediction','low','high'].every(k=>nonnegative(x[k]))&&optionalText(x.reason),'Invalid forecast estimate.')
+if(x.review!=null)require(object(x.review)&&fcValidChoice(x.review)&&['prediction','low','high'].every(k=>nonnegative(x.review[k])),'Invalid forecast method.')
 // Older snapshots legitimately have no adaptive estimate.
 if(x.adaptive!=null){const a=x.adaptive
 require(object(a)&&a.algorithm==='adaptive-v1'&&['prediction','low','high','last'].every(k=>nonnegative(a[k]))&&(a.weight==null||number(a.weight)&&a.weight>=0&&a.weight<=1)&&(a.n==null||count(a.n))&&count(a.tests)&&optionalText(a.method)&&optionalText(a.reason),'Invalid adaptive estimate.')
@@ -4191,7 +4218,7 @@ if(e.target.id==='dcLead'){horizon=Number(e.target.value);draw();$('#dcLead')?.f
 let workTimes=[]
 const workMeasures=['Preparation','Translation','Checking','Corrections and retries']
 function effortPanel(){
-const records=workTimes.filter(r=>r.scope===JSON.stringify([area,condition,week])&&r.version===getRevisionKey())
+const records=workTimes.filter(r=>r.scope===JSON.stringify([area,condition,week])&&!rvSourceChanged(r.version,r.area,condition,r.week))
 const pair=['Existing workflow','EpiWatch'].map(name=>records.findLast(r=>r.method===name))
 const gap=pair.every(r=>r?.complete)&&pair[0].total>0?(pair[0].total-pair[1].total)*100/pair[0].total:null
 return `<section class="panel dc-save"><h3>Bulletin review time</h3><p class="hint">Rehearse the same weekly bilingual task with both workflows. Add each person’s minutes, including failed attempts. Record one combined total per step.</p>
@@ -4358,7 +4385,7 @@ const past=model.history.slice(-9,-1).filter(r=>r.expected&&r.valid>=r.expected*
 const mean=past.length>=4?past.reduce((sum,v)=>sum+v.cases,0)/past.length:null
 const q=x.ok&&x.matched
 return `<div class="ix-stack">
-<section class="panel ix-panel"><div class="between ew-flex"><div><span class="ix-tag">Weekly investigation · ${esc(getRevisionKey())}</span><h2>${ixHeading(x)}</h2></div>${btn('ixExport','Export evidence','Download')}</div>
+<section class="panel ix-panel"><div class="between ew-flex"><div><span class="ix-tag">Weekly investigation · ${esc(getRevisionKey())}</span><h2>${ixHeading(x)}</h2></div>${btn('analyze-causes',ewText('Root Cause Analysis','የለውጥ ምክንያት ትንተና'),'Search')+btn('ixExport','Export evidence','Download')}</div>
 <p>${esc(model.meta.name)} · ${esc(model.place)} · ${x.weeks.slice(-2).join(' → ')} · ${ixCount(model)}</p>
 ${x.ok?`<div class="ix-stats">
 ${part('All usable counts',number(x.net,x.allPct),n(x.prior)+' → '+n(x.current))}
@@ -4410,7 +4437,7 @@ const total=a.due||1,miss=a.missing+a.invalid,old=a.previousInvalid+a.previousMi
 function add(kind,id,owner,target,description,task,factors){
 const name=JSON.stringify(['rank',path,condition,week,kind,...(kind===2?[horizon]:[])])
 const previous=dcHistory.findLast(d=>d.name===name)
-const changed=!!previous&&(previous.version!==getRevisionKey()||previous.description!==description)
+const changed=!!previous&&(rvDecisionChanged(previous)||previous.description!==description)
 const status=previous&&!changed&&previous.state==='Reviewed'?'Reviewed':changed?'Recheck revision':previous?.state||'Unassigned'
 const points=factors.map(([label,pts])=>[label,Math.round(pts)])
 const score=points.reduce((s,t)=>s+t[1],0)
@@ -4493,7 +4520,7 @@ const next=check?t('Verify reporting gaps and the schedule before interpreting t
 const entries=[]
 const add=(a,b,c)=>entries.push({label:a,text:b,action:c})
 const missing=m.now.expected-m.now.received,invalid=m.now.received-m.now.valid
-const l=[...new Map(dcHistory.map(d=>[d.name,d])).values()].filter(d=>d.week<m.cutoff&&m.scope.every((a,i)=>d.area[i]===a)&&(condition===ALL?core.includes(d.c)||d.c===ALL:d.c===condition)&&(d.state!=='Reviewed'||d.version!==getRevisionKey()))
+const l=[...new Map(dcHistory.map(d=>[d.name,d])).values()].filter(d=>d.week<m.cutoff&&m.scope.every((a,i)=>d.area[i]===a)&&(condition===ALL?core.includes(d.c)||d.c===ALL:d.c===condition)&&(d.state!=='Reviewed'||rvDecisionChanged(d)))
 const backlog=prOpen(m).filter(a=>a.week<m.cutoff)
 const r=m.forecast?.results[0]
 if(z.ok){
@@ -4633,7 +4660,7 @@ return `<section class="panel ix-panel af-panel" id="advice" tabindex="-1">${hea
 <div class="af-weights"><div><strong>${pct(a.weight*100)} ridge</strong><strong>${pct(100-a.weight*100)} last count</strong></div>
 <span aria-hidden="true"><i style="width:${100*a.weight}%"></i></span></div>
 <p>Weights fitted on ${a.n} completed comparisons. ${a.low!=null?'Adaptive historical error range '+n(a.low)+'–'+n(a.high)+' using the 80th percentile of absolute replay errors. Future values may fall outside this range.':''}</p>
-<p class="hint">${k} paired replay outcomes · ${k>=10?'More historical evidence':k>=6?'Limited historical evidence':'Insufficient historical evidence'}. This comparison uses only forecasts that could have been issued under the eligibility rules. The main chart and decision log retain ridge. Historical performance does not guarantee future accuracy.</p>
+<p class="hint">${k} paired replay outcomes · ${k>=10?'More historical evidence':k>=6?'Limited historical evidence':'Insufficient historical evidence'}. This comparison uses only forecasts that could have been issued under the eligibility rules. ${ewText('The recommendation does not change your selected method.','ምክረ ሃሳቡ የመረጡትን ዘዴ አይቀይርም።')} Historical performance does not guarantee future accuracy.</p>
 <details><summary>How were weights learned? · ${k} replay results</summary><p>${evidence} Compare all three methods on the same target weeks. Equal errors favour last count, then ridge. The 10-outcome label describes sample size only.</p>
 ${k?`<div class="scroll" tabindex="0" aria-label="Adaptive historical forecasts"><table class="grid"><thead><tr><th>Issued</th><th>Target</th><th>Fit pairs</th><th>Ridge share</th><th>Blend</th><th>Ridge</th><th>Last</th><th>Observed</th></tr></thead><tbody>${a.tests.map(t=>`<tr><td>${t.origin}</td><td>${t.week}</td><td>${t.n}</td><td>${pct(100*t.weight)}</td><td>${n(t.prediction)}</td><td>${n(t.ridge)}</td><td>${n(t.last)}</td><td>${n(t.actual)}</td></tr>`).join('')}</tbody></table></div>`:''}</details>
 <div class="row ew-flex">${btn('analyze-evaluation','Compare four base methods','Layers','link')}${btn('analyze-scenario','Test a scenario','ChartSpline','link')}</div></section>`
@@ -4713,9 +4740,13 @@ rows.push({week:r.week,count,arrival,units,stock,required,open})
 }
 return {method,demand,need,shifts,gap,first,peak,stock,rows}
 }
-const base=simulate('ridge',0,0),test=simulate(a.model,a.shock,a.delay)
+const variants=[[0,0],[a.shock,0],[0,a.delay],[a.shock,a.delay]].map(([shock,delay])=>{
+const z=simulate(a.model,shock,delay)
+return z?{...z,shock,delay}:null
+})
+const [base,,,test]=variants
 const comparisons=['ridge','last','blend'].map(k=>simulate(k,a.shock,a.delay))
-return {reporting,base,test,comparisons}
+return {reporting,base,test,comparisons,variants}
 }
 const labNames={ridge:'Ridge',last:'Last count',blend:'Adaptive blend'}
 function labInput(k,label,min,max,step=1){
@@ -4725,19 +4756,19 @@ function labPicker(k,label,choices){
 return `<div><span>${label}</span>${pick('lab-'+k,label,choices,labState.a[k])}</div>`
 }
 function labOutput(b,a){
-const {reporting:r,base,test,comparisons}=labRun(b,a),z=b.z
+const {reporting:r,base,test,comparisons,variants}=labRun(b,a),z=b.z
 const metric=(title,value,note)=>`<div><small>${title}</small><strong>${value}</strong><span>${note}</span></div>`
 const trace=r.total==null?(z.due?'Estimate withheld. '+n(b.missing.count)+' of '+n(z.missing)+' missing and '+n(b.invalid.count)+' of '+n(z.invalid)+' inconsistent records have enough history. Try “Enter an average” or reduce the assumptions.':'No scheduled reports for this selection.'):(n(r.added)+' from recovered reports and '+n(r.fixed)+' from corrected reports. '+(r.invalid+r.remaining?n(r.invalid+r.remaining)+' records remain unusable.':'All scheduled counts are included in this scenario.'))
 const coverage=`<div class="ix-stats">${metric('Hypothetical receipt',pct(r.coverage),n(r.add)+' additional reports') +metric('Usable records',n(r.valid)+' / '+n(z.due),n(r.remaining)+' missing · '+n(r.invalid)+' inconsistent')+metric('Revised total',n(r.total),r.diff==null?'Change unavailable':ixSigned(r.diff)+' vs '+n(z.current)+' reported')}</div>
 <p>${trace} ${z.due&&a.target<100*b.now/z.due?'The current receipt rate already exceeds the target. No reports are removed.':''}</p>`
-if(!base)return {coverage,plan:''}
+if(!variants)return {coverage,plan:''}
 if(!test)return {coverage,plan:'<p class="ix-advice caution">At least one lead lacks six adaptive replay outcomes. Select a shorter horizon or use ridge or last count.</p>'}
 const delta=(v,u)=>ixSigned(v-u)+' vs reference'
 const summary=`<div class="ix-stats">${metric('Units required',n(test.need),delta(test.need,base.need))+metric('Peak shortfall',n(test.peak),delta(test.peak,base.peak))+metric('Uncovered shifts',n(test.gap),delta(test.gap,base.gap))}</div>
 <div class="ix-advice${test.first?' caution':''}">${icon('CalendarRange')}<div>${test.first?'First negative balance in '+test.first+'.':'No negative balance in the selected period.'} Final balance ${n(test.stock)} units. ${a.delay>=a.weeks&&a.delivery?'Delivery falls outside this period.':''}</div></div>`
 const table=(title,columns,rows)=>`<div class="scroll" tabindex="0" aria-label="${title}"><table class="grid"><thead><tr>${columns.map(s=>'<th>'+s+'</th>').join('')}</tr></thead><tbody>${rows.map(arr=>'<tr>'+arr.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('')}</tbody></table></div>`
-const outcomes=[base,...comparisons].map((t,i)=>[i===0?'Reference · ridge':Object.values(labNames)[i-1],...(t?[n(t.demand),n(t.need),n(t.peak),n(t.stock),n(t.gap)]:['Withheld','–','–','–','–'])])
-return {coverage,plan:summary+'<h3>Compare the same scenario across models</h3>'+table('Compare scenarios',['Method','Counts','Units needed','Peak gap','Final stock','Uncovered shifts'],outcomes)+
+const outcomes=[base,...comparisons].map((t,i)=>[i===0?'Reference · '+labNames[a.model]:Object.values(labNames)[i-1],...(t?[n(t.demand),n(t.need),n(t.peak),n(t.stock),n(t.gap)]:['Withheld','–','–','–','–'])])
+return {coverage,plan:summary+fcFixedScenarios(variants,table,a)+'<h3>Compare the same scenario across models</h3>'+table('Compare scenarios',['Method','Counts','Units needed','Peak gap','Final stock','Uncovered shifts'],outcomes)+
 '<h3>'+labNames[a.model]+' · weekly balances</h3>'+table('Weekly balances',['Week','Counts','Arrival','Units used','Balance','Shifts','Uncovered'],test.rows.map(t=>[t.week,...[t.count,t.arrival,t.units,t.stock,t.required,t.open].map(n)]))+
 '<p class="hint">Weekly supply and staffing needs round up before totals. Each balance carries forward. Negative stock is unmet demand. Adaptive comparisons need six eligible replay tests at every selected lead.</p>'}
 }
@@ -4763,7 +4794,7 @@ ${labInput('avg','Hypothetical average',0,999999999,.1)}</div>
 <details><summary>How are missing counts estimated?</summary><p>Use the minimum number of extra reports to reach the target. Corrections affect usability only. Historical mode averages each affected unit and indicator’s median from the prior eight weeks, separately for missing and inconsistent records. Partial recovery assumes a representative subset. All affected records in each used group need three prior usable weeks. ${n(b.missing.count)} of ${n(z.missing)} missing and ${n(b.invalid.count)} of ${n(z.invalid)} inconsistent records qualify.</p>
 <p>Manual mode uses the same entered average for each recovery or correction. Reported zeros are valid. These assumptions cannot establish true disease burden. Display values round independently.</p></details></div>
 <div class="panel ix-panel"><h2>What if demand or delivery timing changed?</h2>
-${b.choices.length?`<p>This separate simulation uses the original forecasts. The reference uses ridge, unchanged demand and delivery before week one. Stock, consumption and staffing assumptions apply to both.</p>
+${b.choices.length?`<p>${ewText('Compare four scenarios using the same method, stock and staffing. The reference has unchanged demand and delivery before week one. The reporting exercise above does not change these forecasts.','አራት ሁኔታዎችን በአንድ ዘዴ፣ በተመሳሳይ ክምችትና የሰው ኃይል ያወዳድሩ። መነሻው ያልተለወጠ ፍላጎትና ከመጀመሪያው ሳምንት በፊት አቅርቦት ነው። የላይኛው ሙከራ ትንበያዎቹን አይቀይርም።')}</p>
 <div class="lab-fields">
 ${labPicker('model','Forecast method',Object.entries(labNames))}${labInput('weeks','Weeks ahead',1,b.maximum)}${labInput('shock','Change in '+unit+' (%)',-100,500,.1)}${labInput('delay','Delivery delay (weeks)',0,8)}
 ${labInput('stock','Opening stock',0,1e15)}${labInput('delivery','Scheduled units',0,1e15)}${labInput('units','Supply units per count',0,10000,.01)}${labInput('minutes','Minutes per count',0,1440,.1)}
@@ -4831,6 +4862,7 @@ function setSimulation(varied){
 setup(simulator(unitList,catalogue,Engine,varied),true,varied)
 }
 function setup(dataset,isDemo,varied=false){
+EpiWatchMap.reset()
 if(typeof clearCentre==='function'){clearCentre();lastMatchKey='';ixCache=null;labState=null}
 variedReporting=varied;resetDirectorySort()
 resetRevisions();raw=dataset;demo=isDemo;flowSync();places=raw.places;byWeek=demo?null:group(raw.rows.filter(r=>!r.outside),'week')
@@ -4866,6 +4898,7 @@ persist();toast('Change simulation in Data after saving any reviews.');return
 setSimulation(!variedReporting)
 }
 week=raw.weeks.includes(q.get('week'))?q.get('week'):raw.weeks.at(-1)
+if(view==='overview')EpiWatchMap.route(q)
 condition=canonical(q.get('condition'))||national()
 area=[]
 for(const k of fields){const a=q.get(k);if(!a||!subset(area.length).some(p=>p[k]===a))break;area.push(a)}
@@ -4882,6 +4915,7 @@ function persist(){
 const q=new URLSearchParams()
 if(demo){
 if(variedReporting)q.set('profile','varied')
+if(view==='overview')EpiWatchMap.persist(q)
 if(['forecast','decisions','intelligence'].includes(view)){if(horizon>1)q.set('lead',horizon);if(typeof evRulePct!=='undefined'&&evRulePct!==10)q.set('threshold',evRulePct)}
 if(week!==raw.weeks.at(-1))q.set('week',week)
 area.forEach((v,i)=>q.set(fields[i],v))
@@ -4896,7 +4930,7 @@ history.replaceState(null,'','#'+view+(q.size?'?'+q:''))
 function header(){
 $('header').innerHTML=`<div class="wrap top"><button class="brand" data-act="home" aria-label="EpiWatch Ethiopia home"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#4ae0ca"/><path d="M5 19h6l4-11 5 20 4-14 2 5h5" stroke="#102f42" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>EpiWatch <b>Ethiopia</b></span></button>
 <nav aria-label="Primary navigation">${tabs.map((key,i)=>btn(key,['Overview','Data quality','Bulletins','Conditions','Forecasts','Intelligence','Decisions'][i],'',view===key?'active':'',view===key?'aria-current="page"':'')).join('')}</nav>
-<div class="actions">${btn('help','<span>Methods</span>','CircleHelp','plain','aria-label="Methods"')}${btn('data','Data','Database','outline')}</div></div>`
+<div class="actions">${ewLanguageButton()}${btn('help','<span>Methods</span>','CircleHelp','plain','aria-label="Methods"')}${btn('data','Data','Database','outline')}</div></div>`
 const index=view==='tools'?7:tabs.indexOf(view),w=raw.weeks.indexOf(week)
 const controls=fields.slice(0,Math.min(area.length+1,3)).map((k,i)=>pick(k,['Region or city','Zone or group','Woreda or local unit'][i],[['',i===0?(demo?'All Ethiopia':'All areas'):i===1?'All zones':'All woredas'],...distinct(subset(i),k)],area[i]||'',i===0?'MapPin':'')).join('')
 root.innerHTML=`<div class="pagehead"><div><div class="row"><h1>${titles[index]||'Tools and capabilities'}</h1><span class="badge ${demo?'':'local'}">${demo?variedReporting?'Simulated · Varied reporting':'Simulated data':'Local CSV'}</span></div>
@@ -4919,6 +4953,7 @@ if(view==='intelligence'&&intel==='scenario'&&condition!==ALL)$('#lab-avg').disa
 if(view==='conditions')filterDirectory()
 if(view==='quality')queue()
 if(view==='bulletins'){scale();document.fonts?.ready.then(()=>{if(view==='bulletins')fitSheets()})}
+ewLocalize(document.body)
 EpiWatchAccessibility.refresh()
 }
 function go(v){if(view==='bulletins'&&monthly&&v!=='bulletins'&&model?.monthly)week=model.cutoff;if(v==='conditions'){queryText='';directoryFilter=''}view=v;resetQueue();draw();root.focus({preventScroll:true});scrollTo(0,0)}
@@ -4966,38 +5001,10 @@ return `<div class="between viewhead"><h2 id="mapTitle" tabindex="-1">Reporting 
 <p class="muted" role="status">${boundaryError?'Local boundaries unavailable. All areas remain accessible in the comparison below.':'Loading local boundaries…'}</p>${boundaryError?mapCoverage():''}${boundaryError?btn('retryMap','Retry map','RotateCcw','link'):''}`
 }
 const g=!area.length?{entries:[...geo,mapData.contested],viewBox:mapData.viewBox}:geometry?.[focus?.code]
-const labelled=area.length===0
-const listed=groups.map((s,i)=>({...s,i,code:ref([...area,s.name])?.code})),lookup=new Map(listed.filter(x=>x.code).map(x=>[x.code,x]))
-const k=mapMetric
-const fallback=!groups.length||!g||!lookup.size
-if(fallback){
-const h=area.length===3?'Local reporting':'Reporting checks'
-return `<div class="between viewhead"><h2 id="mapTitle" tabindex="-1">${h} · ${esc(locationName())}</h2>${area.length?btn('up','Up one level','ArrowLeft','link'):''}</div>
-<p class="muted">${area.length===3?'Review the selected local unit.':'No matching boundaries. All reports remain in the table.'}</p>${flags.map((f,i)=>`<div class="between line">${flagName[i]}<b>${n(model.flags[f])}</b></div>`).join('')}
-<div class="between line">${btn('quality','Review flagged reports','ListChecks','link')}</div>${mapCoverage()}`
-}
-const pos={ET14:[235,450],ET15:[735,348],ET13:[787,437],ET06:[127,298],ET07:[223,525],ET16:[487,677],ET11:[102,650],ET08:[194,779],ET04:[489,562]}
-const labels={ET06:'Benishangul-Gumuz',ET11:'South West',ET07:'Central',ET08:'South'}
-let add='',matched=0
-const paths=g.entries.map(e=>{
-const s=lookup.get(e.code),v=s?.[k],color=band(v)
-const shape=`<path d="${e.d}" fill="${color}" stroke="#fff" stroke-width="1.4" fill-rule="evenodd" vector-effect="non-scaling-stroke"/>`
-if(!s)return shape
-matched++
-const tip=s.name+' · '+metrics[k].toLowerCase()+' '+(v==null?'unavailable':pct(v))
-const a=`data-group="${s.i}" role="button" aria-label="${esc(tip)}" data-tip="${esc(tip)}"`
-if(labelled){
-const [x,y]=pos[e.code]||[e.x,e.y]
-add+=`<g data-group="${s.i}" data-tip="${esc(tip)}" aria-hidden="true" focusable="false">${pos[e.code]&&e.code!=='ET04'?`<line x1="${e.x}" x2="${x}" y1="${e.y}" y2="${y}" stroke="#436975" stroke-width="2"/><circle cx="${e.x}" cy="${e.y}" r="6" fill="#0d3d50" stroke="white" stroke-width="2"/>`:''}<text text-anchor="middle" x="${x}" y="${y+7}" style="pointer-events:auto">${esc(labels[e.code]||s.name)}</text></g>`
-}
-return `<g tabindex="0" ${a}>${shape}</g>`
-}).join('')
-return `<div class="between viewhead"><h2 id="mapTitle" tabindex="-1">Reporting map · ${esc(locationName())}</h2>${pick('mapMetric','Map measure',[['completeness','Completeness'],['timeliness','Timeliness']],k)}</div>
-<div class="between"><small>Choose an area to see its ${area.length===0?'zones':'local units'}.</small>${area.length?btn('up','Up one level','ArrowLeft','link'):''}</div>
-<div class="mapbox"><svg class="area" viewBox="${labelled?'-15 60 1030 790':g.viewBox}" role="group" aria-label="${metrics[k]} map">${paths+add}</svg><div class="tip"></div></div>
-<div class="legend">${['<80%','80–84%','85–89%','90–94%','≥95%','Unassigned'].map((l,i)=>`<span><i style="background:${band([70,80,85,90,95,null][i])}"></i>${l}</span>`).join('')}</div>
-${matched<groups.length?`<small>${groups.length-matched} unmapped areas remain in the table.</small>`:''}
-${mapCoverage()}`
+if(area.length===3)return `<div class="between viewhead"><h2 id="mapTitle" tabindex="-1">${ewText('Local reporting','የአካባቢ ሪፖርት')} · ${esc(locationName())}</h2>${btn('up',ewText('Up one level','ወደ ላይ'),'ArrowLeft','link')}</div>
+${flags.map((f,i)=>`<div class="between line">${flagName[i]}<b>${n(model.flags[f])}</b></div>`).join('')}
+<div class="between line">${btn('quality',ewText('Review flagged reports','ምልክት የተደረገባቸውን ሪፖርቶች ይፈትሹ'),'ListChecks','link')}</div>${mapCoverage()}`
+return EpiWatchMap.render(g)
 }
 function trendPanel(){
 if(condition===ALL&&!['completeness','timeliness','flagged'].includes(trendMetric))trendMetric='completeness'
@@ -5158,8 +5165,8 @@ modal('Methods & sources',`<p>EpiWatch Ethiopia is an independent research demo 
 <p>The weekly brief uses checked English and Amharic templates. Investigate separates changes among the same reporting units from counts contributed on one side of a weekly comparison. Totals alone cannot determine why reporting changed. Standalone mortality is separate from combined case and event totals.</p>
 <p>Decisions ranks review tasks with visible experimental point rules. The adaptive forecast fits a separate blend of ridge and last count at each lead. It needs six mature comparison pairs and withholds its performance summary until six historical replay tests are available. The original ridge estimates stay visible.</p>
 <p>Scenario Lab tests the effect of recovered reports and corrected counts. A separate planning exercise compares models, demand and delivery delays without modifying the underlying reports. Export assumptions before changing the selection.</p>
-<p>Ask EpiWatch interprets supported English and Amharic questions using local rules. Confirm the measure, period and area shown with the answer. Use only authorized, non-identifying aggregate inputs. Access controls in an operational system would need to be enforced by the data provider.</p>
-<p>Compare indicators pairs weekly series to explore associations. Weather in the simulation is fictional. Correlation can reflect seasonality, population size or reporting coverage. It cannot establish that one indicator caused changes in another.</p>
+<p>Ask EpiWatch uses a local nearest-neighbour classifier for English and Amharic investigation questions. It compares word and character TF-IDF vectors with fixed examples. Ambiguous matches fall back to the rules for aggregate queries. No external model receives your question. The assistant retrieves calculations for the selected reports and cannot diagnose a disease or issue an alert. Confirm the measure, period and area shown with the answer. Use only authorized, non-identifying aggregate inputs. Access controls in an operational system would need to be enforced by the data provider.</p>
+<p>Root Cause Analysis splits the difference in reported totals into matched units, missing returns, excluded counts and schedule changes. Sensitivity checks test whether the explanation depends on a few reports. These checks cannot establish disease causes.</p><p>Nowcasting replays the reporting deadline and estimates the additional counts expected from late reports. The delay model uses earlier weeks and shows historical errors separately from observed follow-up. Use it for review only.</p><p>Compare indicators pairs weekly series to explore associations. Weather in the simulation is fictional. Correlation can reflect seasonality, population size or reporting coverage. It cannot establish that one indicator caused changes in another.</p>
 <p>Resource planning can use ridge regression or repeat the latest count. Each uses its own historical errors to illustrate uncertainty. Treat estimates as scenarios for review. Model evaluation compares historical errors over the same weeks across methods and checks the performance of past uncertainty ranges. A better historical score does not guarantee future performance or change the active forecast.</p>
 <p>When history permits, bulletins also use a separate model trained on earlier weeks to compare observed counts with estimates adjusted for reporting volume. We highlight weekly gaps of at least five counts and at least 5% of the unrounded estimate. This illustrative editorial rule never triggers an alert. Draft language is constrained to calculated evidence. No free-form language model or external service is used.</p>
 <h3>Geography</h3><p>12 regions and two city administrations, 112 reporting groups and 1,142 local units. The map covers 111 groups and 1,120 units. Unmapped units are included in totals. Grey areas are unassigned, unmatched or outside the selected file.</p>
@@ -5202,7 +5209,7 @@ case 'home': districtQuery='';districtPage=0;intel='ask';monthly=false;windowSiz
 case 'retryMap':boundaryError=false;$('#mapPanel').innerHTML=mapPanel();return focusMap()
 case 'up':return moveMap(area.slice(0,-1))
 case 'dirsort':return sortDirectory(id)
-case 'reset':resetDirectorySort();districtQuery='';districtPage=0;horizon=1;area=[];condition=national();directoryFilter='';queryText='';week=raw.weeks.at(-1);resetQueue();return draw()
+case 'reset':EpiWatchMap.reset();resetDirectorySort();districtQuery='';districtPage=0;horizon=1;area=[];condition=national();directoryFilter='';queryText='';week=raw.weeks.at(-1);resetQueue();return draw()
 case 'help':return help()
 case 'data':return dataModal()
 case 'close':return dialog.close()
@@ -5280,7 +5287,7 @@ else if(id==='month')week=v
 else if(id==='flag'){flag=v;page=0;draw();return}
 else if(id==='review'){review=v;page=0;queue();return}
 else if(id==='areaSort'){sortKey=v;reverse=false;return redrawAreas('#areaSort')}
-else if(id==='mapMetric'){mapMetric=v;$('#mapPanel').innerHTML=mapPanel();$('#mapMetric')?.focus({preventScroll:true});return}
+else if(id==='mapMetric'){mapMetric=v;return EpiWatchMap.refresh(id)}
 else if(id==='trendMetric'){trendMetric=v;$('#trendPanel').innerHTML=trendPanel();EpiWatchAccessibility.refresh($('#trendPanel'));$('#trendMetric')?.focus({preventScroll:true});return}
 else return
 resetQueue();draw()
@@ -5336,10 +5343,10 @@ if(active)(wasUp?panel.querySelector('[data-act="up"]'):$('#mapTitle'))?.focus({
 })
 }
 async function init(){
-const response=await fetch('./directory-v1.json?v=2026-12-21-r2',{credentials:'same-origin'})
+const response=await fetch('./directory-v1.json?v=2026-12-21-r4',{credentials:'same-origin'})
 if(!response.ok)throw Error('Reporting directory unavailable')
 const directory=await response.json()
-if(directory.build!=='2026-12-21-r2'||!Array.isArray(directory.data)||!Array.isArray(directory.data[0]))throw Error('Reporting directory version mismatch')
+if(directory.build!=='2026-12-21-r4'||!Array.isArray(directory.data)||!Array.isArray(directory.data[0]))throw Error('Reporting directory version mismatch')
 ;[geo,geometry,mapData]=directory.data
 // Let the loading shell paint before generating and summarizing the simulation.
 await new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0)))

@@ -1,4 +1,4 @@
-// EpiWatch build: 2026-12-21-r2
+// EpiWatch build: 2026-12-21-r4
 (function (root, factory) {
   const api = factory();
   if (typeof module === 'object' && module.exports) module.exports = api;
@@ -122,7 +122,7 @@
       }
     }
     const ok = !!values.length && counts.unmappedValues === 0 && counts.collisionValues === 0;
-    const manifest = {schema:'epiwatch-export-audit-v1', build:'2026-12-21-r2', context:JSON.parse(JSON.stringify(context)), mapping:validMapping, counts:{...counts}, dhis2ExportReady:ok, idsrExportReady:counts.selectedRecords > counts.outsideRecords, issues,
+    const manifest = {schema:'epiwatch-export-audit-v1', build:'2026-12-21-r4', context:JSON.parse(JSON.stringify(context)), mapping:validMapping, counts:{...counts}, dhis2ExportReady:ok, idsrExportReady:counts.selectedRecords > counts.outsideRecords, issues,
       limitations:['Format-compatible files; not validated against a live DHIS2 instance.', 'Missing and unusable reports are excluded, never replaced with zero.', 'No dataset-completion registration is created.', 'IDSR exchange columns require adaptation to the receiving national form.']};
     return {ok, payload:ok ? {dataValues:values} : null, issues, counts, manifest};
   }

@@ -3,6 +3,81 @@
 Independent research demo using simulated data or a local, non-identifying aggregate
 CSV. The application sends no notifications and does not certify an outbreak.
 
+## Weekly review and field checks
+
+- Switch the main controls between English and Amharic in the header. This device
+  remembers the choice. Bulletin and answer languages are separate. Some longer
+  guidance and reference text remains in English. Expert terminology review is pending.
+- In **Overview**, choose a map layer, compare dates, play the week sequence and
+  export the figures or map. Four reporting layers work across all priorities.
+  With one indicator, compare total and matched changes, count, and one-week
+  ridge range width. Disease rates require a compatible population denominator.
+- In **Data quality**, preview an edit before applying it. Check the resulting
+  change in reports, drafts and reference forecast. The investigation timeline
+  in Data quality, Bulletins and Decisions links work for the selected scope.
+  Review history is a local aid. Export it before leaving the session.
+- The bulletin checks compare figures, reporting periods, trend direction and
+  selected cautions in the two generated templates. Bilingual review is still
+  needed. After correcting a report, recheck affected sections.
+- Forecast questions preserve a 1–4 week lead, including across week 53.
+  Calendar-month forecasts are unsupported. In **Forecasts**, select an eligible
+  method and record a reason. The choice belongs to the source, area, indicator,
+  cutoff and lead in this tab. Inspect the method in the decision record and
+  export. The baseline and standard ridge projections remain available.
+- In **Scenario Lab**, compare the reference plan, increased demand, delayed
+  delivery and their combination with the same forecasting method.
+
+## Surveillance intelligence
+
+1. In **Intelligence → Ask EpiWatch**, choose Malaria and 2026-W25. Ask “Why did
+   malaria cases increase this week?” Follow up with “Which areas contributed most?”
+   or “How reliable is this comparison?” Use the language button for Amharic.
+   Export the evidence or send a local note to weekly review. A note is separate
+   from printable and downloadable bulletins and becomes unavailable after a
+   source change. The assistant keeps up to eight topic choices for this scope.
+2. Open **Root Cause Analysis**. The simulated national total rises by 12,255
+   while 747 common reporters show a drop of 2,207. Changes in which units
+   submitted usable reports account for the difference. The four contributions
+   are mutually exclusive. Timing, flagged-record and single-unit sensitivity
+   checks overlap and must never be added to the four contributions.
+3. Switch to 2026-W49 and open **Nowcasting**. The simulated deadline count is
+   73,340. The estimate including late reports is 79,552. The observed total
+   after late returns is 80,280. These are three views of the same reporting
+   week. Do not add the delay estimate to the observed total.
+
+### How the assistant works
+
+A local nearest-neighbour classifier uses TF-IDF weighted word and character
+trigrams from fixed English and Amharic examples. The most similar topic must
+have cosine similarity of at least 0.39 and lead the runner-up by at least 0.055.
+Vocabulary, relevance and scope checks further restrict routing. The thresholds
+are design choices without an epidemiological interpretation. The assistant
+retrieves dashboard calculations, asks for confirmation of scope changes and
+leaves unsupported questions to the aggregate query parser. There is no remote
+LLM, data upload or automatic notification. Review the displayed scope and
+calculation before use. Never enter personal details.
+
+### Delay model and safeguards
+
+The target is usable reported counts after late returns. It cannot estimate
+infection incidence or establish an outbreak. Inputs are reconstructed at the
+reporting deadline. Basic CSV and simulation replays use the available status
+labels and assume earlier weeks have matured. Timestamped data use returns
+through day seven and require prior follow-up to finish before each replay.
+A retrospective correction may change the reconstructed deadline inputs.
+
+The estimator adds the number of pending returns times the historical late counts
+per pending return to the usable on-time total. It considers up to 12 previous
+weeks and requires at least eight eligible weeks. Each needs 50% deadline
+coverage, 75% follow-up coverage and pending reports. The pool needs at least
+20 pending returns, five usable late returns and ten additional counts.
+The current week requires five usable on-time reports and at least 50% coverage.
+A completed roster needs no delay adjustment. At least eight of up to 24 past
+replays must qualify. The displayed range uses the 90th percentile of absolute
+error per pending report, scaled to the current backlog and bounded below by
+the observed deadline total. This is an empirical error range without a
+guarantee of future coverage. Review the unadjusted error comparison.
+
 ## Disease-specific surveillance
 
 The default **All priorities** view shows reporting-quality measures and separate
@@ -119,12 +194,12 @@ provenance and the integration workflow.
 
 ## Forecast skill
 
-Forecast calculations and the active ridge method are unchanged. At every lead,
-the forecast cards, selected forecast, readiness table/map, decision review and
-CSV exports separate data eligibility from historical baseline performance:
+Ridge is the default method. The forecast cards, selected forecast, decision review
+and exports use the selected method. Readiness comparisons and the bulletin keep
+a fixed ridge reference. Review paired historical performance at each lead.
 
-- **Lower historical error than last count:** unrounded ridge MAE is smaller.
-- **No demonstrated skill over last count:** paired ridge MAE is equal or larger.
+- **Lower historical error than last count:** unrounded method MAE is smaller.
+- **No demonstrated skill over last count:** paired method MAE is equal or larger.
 - **Insufficient evaluation:** paired error evidence is missing or invalid.
 
 Comparison counts remain visible. These are retrospective comparisons using
