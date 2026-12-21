@@ -68,7 +68,7 @@ function diseaseRow(p, name) {
         const name = decodeURIComponent(new URL(req.url, "http://localhost").pathname);
         const file = path.resolve(root, "." + (name.endsWith("/") ? name + "index.html" : name));
         if (!file.startsWith(root + path.sep)) throw Error();
-        res.setHeader("Content-Type", file.endsWith(".json") ? "application/json" : file.endsWith(".js") ? "text/javascript" : file.endsWith(".css") ? "text/css" : "text/html");
+        res.setHeader("Content-Type", file.endsWith(".json") ? "application/json" : file.endsWith(".js") ? "text/javascript" : file.endsWith(".css") ? "text/css" : file.endsWith(".woff2") ? "font/woff2" : file.endsWith(".gz") ? "application/gzip" : "text/html");
         res.end(await fs.readFile(file));
       } catch { res.statusCode = 404; res.end("Not found"); }
     });

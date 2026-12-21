@@ -1,0 +1,48 @@
+/* EpiWatch build: 2026-12-21-r1 */
+/* Loaded after the dashboard styles so mobile navigation has one layout. */
+.chart-data{margin-block:12px;border:1px solid var(--line);border-radius:9px;background:#fff}
+.chart-data>summary{padding:11px 13px;min-height:44px;font-weight:700;color:var(--blue);cursor:pointer}
+.chart-data .scroll{margin:0;padding:2px;max-width:100%;overscroll-behavior-inline:contain}
+.chart-data caption{text-align:left;padding:10px 12px;color:var(--ink);font-weight:700;white-space:normal}
+.chart-data .hint{padding:10px 13px}
+.chart-data th[scope=row]{text-align:left;background:#f8fafc;font-weight:600}
+.chart-data .link{min-height:44px;min-width:44px}
+.chart-data table{min-width:460px}
+.chart-data td:last-child{white-space:normal;min-width:120px;max-width:340px}
+:is(button,a,select,input,textarea,summary,[tabindex]):focus-visible{outline:3px solid #b96b00;outline-offset:3px}
+header :is(button,a):focus-visible{outline-color:#ffcc66;outline-offset:-3px}
+.scroll[tabindex]:focus-visible,.table-scroll[tabindex]:focus-visible{outline-offset:-3px}
+.skip:focus{min-height:44px;display:inline-flex;align-items:center;border-radius:5px;box-shadow:0 2px 8px #142c4629}
+#content{scroll-margin-top:12px}
+@media screen and (max-width:1120px){
+  header .top nav{display:flex;order:3;flex:0 0 100%;flex-wrap:nowrap;align-items:center;justify-content:flex-start;gap:4px;width:100%;height:auto;min-height:48px;padding:3px 2px 6px;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;scrollbar-color:#91b7c9 #173b54;overscroll-behavior-inline:contain;scroll-padding-inline:4px}
+  header .top nav button{flex:0 0 auto;min-width:44px;min-height:44px;height:44px;padding:9px 12px;white-space:nowrap;font-size:14px;line-height:1.4;letter-spacing:normal}
+  header .top nav button:nth-child(6):after{left:0;right:0}
+}
+@media screen and (max-width:760px),screen and (pointer:coarse){
+  :is(header,main,footer,dialog) button:not(.fc-point){min-height:44px!important;min-width:44px}
+  :is(header,main,footer,dialog) :is(.btn,.iconbtn,.pick,select,input[type=search],input[type=text],input[type=number],textarea,summary){min-height:44px}
+  :is(main,dialog) :is(select,input,textarea){font-size:16px}
+  .pick select{min-height:42px}
+  .filters .pick select{font-size:16px}
+  :is(main,dialog) summary{padding-block:10px}
+  :is(main,dialog) .between{flex-wrap:wrap}
+  .pagehead .tool-access{max-width:100%;flex-wrap:wrap}
+  .pagehead .tool-access .btn{white-space:normal;height:auto;padding-block:8px}
+  .viewhead .pick{height:44px}
+  :is(.signal-item,.disease-card) h3 button{justify-content:flex-start}
+  footer .row{flex-wrap:wrap}
+  footer a{display:inline-flex;align-items:center;min-height:44px}
+  dialog{max-height:calc(100dvh - 20px);padding:18px;overflow:auto}
+  dialog .btn{white-space:normal;height:auto;padding-block:8px}
+  .chart-data .hint{font-size:13px}
+}
+@media screen and (max-width:390px){
+  header .top{column-gap:4px}
+  header .brand{font-size:16px;gap:4px}
+  header .brand svg{width:25px;height:25px}
+  header .actions{gap:2px}
+  header .actions .outline{padding-inline:8px}
+  .filters .pick,.filters .pick:first-child,.filters .pick:last-of-type{flex-basis:100%;width:100%}
+}
+@media print{.chart-data:not([open]){display:none}}

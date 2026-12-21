@@ -132,7 +132,11 @@ async function correction(p) {
               ? "text/javascript"
               : file.endsWith(".css")
                 ? "text/css"
-                : "text/html",
+                : file.endsWith(".woff2")
+                  ? "font/woff2"
+                  : file.endsWith(".gz")
+                    ? "application/gzip"
+                    : "text/html",
         );
         res.end(await fs.readFile(file));
       } catch {
@@ -464,6 +468,10 @@ async function correction(p) {
       .getByRole("button", { name: "Download report", exact: true })
       .click();
     await (await dl).saveAs(path.join(out, "weekly-bilingual.html"));
+    const saved = await fs.readFile(path.join(out, "weekly-bilingual.html"), "utf8");
+    assert.equal((saved.match(/data:font\/woff2;base64,/g) || []).length, 4, "All font files must travel with the standalone report");
+    assert.doesNotMatch(saved, /url\(["']?fonts\//);
+    assert.match(saved, /\.paper\.narrative\.extended/);
   });
 
   await test("monthly bilingual PDF and standalone printing", async (p) => {
@@ -485,8 +493,11 @@ async function correction(p) {
       path.join(out, "weekly-bilingual.html"),
       "utf8",
     );
+    await p.context().setOffline(true);
     await p.setContent(standalone);
     await p.evaluate(() => document.fonts.ready);
+    const fonts = await p.evaluate(() => [...document.fonts].map(f => ({ family: f.family, status: f.status })));
+    for (const family of ['DM', 'Eth']) assert.ok(fonts.some(f => f.family === family && f.status === 'loaded'), family + ' must render offline');
     await p.pdf({
       path: path.join(out, "downloaded-bilingual.pdf"),
       format: "A4",

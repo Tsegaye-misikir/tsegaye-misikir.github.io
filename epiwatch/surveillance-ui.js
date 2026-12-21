@@ -1,4 +1,4 @@
-// EpiWatch build: 2026-12-20-r3
+// EpiWatch build: 2026-12-21-r1
 // Disease-specific presentation over EpiWatch's existing, revision-aware summaries.
 // Weekly inputs do not contain suspected/confirmed classifications or onset dates.
 function diseaseSummaryRows() {
@@ -34,10 +34,10 @@ function diseaseSummaryPanel(target = 'overview') {
   return `<section class="panel disease-summary" id="disease-summary" aria-labelledby="disease-summary-title">
     <div class="between viewhead"><h2 id="disease-summary-title">${condition === ALL ? 'Priority indicators, shown separately' : esc(model.meta.name) + ' summary'}</h2>
     <button class="link" id="disease-summary-export">${icon('Download')}Export disease summaries</button></div>
-    <p class="hint">${esc(model.cutoff)} · ${esc(locationName())}. Each indicator keeps its own count and reporting coverage. These categories can overlap; do not add them to estimate people affected.</p>
-    <div class="disease-cards">${shown.map(r => `<article class="disease-card"><h3>${diseaseButton(r,target)}</h3><strong>${n(r.cases)}</strong><span>${r.meta.kind === 'death' ? 'reported deaths' : r.meta.kind === 'event' ? 'reported events' : 'reported cases'}</span><p>${diseaseChange(r)}</p><small>${pct(r.completeness)} reports received · ${n(r.valid)} / ${n(r.expected)} counts usable</small></article>`).join('')}</div>
+    <p class="hint">${esc(model.cutoff)} · ${esc(locationName())}. Each indicator keeps its own count and reporting coverage. ${demo?'Rates use fictional populations of 100,000 per listed local unit. ':'Rates require a population with a matching indicator, area and validity period. '}These categories can overlap; do not add them to estimate people affected.</p>
+    <div class="disease-cards">${shown.map(r => `<article class="disease-card"><h3>${diseaseButton(r,target)}</h3><strong>${n(r.cases)}</strong><span>${r.meta.kind === 'death' ? 'reported deaths' : r.meta.kind === 'event' ? 'reported events' : 'reported cases'}</span><small class="population-summary">${populationSummaryText(r)}</small><p>${diseaseChange(r)}</p><small>${pct(r.completeness)} reports received · ${n(r.valid)} / ${n(r.expected)} counts usable</small></article>`).join('')}</div>
     <details${rows.length <= 6 ? ' open' : ''}><summary>All ${rows.length} selected indicators · counts and coverage</summary>
-    <div class="scroll" tabindex="0" aria-label="Disease-specific counts"><table class="grid"><thead><tr><th scope="col">Indicator</th><th scope="col">Measure</th><th scope="col">Current week</th><th scope="col">Previous week</th><th scope="col">Change</th><th scope="col">Received / expected</th><th scope="col">Usable counts</th></tr></thead><tbody>${rows.map(r => `<tr><td>${diseaseButton(r,target)}</td><td>${r.meta.kind === 'death' ? 'Deaths' : r.meta.kind === 'event' ? 'Events' : 'Cases'}</td><td>${n(r.cases)}</td><td>${n(r.previous)}</td><td>${diseaseChange(r)}</td><td>${n(r.received)} / ${n(r.expected)} (${pct(r.completeness)})</td><td>${n(r.valid)} / ${n(r.expected)}</td></tr>`).join('')}</tbody></table></div></details>
+    <div class="scroll" tabindex="0" aria-label="Disease-specific counts"><table class="grid"><thead><tr><th scope="col">Indicator</th><th scope="col">Measure</th><th scope="col">Current week</th><th scope="col">Reported cases per 100,000</th><th scope="col">Previous week</th><th scope="col">Change</th><th scope="col">Received / expected</th><th scope="col">Usable counts</th></tr></thead><tbody>${rows.map(r => `<tr><td>${diseaseButton(r,target)}</td><td>${r.meta.kind === 'death' ? 'Deaths' : r.meta.kind === 'event' ? 'Events' : 'Cases'}</td><td>${n(r.cases)}</td><td>${r.meta.kind==='condition'?populationRateCell(rateForSummary(r)):'Not applicable'}</td><td>${n(r.previous)}</td><td>${diseaseChange(r)}</td><td>${n(r.received)} / ${n(r.expected)} (${pct(r.completeness)})</td><td>${n(r.valid)} / ${n(r.expected)}</td></tr>`).join('')}</tbody></table></div></details>
     <p class="hint">Changes compare available reports and can reflect reporting gaps. Open an indicator to compare the same reporters. A dash means no usable count; zero means a reported zero.</p>
   </section>`;
 }
@@ -113,7 +113,7 @@ function exportQualitySummary() {
 function exportDiseaseSummaries() {
   const safe=v=>typeof v==='string'&&/^[=+@-]/.test(v)?"'"+v:v;
   const rows=diseaseSummaryRows();
-  save('disease-summaries-'+getRevisionKey()+'.csv',csvRows([['Dataset','Source version','Area','Week','Indicator','Measure','Count','Previous count','Change','Expected','Received','Usable'],...rows.map(r=>[demo?'Simulation':'Local CSV',getRevisionKey(),locationName(),model.cutoff,r.name,r.meta.kind,r.cases,r.previous,r.change,r.expected,r.received,r.valid].map(safe))]));
+  save('disease-summaries-'+getRevisionKey()+'.csv',csvRows([['Dataset','Source version','Area','Week','Indicator','Measure','Count','Previous count','Change','Expected','Received','Usable','Population','Rate per 100000','Population source','Population reference year','Population valid from','Population valid to','Rate status'],...rows.map(r=>{const rate=rateForSummary(r),d=rate.denominator;return [demo?'Simulation':'Local CSV',getRevisionKey(),locationName(),model.cutoff,r.name,r.meta.kind,r.cases,r.previous,r.change,r.expected,r.received,r.valid,rate.population,rate.value,d?.source||'',d?.reference_year||'',d?.valid_from||'',d?.valid_to||'',rate.status].map(safe)})]));
 }
 
 function exportSignalEvidence() {

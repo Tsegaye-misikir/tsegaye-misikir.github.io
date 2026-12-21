@@ -9,7 +9,8 @@ The default **All priorities** view shows reporting-quality measures and separat
 indicator summaries. Case, event and mortality counts are not summed into a disease
 burden headline, trend or area comparison. Summary cards and the accessible table
 show each indicator's current count, preceding week's count/change, reporting
-completeness and usable-record coverage. A missing count is distinct from zero.
+completeness, usable-record coverage and available population-based rates. A missing
+count is distinct from zero.
 
 Forecasts, bulletins and count-based investigation tools require one indicator.
 The selection panel keeps the area and displayed reference week. Ask EpiWatch can
@@ -50,6 +51,28 @@ the app does not manufacture a five-year baseline from its 49-week simulation.
 CFR, attack rates, automatic notifications and new event-level import fields are
 outside this release.
 
+## Population-based rates
+
+Single-case-indicator overviews show weekly and cumulative **reported cases per
+100,000**, alongside population provenance, validity and reporting coverage. The
+cumulative period can be the last 4 or 12 available weeks, or the available weeks
+in the current year. Regional, zone and local-unit comparisons use separately
+matched denominators; parent populations are never divided among children.
+
+The simulation uses a **fictional population of 100,000 per listed local unit**.
+These are training denominators, not Ethiopian population estimates. Imported
+reporting data has no automatic denominator. Add one through **Manage populations**
+or import the documented CSV. Entries must match a case indicator, exact geographic
+scope and the entire period. The source and population reference year are required.
+Missing, inconsistent, expired and unsupported rates stay unavailable. Partial
+reporting remains explicit and is not scaled up to estimate unreported cases.
+
+Population entries stay only in the current tab and clear when the reporting dataset
+changes or the page reloads. They are not included in saved decision copies. Export
+them for reuse. See [POPULATIONS.md](POPULATIONS.md) for the CSV schema, formulas,
+denominator rules and reproducible examples. Weekly aggregate inputs cannot identify
+unique new cases, so cumulative reported-case rates are not labelled attack rates.
+
 ## Forecast skill
 
 Forecast calculations and the active ridge method are unchanged. At every lead,
@@ -64,15 +87,30 @@ Comparison counts remain visible. These are retrospective comparisons using
 current revisions, not a claim of prospective validation or guaranteed accuracy.
 No method is automatically selected from a small comparison sample.
 
+## Loading and mobile access
+
+The HTML shell, application code, styles, reporting directory and fonts are separate
+cacheable files. The shell displays a loading status before initialization, font
+loading permits fallback text, and offline preparation starts after the first
+dashboard render. Detailed map boundaries remain loaded on demand; offline setup
+caches them in the background. No external runtime dependencies were added.
+
+On narrow screens, the main navigation stays on one horizontally scrollable row.
+Controls have larger touch targets and visible keyboard focus. Skip to content
+focuses the main region without changing the selected filters. Weekly-trend and
+forecast charts have visible, keyboard-accessible table alternatives with the same
+values and week-selection actions. Wide tables scroll within their own labelled
+regions. These changes are not a claim of complete WCAG conformance.
+
 ## Run and test
 
 Serve this folder with `python3 -m http.server 8765 --bind 127.0.0.1`, then open
 `http://127.0.0.1:8765/`. Do not open index.html directly when testing offline use.
 See [tests/README.md](tests/README.md) for isolated Chromium tests.
 
-The service worker caches only public HTML, maps, rules, UI and styles. It installs
+The service worker caches only public HTML, maps, directory, fonts, rules, UI and styles. It installs
 the complete validated build before activation and keeps that build's HTML and
 modules together. Local CSVs and exports are not cached. When releasing changes,
-update the build metadata in index.html, sw.js and each surveillance asset together;
+update the build metadata in index.html, sw.js and each versioned JS/CSS asset together;
 the next worker installs the next complete release. Deploy the entire `epiwatch/`
-folder, including the new JS and CSS assets.
+folder, including its JS, CSS, JSON and font assets.

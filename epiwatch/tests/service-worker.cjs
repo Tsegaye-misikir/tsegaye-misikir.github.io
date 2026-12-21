@@ -10,8 +10,11 @@ const build = worker.match(/build='([^']+)'/)[1];
 const currentCache = 'epiwatch-public-' + build;
 const oldCache = 'epiwatch-public-previous';
 const scope = 'https://example.test/epiwatch/';
-const names = ['', 'boundaries-v1.json', 'surveillance-rules.js', 'surveillance-ui.js', 'surveillance.css'];
-const assets = new Map(names.map(name => [scope + name, fs.readFileSync(path.join(root, name || 'index.html'), 'utf8')]));
+const names = ['', 'boundaries-v1.json', 'surveillance-rules.js', 'surveillance-ui.js', 'surveillance.css',
+  'directory-v1.json', 'app.js', 'styles.css', 'population-rates.js', 'population-ui.js', 'population.css',
+  'mobile-accessibility.js', 'mobile-accessibility.css',
+  'fonts/dm-400.woff2', 'fonts/dm-700.woff2', 'fonts/eth-400.woff2', 'fonts/eth-700.woff2'];
+const assets = new Map(names.map(name => [scope + name, fs.readFileSync(path.join(root, name || 'index.html'))]));
 
 // Execute the real worker with an in-memory Cache API. Responses use Node's
 // native stream/clone behavior; no browser profile or network is accessed.
@@ -45,8 +48,9 @@ function harness() {
     caches,
     fetch: async (url, options) => {
       calls.fetch.push({ url, options });
-      if (!network.has(url)) throw Error('Unexpected network request: ' + url);
-      return network.get(url)();
+      const canonical = new URL(url); canonical.search = '';
+      if (!network.has(canonical.href)) throw Error('Unexpected network request: ' + url);
+      return network.get(canonical.href)();
     },
     self: {
       registration: { scope },
@@ -74,6 +78,7 @@ function harness() {
       return response;
     },
     async cached(cache, url) { return stores.get(cache)?.get(url)?.clone().text(); },
+    async cachedBytes(cache, url) { return Buffer.from(await stores.get(cache)?.get(url)?.clone().arrayBuffer()); },
   };
 }
 
@@ -83,15 +88,15 @@ test('install validates and caches every public asset before allowing activation
   assert.equal(h.calls.skip, 1);
   assert.deepEqual([...h.stores.get(currentCache).keys()].sort(), [...assets.keys()].sort());
   assert.equal(h.calls.put.length, assets.size);
-  for (const [url, body] of assets) assert.equal(await h.cached(currentCache, url), body);
+  for (const [url, body] of assets) assert.deepEqual(await h.cachedBytes(currentCache, url), body);
   for (const { options } of h.calls.fetch) {
     assert.equal(options.credentials, 'omit');
-    assert.equal(options.cache, 'reload');
+    assert.equal(options.cache, 'no-cache');
   }
 });
 
 test('a failed public asset prevents installation without replacing the old cache', async () => {
-  for (const name of ['surveillance-rules.js', 'surveillance-ui.js', 'surveillance.css']) {
+  for (const name of names.filter(n => n)) {
     const h = harness();
     h.network.set(scope + name, () => new Response('Unavailable', { status: 503 }));
     await assert.rejects(h.lifecycle('install'), /Public asset unavailable/);
@@ -103,11 +108,11 @@ test('a failed public asset prevents installation without replacing the old cach
 });
 
 test('HTML and external assets from a different build are rejected before cache writes', async () => {
-  for (const name of ['', 'surveillance-rules.js', 'surveillance-ui.js', 'surveillance.css']) {
+  for (const name of names.filter(n => !n.endsWith('.woff2') && n !== 'boundaries-v1.json')) {
     const h = harness();
     const url = scope + name;
-    h.network.set(url, () => new Response(assets.get(url).replaceAll(build, '2099-01-01-other')));
-    await assert.rejects(h.lifecycle('install'), /version mismatch/);
+    h.network.set(url, () => new Response(assets.get(url).toString('utf8').replaceAll(build, '2099-01-01-other')));
+    await assert.rejects(h.lifecycle('install'), /version mismatch|Missing public asset/);
     assert.equal(h.calls.skip, 0);
     assert.equal(h.calls.put.length, 0);
     assert.equal(await h.cached(oldCache, scope), 'previous working release');
@@ -150,10 +155,10 @@ test('cached HTML and assets stay on one release without background network refr
   for (const url of assets.keys()) h.network.set(url, () => { throw Error('Offline or newer deployment'); });
   for (const [url, body] of assets) {
     const response = await h.request(url + '?v=next-release', { mode: url === scope ? 'navigate' : 'cors' });
-    assert.equal(await response.text(), body);
+    assert.deepEqual(Buffer.from(await response.arrayBuffer()), body);
   }
   const indexed = await h.request(scope + 'index.html?region=Afar', { mode: 'navigate' });
-  assert.equal(await indexed.text(), assets.get(scope));
+  assert.deepEqual(Buffer.from(await indexed.arrayBuffer()), assets.get(scope));
   assert.equal(h.calls.fetch.length, 0);
   assert.equal(h.calls.put.length, 0);
   assert.equal(h.calls.background, 0);
@@ -164,10 +169,10 @@ test('a missing cached asset cannot admit a different release through network fa
   await h.lifecycle('install');
   const url = scope + 'surveillance-ui.js';
   h.stores.get(currentCache).delete(url);
-  h.network.set(url, () => new Response(assets.get(url).replaceAll(build, '2099-01-01-other')));
+  h.network.set(url, () => new Response(assets.get(url).toString('utf8').replaceAll(build, '2099-01-01-other')));
   await assert.rejects(h.request(url), /Asset version mismatch/);
   assert.equal(h.stores.get(currentCache).has(url), false);
-  assert.equal(await h.cached(currentCache, scope), assets.get(scope));
+  assert.deepEqual(await h.cachedBytes(currentCache, scope), assets.get(scope));
 });
 
 test('source reports, exports, POST requests and other origins bypass the public cache', () => {
@@ -181,4 +186,25 @@ test('source reports, exports, POST requests and other origins bypass the public
   ]) assert.equal(h.request(url, options), undefined);
   assert.equal(h.calls.fetch.length, 0);
   assert.equal(h.calls.put.length, 0);
+});
+
+
+test('invalid extracted fonts cannot activate an unusable offline release', async () => {
+  for (const name of names.filter(n => n.endsWith('.woff2'))) {
+    const h = harness(), original = assets.get(scope + name), corrupted = Buffer.from(original);
+    corrupted.write('BAD!');
+    h.network.set(scope + name, () => new Response(corrupted));
+    await assert.rejects(h.lifecycle('install'), /Invalid public font/);
+    assert.equal(h.calls.skip, 0); assert.equal(h.calls.put.length, 0);
+  }
+});
+
+test('missing or malformed reporting directory preserves previous cached release', async () => {
+  for (const bad of [{ build, data: null }, { build, data: [null] }, { build: 'other', data: [[]] }]) {
+    const h = harness();
+    h.network.set(scope + 'directory-v1.json', () => new Response(JSON.stringify(bad)));
+    await assert.rejects(h.lifecycle('install'), /Reporting directory version mismatch/);
+    assert.equal(h.calls.put.length, 0);
+    assert.equal(await h.cached(oldCache, scope), 'previous working release');
+  }
 });
