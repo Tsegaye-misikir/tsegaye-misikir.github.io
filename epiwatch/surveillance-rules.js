@@ -1,4 +1,4 @@
-/* EpiWatch build: 2026-12-22-r1
+/* EpiWatch build: 2026-12-22-r2
  * EpiWatch's initial, review-only subset of PHEM Table 4-5.
  * Inputs are counts for one condition, place and reporting period. The caller
  * must supply only usable counts. No case classification is inferred from a

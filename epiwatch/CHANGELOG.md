@@ -1,5 +1,19 @@
 # EpiWatch changes
 
+## 2026-12-22-r2
+
+- Widened forecast ranges with a small-sample allowance: the distance is the past
+  absolute error at rank 0.8 x (tests + 1), rounded up, instead of 0.8 x tests. One
+  shared rule now serves ridge, last count, the adaptive blend, planning and range tests.
+- Stated beside the forecast that this is not a guaranteed 80% range and that, in
+  simulated checks, later counts were often above it while malaria was rising. Forecasts already saved keep
+  the range they were issued with.
+- Replaced "Model recommendation" with "Method comparison". Ridge stays the default;
+  another method is only suggested for review when its error is at least 10% lower and
+  it was closer in at least two thirds of the replays.
+- Renamed the forecast CSV column "80th percentile absolute error" to "Range half-width
+  (past absolute errors)".
+
 ## 2026-12-22-r1
 
 - Extended the alert-rule registry (`phem-2022-alerts-v2`) to every row of PHEM

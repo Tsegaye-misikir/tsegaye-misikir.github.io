@@ -1,4 +1,4 @@
-// EpiWatch build: 2026-12-22-r1
+// EpiWatch build: 2026-12-22-r2
 'use strict';
 
 // A revision affects only evidence with an overlapping footprint and time window.

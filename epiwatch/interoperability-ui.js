@@ -1,4 +1,4 @@
-// EpiWatch build: 2026-12-22-r1
+// EpiWatch build: 2026-12-22-r2
 // Mappings belong only to this dataset in this tab. No remote API is called.
 let interoperabilityMapping = null, interoperabilityRevision = 0, interoperabilityEditor = null;
 function resetInteroperability() {

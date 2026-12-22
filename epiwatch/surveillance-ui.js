@@ -1,4 +1,4 @@
-// EpiWatch build: 2026-12-22-r1
+// EpiWatch build: 2026-12-22-r2
 // Disease-specific presentation over EpiWatch's existing, revision-aware summaries.
 // Weekly inputs do not contain suspected/confirmed classifications or onset dates.
 function diseaseSummaryRows() {

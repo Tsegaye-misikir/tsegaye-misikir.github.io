@@ -1,4 +1,4 @@
-// EpiWatch build: 2026-12-22-r1
+// EpiWatch build: 2026-12-22-r2
 // The local classifier chooses a calculation, never a value or a clinical action.
 // Its vocabulary and training examples are fixed. Questions do not train it.
 const ewAssistant=(()=>{

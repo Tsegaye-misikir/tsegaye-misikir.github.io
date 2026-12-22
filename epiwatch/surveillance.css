@@ -1,4 +1,4 @@
-/* EpiWatch build: 2026-12-22-r1 */
+/* EpiWatch build: 2026-12-22-r2 */
 .disease-summary,.surveillance-signals{margin-block:18px}
 .disease-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-block:18px}
 .disease-card{border:1px solid #dbe5ec;border-radius:12px;padding:16px;background:#f8fbfc;min-width:0}

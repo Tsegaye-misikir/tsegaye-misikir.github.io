@@ -214,6 +214,26 @@ Comparison counts remain visible. These are retrospective comparisons using
 current revisions, not a claim of prospective validation or guaranteed accuracy.
 No method is automatically selected from a small comparison sample.
 
+### Forecast range and method comparison
+
+Each range extends the same distance above and below the estimate. The distance is the
+method's past absolute error at rank `0.8 x (tests + 1)`, rounded up, over 6-12 replays
+at that lead. It covers at least 80% of past errors, not a guaranteed 80% of future counts.
+
+In simulated checks with datasets not used to choose the rule, about 86% of later counts
+fell inside. The share was lower for malaria: about 65% at four weeks for regions and zones
+(56% before this rule) and about 62% for woredas. While malaria was rising, later counts
+were above the range about 1 time in 4 at one week and about half the time at four weeks
+(47% for regions and zones, 63% for woredas).
+These figures come from simulated data only and have not been checked on real reports.
+
+**Method comparison** keeps ridge as the default. In simulated checks at
+one to three weeks, always choosing the
+method with the lowest replay error gave larger later errors than keeping ridge in most
+comparisons. Malaria was an exception, mainly in zones and woredas, where that choice did
+slightly better. Four-week choices could not be checked. Methods flagged for review beat ridge only about half the time, so a flag is
+a reason to look closer, not a recommendation to switch.
+
 ## Loading and mobile access
 
 The HTML shell, application code, styles, reporting directory and fonts are separate

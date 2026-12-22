@@ -1,4 +1,4 @@
-// EpiWatch build: 2026-12-22-r1
+// EpiWatch build: 2026-12-22-r2
 // Browse reporting units independently of map coverage; preserve disease/week scope.
 let districtQuery='',districtPage=0,districtPageSize=25,districtSort='name',districtWindow=26,districtCache=null;
 function resetDistrictExplorer(){districtQuery='';districtPage=0;districtPageSize=25;districtSort='name';districtWindow=26;districtCache=null;}

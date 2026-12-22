@@ -1,4 +1,4 @@
-/* EpiWatch build: 2026-12-22-r1 */
+/* EpiWatch build: 2026-12-22-r2 */
 .rv-open{max-width:100%;margin:4px 0;white-space:normal;color:var(--ink);height:auto;min-height:42px;line-height:1.35;padding:8px 14px}
 .dc-lead:has(.rv-open){display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
 @media(max-width:640px){.dc-lead .rv-open{width:100%}}

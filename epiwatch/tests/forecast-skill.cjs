@@ -92,6 +92,67 @@ test('real ridge replay errors produce the same skill assessment as manual paire
   }
 });
 
+test('range distance allows for few tests and never exceeds the largest past error', () => {
+  const c = harness();
+  vm.runInContext(section('function forecastSeries(', 'function narrative('), c);
+  // Unsorted input, and rank .8(k+1): 6 -> 6, 7 -> 7, 8 -> 8, 9 -> 8, 10 -> 9, 11 -> 10, 12 -> 11.
+  const ranks = { 6: 6, 7: 7, 8: 8, 9: 8, 10: 9, 11: 10, 12: 11 };
+  for (const [k, rank] of Object.entries(ranks)) {
+    const errors = Array.from({ length: +k }, (_, i) => i + 1).reverse(), before = [...errors];
+    assert.equal(c.errorRadius(errors), rank);
+    assert.deepEqual(errors, before);
+  }
+});
+
+test('ridge ranges use the shared rule and cover at least 80% of their own past errors', () => {
+  const c = harness();
+  vm.runInContext(section('function forecastSeries(', 'function narrative('), c);
+  const history = Array.from({ length: 49 }, (_, i) => ({
+    week: `2026-W${String(i + 1).padStart(2, '0')}`,
+    cases: Math.round(120 + 2 * i + 30 * Math.sin(i / 3)),
+    expected: 100, valid: 100, completeness: 100, timeliness: 90,
+  }));
+  const results = c.forecastSeries(history).results.filter(r => r.ok);
+  assert.ok(results.length > 0);
+  for (const r of results) {
+    const errors = r.errors.map(e => Math.abs(e.actual - e.prediction));
+    assert.equal(r.radius, c.errorRadius(errors));
+    assert.equal(r.high, r.prediction + r.radius);
+    assert.equal(r.low, Math.max(0, r.prediction - r.radius));
+    assert.ok(errors.filter(e => e <= r.radius).length >= .8 * errors.length);
+  }
+});
+
+function advice(rows) {
+  const mean = k => rows.reduce((s, t) => s + Math.abs(t[k] - t.actual), 0) / rows.length;
+  return { ok: true, tests: rows, last: 1, ridge: 2, prediction: 3, lastMae: mean('last'), ridgeMae: mean('ridge'), mae: mean('prediction') };
+}
+const replay = (ridge, last, blend) => ({ actual: 100, ridge: 100 + ridge, last: 100 + last, prediction: 100 + blend });
+function comparison() {
+  const c = harness();
+  vm.runInContext(section('function bestAdvice(', 'function freezeAdvice('), c);
+  return c;
+}
+
+test('a method is flagged only for a clear and consistent gap over ridge', () => {
+  const c = comparison(), rows = (count, ...e) => Array.from({ length: count }, () => replay(...e));
+  assert.equal(c.adviceReview(advice(rows(12, 10, 9, 20))).review.key, 'last');
+  assert.equal(c.adviceReview(advice(rows(12, 10, 9.1, 20))).review, null);
+  // One very large ridge error lowers the average gap, but last count was closer only 7 of 12 times.
+  assert.equal(c.adviceReview(advice([...rows(6, 10, 5, 20), ...rows(5, 5, 6, 20), replay(90, 5, 20)])).review, null);
+  assert.equal(c.adviceReview(advice([...rows(8, 10, 5, 20), ...rows(4, 5, 6, 20)])).review.key, 'last');
+  // The blend has the lowest error; the flag follows it rather than last count.
+  assert.equal(c.adviceReview(advice(rows(12, 10, 8, 5))).review.key, 'blend');
+});
+
+test('ties, perfect ridge replays and short histories never produce a flag', () => {
+  const c = comparison(), rows = (count, ...e) => Array.from({ length: count }, () => replay(...e));
+  assert.equal(c.adviceReview(advice(rows(12, 5, 5, 5))).review, null);
+  assert.equal(c.adviceReview(advice(rows(12, 0, 0, 0))).review, null);
+  assert.equal(c.adviceReview(advice(rows(5, 10, 1, 1))), null);
+  assert.equal(c.adviceReview({ ok: false, tests: [] }), null);
+});
+
 test('forecast CSV keeps eligibility, skill, and historical evidence aligned by horizon', () => {
   let downloaded;
   const results = [evaluated(12, 10), evaluated(8, 10, { h: 2 }),

@@ -57,6 +57,27 @@ let browser, server, url;
   assert.equal(blend.prediction,a.prediction);
   assert.equal(blend.radius,a.radius);
   assert.equal(blend.mae,a.mae);
+  // Every place that draws a range must use the same rule.
+  assert.equal(await p.evaluate(()=>activeForecast().results.concat(model.forecast.results).filter(r=>r.ok).every(r=>r.radius===errorRadius(r.errors.map(e=>Math.abs(e.actual-e.prediction))))),true);
+  assert.equal(await p.evaluate(()=>model.forecast.results.filter(r=>r.ok).every(r=>{
+    const z=planCounts(model.forecast,r,'last');
+    return z.high-z.prediction===(z.prediction+errorRadius(r.errors.map(e=>Math.abs(e.actual-e.naive))))-z.prediction;
+  })),true);
+  // Range tests must score the rule that forecasts use. Ten or more replays separate it from rank .8k.
+  const bands = await p.evaluate(()=>{
+    const at=new Map(model.history.map((r,i)=>[r.week,i]));
+    return evCompare(model.history,model.forecast).filter(t=>t.ok).flatMap(t=>t.rows.filter(e=>e.intervals[0]).map(e=>{
+      const then=forecastSeries(model.history.slice(0,at.get(e.origin)+1)).results[t.h-1];
+      return {k:e.cal,same:e.intervals[0].hi===e.p[0]+errorRadius(then.errors.map(z=>Math.abs(z.actual-z.prediction)))};
+    }));
+  });
+  assert.ok(bands.some(x=>x.k>=10));
+  assert.ok(bands.every(x=>x.same));
+  const panel = await p.locator('#advice').textContent();
+  assert.match(panel,/Method comparison/);
+  assert.match(panel,/Ridge regression stays the default|Review (Last count|Adaptive blend) for this lead/);
+  assert.doesNotMatch(await p.locator('#content').textContent(),/recommendation/i);
+  assert.match(await p.locator('.fc-view').textContent(),/not a guaranteed 80% range/);
   assert.equal(blend.tests,a.tests.length);
   for (const name of ['reason','decision','owner']) await p.locator('#fc-form [name='+name+']').selectOption({index:1});
   await p.locator('#fc-form button[type=submit]').click();

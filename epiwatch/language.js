@@ -1,4 +1,4 @@
-// EpiWatch build: 2026-12-22-r1
+// EpiWatch build: 2026-12-22-r2
 // UI strings only. Report language, Ask responses and source values remain independent.
 const EpiWatchLanguage = (() => {
 'use strict';
@@ -268,7 +268,7 @@ Count=ብዛት
 Standard checks=መደበኛ ማጣሪያዎች
 # flagged=# ምልክት የተደረገባቸው
 Bulletin=ቡሌቲን
-Model recommendation=የሞዴል ምርጫ
+Method comparison=የዘዴዎች ንጽጽር
 Readiness map=የዝግጁነት ካርታ
 Decision & follow-up=ውሳኔና ክትትል
 View forecast as table=ትንበያውን በሰንጠረዥ ይመልከቱ

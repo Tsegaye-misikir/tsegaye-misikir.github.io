@@ -1,4 +1,4 @@
-// EpiWatch build: 2026-12-22-r1
+// EpiWatch build: 2026-12-22-r2
 // A reviewer's choice is specific to one series and one lead. The original
 // ridge series remains unchanged for comparisons, readiness and bulletins.
 const fcSelections = new WeakMap()
@@ -29,8 +29,7 @@ function fcChoiceRows(m,f,r,method){
   const prediction=blend?a.prediction:f.latest
   const errors=blend?a.tests.map(t=>({...t,naive:t.last})):r.errors.map(t=>({...t,prediction:t.naive}))
   if(!Number.isFinite(prediction)||prediction<0||errors.length<6)return null
-  const sorted=errors.map(e=>Math.abs(e.actual-e.prediction)).sort((x,y)=>x-y)
-  const radius=sorted[Math.ceil(sorted.length*.8)-1]
+  const radius=errorRadius(errors.map(e=>Math.abs(e.actual-e.prediction)))
   const change=prediction-f.baseline
   const mae=blend?a.mae:r.naiveMae,naiveMae=blend?a.lastMae:r.naiveMae
   return {ok:true,h:r.h,week:r.week,reason:'',prediction,low:Math.max(0,prediction-radius),high:prediction+radius,radius,

@@ -1,4 +1,4 @@
-// EpiWatch build: 2026-12-22-r1
+// EpiWatch build: 2026-12-22-r2
 "use strict";
 const icons={"Activity":"<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\"/>","MapPin":"<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>","CalendarDays":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"M8 14h.01\"/><path d=\"M12 14h.01\"/><path d=\"M16 14h.01\"/><path d=\"M8 18h.01\"/><path d=\"M12 18h.01\"/><path d=\"M16 18h.01\"/>","ChevronDown":"<path d=\"m6 9 6 6 6-6\"/>","ChevronLeft":"<path d=\"m15 18-6-6 6-6\"/>","ChevronRight":"<path d=\"m9 18 6-6-6-6\"/>","Upload":"<path d=\"M12 3v12\"/><path d=\"m17 8-5-5-5 5\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/>","FileChartColumn":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M8 18v-1\"/><path d=\"M12 18v-6\"/><path d=\"M16 18v-3\"/>","ClipboardCheck":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"m9 14 2 2 4-4\"/>","FileText":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>","Files":"<path d=\"M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8\"/><path d=\"M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z\"/><path d=\"M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1\"/>","Info":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","Download":"<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>","ArrowUpRight":"<path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/>","ArrowDownRight":"<path d=\"m7 7 10 10\"/><path d=\"M17 7v10H7\"/>","ArrowRight":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","TriangleAlert":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>","X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","CircleCheck":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","Clock3":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6h4\"/>","ShieldCheck":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>","Search":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>","Printer":"<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"/><path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\"/><rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\"/>","Check":"<path d=\"M20 6 9 17l-5-5\"/>","CircleHelp":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>","RotateCcw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","ListFilter":"<path d=\"M2 5h20\"/><path d=\"M6 12h12\"/><path d=\"M9 19h6\"/>","ZoomIn":"<circle cx=\"11\" cy=\"11\" r=\"8\"/><line x1=\"21\" x2=\"16.65\" y1=\"21\" y2=\"16.65\"/><line x1=\"11\" x2=\"11\" y1=\"8\" y2=\"14\"/><line x1=\"8\" x2=\"14\" y1=\"11\" y2=\"11\"/>","ZoomOut":"<circle cx=\"11\" cy=\"11\" r=\"8\"/><line x1=\"21\" x2=\"16.65\" y1=\"21\" y2=\"16.65\"/><line x1=\"8\" x2=\"14\" y1=\"11\" y2=\"11\"/>","Maximize2":"<path d=\"M15 3h6v6\"/><path d=\"m21 3-7 7\"/><path d=\"m3 21 7-7\"/><path d=\"M9 21H3v-6\"/>","Database":"<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"/><path d=\"M3 5V19A9 3 0 0 0 21 19V5\"/><path d=\"M3 12A9 3 0 0 0 21 12\"/>","FileSpreadsheet":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M8 13h2\"/><path d=\"M14 13h2\"/><path d=\"M8 17h2\"/><path d=\"M14 17h2\"/>","ChartNoAxesCombined":"<path d=\"M12 16v5\"/><path d=\"M16 14v7\"/><path d=\"M20 10v11\"/><path d=\"m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15\"/><path d=\"M4 18v3\"/><path d=\"M8 14v7\"/>","Layers":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","ArrowLeft":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>","NotebookTabs":"<path d=\"M2 6h4\"/><path d=\"M2 10h4\"/><path d=\"M2 14h4\"/><path d=\"M2 18h4\"/><rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"/><path d=\"M15 2v20\"/><path d=\"M15 7h5\"/><path d=\"M15 12h5\"/><path d=\"M15 17h5\"/>","ChartSpline":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M7 16c.5-2 1.5-7 4-7 2 0 2 3 4 3 2.5 0 4.5-5 5-7\"/>","ListChecks":"<path d=\"M13 5h8\"/><path d=\"M13 12h8\"/><path d=\"M13 19h8\"/><path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/>","Share2":"<circle cx=\"18\" cy=\"5\" r=\"3\"/><circle cx=\"6\" cy=\"12\" r=\"3\"/><circle cx=\"18\" cy=\"19\" r=\"3\"/><line x1=\"8.59\" x2=\"15.42\" y1=\"13.51\" y2=\"17.49\"/><line x1=\"15.41\" x2=\"8.59\" y1=\"6.51\" y2=\"10.49\"/>","CheckCheck":"<path d=\"M18 6 7 17l-5-5\"/><path d=\"m22 10-7.5 7.5L13 16\"/>","TrendingUp":"<path d=\"M16 7h6v6\"/><path d=\"m22 7-8.5 8.5-5-5L2 17\"/>","TrendingDown":"<path d=\"M16 17h6v-6\"/><path d=\"m22 17-8.5-8.5-5 5L2 7\"/>","BookOpen":"<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>","Plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","Minus":"<path d=\"M5 12h14\"/>","CalendarRange":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M16 2v4\"/><path d=\"M3 10h18\"/><path d=\"M8 2v4\"/><path d=\"M17 14h-6\"/><path d=\"M13 18H7\"/><path d=\"M7 14h.01\"/><path d=\"M17 18h.01\"/>"};
 
@@ -842,7 +842,7 @@ prediction:fit.prediction,naive:input[origin].cases})
 if(errors.length<6)return skip(h,'Too few historical comparisons. Six eligible tests in the latest 12 weeks are required.')
 const abs=errors.map(e=>Math.abs(e.actual-e.prediction)).sort((a,b)=>a-b)
 const mae=mean(abs),naiveMae=mean(errors.map(e=>Math.abs(e.actual-e.naive)))
-const radius=abs[Math.ceil(abs.length*.8)-1]
+const radius=errorRadius(abs)
 return {ok:true,h,week:future(h),reason:'',...current,
 low:Math.max(0,prediction-radius),high:prediction+radius,radius,
 change:prediction-baseline,changePct:baseline?100*(prediction-baseline)/baseline:null,
@@ -850,6 +850,13 @@ errors,tests:errors.length,mae,naiveMae,beatsNaive:mae<naiveMae}
 }
 const results=[1,2,3,4].map(horizon),ok=results.some(e=>e.ok)
 return {...meta,ok,reason:ok?'':results[0].reason,results}
+}
+// One rule for every forecast range. A new error is as likely to land in any gap
+// between past ones, so k tests need rank .8(k+1), not .8k. With six to eight
+// tests that is the largest past error.
+function errorRadius(errors){
+const sorted=[...errors].sort((a,b)=>a-b)
+return sorted[Math.min(sorted.length,Math.ceil((sorted.length+1)*4/5))-1]
 }
 
 function narrative(model, am=false) {
@@ -1603,11 +1610,11 @@ const caveat=`<p class="hint">Forecasts estimate reported counts. Changes in rep
 if(!f.ok)return `<div class="fc-view">${forecastCards(f)}${fcModelForm(r)}<section class="panel fc-hold" style="margin-top:16px"><h2>Forecast unavailable</h2><p>${esc(f.reason)}</p>${forecastSkillNotice(r)}${info}${caveat}</section>${advicePanel()}${ready}${fcDecision(r)}${archive}</div>`
 const outlook=r.ok?(r.low>f.baseline?'The full range is above the recent average.':r.high<f.baseline?'The full range is below the recent average.':'The range includes the recent average, so the direction is uncertain.'):''
 const change=r.ok?`${forecastSigned(r.change)}${r.changePct===null?'':` (${forecastPercent(r.changePct)})`}`:''
-return `<div class="fc-view">${forecastCards(f)}${fcModelForm(r)}<div class="fc-jump">${btn('adviceJump','Model recommendation','Layers','link')}<button type="button" class="link" id="fc-rdy-jump">${icon("MapPin")}Readiness map</button><button type="button" class="link" id="fc-jump">${icon("ClipboardCheck")}Decision &amp; follow-up${icon("ChevronDown")}</button></div><div class="panels">
+return `<div class="fc-view">${forecastCards(f)}${fcModelForm(r)}<div class="fc-jump">${btn('adviceJump','Method comparison','Layers','link')}<button type="button" class="link" id="fc-rdy-jump">${icon("MapPin")}Readiness map</button><button type="button" class="link" id="fc-jump">${icon("ClipboardCheck")}Decision &amp; follow-up${icon("ChevronDown")}</button></div><div class="panels">
 <section class="panel"><p class="hint"><strong>${ewText('Active forecast','የተመረጠ ትንበያ')} · ${r.methodLabel}</strong> ${ewText('The chart and decision log use the method selected for each lead.','ገበታውና የውሳኔ መዝገቡ ለየጊዜው የተመረጠውን ዘዴ ይጠቀማሉ።')}</p>${forecastSkillNotice(r)}<div class="between viewhead"><h2>${esc(metrics.cases)}</h2><strong class="fc-date">${esc(r.week)}</strong></div>
 ${r.ok?`<p class="fc-change"><b>${change}</b> vs. the latest four-week mean of ${forecastNumber(f.baseline)}</p>`:'<p class="hint">Forecast withheld for this week.</p>'}
 ${forecastPlot(f)}
-<div class="insight">${icon('Info')}<div><strong>${outlook}</strong> The shading uses the 80th percentile of historical absolute errors at each horizon. Future counts can fall outside this range.</div></div>
+<div class="insight">${icon('Info')}<div><strong>${outlook}</strong> ${ewText('The shading covers at least 80% of this method’s past errors at each lead, with an allowance for few tests. It is not a guaranteed 80% range. In simulated checks, when malaria was rising, later counts were often above the range: about 1 in 4 at one week and about half at four weeks, more in woredas. A narrower range at a longer lead does not mean more certainty.','ጥላው በእያንዳንዱ የትንበያ ጊዜ ከዘዴው ያለፉ ስህተቶች ቢያንስ 80% ይሸፍናል፤ ሙከራዎቹ ጥቂት ስለሆኑ ክልሉ በመጠኑ ሰፍቷል። ይህ የተረጋገጠ የ80% ክልል አይደለም። በማስመሰል ሙከራዎች ወባ እየጨመረ በነበረበት ጊዜ ቀጣይ ቁጥሮች ብዙ ጊዜ ከክልሉ በላይ ነበሩ፦ በአንድ ሳምንት ከ4 ውስጥ 1 ገደማ፣ በአራት ሳምንት ደግሞ ግማሽ ያህሉ፤ በወረዳዎች ከዚህም ይበልጣል። ለረጅም የትንበያ ጊዜ ጠባብ ክልል መታየቱ የበለጠ እርግጠኝነትን አያሳይም።')}</div></div>
 </section>
 ${r.ok?(r.choice==='ridge'?forecastFactors(r):fcAlternativeFactors(r)):`<section class="panel fc-hold"><h2>Forecast withheld for ${esc(r.week)}</h2><p>${esc(r.reason)}</p><small>Select another horizon to review its estimate.</small></section>`}
 </div>${advicePanel()}${ready}${fcDecision(r)}${r.ok?forecastTests(r):''}${archive}${info}${caveat}</div>`
@@ -1619,7 +1626,7 @@ const f=typeof activeForecast==='function'?activeForecast(model):model.forecast
 if(!f.ok)return
 const factors=model.forecast.results.find(r=>r.ok).factors
 const safe=v=>typeof v==='string'&&/^\s*[=+\-@]/.test(v)?"'"+v:v
-const header=['Source','Scope','Region','Zone','Woreda','Condition','Measure','Reference week','Horizon weeks','Target week','Selected','Method','Method selection reason','Ridge share','Source version','History weeks','Usable weeks','Latest count','Four-week mean','Status','Reason','Forecast','Indicative lower','Indicative upper','80th percentile absolute error','Change vs four-week mean','Change %','Training pairs','Training target mean','Tests','Model MAE','Last count MAE','Eligibility','Skill status','Relative MAE improvement %','Evaluation type',...factors.flatMap(x=>[x.label+' input',x.label+' training mean',x.label+' contribution'])]
+const header=['Source','Scope','Region','Zone','Woreda','Condition','Measure','Reference week','Horizon weeks','Target week','Selected','Method','Method selection reason','Ridge share','Source version','History weeks','Usable weeks','Latest count','Four-week mean','Status','Reason','Forecast','Indicative lower','Indicative upper','Range half-width (past absolute errors)','Change vs four-week mean','Change %','Training pairs','Training target mean','Tests','Model MAE','Last count MAE','Eligibility','Skill status','Relative MAE improvement %','Evaluation type',...factors.flatMap(x=>[x.label+' input',x.label+' training mean',x.label+' contribution'])]
 const rows=f.results.map(r=>[model.simulated?model.varied?'Simulation (varied reporting)':'Simulation':'Local CSV',model.place,area[0],area[1],area[2],model.meta.name,metrics.cases,week,r.h,r.week,r.h===horizon?'Yes':'No',r.choice?fcModelNames[r.choice][0]:f.method,r.motive?fcMotives[r.motive][0]:'',r.weight??(r.ok?1:null),model.sourceVersion,f.history,f.usable,f.latest,f.baseline,r.ok?'For expert review':'Withheld',r.reason,r.prediction,r.low,r.high,r.radius,r.change,r.changePct,r.train,r.intercept,r.tests,r.mae,r.naiveMae,forecastSkill(r).eligibility,forecastSkill(r).label,forecastSkill(r).improvement,'Retrospective paired comparisons; not prospective validation',...factors.flatMap((_,i)=>{
 const a=r.factors?.[i]
 return [a?.value,a?.mean,a?.contribution]
@@ -2970,8 +2977,7 @@ function planPoint(f,r,method){return method==='last'?f.latest:r.prediction}
 function planCounts(f,r,method){
 if(method!=='last')return r
 const prediction=f.latest
-const errors=r.errors.map(e=>Math.abs(e.actual-e.naive)).sort((a,b)=>a-b)
-const radius=errors[Math.ceil(.8*errors.length)-1]
+const radius=errorRadius(r.errors.map(e=>Math.abs(e.actual-e.naive)))
 return {low:Math.max(0,prediction-radius),prediction,high:prediction+radius}
 }
 const planFields=[
@@ -3043,7 +3049,7 @@ ${limit>1?`<details class="plan-deliveries"${Object.values(a.deliveries).some(Bo
 <div class="plan-form">${f.results.slice(1,limit).map((r,i)=>`<label>${esc(r.week)} · units<input type="number" min="0" max="1000000000000000" required step="1" id="plan_due_${i+1}" value="${a.deliveries[r.week]??0}"></label>`).join('')}</div></details>`:''}
 ${planDraft.revised?'<p class="hint">Source revised · Untouched default stock and staffing have been recalculated. Check any manual assumptions against the revised forecast.</p>':''}</div>
 <details><summary>How estimates and defaults work</summary>
-<p>Ridge regression fits a model for each lead. Last count repeats the latest usable count for every week. For each method, we add and subtract the 80th percentile of its absolute errors at that lead on the same historical tests, with a minimum count of zero. The accuracy comparison uses the mean absolute error.</p>
+<p>Ridge regression fits a model for each lead. Last count repeats the latest usable count for every week. For each method, we add and subtract a distance covering at least 80% of its absolute errors at that lead on the same historical tests, with an allowance for few tests and a minimum count of zero. The accuracy comparison uses the mean absolute error.</p>
 <p>Each week, multiply the unrounded count by units per count, then add the buffer percentage. Round up to whole units. Add each scheduled delivery once before its week’s demand. Negative balances show accumulated unmet demand.</p>
 <p>Multiply the count by minutes and divide by minutes per shift. Round up to whole staff shifts. Unused shifts expire each week. A shift is one person working for the chosen hours.</p>
 <p>The example starts with two units on hand per latest observed count and enough shifts to cover that week at 10 minutes per count and eight hours per shift. Supply and staffing assumptions are hypothetical, including for local files. Drafts are kept separately by area, indicator and reference week in this tab. Reloading or replacing the dataset clears them.</p></details>
@@ -3355,7 +3361,7 @@ const then=folds.get(i).results[r.h-1]
 const cal=then.ok?then.errors.map(z=>estimate(z,r.h).map(v=>Math.abs(v-z.actual))):[]
 const intervals=p.map((v,k)=>{
 if(cal.length<6||cal.some(a=>a.length!==4))return null
-const d=cal.map(a=>a[k]).sort((a,b)=>a-b)[Math.ceil(.8*cal.length)-1]
+const d=errorRadius(cal.map(a=>a[k]))
 const lo=Math.max(0,v-d),hi=v+d
 return {lo,hi,hit:lo<=e.actual&&e.actual<=hi}
 })
@@ -3424,7 +3430,7 @@ return `<section class="panel ev-panel" id="ev-panel"><div class="between viewhe
 <p>Counts are rounded for display. Threshold comparisons, errors and CSV exports use the unrounded values. Its threshold setting also applies in Forecasts. The reference week precedes the target by the selected lead time. Each method uses information through the reference week only. This replay uses the values currently recorded for past weeks, which may include later corrections.</p>
 <p>Ridge regression uses recent counts and reporting quality. The two benchmarks repeat the last count or the average of the last four weeks. Five-neighbor regression averages outcomes following the five closest historical four-week sequences using Euclidean distance on square-root counts. Each historical outcome must already be known at the reference week.</p>
 <p>We score the same raw ridge estimates as Forecasts, including any negative fits, alongside the other methods. At least six matched target weeks are required. Only weekly counts with at least 60% usable reports enter the comparison. The Methods panel explains the remaining eligibility checks.</p>
-<p>To test a range, we rerun the forecast as of that reference week. If eligible, each method uses the 80th percentile of its own absolute errors across at least six earlier targets in the preceding 12 weeks, including the reference week. Each range extends this distance both ways from the estimate with a floor of zero. Coverage is the share containing the actual count. We show coverage only after six matched ranges.</p>
+<p>To test a range, we rerun the forecast as of that reference week. If eligible, each method uses the distance covering at least 80% of its own absolute errors, with an allowance for few tests, across at least six earlier targets in the preceding 12 weeks, including the reference week. Each range extends this distance both ways from the estimate with a floor of zero. Coverage is the share containing the actual count. We show coverage only after six matched ranges.</p>
 </details></section>`
 }
 document.addEventListener('click',e=>{
@@ -4622,8 +4628,7 @@ tests.push({...p,weight:prior.weight,prediction:blend(p,prior.weight),n:prior.pa
 }
 if(tests.length>=6){
 const mae=k=>tests.reduce((s,p)=>s+Math.abs(p[k]-p.actual),0)/tests.length
-const errors=tests.map(p=>Math.abs(p.prediction-p.actual)).sort((a,b)=>a-b)
-const radius=errors[Math.ceil(.8*errors.length)-1]
+const radius=errorRadius(tests.map(p=>Math.abs(p.prediction-p.actual)))
 Object.assign(result,{mae:mae('prediction'),lastMae:mae('last'),ridgeMae:mae('ridge'),
 radius,low:Math.max(0,result.prediction-radius),high:result.prediction+radius})
 }
@@ -4647,26 +4652,44 @@ const choices=[
 ]
 return choices.sort((a,b)=>a[3]-b[3])[0]
 }
+// In simulated checks at one to three weeks, switching to the lowest replay error made
+// later forecasts worse than keeping ridge overall, though malaria was an exception. Only a clear, consistent gap is worth a review.
+function adviceReview(a){
+if(!bestAdvice(a))return null
+const gap=(t,k)=>Math.abs(t[k]-t.actual)
+const rivals=[['last','last',a.last,a.lastMae],['blend','prediction',a.prediction,a.mae]].map(([key,field,estimate,mae])=>({
+key,estimate,mae,closer:a.tests.filter(t=>gap(t,field)<gap(t,'ridge')).length,
+lower:a.ridgeMae>0?100*(1-mae/a.ridgeMae):0
+})).sort((x,y)=>x.mae-y.mae)
+const review=rivals.find(r=>a.ridgeMae>0&&r.mae*10<=a.ridgeMae*9+1e-9&&r.closer*3>=a.tests.length*2)||null
+return {review,rival:review||rivals[0]}
+}
 function freezeAdvice(m,h){
 const a=getAdvice(m,h)
 return Object.freeze({algorithm:'adaptive-v1',weight:a.weight,prediction:a.prediction,low:a.low,high:a.high,last:a.last,n:a.n,tests:a.tests.length,method:bestAdvice(a)?.[1]||null,reason:a.reason})
 }
 function advicePanel(m=model,h=horizon){
-const a=getAdvice(m,h),k=a.tests.length,winner=bestAdvice(a)
+const a=getAdvice(m,h),k=a.tests.length,verdict=adviceReview(a),t=ewText
 const evidence='In each area, indicator and lead, test ridge weights of 0%, 25%, 50%, 75% and 100% against the last count. Minimise mean absolute error (MAE) over the latest 12 target weeks with at least six usable outcomes. Ties favour a smaller ridge weight. Refit at each historical issue date using only outcomes known by that week. These replays use the current source revision, so late corrections can differ from information available at the time.'
-const head=`<div class="between ew-flex"><div><span class="ix-tag">Adaptive forecasting · ${h} week${h===1?'':'s'} ahead · ${esc(a.week)}</span><h2>Model recommendation</h2></div>${a.ok?btn('adviceCSV','Export replay','Download','link'):''}</div>`
+const head=`<div class="between ew-flex"><div><span class="ix-tag">Adaptive forecasting · ${h} week${h===1?'':'s'} ahead · ${esc(a.week)}</span><h2>Method comparison</h2></div>${a.ok?btn('adviceCSV','Export replay','Download','link'):''}</div>`
 if(!a.ok)return `<section class="panel ix-panel af-panel" id="advice" tabindex="-1">${head}<p>Adaptive estimate withheld. ${esc(a.reason)}</p><details><summary>How eligibility works</summary><p>${evidence}</p></details></section>`
-const title=winner?'Lowest replay error · '+winner[1]:'Recommendation withheld'
-const lead=winner?'Its current estimate is '+n(winner[2])+' '+ixCount(m)+'. '+(winner[0]==='blend'?'The adaptive approach had lower error than both single methods.':'The adaptive approach did not outperform both single methods.'):'Only '+k+' eligible replay outcomes. Six are needed before comparing errors or displaying a range.'
-const row=(method,key,mae)=>`<div><small>${method}</small><strong>${n(a[key])}</strong><span>${mae==null?'Error unavailable':'MAE '+n(mae)}</span></div>`
+const {review,rival}=verdict||{},name=rival&&fcChoiceName(rival.key)
+const title=!verdict?t('Comparison withheld','ንጽጽሩ አይገኝም'):review?t('Review '+name+' for this lead','ለዚህ የትንበያ ጊዜ '+name+' ይገምግሙ'):t('Ridge regression stays the default','ሪጅ ሪግሬሽን መደበኛ ዘዴ ሆኖ ይቀጥላል')
+const share=rival&&pct(rival.lower)
+const lead=!verdict?t('Only '+k+' eligible replay outcomes. Six are needed before comparing errors or displaying a range.','ብቁ ሙከራዎች '+k+' ብቻ ናቸው። ለማነጻጸር ስድስት ያስፈልጋሉ።'):
+review?t('Its average error was '+share+' lower than ridge and it was closer in '+rival.closer+' of '+k+' replays. Treat this as a reason to look closer. '+(h<4?'In simulated checks, switching on this evidence did not reliably improve later forecasts.':'Switching at this lead has not been checked against later outcomes.'),'አማካይ ስህተቱ ከሪጅ በ'+share+' ያነሰ ሲሆን ከ'+k+' ሙከራዎች በ'+rival.closer+' የተሻለ ነበር። ይህን ለተጨማሪ ግምገማ ምክንያት ብቻ አድርገው ይውሰዱት። '+(h<4?'በማስመሰል ሙከራዎች ዘዴ መቀየር ቀጣይ ትንበያዎችን በአስተማማኝ ሁኔታ አላሻሻለም።':'ለዚህ የትንበያ ጊዜ ዘዴ መቀየር ከቀጣይ ውጤቶች ጋር አልተረጋገጠም።')):
+rival.mae<a.ridgeMae?t(name+' had lower average error, but the difference was small or inconsistent across '+k+' replays.','የ'+name+' አማካይ ስህተት ዝቅተኛ ነበር፤ ነገር ግን ልዩነቱ በ'+k+' ሙከራዎች ትንሽ ወይም ወጥነት የሌለው ነበር።'):
+t('Neither alternative had lower average error across '+k+' replays.','በ'+k+' ሙከራዎች ከአማራጮቹ ዝቅተኛ አማካይ ስህተት ያሳየ የለም።')
+const error=x=>x.toLocaleString('en',{maximumFractionDigits:x<100?1:0})
+const row=(method,key,mae)=>`<div><small>${method}</small><strong>${n(a[key])}</strong><span>${mae==null?'Error unavailable':'MAE '+error(mae)}</span></div>`
 return `<section class="panel ix-panel af-panel" id="advice" tabindex="-1">${head}
-<div class="ix-advice${winner?'':' caution'}">${icon('ChartSpline')}<div><b>${title}.</b> ${lead}</div></div>
+<div class="ix-advice${verdict?'':' caution'}">${icon('ChartSpline')}<div><b>${title}${t('.','።')}</b> ${lead}</div></div>
 <div class="ix-stats">${row('Adaptive blend','prediction',a.mae)}${row('Ridge regression','ridge',a.ridgeMae)}${row('Last count','last',a.lastMae)}</div>
 <div class="af-weights"><div><strong>${pct(a.weight*100)} ridge</strong><strong>${pct(100-a.weight*100)} last count</strong></div>
 <span aria-hidden="true"><i style="width:${100*a.weight}%"></i></span></div>
-<p>Weights fitted on ${a.n} completed comparisons. ${a.low!=null?'Adaptive historical error range '+n(a.low)+'–'+n(a.high)+' using the 80th percentile of absolute replay errors. Future values may fall outside this range.':''}</p>
-<p class="hint">${k} paired replay outcomes · ${k>=10?'More historical evidence':k>=6?'Limited historical evidence':'Insufficient historical evidence'}. This comparison uses only forecasts that could have been issued under the eligibility rules. ${ewText('The recommendation does not change your selected method.','ምክረ ሃሳቡ የመረጡትን ዘዴ አይቀይርም።')} Historical performance does not guarantee future accuracy.</p>
-<details><summary>How were weights learned? · ${k} replay results</summary><p>${evidence} Compare all three methods on the same target weeks. Equal errors favour last count, then ridge. The 10-outcome label describes sample size only.</p>
+<p>Weights fitted on ${a.n} completed comparisons. ${a.low!=null?'Adaptive historical error range '+n(a.low)+'–'+n(a.high)+' covering at least 80% of absolute replay errors, with an allowance for few tests. Future values may fall outside this range.':''}</p>
+<p class="hint">${k} paired replay outcomes · ${k>=10?'More historical evidence':k>=6?'Limited historical evidence':'Insufficient historical evidence'}. This comparison uses only forecasts that could have been issued under the eligibility rules. ${t('This comparison does not change your selected method.','ይህ ንጽጽር የመረጡትን ዘዴ አይቀይርም።')} Its replays can differ from those under Historical performance, so the two panels may disagree. Historical performance does not guarantee future accuracy.</p>
+<details><summary>How were weights learned? · ${k} replay results</summary><p>${evidence} Compare all three methods on the same target weeks. A review is suggested only when a method’s average error is at least 10% lower than ridge and it was closer in at least two thirds of the replays. The 10-outcome label describes sample size only.</p>
 ${k?`<div class="scroll" tabindex="0" aria-label="Adaptive historical forecasts"><table class="grid"><thead><tr><th>Issued</th><th>Target</th><th>Fit pairs</th><th>Ridge share</th><th>Blend</th><th>Ridge</th><th>Last</th><th>Observed</th></tr></thead><tbody>${a.tests.map(t=>`<tr><td>${t.origin}</td><td>${t.week}</td><td>${t.n}</td><td>${pct(100*t.weight)}</td><td>${n(t.prediction)}</td><td>${n(t.ridge)}</td><td>${n(t.last)}</td><td>${n(t.actual)}</td></tr>`).join('')}</tbody></table></div>`:''}</details>
 <div class="row ew-flex">${btn('analyze-evaluation','Compare four base methods','Layers','link')}${btn('analyze-scenario','Test a scenario','ChartSpline','link')}</div></section>`
 }
@@ -5188,7 +5211,7 @@ modal('Methods & sources',`<p>EpiWatch Ethiopia is an independent research demo 
 <h3>Pattern monitoring</h3><p>Data quality adds a separate scan to the five standard checks shown elsewhere. Each indicator is compared with its own history in the same local unit over 8 to 12 prior weeks. A nearest-neighbor model checks whether the count and its change look unusual together. Duration rules also flag repeated positive values or disrupted reporting. Scores show how far a pattern exceeds its review threshold. Please verify these signals against source records. Original counts stay unchanged.</p>
 <h3>Explainable forecasting</h3><p>For each of the next four weeks we fit a separate ridge regression with standardized inputs and a penalty of 4. The features are the last count, the one-week change, the four-week mean, the count four weeks earlier, completeness and timeliness. The contributions and training target mean give the prediction before rounding. Counts are displayed as whole numbers and percentages to one decimal. Rounded parts can differ slightly from the displayed total. Correlated features can share predictive information. Contributions do not establish causality.</p>
 <p>Forecasts require at least 24 consecutive weeks, 18 usable weeks including the latest five, and variation in counts. Each usable week requires at least 60% valid reporting. At least eight usable weeks must have positive counts, including two in the latest eight weeks. Each fit needs 12 training pairs and each forecast needs at least six historical comparisons.</p>
-<p>Historical tests replay eligible targets in the last 12 weeks using current revisions through each earlier reference week. Only saved forecasts preserve the estimate as issued. We compare mean absolute error with repeating the last observed count. The range extends one 80th percentile absolute test error in each direction, bounded below by zero. Its coverage is uncertain. The model estimates reported counts and cannot provide personal risks, causes or outbreak probabilities.</p>
+<p>Historical tests replay eligible targets in the last 12 weeks using current revisions through each earlier reference week. Only saved forecasts preserve the estimate as issued. We compare mean absolute error with repeating the last observed count. The range extends the same distance in each direction, bounded below by zero. That distance is the absolute test error at rank 0.8 × (tests + 1), rounded up, so it covers at least 80% of past errors. Coverage of future counts is not guaranteed. In simulated checks, about 86% of later counts fell inside overall, but only about 60–65% for malaria four weeks ahead. Misses were mostly above the range while malaria was rising. The model estimates reported counts and cannot provide personal risks, causes or outbreak probabilities.</p>
 <h3>Bulletins</h3><p>English and Amharic templates turn the filtered totals, coverage, area comparisons and one-week forecast into draft narratives in this browser. Monthly reporting assigns ISO weeks to the calendar month containing Thursday. Different length months are compared by weekly average. The default uses the latest complete reporting month available by the selected week. Where none is available, a partial month is labeled and excluded from comparisons.</p>
 <p>Review marks apply to one language, area, indicator and period in this tab. They record checks, without authorizing publication. Check the figures and translations with a qualified reviewer. No text is sent to an external model. Nothing is published automatically.</p>
 <h3>Surveillance intelligence</h3>
@@ -5373,10 +5396,10 @@ if(active)(wasUp?panel.querySelector('[data-act="up"]'):$('#mapTitle'))?.focus({
 })
 }
 async function init(){
-const response=await fetch('./directory-v1.json?v=2026-12-22-r1',{credentials:'same-origin'})
+const response=await fetch('./directory-v1.json?v=2026-12-22-r2',{credentials:'same-origin'})
 if(!response.ok)throw Error('Reporting directory unavailable')
 const directory=await response.json()
-if(directory.build!=='2026-12-22-r1'||!Array.isArray(directory.data)||!Array.isArray(directory.data[0]))throw Error('Reporting directory version mismatch')
+if(directory.build!=='2026-12-22-r2'||!Array.isArray(directory.data)||!Array.isArray(directory.data[0]))throw Error('Reporting directory version mismatch')
 ;[geo,geometry,mapData]=directory.data
 // Let the loading shell paint before generating and summarizing the simulation.
 await new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0)))

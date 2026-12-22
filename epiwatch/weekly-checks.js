@@ -1,4 +1,4 @@
-// EpiWatch build: 2026-12-22-r1
+// EpiWatch build: 2026-12-22-r2
 // Preserve the question's requested horizon. Reject calendar requests instead of
 // quietly opening a one-week forecast or treating a calendar month as four weeks.
 function ewForecastRequest(text,origin) {
