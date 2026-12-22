@@ -1,5 +1,23 @@
 # EpiWatch changes
 
+## 2026-12-22-r1
+
+- Extended the alert-rule registry (`phem-2022-alerts-v2`) to every row of PHEM
+  Table 4-5 whose alert is a single suspected case, death or exposure: added AEFI,
+  smallpox, chikungunya, guinea worm, dengue, COVID-19, maternal death, perinatal
+  death and rabies. The panel states how many indicators have a rule and lists
+  immediately notifiable indicators that have reports but no rule.
+- Applied the viral hemorrhagic fever alert to Ebola, Marburg and Lassa. Positive
+  reports now appear under All priorities while staying outside national totals.
+- Positive but conflicting or inconsistent reports now request review instead of
+  being counted as nothing to review. Their size remains unknown.
+- Back and Forward now move between sections, tools and areas, and never replace a
+  simulation that holds session work. Leaving or reloading asks for confirmation when
+  imported data, reviews, corrections, planning entries, populations or mappings that
+  are not saved on the device would be lost.
+- Resource planning now reports supply units not covered in the week they are needed,
+  weeks with a deficit and the largest deficit, so a late delivery cannot hide a gap.
+
 ## 2026-12-21-r4
 
 - Connected the bilingual AI Surveillance Assistant to the dashboard with

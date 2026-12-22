@@ -1,4 +1,4 @@
-// EpiWatch build: 2026-12-21-r4
+// EpiWatch build: 2026-12-22-r1
 // Each unit contributes at most once to the accounting identity. Sensitivity
 // checks are independent subsets of matched reporters, never additional terms.
 const ewCauses = (() => {

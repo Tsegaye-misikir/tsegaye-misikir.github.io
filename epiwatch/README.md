@@ -98,20 +98,28 @@ saved-session compatibility; they are not a clinical measure.
 ## Initial alert-rule registry
 
 `surveillance-rules.js` is a dependency-free module with browser and CommonJS
-exports. Rule version `phem-2022-alerts-v1` cites individual pages of the
+exports. Rule version `phem-2022-alerts-v2` cites individual pages of the
 [Ethiopia PHEM second-edition guideline, December 2022, Table 4-5](https://cerphi.gov.et/wp-content/uploads/2025/06/PHEM_Guideline_Second_Edition_December_2022-5_compressed.pdf#page=77).
 This is an initial subset, not a complete implementation of national notification
 requirements. Applicable guidance and case definitions need expert validation
 before operational deployment.
 
 Single-suspected-case alert rules cover cholera, measles, anthrax, AFP, tetanus,
-yellow fever, VHF, mpox and Rift Valley fever. Existing weekly input formats do
+yellow fever, VHF, mpox, Rift Valley fever, AEFI, smallpox, chikungunya, guinea worm,
+dengue and COVID-19. The VHF row also covers Ebola, Marburg and Lassa, which stay
+outside national totals but appear in the signals panel when positive. Maternal and
+perinatal deaths alert on a single death. Rabies alerts on a single exposure, which
+weekly case counts do not record, so zero rabies cases is never read as no signal.
+Brucellosis, obstetric fistula, SARS and new influenza subtypes have no single-event
+alert threshold in the table; the panel lists them separately when reported. Existing weekly input formats do
 **not** carry suspected/confirmed classification or event dates. Consequently,
 positive usable counts create **review candidates**, not verified threshold
 crossings. The UI identifies affected local units and links to that indicator and
 geographic scope. CSV evidence includes the source revision, week, rule version,
 guideline, threshold and evaluation limitations. Conflicting/inconsistent counts
-are excluded using the existing validation engine.
+are excluded from totals by the existing validation engine. For
+single-event rules, if any excluded submission is above zero the indicator still
+requests review and lists the values as submitted. Malaria's seasonal rule stays unassessed.
 
 The pure rule evaluator supports explicitly classified counts for future data
 adapters, but the current app deliberately supplies `classification: 'unspecified'`.

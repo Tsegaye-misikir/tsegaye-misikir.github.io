@@ -1,4 +1,4 @@
-// EpiWatch build: 2026-12-21-r4
+// EpiWatch build: 2026-12-22-r1
 // UI strings only. Report language, Ask responses and source values remain independent.
 const EpiWatchLanguage = (() => {
 'use strict';
@@ -119,8 +119,11 @@ Usable counts=ለትንተና የሚውሉ ቁጥሮች
 # / # counts usable=# / # ቁጥሮች ለትንተና ይውላሉ
 Changes compare available reports and can reflect reporting gaps. Open an indicator to compare the same reporters. A dash means no usable count; zero means a reported zero.=ለውጦቹ የደረሱ ሪፖርቶችን ያነጻጽራሉ። የሪፖርት ክፍተት ሊያንጸባርቁ ይችላሉ። ተመሳሳይ ሪፖርት አቅራቢዎችን ለማነጻጸር አመልካቹን ይክፈቱ። ሰረዝ ለትንተና የሚውል ቁጥር እንደሌለ፣ ዜሮ ደግሞ ዜሮ እንደተመዘገበ ያሳያል።
 Disease signals for review=ግምገማ የሚፈልጉ የበሽታ ምልክቶች
+Review required — conflicting positive reports=ግምገማ ያስፈልጋል — የሚጋጩ ሪፖርቶች አሉ
+Reported, but no alert rule here:=ሪፖርት ተደርጓል፣ ግን እዚህ የማንቂያ ደንብ የለውም፦
+Alert rules cover # of # national indicators in this dataset. An indicator without a rule may still need notification or investigation.=የማንቂያ ደንቦቹ ከ%2 ብሔራዊ አመልካቾች ውስጥ %1 አመልካቾችን ይሸፍናሉ። ደንብ የሌለው አመልካችም ማሳወቂያ ወይም ምርመራ ሊያስፈልገው ይችላል።
 Export signal evidence=የምልክቱን ማስረጃ ያውርዱ
-# indicators need case-definition review.|# indicator needs case-definition review.=የ# አመልካቾች የበሽታ መስፈርት ግምገማ ያስፈልጋል።
+# indicators need review.|# indicator needs review.=የ# አመልካቾች ግምገማ ያስፈልጋል።
 Simulated signals only. Weekly counts have no suspected/confirmed classification or event dates. These are review candidates, not confirmed outbreaks. Immediate notifications must follow the official reporting route.=ምናባዊ ምልክቶች ብቻ። ሳምንታዊ ቁጥሮቹ የተጠረጠሩና የተረጋገጡ ጉዳዮችን አይለዩም፣ የክስተት ቀንም የላቸውም። ምልክቶቹ ለግምገማ ብቻ ናቸው፣ ወረርሽኝ አያረጋግጡም። አስቸኳይ ማሳወቂያዎች በይፋዊው መንገድ መቅረብ አለባቸው።
 View affected local units=የሚመለከታቸውን አካባቢዎች ይመልከቱ
 Rule and evidence limits=የደንብና የማስረጃ ገደቦች
@@ -128,7 +131,11 @@ Source guideline=ዋና መመሪያ
 No cases in available reports=በደረሱ ሪፖርቶች ውስጥ ሕመም አልተመዘገበም
 Review pending=ግምገማ ይጠብቃል
 Seasonal threshold not assessed=የወቅቱ መነሻ ገደብ አልተገመገመም
-# local units with positive reports=ሕመም ያስመዘገቡ # አካባቢዎች
+# local units with positive reports|# local unit with positive reports=ከዜሮ በላይ ቁጥር ያስመዘገቡ # አካባቢዎች
+# reported deaths=# ሞት ተመዝግቧል
+# reported events=# ክስተቶች ተመዝግበዋል
+Check these against the official notification requirements.=እነዚህን ከይፋዊው የማሳወቂያ መመሪያ ጋር ያመሳክሩ።
+Also needs review in this area and week:=በዚህ አካባቢና ሳምንት ይህም ግምገማ ያስፈልገዋል፦
 Unchanged=አልተለወጠም
 No comparable count=የሚነጻጸር ቁጥር የለም
 Not applicable=አይመለከትም

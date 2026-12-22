@@ -1,4 +1,4 @@
-// EpiWatch build: 2026-12-21-r4
+// EpiWatch build: 2026-12-22-r1
 // Aggregate delay replay. Separate deadline inputs from follow-up outcomes.
 const EpiWatchNowcast = (() => {
   'use strict'

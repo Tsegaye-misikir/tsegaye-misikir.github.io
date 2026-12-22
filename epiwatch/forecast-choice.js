@@ -1,4 +1,4 @@
-// EpiWatch build: 2026-12-21-r4
+// EpiWatch build: 2026-12-22-r1
 // A reviewer's choice is specific to one series and one lead. The original
 // ridge series remains unchanged for comparisons, readiness and bulletins.
 const fcSelections = new WeakMap()

@@ -232,7 +232,7 @@ function diseaseRow(p, name) {
     assert.deepEqual(text.replace(/^\uFEFF/, "").split(/\r?\n/)[0].split(",").map(x => x.replace(/^"|"$/g, "")), [
       "Dataset", "Source version", "Week", "Indicator", "Region", "Zone", "Local unit", "Count",
       "Case classification", "Assessment", "Rule ID", "Rule version", "Guideline", "Limitations",
-      "Alert threshold", "Action threshold", "Action assessment",
+      "Alert threshold", "Action threshold", "Action assessment", "Conflicting submitted counts",
     ]);
     assert.match(text, /5 suspected cases or 3 confirmed cases/);
     assert.match(text, /Monthly action threshold not assessed/);
@@ -254,6 +254,175 @@ function diseaseRow(p, name) {
     assert.match(await p.locator(".fc-skill").innerText(), /Insufficient evaluation/);
     assert.equal(await p.evaluate(() => forecastSkill(model.forecast.results[horizon - 1]).evaluated), false);
     assert.doesNotMatch(await p.locator(".fc-skill").innerText(), /Lower historical error than last count|No demonstrated skill over last count/);
+  });
+
+  const place = "Afar,Kilbati (Zone 2),Wasama";
+  const headline = p => p.locator("#surveillance-signals > p strong").first().innerText();
+
+  await test("all priorities lists every positive single-event indicator and states rule coverage", async p => {
+    const shown = await p.evaluate(() => surveillanceSignals().filter(s => s.rule.needsReview).map(s => s.name));
+    for (const name of ["Dengue fever", "COVID-19", "Chikungunya", "Maternal death", "Perinatal death", "Rabies", "Adverse events following immunization", "Cholera"]) assert.ok(shown.includes(name), name);
+    assert.equal(await headline(p), shown.length + " indicators need review.");
+    assert.match(await p.locator("#signal-coverage").innerText(), /19 of 36 national indicators/);
+    assert.match(await p.locator("#signal-unruled").innerText(), /Brucellosis/);
+    assert.equal(await p.locator("#signal-other").evaluate(d => d.open), false);
+    await choose(p, "Brucellosis");
+    assert.match(await p.locator("#surveillance-signals").innerText(), /No rule configured.*does not imply/s);
+  });
+
+  await test("a positive Ebola report appears under all priorities without entering national totals", async p => {
+    await load(p, [`2026-W30,${place},Ebola disease,2,1,On time`, `2026-W30,${place},Cholera,0,0,On time`, `2026-W30,${place},Measles,0,0,On time`]);
+    assert.equal(await headline(p), "1 indicator needs review.");
+    assert.match(await p.locator("#surveillance-signals").innerText(), /Ebola disease[\s\S]*2 reported cases[\s\S]*under viral hemorrhagic fever/);
+    assert.equal(await p.evaluate(() => model.now.expected), 2);
+    await choose(p, "Ebola disease");
+    assert.match(await p.locator(".condition-note").innerText(), /Immediate notification/);
+    // One national indicator leaves no All priorities view; the signal must still show.
+    await load(p, [`2026-W30,${place},Ebola disease,2,1,On time`, `2026-W30,${place},Cholera,0,0,On time`]);
+    assert.equal(await p.evaluate(() => condition), "Cholera");
+    await p.locator("#signal-hidden").getByRole("button", { name: "Ebola disease", exact: true }).click();
+    assert.equal(await p.evaluate(() => condition), "Ebola disease");
+  });
+
+  await test("conflicting positive submissions request review and stay out of the count", async p => {
+    await load(p, [`2026-W30,${place},Cholera,3,0,On time`, `2026-W30,${place},Cholera,5,1,On time`, `2026-W30,${place},Measles,0,0,On time`]);
+    assert.equal(await headline(p), "1 indicator needs review.");
+    const s = await p.evaluate(() => surveillanceSignals().find(s => s.name === "Cholera"));
+    assert.equal(s.cases, null);
+    assert.equal(s.conflicts, 1);
+    assert.deepEqual(s.locations[0].submitted, ["cases 3, deaths 0", "cases 5, deaths 1"]);
+    await p.getByRole("button", { name: "View affected local units", exact: true }).click();
+    assert.match(await p.getByRole("dialog").innerText(), /submitted cases 3, deaths 0; cases 5, deaths 1/);
+  });
+
+  await test("conflicting zero or missing submissions do not create a signal", async p => {
+    await load(p, [`2026-W30,${place},Cholera,0,0,On time`, `2026-W30,${place},Cholera,,,Missing`, `2026-W30,${place},Measles,0,0,On time`]);
+    assert.equal(await headline(p), "0 indicators need review.");
+  });
+
+  await test("Back and Forward stay inside the dashboard and restore the view and filters", async p => {
+    await choose(p, "Malaria");
+    await nav(p, "Data quality");
+    await nav(p, "Bulletins");
+    await p.goBack();
+    await p.waitForFunction(() => view === "quality");
+    assert.equal(await p.evaluate(() => condition), "Malaria");
+    await p.goBack();
+    await p.waitForFunction(() => view === "overview");
+    await p.goForward();
+    await p.waitForFunction(() => view === "quality");
+    await p.goForward();
+    await p.waitForFunction(() => view === "bulletins");
+    const before = await p.evaluate(() => history.length);
+    await p.getByRole("combobox", { name: "Week ending period", exact: true }).selectOption("2026-W45");
+    assert.equal(await p.evaluate(() => history.length), before);
+  });
+
+  await test("Back keeps an imported dataset and leaving it asks for confirmation", async p => {
+    assert.equal(await p.evaluate(() => unsavedWork()), false);
+    await nav(p, "Data quality");
+    await load(p);
+    await nav(p, "Decisions");
+    await p.goBack();
+    await p.waitForFunction(() => view === "overview");
+    assert.equal(await p.evaluate(() => demo), false);
+    let asked = 0;
+    p.on("dialog", d => { asked += d.type() === "beforeunload"; return d.accept(); });
+    await p.reload({ waitUntil: "domcontentloaded" });
+    assert.equal(asked, 1);
+  });
+
+  await test("unusable submissions are shown as entered, never as zero", async p => {
+    const submitted = async data => { await load(p, [...data, "Measles,0,0,On time"].map(x => `2026-W30,${place},${x}`)); return p.evaluate(() => surveillanceSignals().find(s => s.name === "Cholera").locations.map(l => l.submitted)); };
+    assert.deepEqual(await submitted(["Cholera,,,Missing", "Cholera,5,0,On time"]), [["missing", "cases 5, deaths 0"]]);
+    assert.deepEqual(await submitted(["Cholera,2,7,On time"]), [["cases 2, deaths 7"]]);
+    assert.deepEqual(await submitted(["Cholera,,3,On time"]), [["cases blank, deaths 3"]]);
+    assert.deepEqual(await submitted(["Cholera,-5,0,On time", "Cholera,3,0,On time"]), [["cases -5, deaths 0", "cases 3, deaths 0"]]);
+    assert.deepEqual(await submitted(["Cholera,-5,0,On time"]), []);
+  });
+
+  await test("reported indicators without a rule show when there is no all priorities view", async p => {
+    await load(p, [`2026-W30,${place},Measles,0,0,On time`, `2026-W30,${place},Pandemic influenza A (H1N1),4,0,On time`]);
+    assert.equal(await p.evaluate(() => condition), "Measles");
+    assert.match(await p.locator("#signal-unruled").innerText(), /Pandemic influenza A[\s\S]*\(4\)/);
+  });
+
+  await test("Back steps through imported areas without exposing them in the URL", async p => {
+    await load(p);
+    const region = p.getByRole("combobox", { name: "Region or city", exact: true });
+    await region.selectOption("Afar");
+    await region.selectOption("Central Ethiopia");
+    assert.doesNotMatch(p.url(), /Afar|Central/);
+    await p.goBack();
+    await p.waitForFunction(() => area[0] === "Afar");
+    assert.equal(await region.inputValue(), "Afar");
+    await p.goBack();
+    await p.waitForFunction(() => area.length === 0);
+    await p.goForward();
+    await p.waitForFunction(() => area[0] === "Afar");
+    assert.equal(await p.evaluate(() => demo), false);
+  });
+
+  await test("Back across a simulation switch keeps work and a consistent page", async p => {
+    const profile = async name => { await p.getByRole("banner").getByRole("button", { name: "Data", exact: true }).click(); await p.locator(`[data-act="${name}"]`).click(); };
+    const same = () => p.evaluate(() => [view, location.hash.slice(1).split("?")[0], variedReporting, document.querySelector("nav .active").dataset.act]);
+    await nav(p, "Forecasts");
+    await profile("varied");
+    await choose(p, "Malaria");
+    await p.evaluate(() => { intel = "planning"; go("intelligence"); });
+    await p.locator("details.plan-deliveries").evaluate(d => { d.open = true; });
+    await p.locator("#plan_due_1").fill("5000");
+    assert.equal(await p.evaluate(() => unsavedWork()), true);
+    await p.goBack();
+    await p.waitForFunction(() => view === "forecast");
+    await p.goBack();
+    // This entry was written for the reference simulation, before Malaria was chosen.
+    await p.waitForFunction(() => condition === ALL);
+    assert.deepEqual(await same(), ["forecast", "forecast", true, "forecast"]);
+    await p.goBack();
+    await p.waitForFunction(() => view === "overview");
+    assert.deepEqual(await same(), ["overview", "overview", true, "overview"]);
+    assert.equal(await p.evaluate(() => sessionWork()), true);
+  });
+
+  await test("entered populations count as unsaved work even with a saved copy", async p => {
+    await p.evaluate(() => { localStorage.setItem(dcCacheKey(), JSON.stringify(dcSnapshot())); populationRecords = Object.freeze([{ condition: "Malaria" }]); });
+    assert.equal(await p.evaluate(() => unsavedWork()), true);
+    await p.evaluate(() => { populationRecords = Object.freeze([]); });
+    assert.equal(await p.evaluate(() => unsavedWork()), false);
+  });
+
+  await test("saved demo work does not ask for confirmation again", async p => {
+    await nav(p, "Data quality");
+    await p.locator('[data-act^="inspect-"]').first().click();
+    await p.locator("dialog select").first().selectOption({ index: 1 });
+    await p.getByRole("button", { name: "Save follow-up", exact: true }).click();
+    assert.equal(await p.evaluate(() => unsavedWork()), true);
+    await nav(p, "Decisions");
+    await p.locator('[data-dc="save"]').click();
+    assert.equal(await p.evaluate(() => unsavedWork()), false);
+  });
+
+  await test("a late delivery cannot hide weeks of supply deficit", async p => {
+    const r = await p.evaluate(() => {
+      const f = { ok: true, latest: 100, results: [1, 2, 3, 4].map(h => ({ h, week: "2026-W5" + (h - 1), ok: true, prediction: 100, low: 100, high: 100, beatsNaive: true })) };
+      const base = { method: "ridge", units: 1, buffer: 0, stock: 0, inbound: 0, deliveries: {}, minutes: 10, hours: 8, capacity: 100, weeks: 4, scenario: "prediction" };
+      const run = a => { const { short, peak, late, weeksShort } = planCalculate(f, { ...base, ...a }).find(s => s.key === "prediction"); return { short, peak, late, weeksShort }; };
+      return [run({ deliveries: { "2026-W53": 400 } }), run({ stock: 150 }), run({ stock: 400 })];
+    });
+    assert.deepEqual(r, [
+      { short: 0, peak: 300, late: 300, weeksShort: 3 },
+      { short: 250, peak: 250, late: 250, weeksShort: 3 },
+      { short: 0, peak: 0, late: 0, weeksShort: 0 },
+    ]);
+    await choose(p, "Malaria");
+    await p.evaluate(() => { intel = "planning"; go("intelligence"); });
+    assert.match(await p.locator("#planShort").innerText(), /Stock falls short in \d of 4 weeks/);
+    await p.locator("#plan_stock").fill("0");
+    await p.locator("details.plan-deliveries").evaluate(d => { d.open = true; });
+    await p.locator("#plan_due_3").fill("9000000");
+    assert.match(await p.locator("#planShort").innerText(), /end of the window: 0 units/);
+    assert.doesNotMatch(await p.locator(".plan-bars").innerText(), /^0 supply units/);
   });
   console.log(`\n${passed} passed; ${failed} failed. Artifacts: ${out}`);
 })().catch(e => { failed++; console.error(e); }).finally(async () => { await browser?.close(); server?.close(); process.exitCode = failed ? 1 : 0; });

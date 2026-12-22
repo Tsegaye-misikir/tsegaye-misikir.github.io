@@ -7,7 +7,7 @@ const api = require('../surveillance-rules.js');
 const input = (extra = {}) => ({ condition: 'Cholera', cases: 1, expected: 4, valid: 4, ...extra });
 
 test('public rules are versioned, immutable and linked to individual guideline pages', () => {
-  assert.equal(api.rules.length, 10);
+  assert.equal(api.rules.length, 22);
   assert.ok(Object.isFrozen(api));
   assert.ok(Object.isFrozen(api.rules));
   for (const rule of api.rules) {
@@ -138,6 +138,44 @@ test('evaluation leaves supplied data and other evaluations unchanged', () => {
   first.status = 'changed';
   assert.equal(api.evaluate(supplied).status, 'review');
   assert.equal(supplied.cases, 1);
+});
+
+test('every single-event alert row of Table 4-5 has a rule on its cited page', () => {
+  const page = name => Number(api.rules.find(rule => rule.condition === name)?.source.split('#page=')[1]);
+  for (const name of ['Dengue fever', 'COVID-19', 'Chikungunya', 'Smallpox', 'Dracunculiasis (Guinea worm)', 'Adverse events following immunization', 'Rabies']) assert.equal(page(name), 78, name);
+  for (const name of ['Ebola disease', 'Marburg virus disease', 'Lassa fever']) {
+    assert.equal(page(name), 79, name);
+    assert.equal(api.evaluate({ condition: name, cases: 1 }).parent, 'Viral hemorrhagic fever');
+  }
+  for (const name of ['Maternal death', 'Perinatal death']) assert.equal(page(name), 80, name);
+});
+
+test('a single reported death meets the death alert threshold without case classification', () => {
+  const result = api.evaluate(input({ condition: 'Maternal death', valid: 3 }));
+  assert.equal(result.status, 'alert');
+  assert.equal(result.thresholdMet, true);
+  assert.match(result.detail, /3 of 4/);
+  assert.equal(result.actionStatus, 'not_assessed');
+  assert.equal(api.evaluate(input({ condition: 'Maternal death', cases: 0 })).label, 'No reported deaths');
+});
+
+test('zero rabies cases never implies that no exposure occurred', () => {
+  const zero = api.evaluate(input({ condition: 'Rabies', cases: 0 }));
+  assert.equal(zero.status, 'not_assessed');
+  assert.equal(zero.thresholdMet, null);
+  assert.equal(api.evaluate(input({ condition: 'Rabies' })).needsReview, true);
+});
+
+test('conflicting positive reports request review without supplying a count or threshold result', () => {
+  for (const extra of [{ cases: null, valid: 0 }, { cases: 0, valid: 3 }]) {
+    const result = api.evaluate(input({ ...extra, conflictingPositive: 1 }));
+    assert.equal(result.status, 'review');
+    assert.equal(result.needsReview, true);
+    assert.equal(result.thresholdMet, null);
+    assert.match(result.label, /conflicting positive/);
+  }
+  assert.match(api.evaluate(input({ cases: 2, valid: 3, conflictingPositive: 1 })).detail, /1 report has positive but inconsistent/);
+  assert.equal(api.evaluate(input({ condition: 'Malaria', cases: null, conflictingPositive: 1 })).needsReview, false);
 });
 
 test('browser and CommonJS exports provide identical rule results', () => {

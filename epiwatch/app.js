@@ -1,4 +1,4 @@
-// EpiWatch build: 2026-12-21-r4
+// EpiWatch build: 2026-12-22-r1
 "use strict";
 const icons={"Activity":"<path d=\"M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2\"/>","MapPin":"<path d=\"M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0\"/><circle cx=\"12\" cy=\"10\" r=\"3\"/>","CalendarDays":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"M8 14h.01\"/><path d=\"M12 14h.01\"/><path d=\"M16 14h.01\"/><path d=\"M8 18h.01\"/><path d=\"M12 18h.01\"/><path d=\"M16 18h.01\"/>","ChevronDown":"<path d=\"m6 9 6 6 6-6\"/>","ChevronLeft":"<path d=\"m15 18-6-6 6-6\"/>","ChevronRight":"<path d=\"m9 18 6-6-6-6\"/>","Upload":"<path d=\"M12 3v12\"/><path d=\"m17 8-5-5-5 5\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/>","FileChartColumn":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M8 18v-1\"/><path d=\"M12 18v-6\"/><path d=\"M16 18v-3\"/>","ClipboardCheck":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"m9 14 2 2 4-4\"/>","FileText":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M10 9H8\"/><path d=\"M16 13H8\"/><path d=\"M16 17H8\"/>","Files":"<path d=\"M15 2h-4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8\"/><path d=\"M16.706 2.706A2.4 2.4 0 0 0 15 2v5a1 1 0 0 0 1 1h5a2.4 2.4 0 0 0-.706-1.706z\"/><path d=\"M5 7a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h8a2 2 0 0 0 1.732-1\"/>","Info":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","Download":"<path d=\"M12 15V3\"/><path d=\"M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4\"/><path d=\"m7 10 5 5 5-5\"/>","ArrowUpRight":"<path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/>","ArrowDownRight":"<path d=\"m7 7 10 10\"/><path d=\"M17 7v10H7\"/>","ArrowRight":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","TriangleAlert":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>","X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","CircleCheck":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","Clock3":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6h4\"/>","ShieldCheck":"<path d=\"M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z\"/><path d=\"m9 12 2 2 4-4\"/>","Search":"<path d=\"m21 21-4.34-4.34\"/><circle cx=\"11\" cy=\"11\" r=\"8\"/>","Printer":"<path d=\"M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2\"/><path d=\"M6 9V3a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v6\"/><rect x=\"6\" y=\"14\" width=\"12\" height=\"8\" rx=\"1\"/>","Check":"<path d=\"M20 6 9 17l-5-5\"/>","CircleHelp":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>","RotateCcw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","ListFilter":"<path d=\"M2 5h20\"/><path d=\"M6 12h12\"/><path d=\"M9 19h6\"/>","ZoomIn":"<circle cx=\"11\" cy=\"11\" r=\"8\"/><line x1=\"21\" x2=\"16.65\" y1=\"21\" y2=\"16.65\"/><line x1=\"11\" x2=\"11\" y1=\"8\" y2=\"14\"/><line x1=\"8\" x2=\"14\" y1=\"11\" y2=\"11\"/>","ZoomOut":"<circle cx=\"11\" cy=\"11\" r=\"8\"/><line x1=\"21\" x2=\"16.65\" y1=\"21\" y2=\"16.65\"/><line x1=\"8\" x2=\"14\" y1=\"11\" y2=\"11\"/>","Maximize2":"<path d=\"M15 3h6v6\"/><path d=\"m21 3-7 7\"/><path d=\"m3 21 7-7\"/><path d=\"M9 21H3v-6\"/>","Database":"<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"/><path d=\"M3 5V19A9 3 0 0 0 21 19V5\"/><path d=\"M3 12A9 3 0 0 0 21 12\"/>","FileSpreadsheet":"<path d=\"M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M8 13h2\"/><path d=\"M14 13h2\"/><path d=\"M8 17h2\"/><path d=\"M14 17h2\"/>","ChartNoAxesCombined":"<path d=\"M12 16v5\"/><path d=\"M16 14v7\"/><path d=\"M20 10v11\"/><path d=\"m22 3-8.646 8.646a.5.5 0 0 1-.708 0L9.354 8.354a.5.5 0 0 0-.707 0L2 15\"/><path d=\"M4 18v3\"/><path d=\"M8 14v7\"/>","Layers":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","ArrowLeft":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>","NotebookTabs":"<path d=\"M2 6h4\"/><path d=\"M2 10h4\"/><path d=\"M2 14h4\"/><path d=\"M2 18h4\"/><rect width=\"16\" height=\"20\" x=\"4\" y=\"2\" rx=\"2\"/><path d=\"M15 2v20\"/><path d=\"M15 7h5\"/><path d=\"M15 12h5\"/><path d=\"M15 17h5\"/>","ChartSpline":"<path d=\"M3 3v16a2 2 0 0 0 2 2h16\"/><path d=\"M7 16c.5-2 1.5-7 4-7 2 0 2 3 4 3 2.5 0 4.5-5 5-7\"/>","ListChecks":"<path d=\"M13 5h8\"/><path d=\"M13 12h8\"/><path d=\"M13 19h8\"/><path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/>","Share2":"<circle cx=\"18\" cy=\"5\" r=\"3\"/><circle cx=\"6\" cy=\"12\" r=\"3\"/><circle cx=\"18\" cy=\"19\" r=\"3\"/><line x1=\"8.59\" x2=\"15.42\" y1=\"13.51\" y2=\"17.49\"/><line x1=\"15.41\" x2=\"8.59\" y1=\"6.51\" y2=\"10.49\"/>","CheckCheck":"<path d=\"M18 6 7 17l-5-5\"/><path d=\"m22 10-7.5 7.5L13 16\"/>","TrendingUp":"<path d=\"M16 7h6v6\"/><path d=\"m22 7-8.5 8.5-5-5L2 17\"/>","TrendingDown":"<path d=\"M16 17h6v-6\"/><path d=\"m22 17-8.5-8.5-5 5L2 7\"/>","BookOpen":"<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>","Plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","Minus":"<path d=\"M5 12h14\"/>","CalendarRange":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M16 2v4\"/><path d=\"M3 10h18\"/><path d=\"M8 2v4\"/><path d=\"M17 14h-6\"/><path d=\"M13 18H7\"/><path d=\"M7 14h.01\"/><path d=\"M17 18h.01\"/>"};
 
@@ -268,7 +268,7 @@ for(const r of series)r.flags=r.flags.filter(f=>f!=='Outlier');
 append([],series);
 dataset.rows[i]=next;
 }
-return Object.freeze({conditions, split, parse, csv, stats, report, duplicate,revise});
+return Object.freeze({conditions, split, parse, csv, stats, report, duplicate,revise,submissions:row=>inputs(row).map(x=>x.slice())});
 })();
 
 
@@ -655,7 +655,7 @@ function cue(){
 const m=model.meta
 if(view==='conditions')return ''
 if(condition===ALL)return `<div class="condition-note"><span>${icon('Layers')}${core.length} national priority indicators · Reporting quality across all priorities; counts are shown separately for each indicator.</span>${btn('conditions','Browse conditions '+icon('ArrowRight'),'','link')}</div>`
-const detail=m.group==='Immediate'?'Immediate notification · Weekly summary only. No alerts are sent.':m.group==='Weekly'?'Weekly reporting':m.detail+' · Supplementary series, excluded from national totals.'
+const detail=m.group==='Immediate'?'Immediate notification · Weekly summary only. No alerts are sent.':m.group==='Weekly'?'Weekly reporting':m.detail==='VHF detail'?'Immediate notification · Part of viral hemorrhagic fever. Shown separately and excluded from national totals.':m.detail+' · Supplementary series, excluded from national totals.'
 return `<div class="condition-note"><span>${icon('Activity')}<strong>${esc(m.name)}</strong></span><span>${detail}</span></div>`
 }
 function choices(){
@@ -3000,7 +3000,7 @@ throw Error(`${title} must be between ${min} and ${n(max)} in steps of ${step}.`
 }
 const forecasts=f.results.slice(0,a.weeks).map(r=>({...r,...planCounts(f,r,planMethod(a))}))
 return Object.entries(planCases).map(([key,name])=>{
-let balance=a.stock,total=0,needed=0,gap=0,count=0,peak=0
+let balance=a.stock,total=0,needed=0,gap=0,count=0,peak=0,late=0,weeksShort=0
 const rows=forecasts.map((r,i)=>{
 const arrival=i===0?a.inbound:(a.deliveries?.[r.week]??0)
 if(!Number.isSafeInteger(arrival)||arrival<0||arrival>1e15)throw Error('Enter nonnegative whole deliveries for '+r.week+' up to '+n(1e15)+'.')
@@ -3008,11 +3008,13 @@ balance+=arrival
 const c=r[key],units=Math.ceil(c*Math.round(a.units*100)*(100+a.buffer)/10000)
 const shifts=Math.ceil(c*Math.round(a.minutes*10)/(600*a.hours))
 const open=Math.max(0,shifts-a.capacity)
-total+=units;balance-=units;peak=Math.max(peak,-balance);needed+=shifts;gap+=open;count+=c
+// Demand that stock could not meet in its own week, even if a later delivery clears it.
+total+=units;balance-=units;late+=Math.min(units,Math.max(0,-balance));if(balance<0)weeksShort++
+peak=Math.max(peak,-balance);needed+=shifts;gap+=open;count+=c
 if(![total,needed,balance,Math.ceil(count)].every(Number.isSafeInteger))throw Error('Inputs exceed the supported planning range. Choose a smaller area or reduce the assumptions.')
 return {week:r.week,c,units,arrival,balance,shifts,open,better:r.beatsNaive}
 })
-return {key,name,rows,total,short:Math.max(0,-balance),peak,needed,gap,count,hours:count*a.minutes/60}
+return {key,name,rows,total,short:Math.max(0,-balance),peak,late,weeksShort,needed,gap,count,hours:count*a.minutes/60}
 })
 }
 function planView(){
@@ -3059,13 +3061,13 @@ let alt
 try{alt=planCalculate(model.forecast,{...a,method:other}).find(r=>r.key===s.key)}
 catch{return '<p class="notice">The alternate method is outside the supported range. Check your assumptions.</p>'}
 const [ridge,last]=planMethod(a)==='ridge'?[s,alt]:[alt,s]
-const diff=Math.abs(ridge.short-last.short)
-const label=diff?'The final shortfall differs by '+n(diff)+' units.':'Both methods give the same final supply shortfall.'
+const diff=Math.abs(ridge.late-last.late)
+const label=diff?'Supply units not covered when needed differ by '+n(diff)+'.':'Both methods leave the same number of supply units uncovered when needed.'
 const number=(v,k)=>k==='hours'?v.toLocaleString('en-US',{maximumFractionDigits:1}):n(v)
 return `<section class="panel plan-sensitivity"><div class="between viewhead"><h2>How the method changes the plan</h2><strong>${s.name} · ${a.weeks} week${a.weeks>1?'s':''}</strong></div>
 <p>${label} Both use the same buffer, stock, arrivals and staffing capacity.</p>
 <div class="scroll"><table class="grid" aria-label="Planning sensitivity by method"><thead><tr><th>Projected need</th><th>Ridge regression</th><th>Last count</th></tr></thead><tbody>
-${[['Supply units','total'],['Peak deficit','peak'],['Final shortfall','short'],['Staff hours','hours'],['Uncovered shifts','gap']].map(([label,k])=>`<tr><td>${label}</td>${[ridge,last].map(v=>`<td>${number(v[k],k)}</td>`).join('')}</tr>`).join('')}
+${[['Supply units','total'],['Not covered when needed','late'],['Weeks with a deficit','weeksShort'],['Peak deficit','peak'],['Final shortfall','short'],['Staff hours','hours'],['Uncovered shifts','gap']].map(([label,k])=>`<tr><td>${label}</td>${[ridge,last].map(v=>`<td>${number(v[k],k)}</td>`).join('')}</tr>`).join('')}
 </tbody></table></div>
 <p class="hint">Peak deficit is the largest cumulative supply gap at any week end. Later arrivals can clear a deficit. Staff hours are workload before rounding up to shifts. Check the plan with a logistics reviewer.</p></section>`
 }
@@ -3083,8 +3085,9 @@ return `<div class="plan-scenarios" role="group" aria-label="Choose a demand sce
 <small>${n(r.count)} ${esc(metrics.cases.toLowerCase())}</small></button>`).join('')}</div>
 <section class="panel"><div class="between viewhead"><h2>${s.name} scenario · ${method}</h2><button class="btn" id="planExport">${icon('Download')}Export all scenarios</button></div>
 <p class="hint">Lower and upper scenarios use the selected method’s historical errors. These are stress tests with no assigned probability. Calculations use unrounded counts.</p>
-<div class="plan-bars" role="status">${[[s.total,s.short,'supply units'],[s.needed,s.gap,'staff shifts']].map(([t,g,label])=>`<div><b>${n(g)} ${label} uncovered</b>
-<div class="plan-track"><i style="width:${t?100*(t-g)/t:0}%"></i></div><small>${n(t-g)} of ${n(t)} covered</small></div>`).join('')}</div>
+<div class="plan-bars" role="status">${[[s.total,s.late,'supply units','not covered when needed','covered in the week needed'],[s.needed,s.gap,'staff shifts','uncovered','covered']].map(([t,g,label,gapText,coverText])=>`<div><b>${n(g)} ${label} ${gapText}</b>
+<div class="plan-track"><i style="width:${t?100*(t-g)/t:0}%"></i></div><small>${n(t-g)} of ${n(t)} ${coverText}</small></div>`).join('')}</div>
+${s.weeksShort?`<p class="notice" id="planShort"><strong>Stock falls short in ${n(s.weeksShort)} of ${n(s.rows.length)} week${s.rows.length===1?'':'s'}.</strong> Largest cumulative deficit: ${n(s.peak)} units. Deficit at the end of the window: ${n(s.short)} units.</p>`:''}
 <div class="scroll"><table class="grid" aria-label="Weekly resource projections"><thead><tr><th>Week</th><th>Projected count</th><th>Units incl. buffer</th><th>Arrivals</th><th>Unit balance</th><th>Staff shifts</th><th>Uncovered shifts</th></tr></thead>
 <tbody>${s.rows.map(r=>`<tr><td>${esc(r.week)}</td><td>${n(r.c)}</td><td>${n(r.units)}</td><td>${n(r.arrival)}</td><td class="${r.balance<0?'plan-gap':''}">${n(r.balance)}</td><td>${n(r.shifts)}</td><td class="${r.open?'plan-gap':''}">${n(r.open)}</td></tr>`).join('')}</tbody></table></div>
 <div class="insight">${icon('Info')}<div>${first?'The first projected supply gap occurs in '+esc(first.week)+'.':'The projected stock covers this scenario.'} Review changes in reporting coverage before interpreting demand.</div></div></section>${planSensitivity(s,a)}`
@@ -3108,6 +3111,8 @@ const q=$('#plan_due_'+(i+1))
 if(q&&q.valueAsNumber!==undefined)a.deliveries[r.week]=q.valueAsNumber
 }
 if(e.target.id==='planWeeks')planDraft.touched.add('weeks')
+if(e.target.id==='planMethod')planDraft.touched.add('method')
+if(e.target.id.startsWith('plan_due_'))planDraft.touched.add('deliveries')
 for(const [k] of planFields){
 a[k]=$('#plan_'+k).valueAsNumber
 if(e.target.id==='plan_'+k||Number.isFinite(a[k])&&a[k]!==planState[k])planDraft.touched.add(k)
@@ -4886,23 +4891,42 @@ const b=new Date(+a+6*864e5)
 const f=d=>d.toLocaleDateString('en-GB',{day:'numeric',month:'short',timeZone:'UTC'})
 return f(a)+' – '+f(b)+' '+b.getUTCFullYear()
 }
+// Work that leaving or reloading the page would discard.
+function sessionWork(){
+return !!(populationRecords.length||interoperabilityMapping||revisionLog.length||reviewed.size||sectionReviews.size||fcRecords.length||flowLedger.size||issuedForecasts.length||dcHistory.length||workTimes.length||Array.from(planDrafts.get(raw)?.values()||[]).some(d=>d.touched.size||d.fields.some(v=>v!=null)))
+}
+// Demo work already kept with Save on device needs no warning. Planning entries, bulletin
+// review marks, populations and exchange mappings are never part of that copy.
+function unsavedWork(){
+if(!raw)return false
+if(!demo)return true
+if(!sessionWork())return false
+if(populationRecords.length||interoperabilityMapping||sectionReviews.size||Array.from(planDrafts.get(raw)?.values()||[]).some(d=>d.touched.size||d.fields.some(v=>v!=null)))return true
+const saved=dcRead(),plain=s=>JSON.stringify({...s,when:null})
+if(!saved||plain(saved)!==plain(dcSnapshot()))return true
+return [...reviewed].some(id=>!flowLedger.has(id))
+}
+let navPush=false,navRouting=false,navPlace='',navHash=''
 function route(){
 const [name,query]=location.hash.slice(1).split('?'),q=new URLSearchParams(query)
 view=tabs.includes(name)||name==='tools'?name:'overview'
 intel=intelChoices.some(t=>t[0]===q.get('tool'))?q.get('tool'):'ask'
 if(demo){
 if((q.get('profile')==='varied')!==variedReporting){
-if(revisionLog.length||reviewed.size||sectionReviews.size||fcRecords.length||flowLedger.size||issuedForecasts.length||dcHistory.length||workTimes.length||Array.from(planDrafts.get(raw)?.values()||[]).some(d=>d.touched.size||d.fields.some(v=>v!=null))){
-persist();toast('Change simulation in Data after saving any reviews.');return
-}
+if(sessionWork()){
+// Open the requested view, but never discard this tab's work by swapping the dataset.
+toast('Still using the '+(variedReporting?'varied':'reference')+' simulation. Change it in Data after saving any reviews.')
+}else{
 setSimulation(!variedReporting)
+if(navRouting)toast('Now showing the '+(variedReporting?'varied':'reference')+' simulation.')
+}
 }
 week=raw.weeks.includes(q.get('week'))?q.get('week'):raw.weeks.at(-1)
 if(view==='overview')EpiWatchMap.route(q)
 condition=canonical(q.get('condition'))||national()
 area=[]
 for(const k of fields){const a=q.get(k);if(!a||!subset(area.length).some(p=>p[k]===a))break;area.push(a)}
-}
+}else if(history.state?.source===sourceNumber)area=history.state.area
 directoryFilter=['Immediate','Weekly','Supplementary'].includes(q.get('group'))?q.get('group'):'';queryText=''
 monthly=q.get('span')==='month';horizon=demo&&[1,2,3,4].includes(+q.get('lead'))?+q.get('lead'):1
 if(typeof evRulePct!=='undefined')evRulePct=demo&&q.has('threshold')&&evChoices.includes(+q.get('threshold'))?+q.get('threshold'):10
@@ -4925,7 +4949,13 @@ if(view==='quality'&&flag)q.set('flag',flag)
 }
 if(view==='bulletins'){if(monthly)q.set('span','month');else if(windowSize!==1)q.set('span',windowSize);if(lang!=='en')q.set('lang',lang)}
 if(view==='intelligence')q.set('tool',intel)
-history.replaceState(null,'','#'+view+(q.size?'?'+q:''))
+const hash='#'+view+(q.size?'?'+q:''),place=JSON.stringify([view,view==='intelligence'?intel:'',area])
+// A new section, tool or area gets its own history entry so Back stays inside the
+// dashboard. Weeks, layers and sorting update the current entry.
+// Imported place names stay out of the URL; the entry keeps them in this tab's history state.
+const push=!navRouting&&navPlace&&(place!==navPlace||navPush&&hash!==location.hash)
+navPlace=place;navHash=hash;navPush=false
+history[push?'pushState':'replaceState'](demo?null:{source:sourceNumber,area:[...area]},'',hash)
 }
 function header(){
 $('header').innerHTML=`<div class="wrap top"><button class="brand" data-act="home" aria-label="EpiWatch Ethiopia home"><svg viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#4ae0ca"/><path d="M5 19h6l4-11 5 20 4-14 2 5h5" stroke="#102f42" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg><span>EpiWatch <b>Ethiopia</b></span></button>
@@ -4956,7 +4986,7 @@ if(view==='bulletins'){scale();document.fonts?.ready.then(()=>{if(view==='bullet
 ewLocalize(document.body)
 EpiWatchAccessibility.refresh()
 }
-function go(v){if(view==='bulletins'&&monthly&&v!=='bulletins'&&model?.monthly)week=model.cutoff;if(v==='conditions'){queryText='';directoryFilter=''}view=v;resetQueue();draw();root.focus({preventScroll:true});scrollTo(0,0)}
+function go(v){if(view==='bulletins'&&monthly&&v!=='bulletins'&&model?.monthly)week=model.cutoff;if(v==='conditions'){queryText='';directoryFilter=''}view=v;navPush=true;resetQueue();draw();root.focus({preventScroll:true});scrollTo(0,0)}
 function linePath(vals,pos){
 return vals.map((x,i)=>x==null?'':(i&&vals[i-1]!=null?'L':'M')+pos(x,i)).join(' ')
 }
@@ -5343,10 +5373,10 @@ if(active)(wasUp?panel.querySelector('[data-act="up"]'):$('#mapTitle'))?.focus({
 })
 }
 async function init(){
-const response=await fetch('./directory-v1.json?v=2026-12-21-r4',{credentials:'same-origin'})
+const response=await fetch('./directory-v1.json?v=2026-12-22-r1',{credentials:'same-origin'})
 if(!response.ok)throw Error('Reporting directory unavailable')
 const directory=await response.json()
-if(directory.build!=='2026-12-21-r4'||!Array.isArray(directory.data)||!Array.isArray(directory.data[0]))throw Error('Reporting directory version mismatch')
+if(directory.build!=='2026-12-22-r1'||!Array.isArray(directory.data)||!Array.isArray(directory.data[0]))throw Error('Reporting directory version mismatch')
 ;[geo,geometry,mapData]=directory.data
 // Let the loading shell paint before generating and summarizing the simulation.
 await new Promise(resolve=>requestAnimationFrame(()=>setTimeout(resolve,0)))
@@ -5357,6 +5387,16 @@ if(typeof navigator!=='undefined')setTimeout(()=>{
 if(typeof window.requestIdleCallback==='function')window.requestIdleCallback(()=>registerPublicCache(),{timeout:5000})
 else registerPublicCache()
 },1000)
-window.addEventListener('hashchange',()=>{if(location.hash!=='#content')route()})
+const traverse=()=>{
+if(location.hash==='#content')return
+if(dialog.open)dialog.close()
+navRouting=true
+try{route()}finally{navRouting=false}
+root.focus({preventScroll:true})
+}
+window.addEventListener('hashchange',traverse)
+// Steps between imported areas share one hash, so they raise popstate only.
+window.addEventListener('popstate',()=>{if(!demo&&location.hash===navHash)traverse()})
+window.addEventListener('beforeunload',e=>{if(unsavedWork()){e.preventDefault();e.returnValue=''}})
 }
 init().catch(err=>{console.error(err);root.innerHTML='<div class="startup">EpiWatch could not start. Reload in a recent version of Chrome, Safari, Firefox or Edge.</div>'})

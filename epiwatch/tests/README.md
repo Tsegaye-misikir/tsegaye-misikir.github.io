@@ -14,8 +14,8 @@ npx playwright install chromium
 npm test
 ```
 
-`npm test` runs 76 rule, forecast, population, seasonal, export, loading and service-worker unit checks,
-11 seasonal/district/export workflows, 13 population/mobile/loading workflow cases, 12 surveillance workflow cases,
+`npm test` runs 80 rule, forecast, population, seasonal, export, loading and service-worker unit checks,
+11 seasonal/district/export workflows, 13 population/mobile/loading workflow cases, 25 surveillance, navigation and planning workflow cases,
 27 general regression cases and 34 saved-session recovery cases.
 Run the additional tests with `npm run test:workflow`. They cover interface language, map layers, forecast choices, scenario comparison, correction impact, investigation history and template checks. The final three scripts exercise assistant routing and scope, change reconciliation, and historical delay replay without using future or target late counts.
 
@@ -32,7 +32,7 @@ To verify a deployment directly, set the public URL and expected build:
 
 ```sh
 TEST_URL=https://tsegaye-misikir.github.io/epiwatch/ \
-EXPECTED_BUILD=2026-12-21-r4 npm test
+EXPECTED_BUILD=2026-12-22-r1 npm test
 ```
 
 Live regression and recovery runs enable service workers. The focused feature

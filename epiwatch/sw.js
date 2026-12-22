@@ -1,5 +1,5 @@
 // Public assets only. A source report, a CSV or an export is never cached.
-const prefix='epiwatch-public-', build='2026-12-21-r4', label=prefix+build
+const prefix='epiwatch-public-', build='2026-12-22-r1', label=prefix+build
 const entry=new URL('./',self.registration.scope).href
 const file=new URL('index.html',entry).href
 const boundaries=new URL('boundaries-v1.json',entry).href

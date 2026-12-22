@@ -1,4 +1,4 @@
-// EpiWatch build: 2026-12-21-r4
+// EpiWatch build: 2026-12-22-r1
 // Maps share the dashboard's reporting date. A comparison is read-only and
 // never changes another panel's time window or creates a synthetic observation.
 const EpiWatchMap = (() => {

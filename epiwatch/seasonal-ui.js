@@ -1,4 +1,4 @@
-/* EpiWatch build: 2026-12-21-r4 */
+/* EpiWatch build: 2026-12-22-r1 */
 /* Browser adapter. Uses the active source, single condition and geography. */
 'use strict';
 const seasonalCache = new WeakMap();
