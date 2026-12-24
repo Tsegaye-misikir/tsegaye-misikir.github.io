@@ -1,0 +1,64 @@
+# Fertilizer Demand Lab — input data dictionary
+
+## Unit and observation
+
+One row represents one **district × fertilizer product × season**. A season is an integer Gregorian planning/harvest year; it is not an Ethiopian-calendar year or an automatically inferred agricultural calendar. Agree the season definition with the data owner before using operational records.
+
+All `_qtl` quantities are quintals; **1 qtl = 100 kg**. Area is hectares. The app does not calculate fertilizer application rates or provide agronomic prescriptions.
+
+The built-in records are fictional demonstration data, not EABC records. District labels identify invented examples. A model trained on these data is not validated for Ethiopian deployment.
+
+## CSV contract
+
+Use UTF-8 comma-separated text. All headers below are required, in any order; unknown columns are explicitly ignored with a warning. Header names are case-insensitive and trimmed. Optional values may be empty. The app preserves the difference between **zero** and **missing**. Do not type `NA`, `unknown`, `NaN`, a dash, or a formula into numeric columns—leave unknown values blank.
+
+| Column | Type | Meaning and rules |
+|---|---|---|
+| `district_id` | Nonempty text | Stable district identifier, up to 200 characters. Do not reuse an ID after boundary changes without a documented reconciliation. |
+| `district_name` | Nonempty text | Display name, up to 200 characters. |
+| `region` | Nonempty text | Regional label used for filtering; the demo is not an authoritative administrative register. |
+| `product` | Nonempty text | This prototype models the exact, case-sensitive labels `Urea` and `NPS`. The parser preserves supplied text, and the engine flags unsupported products. Additional products require an explicit model configuration and validation update. |
+| `season` | Integer | Four-digit Gregorian year from 1900 to 2200. One record per district, product and season. |
+| `sales_qtl` | Nonnegative number or blank | Recorded completed purchases. Blank in an unobserved planning season; a true zero means observed zero purchases. |
+| `unfilled_orders_qtl` | Nonnegative number or blank | Recorded demand/orders that remained unfilled. Use only reconciled quantities that do not duplicate later completed sales. Blank means unknown, not zero. |
+| `stockout_days` | Integer 0–366 or blank | Days of stock unavailability during the observed season. A true zero means no reported stockout; blank means unknown. Blank in planning rows. |
+| `planned_stock_qtl` | Nonnegative number or blank | Planned stock quantity for scenario comparison. It is not automatically an approved procurement allocation. |
+| `preseason_orders_qtl` | Nonnegative number or blank | Order quantity actually available at the forecasting cutoff. Exclude orders recorded after that date. |
+| `registered_area_ha` | Nonnegative number or blank | Area registration information available at the cutoff. It is a potential input signal, not a fertilizer recommendation. |
+| `feature_as_of` | `YYYY-MM-DD` or blank | Latest availability date of the pre-season feature values in this row. A single date covers both features; use the later date if they were collected at different times. |
+| `forecast_cutoff` | `YYYY-MM-DD` or blank | Date at which this season's forecast is treated as issued. It must fall in the season year or the immediately preceding year. Pre-season features must already be available. |
+
+## Sales, demand proxies and censoring
+
+Sales do not automatically measure total demand. If stock was unavailable, recorded purchases can be lower than the quantity buyers wanted.
+
+The prototype uses an explicitly limited **purchase-demand proxy**: sales plus recorded unfilled orders when available, or observed sales when there was no reported stockout. A stockout with missing unfilled orders is a censored observation: its sales are a lower-bound signal, not an observed true demand target. The engine excludes unsupported targets rather than treating missing demand as zero. This proxy does not establish agronomic need, affordability-constrained demand, or unrecorded farmer intentions.
+
+Reconcile units, order cancellations, transfers, returns, district boundary changes, timing and duplicate orders before importing real records. Any future improvement that estimates latent demand from censored records requires a documented method and separate validation.
+
+## Planning rows and forecast availability
+
+Include rows for the intended next planning season with **blank sales, unfilled orders and stockout days**. These rows may contain planned stock and pre-season information available by the stated cutoff. Never populate planning outcomes with hoped-for or forecast quantities.
+
+Historical rows with missing sales remain missing historical outcomes. A blank field does not convert a historical season into a planning season. Confirm the planning year in the application after importing.
+
+The parser rejects cutoff dates outside the season year or immediately preceding year. This is a plausibility check, not a verification of the agricultural calendar. It warns about features dated after their cutoff and incomplete feature dates. The model engine then applies its eligibility rules.
+
+Earlier seasonal outcomes must have been finalized and available **before the next forecast cutoff**. The current schema does not contain an outcome-availability timestamp. Therefore the backtest verifies **year ordering**, but does not fully verify point-in-time outcome availability. Before operational evaluation, inspect source-system timestamps and confirm that every historical target, lag and feature was available at the stated issuance date. Add explicit availability timestamps to an institutional integration when revisions or reporting delays matter. A date label alone does not prove the operational system actually recorded a feature or finalized an outcome on that date.
+
+## Import limits and rejection behavior
+
+- Maximum input: 5 MB of UTF-8 text and 10,000 nonempty data rows.
+- Quoted commas, quoted newlines, escaped quotes, UTF-8 BOM, CRLF and LF are supported.
+- Duplicate/missing headers, duplicate observation keys, malformed CSV, invalid numbers or invalid dates reject the complete import. No partial dataset is silently accepted.
+- Negative quantities, non-finite numbers and fractional stockout days are rejected.
+- Additional columns are ignored with a warning. They are not copied into normalized records.
+- Long text fields and excessive column counts are bounded.
+
+## Local handling and export
+
+Import is performed in browser memory. The static app does not send the CSV to EABC, a model API or a database. The production hosting service still serves application assets; browser-local data handling is not a substitute for permission to use a dataset.
+
+Forecast exports escape CSV syntax and prefix formula-like text with an apostrophe so spreadsheet software treats it as text. Numeric values stay numeric. A malicious imported string is still untrusted; interface code must render it as text.
+
+Use **Download template** for two deliberately fictional examples: one observed season and one planning season. Two rows illustrate the schema; they do not provide enough history to validate a forecasting model.

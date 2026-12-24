@@ -1,0 +1,153 @@
+{
+  "title": "Synthetic demonstration validation results",
+  "synthetic": true,
+  "interpretation": "Software verification and synthetic backtesting only; these results do not establish performance on EABC records or operational impact.",
+  "metadata": {
+    "synthetic": true,
+    "forecastSeason": 2027,
+    "historySeasons": [
+      2022,
+      2023,
+      2024,
+      2025,
+      2026
+    ],
+    "districtCount": 15,
+    "products": [
+      "Urea",
+      "NPS"
+    ],
+    "unit": "qtl",
+    "label": "Fictional demonstration data — not EABC records",
+    "description": "Deterministic fictional districts with synthetic sales, recorded unmet orders and dated planning signals. No field validation or business traction is represented.",
+    "qualityExamples": {
+      "censoredHistoricalRows": 4,
+      "missingHistoricalOutcomes": 1,
+      "lateFeatureRows": 3,
+      "legitimateZeroOutcomes": 1
+    }
+  },
+  "selection": {
+    "modelId": "pooled_ridge",
+    "recommendedModelId": "pooled_ridge",
+    "selectedOn": [
+      2024,
+      2025
+    ],
+    "holdoutSeason": 2026,
+    "automatic": true,
+    "description": "Auto ranks models by WAPE on 2024, 2025; 2026 is an independent final holdout. Future forecasts refit on all eligible earlier history."
+  },
+  "models": [
+    {
+      "id": "last_season",
+      "label": "Previous season",
+      "selectionWape": 6.996335468325448,
+      "selectionBias": -6.996335468325448,
+      "selectionN": 58,
+      "holdoutWape": 6.360785844392401,
+      "holdoutMae": 168.58275862068967,
+      "holdoutBias": -6.360785844392401,
+      "coverage": 75.86206896551724,
+      "n": 29,
+      "bandN": 29
+    },
+    {
+      "id": "moving_average",
+      "label": "Three-season mean",
+      "selectionWape": 13.421238257720107,
+      "selectionBias": -13.421238257720107,
+      "selectionN": 58,
+      "holdoutWape": 12.322751322751323,
+      "holdoutMae": 326.5954022988506,
+      "holdoutBias": -12.32275132275132,
+      "coverage": 65.51724137931035,
+      "n": 29,
+      "bandN": 29
+    },
+    {
+      "id": "pooled_ridge",
+      "label": "Pooled ridge regression",
+      "selectionWape": 3.1344234846406747,
+      "selectionBias": -0.1139600244915984,
+      "selectionN": 58,
+      "holdoutWape": 3.951064030886195,
+      "holdoutMae": 104.71682117721139,
+      "holdoutBias": -0.9036893312046788,
+      "coverage": 79.3103448275862,
+      "n": 29,
+      "bandN": 29
+    }
+  ],
+  "quality": {
+    "totalRows": 180,
+    "usableHistoryRows": 145,
+    "forecastRows": 30,
+    "invalidRows": 0,
+    "excludedDemandRows": 5,
+    "censoredRows": 4,
+    "futureFeatureRows": 3,
+    "undatedFeatureRows": 0,
+    "invalidCutoffRows": 0,
+    "ignoredFutureRows": 0,
+    "issues": [
+      {
+        "row": 28,
+        "district": "Fictional Demo District 03",
+        "season": 2025,
+        "level": "warning",
+        "message": "Stockout with unrecorded unfilled orders: demand is censored and excluded from targets."
+      },
+      {
+        "row": 45,
+        "district": "Fictional Demo District 04",
+        "season": 2024,
+        "level": "warning",
+        "message": "Planning features dated after the permitted cutoff were ignored."
+      },
+      {
+        "row": 57,
+        "district": "Fictional Demo District 05",
+        "season": 2024,
+        "level": "warning",
+        "message": "Stockout with unrecorded unfilled orders: demand is censored and excluded from targets."
+      },
+      {
+        "row": 84,
+        "district": "Fictional Demo District 07",
+        "season": 2027,
+        "level": "warning",
+        "message": "Planning features dated after the permitted cutoff were ignored."
+      },
+      {
+        "row": 107,
+        "district": "Fictional Demo District 09",
+        "season": 2026,
+        "level": "warning",
+        "message": "Stockout with unrecorded unfilled orders: demand is censored and excluded from targets."
+      },
+      {
+        "row": 116,
+        "district": "Fictional Demo District 10",
+        "season": 2023,
+        "level": "warning",
+        "message": "Missing sales outcome: purchase-demand target is unavailable."
+      },
+      {
+        "row": 125,
+        "district": "Fictional Demo District 11",
+        "season": 2026,
+        "level": "warning",
+        "message": "Planning features dated after the permitted cutoff were ignored."
+      },
+      {
+        "row": 146,
+        "district": "Fictional Demo District 13",
+        "season": 2023,
+        "level": "warning",
+        "message": "Stockout with unrecorded unfilled orders: demand is censored and excluded from targets."
+      }
+    ]
+  },
+  "forecastCount": 30
+}

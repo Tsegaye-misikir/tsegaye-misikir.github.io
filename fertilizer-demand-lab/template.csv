@@ -1,0 +1,3 @@
+district_id,district_name,region,product,season,sales_qtl,unfilled_orders_qtl,stockout_days,planned_stock_qtl,preseason_orders_qtl,registered_area_ha,feature_as_of,forecast_cutoff
+DEMO-001,Fictional Example District,Demo Region,Urea,2026,1200,80,10,1300,1000,420,2025-12-01,2025-12-20
+DEMO-001,Fictional Example District,Demo Region,Urea,2027,,,,1400,1200,460,2026-12-01,2026-12-20
