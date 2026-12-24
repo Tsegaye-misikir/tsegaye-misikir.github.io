@@ -1,6 +1,8 @@
 /** Browser-local CSV input/output for Fertilizer Demand Lab. No network access. */
+import { WOREDAS } from './geography.js';
+
 export const MAX_FILE_BYTES = 5 * 1024 * 1024;
-export const MAX_DATA_ROWS = 10000;
+export const MAX_DATA_ROWS = 50000;
 const MAX_FIELD_LENGTH = 16384;
 const MAX_MESSAGES = 100;
 
@@ -230,17 +232,19 @@ export function toCSV(records, columns = TEMPLATE_COLUMNS) {
   return lines.join('\r\n') + '\r\n';
 }
 
-/** Two deliberately fictional rows: one observed season and one planning season. */
+/** Two illustrative numeric rows using one source-listed administrative identity. */
 export function makeTemplateCSV() {
+  const example = WOREDAS.find(unit => unit.sourceId === 'ET030409') || WOREDAS[0];
+  const identity = { district_id: example.pcode, district_name: example.name, region: example.regionName, product: 'Urea' };
   return toCSV([
     {
-      district_id: 'DEMO-001', district_name: 'Fictional Example District', region: 'Demo Region', product: 'Urea',
+      ...identity,
       season: 2026, sales_qtl: 1200, unfilled_orders_qtl: 80, stockout_days: 10,
       planned_stock_qtl: 1300, preseason_orders_qtl: 1000, registered_area_ha: 420,
       feature_as_of: '2025-12-01', forecast_cutoff: '2025-12-20'
     },
     {
-      district_id: 'DEMO-001', district_name: 'Fictional Example District', region: 'Demo Region', product: 'Urea',
+      ...identity,
       season: 2027, sales_qtl: null, unfilled_orders_qtl: null, stockout_days: null,
       planned_stock_qtl: 1400, preseason_orders_qtl: 1200, registered_area_ha: 460,
       feature_as_of: '2026-12-01', forecast_cutoff: '2026-12-20'

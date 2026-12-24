@@ -42,3 +42,17 @@ th{font-size:14px}td,.district-name,.forecast-cell,.row-button,.issue-message,.m
 .content-grid>*,.two-column>*,.three-column>*{min-width:0;max-width:100%}
 #districtTableContent,#issueTableContent,.table-panel,.chart-data-details{min-width:0;max-width:100%}
 .table-wrap{position:relative;display:block;width:100%;min-width:0;max-width:100%;overflow-x:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch;contain:inline-size}
+
+/* National geography controls retain a complete hierarchy at narrow widths. */
+.geography-summary{font-size:13px;line-height:1.65;color:var(--muted);margin:-4px 2px 14px;overflow-wrap:anywhere}
+.national-filter-bar{display:block}
+.geography-filter-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;padding-bottom:15px;margin-bottom:15px;border-bottom:1px solid var(--line)}
+.forecast-filter-row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr) 114px 83px;gap:13px;align-items:end}
+.national-filter-bar .filter-field{min-width:0}
+.national-filter-bar .filter-field select{max-width:100%;text-overflow:ellipsis}
+.district-code{display:block;color:var(--faint);font-size:12px;font-variant-numeric:tabular-nums;line-height:1.6}
+.geography-provenance{margin-top:22px}
+.geography-provenance .definition-list{grid-template-columns:minmax(130px,1fr) 2fr}
+@media(max-width:1150px){.geography-filter-row{grid-template-columns:repeat(2,minmax(0,1fr))}.geography-filter-row .filter-field:last-child{grid-column:1/-1}.forecast-filter-row{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) 100px 83px}}
+@media(max-width:800px){.geography-filter-row{grid-template-columns:repeat(3,minmax(0,1fr))}.geography-filter-row .filter-field:last-child{grid-column:auto}.forecast-filter-row{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) 100px 83px}.geography-summary{font-size:14px}}
+@media(max-width:650px){.geography-filter-row{grid-template-columns:minmax(0,1fr)}.forecast-filter-row{grid-template-columns:minmax(0,1fr) 83px}.forecast-filter-row>.filter-field:nth-child(-n+2){grid-column:1/-1}.geography-summary{font-size:13px}.geography-provenance .definition-list{grid-template-columns:1fr}.district-code{font-size:12px}}

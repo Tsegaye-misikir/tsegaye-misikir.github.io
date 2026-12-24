@@ -1,77 +1,92 @@
 /*
- * Deterministic fictional records for software demonstration.
- * No record represents an actual Ethiopian district or EABC transaction.
+ * Real administrative names and P-codes; entirely simulated fertilizer records.
+ * No numerical value represents an EABC transaction, measured local demand,
+ * cultivated area, available stock, or observed woreda performance.
  */
+import { GEOGRAPHY_META, REGIONS, WOREDAS } from './geography.js';
+
+const PRODUCTS = ['Urea', 'NPS'];
+const HISTORY_SEASONS = [2022, 2023, 2024, 2025, 2026];
+const FORECAST_SEASON = 2027;
 
 function round(value) {
   return Math.round(value * 10) / 10;
 }
 
+// Stable, bounded demonstration profiles, not a geographic productivity model.
+function profileSeed(pcode) {
+  let value = 2166136261;
+  for (const character of pcode) value = (Math.imul(value, 31) + character.charCodeAt(0)) >>> 0;
+  return value;
+}
+
 export function makeDemoData() {
   const records = [];
-  const products = ['Urea', 'NPS'];
-  const regions = ['Oromia', 'Amhara', 'Sidama'];
-  for (let district = 0; district < 15; district += 1) {
-    for (let productIndex = 0; productIndex < products.length; productIndex += 1) {
-      for (let season = 2022; season <= 2027; season += 1) {
+  const administrativeUnits = WOREDAS.slice().sort((a, b) => a.pcode.localeCompare(b.pcode));
+  const exampleIds = administrativeUnits.slice(0, 15).map(unit => unit.pcode);
+  for (const unit of administrativeUnits) {
+    const seed = profileSeed(unit.pcode);
+    const phase = (seed % 997) / 79;
+    for (let productIndex = 0; productIndex < PRODUCTS.length; productIndex += 1) {
+      for (let season = 2022; season <= FORECAST_SEASON; season += 1) {
         const yearIndex = season - 2022;
-        const area = (3800 + 630 * district + (district * 97 % 700)) *
-          (1 + 0.022 * yearIndex + 0.018 * Math.sin(district + yearIndex));
+        const area = (400 + seed % 9601) *
+          (1 + 0.022 * yearIndex + 0.018 * Math.sin(phase + yearIndex));
         const intensity = productIndex === 0 ? 0.20 : 0.27;
-        const market = 1 + 0.045 * yearIndex + 0.006 * (district % 4) * yearIndex;
-        const variation = 1 + 0.045 * Math.sin(district * 1.7 + yearIndex * 0.8 + productIndex);
+        const market = 1 + 0.045 * yearIndex + 0.006 * (seed % 4) * yearIndex;
+        const variation = 1 + 0.045 * Math.sin(phase * 1.7 + yearIndex * 0.8 + productIndex);
         const latentPurchases = round(area * intensity * market * variation);
         let orders = round(latentPurchases *
-          (0.62 + 0.025 * Math.cos(district * 0.7) + 0.012 * productIndex) +
-          11 * Math.sin(yearIndex + district));
-        const shortage = (district * 3 + yearIndex * 2 + productIndex) % 11 === 0;
-        let stockoutDays = shortage ? 6 + (district + yearIndex) % 15 : 0;
-        let sales = shortage ? round(latentPurchases * (0.77 + 0.025 * Math.cos(district))) : latentPurchases;
-        let unfilled = shortage ? round(latentPurchases - sales) : (district + yearIndex) % 3 === 0 ? 0 : null;
+          (0.62 + 0.025 * Math.cos(phase * 0.7) + 0.012 * productIndex) +
+          11 * Math.sin(yearIndex + phase));
+        const shortage = (seed + yearIndex * 2 + productIndex) % 11 === 0;
+        let stockoutDays = shortage ? 6 + (seed + yearIndex) % 15 : 0;
+        let sales = shortage ? round(latentPurchases * (0.77 + 0.025 * Math.cos(phase))) : latentPurchases;
+        let unfilled = shortage ? round(latentPurchases - sales) : (seed + yearIndex) % 3 === 0 ? 0 : null;
         let plannedStock = shortage ? sales : round(latentPurchases *
-          (1.07 + 0.06 * Math.sin(district + yearIndex + productIndex)));
+          (1.07 + 0.06 * Math.sin(phase + yearIndex + productIndex)));
 
-        // Four censored historical observations: the unfilled quantity is unknown.
+        // A small fixed set of software-verification cases, not local findings.
         const censored =
-          (district === 2 && productIndex === 0 && season === 2025) ||
-          (district === 8 && productIndex === 1 && season === 2026) ||
-          (district === 12 && productIndex === 0 && season === 2023) ||
-          (district === 4 && productIndex === 1 && season === 2024);
+          (unit.pcode === exampleIds[2] && productIndex === 0 && season === 2025) ||
+          (unit.pcode === exampleIds[8] && productIndex === 1 && season === 2026) ||
+          (unit.pcode === exampleIds[12] && productIndex === 0 && season === 2023) ||
+          (unit.pcode === exampleIds[4] && productIndex === 1 && season === 2024);
         if (censored) {
           stockoutDays = 14;
           sales = round(latentPurchases * 0.79);
           unfilled = null;
           plannedStock = sales;
         }
-        // A genuine reported zero is distinct from an unavailable outcome.
-        if (district === 14 && productIndex === 0 && season === 2022) {
+        // A simulated reported zero is distinct from an unavailable outcome.
+        if (unit.pcode === exampleIds[14] && productIndex === 0 && season === 2022) {
           orders = 0;
           sales = 0;
           unfilled = 0;
           stockoutDays = 0;
           plannedStock = 0;
         }
-        if (district === 9 && productIndex === 1 && season === 2023) {
+        if (unit.pcode === exampleIds[9] && productIndex === 1 && season === 2023) {
           sales = null;
           unfilled = null;
           stockoutDays = null;
         }
-        if (season === 2027) {
+        if (season === FORECAST_SEASON) {
           sales = null;
           unfilled = null;
           stockoutDays = null;
-          plannedStock = round(latentPurchases * (0.91 + 0.10 * Math.sin(district + productIndex)));
+          plannedStock = round(latentPurchases * (0.91 + 0.10 * Math.sin(phase + productIndex)));
         }
         const lateFeatures =
-          (district === 3 && productIndex === 1 && season === 2024) ||
-          (district === 10 && productIndex === 0 && season === 2026) ||
-          (district === 6 && productIndex === 1 && season === 2027);
-        const missingSignals = district === 1 && productIndex === 0 && season === 2023;
+          (unit.pcode === exampleIds[3] && productIndex === 1 && season === 2024) ||
+          (unit.pcode === exampleIds[10] && productIndex === 0 && season === 2026) ||
+          (unit.pcode === exampleIds[6] && productIndex === 1 && season === 2027);
+        const missingSignals = unit.pcode === exampleIds[1] && productIndex === 0 && season === 2023;
         records.push({
-          district_id: 'DEMO-' + String(district + 1).padStart(2, '0'),
-          district_name: 'Fictional Demo District ' + String(district + 1).padStart(2, '0'),
-          region: regions[Math.floor(district / 5)],
-          product: products[productIndex],
+          district_id: unit.pcode,
+          district_name: unit.name,
+          region: unit.regionName,
+          product: PRODUCTS[productIndex],
           season: season,
           sales_qtl: sales,
           unfilled_orders_qtl: unfilled,
@@ -89,13 +104,20 @@ export function makeDemoData() {
     records: records,
     metadata: {
       synthetic: true,
-      forecastSeason: 2027,
-      historySeasons: [2022, 2023, 2024, 2025, 2026],
-      districtCount: 15,
-      products: products.slice(),
+      realAdministrativeNames: true,
+      forecastSeason: FORECAST_SEASON,
+      historySeasons: HISTORY_SEASONS.slice(),
+      districtCount: administrativeUnits.length,
+      administrativeUnitCount: administrativeUnits.length,
+      regionalStateCount: REGIONS.filter(region => region.type === 'region').length,
+      cityAdministrationCount: REGIONS.filter(region => region.type === 'city_administration').length,
+      sourceGroupCount: REGIONS.length,
+      products: PRODUCTS.slice(),
       unit: 'qtl',
-      label: 'Fictional demonstration data — not EABC records',
-      description: 'Deterministic fictional districts with synthetic sales, recorded unmet orders and dated planning signals. No field validation or business traction is represented.',
+      label: 'Real administrative names · synthetic fertilizer records',
+      description: 'Source-listed administrative units with deterministic simulated sales, unfilled orders, stock and dated planning signals. These numbers do not describe actual local demand, agricultural activity, EABC records or field impact.',
+      historicalGeographyPolicy: 'All simulated seasons use the same reference gazetteer. They do not reconstruct the administrative boundaries or region assignments that existed in each historical year.',
+      geography: GEOGRAPHY_META,
       qualityExamples: {
         censoredHistoricalRows: 4,
         missingHistoricalOutcomes: 1,

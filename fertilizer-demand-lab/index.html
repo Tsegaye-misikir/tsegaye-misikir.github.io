@@ -51,13 +51,20 @@
           <div><div class="eyebrow">FERTILIZER INTELLIGENCE</div><h1 id="pageTitle">Demand planning, with evidence.</h1><p id="pageDescription">A transparent view of purchase demand, model performance, and data readiness.</p></div>
           <div class="season-context"><span class="small-label">PLANNING SEASON</span><strong id="seasonDisplay">2027</strong><span>Quantities in quintals · qtl</span></div>
         </section>
-        <div class="data-notice" id="dataNotice"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v6m0-10v.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><p><strong>Synthetic demonstration.</strong> Illustrative district records. These are not EABC data or evidence of field impact.</p><button class="text-button" data-view="method">Read the method</button></div>
-        <form class="filter-bar" id="filterForm" aria-label="Analysis scope">
-          <div class="filter-field"><label for="regionFilter">Region</label><select id="regionFilter"><option value="">All regions</option></select></div>
+        <div class="data-notice" id="dataNotice"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v6m0-10v.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><p><strong>Real administrative names · synthetic fertilizer data.</strong> All quantities are simulated, including in urban units. They are not EABC records or estimates of local fertilizer needs.</p><button class="text-button" data-view="method">Read the method</button></div>
+        <div class="geography-summary" id="geographySummary" role="status" aria-live="polite">Loading the national administrative reference…</div>
+        <form class="filter-bar national-filter-bar" id="filterForm" aria-label="Analysis scope">
+          <div class="geography-filter-row">
+          <div class="filter-field"><label for="regionFilter">Region / city administration</label><select id="regionFilter"><option value="">All regions and administrations</option></select></div>
+          <div class="filter-field"><label for="zoneFilter">Zone</label><select id="zoneFilter"><option value="">All zones</option></select></div>
+          <div class="filter-field"><label for="woredaFilter">Woreda / admin unit</label><select id="woredaFilter"><option value="">All woredas / admin units</option></select></div>
+          </div>
+          <div class="forecast-filter-row">
           <div class="filter-field"><label for="productFilter">Fertilizer product</label><select id="productFilter"><option value="">All products</option></select></div>
           <div class="filter-field model-filter"><label for="modelFilter">Forecast method</label><select id="modelFilter"><option value="auto">Automatic · historical validation</option></select></div>
           <div class="filter-field season-filter"><label for="seasonFilter">Forecast season</label><input id="seasonFilter" type="number" min="1900" max="2200" step="1" value="2027" inputmode="numeric"></div>
-          <button class="button button-subtle filter-reset" id="resetFilters" type="button" title="Reset region, product and model filters"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Reset</span></button>
+          <button class="button button-subtle filter-reset" id="resetFilters" type="button" title="Reset geography, product and model filters"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Reset</span></button>
+          </div>
         </form>
         <div class="scope-row"><span id="scopeLabel">Preparing the analysis…</span><span class="scope-note">Filters recompute the analysis</span></div>
         <main id="main-content" tabindex="-1" aria-label="Analysis results"><div class="initial-loading"><span class="loading-dot"></span>Preparing forecasts and validation results…</div><noscript><div class="empty-state">JavaScript is required for local forecasting, CSV import, and model evaluation. No data are uploaded.</div></noscript></main>

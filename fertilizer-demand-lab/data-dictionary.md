@@ -6,7 +6,7 @@ One row represents one **district × fertilizer product × season**. A season is
 
 All `_qtl` quantities are quintals; **1 qtl = 100 kg**. Area is hectares. The app does not calculate fertilizer application rates or provide agronomic prescriptions.
 
-The built-in records are fictional demonstration data, not EABC records. District labels identify invented examples. A model trained on these data is not validated for Ethiopian deployment.
+The built-in administrative names and P-codes come from the documented OCHA/HDX sources. All fertilizer sales, orders, stock, area values and forecast results are synthetic demonstration values, not EABC records or measurements of the named places. A model trained on these data is not validated for Ethiopian deployment. See `GEOGRAPHY.md` for administrative coverage, source dates and the two separately documented unmapped units.
 
 ## CSV contract
 
@@ -14,9 +14,9 @@ Use UTF-8 comma-separated text. All headers below are required, in any order; un
 
 | Column | Type | Meaning and rules |
 |---|---|---|
-| `district_id` | Nonempty text | Stable district identifier, up to 200 characters. Do not reuse an ID after boundary changes without a documented reconciliation. |
-| `district_name` | Nonempty text | Display name, up to 200 characters. |
-| `region` | Nonempty text | Regional label used for filtering; the demo is not an authoritative administrative register. |
+| `district_id` | Nonempty text | Stable district identifier, up to 200 characters. The national demo uses source P-codes. Do not reuse an ID after boundary changes without a documented reconciliation. |
+| `district_name` | Nonempty text | Woreda or equivalent source administrative-unit name, up to 200 characters. Source ADM3 includes subcities and other urban units. |
+| `region` | Nonempty text | Region or city-administration label used for filtering. The source's contested-area group is preserved separately and is not a regional state. |
 | `product` | Nonempty text | This prototype models the exact, case-sensitive labels `Urea` and `NPS`. The parser preserves supplied text, and the engine flags unsupported products. Additional products require an explicit model configuration and validation update. |
 | `season` | Integer | Four-digit Gregorian year from 1900 to 2200. One record per district, product and season. |
 | `sales_qtl` | Nonnegative number or blank | Recorded completed purchases. Blank in an unobserved planning season; a true zero means observed zero purchases. |
@@ -48,7 +48,7 @@ Earlier seasonal outcomes must have been finalized and available **before the ne
 
 ## Import limits and rejection behavior
 
-- Maximum input: 5 MB of UTF-8 text and 10,000 nonempty data rows.
+- Maximum input: 5 MB of UTF-8 text and 50,000 nonempty data rows.
 - Quoted commas, quoted newlines, escaped quotes, UTF-8 BOM, CRLF and LF are supported.
 - Duplicate/missing headers, duplicate observation keys, malformed CSV, invalid numbers or invalid dates reject the complete import. No partial dataset is silently accepted.
 - Negative quantities, non-finite numbers and fractional stockout days are rejected.
@@ -61,4 +61,12 @@ Import is performed in browser memory. The static app does not send the CSV to E
 
 Forecast exports escape CSV syntax and prefix formula-like text with an apostrophe so spreadsheet software treats it as text. Numeric values stay numeric. A malicious imported string is still untrusted; interface code must render it as text.
 
-Use **Download template** for two deliberately fictional examples: one observed season and one planning season. Two rows illustrate the schema; they do not provide enough history to validate a forecasting model.
+Use **Download template** for two rows with the verified identity of Dessie Zuria, Amhara (`ETH.003.004.009`, legacy ID `ET030409`): one observed season and one planning season. Their numeric values are illustrative, not measurements of Dessie Zuria. Two rows illustrate the schema; they do not provide enough history to validate a forecasting model.
+
+## Geographic reference and historical comparability
+
+The national demonstration applies one documented administrative directory to every synthetic season. This makes the software demonstration consistent; it does not imply that the same boundaries, names or identifiers were used in every historical year. Reconcile splits, mergers, renamings and reporting changes before joining real historical records.
+
+Use `geography.csv` to inspect the source identifiers, region and zone hierarchy, legacy identifier aliases and source status. Administrative matching does not validate numerical records. Imported identifiers or labels that cannot be reconciled remain unverified and must not be silently reassigned to a similarly named place.
+
+Addis Ababa is represented by the source's 11 subcities, not a complete list of its smaller numbered woredas. Inclusion of an urban unit in the synthetic demonstration does not imply fertilizer demand or agricultural land in that unit.

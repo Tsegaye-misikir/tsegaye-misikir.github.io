@@ -4,6 +4,7 @@
   "interpretation": "Software verification and synthetic backtesting only; these results do not establish performance on EABC records or operational impact.",
   "metadata": {
     "synthetic": true,
+    "realAdministrativeNames": true,
     "forecastSeason": 2027,
     "historySeasons": [
       2022,
@@ -12,14 +13,60 @@
       2025,
       2026
     ],
-    "districtCount": 15,
+    "districtCount": 1150,
+    "administrativeUnitCount": 1150,
+    "regionalStateCount": 12,
+    "cityAdministrationCount": 2,
+    "sourceGroupCount": 15,
     "products": [
       "Urea",
       "NPS"
     ],
     "unit": "qtl",
-    "label": "Fictional demonstration data — not EABC records",
-    "description": "Deterministic fictional districts with synthetic sales, recorded unmet orders and dated planning signals. No field validation or business traction is represented.",
+    "label": "Real administrative names · synthetic fertilizer records",
+    "description": "Source-listed administrative units with deterministic simulated sales, unfilled orders, stock and dated planning signals. These numbers do not describe actual local demand, agricultural activity, EABC records or field impact.",
+    "historicalGeographyPolicy": "All simulated seasons use the same reference gazetteer. They do not reconstruct the administrative boundaries or region assignments that existed in each historical year.",
+    "geography": {
+      "sourceTitle": "OCHA / HDX Ethiopia — Subnational Administrative Boundaries (COD-AB)",
+      "sourceUrl": "https://data.humdata.org/dataset/cod-ab-eth",
+      "resourceUrl": "https://data.humdata.org/dataset/cb58fa1f-687d-4cac-81a7-655ab1efb2d0/resource/324b0b48-0e84-4cdf-83bc-c91187f8536c/download/eth_admin_boundaries.xlsx",
+      "metadataUrl": "https://data.humdata.org/api/3/action/package_show?id=cod-ab-eth",
+      "publisher": "OCHA Field Information Services Section (FISS)",
+      "originalSource": "CSA (Central Statistics Agency) + Regional Bureau of Finance and Economic Development (BoFED)",
+      "version": "01 — 18 December 2026 distribution",
+      "updatedAt": "2026-12-18",
+      "reviewedAt": "2026-09-30",
+      "validFrom": "2025-01-01",
+      "boundariesCreatedAt": "2023-08-01",
+      "lastPrepublicationEditAt": "2025-11-01",
+      "retrievedAt": "2026-12-24",
+      "license": "Creative Commons Attribution 3.0 IGO (CC BY 3.0 IGO)",
+      "licenseUrl": "https://creativecommons.org/licenses/by/3.0/igo/legalcode",
+      "supplementTitle": "OCHA / CSA Ethiopia — Subnational Population Statistics, 2026 table (administrative identifiers only)",
+      "supplementUrl": "https://data.humdata.org/dataset/cod-ps-eth",
+      "supplementResourceUrl": "https://data.humdata.org/dataset/3d9b037f-5112-4afd-92a7-190a9082bd80/resource/fe9b1d7a-b7cf-4614-9105-970816191d45/download/table_eth_codps_2026.xlsx",
+      "supplementUpdatedAt": "2026-07-22",
+      "counts": {
+        "regions": 12,
+        "cityAdministrations": 2,
+        "contestedGroups": 1,
+        "sourceAdmin1Groups": 15,
+        "zones": 107,
+        "listedUnits": 1148,
+        "documentedUnmappedUnits": 2,
+        "totalUnits": 1150
+      },
+      "caveats": [
+        "Coverage is the source's ADM3 level: woredas and equivalent urban units. Addis Ababa is represented by 11 subcities; its lower-level woredas are not enumerated by this dataset.",
+        "The December 2026 COD-AB workbook contains 1,148 ADM3 rows. Its catalogue also documents two unmapped units: Dawe Serer (Oromia) and Quarsadula (Somali). Their names, legacy IDs and parent zones were verified in the OCHA/CSA 2026 COD-PS table and added with documented-unmapped status, giving 1,150 reference entries.",
+        "The source's Contested category is retained as a separate reference group. It is not presented as an additional regional state and its units are not reassigned to neighbouring regions.",
+        "The current COD-AB workbook uses dotted ETH P-codes and preserves earlier ET codes in source-ID fields. The two supplementary units retain their published ET identifiers because no new dotted code is supplied; no code is invented.",
+        "Source names, spellings and parent assignments are preserved. Administrative changes and alternative spellings may require reconciliation before institutional use; this is a versioned reference, not a guarantee of every current local administrative change.",
+        "Real administrative names do not make demonstration fertilizer quantities real. All built-in fertilizer, area and stock values are simulated and do not describe conditions in the named places."
+      ],
+      "disclaimer": "The boundaries and names shown and the designations used on this data do not imply official endorsement or acceptance by the United Nations. Reference to contested areas is understood within the context of the Pretoria Agreement (Article 10, 2022).",
+      "attribution": "Administrative names and identifiers adapted from CSA / regional BoFED data published by OCHA FISS on HDX; two administrative records verified against the CSA / OCHA COD-PS 2026 table. CC BY 3.0 IGO. Adaptation: names and identifiers selected, parent references joined, and source statuses added; no boundaries or population values distributed here."
+    },
     "qualityExamples": {
       "censoredHistoricalRows": 4,
       "missingHistoricalOutcomes": 1,
@@ -42,47 +89,47 @@
     {
       "id": "last_season",
       "label": "Previous season",
-      "selectionWape": 6.996335468325448,
-      "selectionBias": -6.996335468325448,
-      "selectionN": 58,
-      "holdoutWape": 6.360785844392401,
-      "holdoutMae": 168.58275862068967,
-      "holdoutBias": -6.360785844392401,
-      "coverage": 75.86206896551724,
-      "n": 29,
-      "bandN": 29
+      "selectionWape": 6.180262159599042,
+      "selectionBias": -6.180262159599052,
+      "selectionN": 4598,
+      "holdoutWape": 6.3313514548169705,
+      "holdoutMae": 95.95119617224896,
+      "holdoutBias": -6.331351454816972,
+      "coverage": 76.46802957807742,
+      "n": 2299,
+      "bandN": 2299
     },
     {
       "id": "moving_average",
       "label": "Three-season mean",
-      "selectionWape": 13.421238257720107,
-      "selectionBias": -13.421238257720107,
-      "selectionN": 58,
-      "holdoutWape": 12.322751322751323,
-      "holdoutMae": 326.5954022988506,
-      "holdoutBias": -12.32275132275132,
-      "coverage": 65.51724137931035,
-      "n": 29,
-      "bandN": 29
+      "selectionWape": 10.77430498530487,
+      "selectionBias": -10.774304985304894,
+      "selectionN": 4598,
+      "holdoutWape": 11.980492130381952,
+      "holdoutMae": 181.56353487023333,
+      "holdoutBias": -11.98049213038195,
+      "coverage": 63.24488908220965,
+      "n": 2299,
+      "bandN": 2299
     },
     {
       "id": "pooled_ridge",
       "label": "Pooled ridge regression",
-      "selectionWape": 3.1344234846406747,
-      "selectionBias": -0.1139600244915984,
-      "selectionN": 58,
-      "holdoutWape": 3.951064030886195,
-      "holdoutMae": 104.71682117721139,
-      "holdoutBias": -0.9036893312046788,
-      "coverage": 79.3103448275862,
-      "n": 29,
-      "bandN": 29
+      "selectionWape": 2.000566875905585,
+      "selectionBias": -0.24175778292033,
+      "selectionN": 4598,
+      "holdoutWape": 2.0311854673610075,
+      "holdoutMae": 30.78247616355256,
+      "holdoutBias": -0.4514052739765213,
+      "coverage": 76.72901261418008,
+      "n": 2299,
+      "bandN": 2299
     }
   ],
   "quality": {
-    "totalRows": 180,
-    "usableHistoryRows": 145,
-    "forecastRows": 30,
+    "totalRows": 13800,
+    "usableHistoryRows": 11495,
+    "forecastRows": 2300,
     "invalidRows": 0,
     "excludedDemandRows": 5,
     "censoredRows": 4,
@@ -93,61 +140,61 @@
     "issues": [
       {
         "row": 28,
-        "district": "Fictional Demo District 03",
+        "district": "Tahtay Adiyabo",
         "season": 2025,
         "level": "warning",
         "message": "Stockout with unrecorded unfilled orders: demand is censored and excluded from targets."
       },
       {
         "row": 45,
-        "district": "Fictional Demo District 04",
+        "district": "Zana",
         "season": 2024,
         "level": "warning",
         "message": "Planning features dated after the permitted cutoff were ignored."
       },
       {
         "row": 57,
-        "district": "Fictional Demo District 05",
+        "district": "Tahtay Koraro",
         "season": 2024,
         "level": "warning",
         "message": "Stockout with unrecorded unfilled orders: demand is censored and excluded from targets."
       },
       {
         "row": 84,
-        "district": "Fictional Demo District 07",
+        "district": "Sheraro town",
         "season": 2027,
         "level": "warning",
         "message": "Planning features dated after the permitted cutoff were ignored."
       },
       {
         "row": 107,
-        "district": "Fictional Demo District 09",
+        "district": "Laelay Koraro",
         "season": 2026,
         "level": "warning",
         "message": "Stockout with unrecorded unfilled orders: demand is censored and excluded from targets."
       },
       {
         "row": 116,
-        "district": "Fictional Demo District 10",
+        "district": "Seyemti Adyabo",
         "season": 2023,
         "level": "warning",
         "message": "Missing sales outcome: purchase-demand target is unavailable."
       },
       {
         "row": 125,
-        "district": "Fictional Demo District 11",
+        "district": "Adi Daero",
         "season": 2026,
         "level": "warning",
         "message": "Planning features dated after the permitted cutoff were ignored."
       },
       {
         "row": 146,
-        "district": "Fictional Demo District 13",
+        "district": "Tsimbla",
         "season": 2023,
         "level": "warning",
         "message": "Stockout with unrecorded unfilled orders: demand is censored and excluded from targets."
       }
     ]
   },
-  "forecastCount": 30
+  "forecastCount": 2300
 }

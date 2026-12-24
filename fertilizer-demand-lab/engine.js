@@ -426,14 +426,22 @@ function calibrationKey(modelId, actualModelId, product) {
   return JSON.stringify([modelId, actualModelId, product]);
 }
 
-function bandFor(prediction, modelId, product, errors) {
+function bandFor(prediction, modelId, product, errors, radiusCache) {
   const key = calibrationKey(modelId, prediction.actualModelId, product);
   const residuals = errors.get(key) || [];
   const unavailable = { lower: null, upper: null, available: false, n: residuals.length };
   if (prediction.value === null || residuals.length < MIN_BAND_ERRORS) return unavailable;
-  const sorted = residuals.slice().sort(function (a, b) { return a - b; });
-  const rank = Math.min(sorted.length, Math.ceil((sorted.length + 1) * BAND_LEVEL / 100));
-  const radius = sorted[rank - 1];
+  // Every prediction in a completed-season fold shares an unchanged residual
+  // pool. Reuse its exact order statistic; appended errors invalidate the cache.
+  // The cache is local to analyze(), so separate analyses never share evidence.
+  let cached = radiusCache.get(key);
+  if (!cached || cached.n !== residuals.length) {
+    const sorted = residuals.slice().sort(function (a, b) { return a - b; });
+    const rank = Math.min(sorted.length, Math.ceil((sorted.length + 1) * BAND_LEVEL / 100));
+    cached = { n: residuals.length, radius: sorted[rank - 1] };
+    radiusCache.set(key, cached);
+  }
+  const radius = cached.radius;
   return {
     lower: Math.max(0, prediction.value - radius),
     upper: prediction.value + radius,
@@ -486,6 +494,7 @@ export function analyze(records, { forecastSeason = 2027, modelId = 'auto' } = {
     return season < holdoutSeason && historySeasons.filter(function (prior) { return prior < season; }).length >= 2;
   });
   const calibrationErrors = new Map();
+  const radiusCache = new Map();
   const backtest = [];
   folds.forEach(function (season) {
     const context = contextFor(rows, index, season);
@@ -494,7 +503,7 @@ export function analyze(records, { forecastSeason = 2027, modelId = 'auto' } = {
     MODELS.forEach(function (model) {
       validation.forEach(function (row) {
         const prediction = predict(row, model.id, context);
-        const band = bandFor(prediction, model.id, row.product, calibrationErrors);
+        const band = bandFor(prediction, model.id, row.product, calibrationErrors, radiusCache);
         const result = {
           modelId: model.id,
           actualModelId: prediction.actualModelId,
@@ -561,7 +570,7 @@ export function analyze(records, { forecastSeason = 2027, modelId = 'auto' } = {
       featureAsOf: null, forecastCutoff: null, featuresAllowed: false
     };
     const prediction = predict(future, selectedModelId, futureContext);
-    const band = bandFor(prediction, selectedModelId, future.product, calibrationErrors);
+    const band = bandFor(prediction, selectedModelId, future.product, calibrationErrors, radiusCache);
     const trusted = history.filter(function (row) { return row.target !== null; });
     const withSales = history.filter(function (row) { return row.sales_qtl !== null; });
     const lastSalesRow = withSales.length ? withSales[withSales.length - 1] : null;
