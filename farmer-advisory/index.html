@@ -1,0 +1,134 @@
+---
+layout: default
+title: Multilingual Farmer Advisory
+description: A development project combining an ESP32 soil and weather station, InfluxDB storage and Grafana monitoring with a multilingual advisory aim for Ethiopian smallholder farmers. Not yet deployed in the field.
+extra_css:
+  - /assets/css/farmer-advisory.css
+body_class: farmer-advisory-project
+---
+
+<article class="fa-page" aria-labelledby="fa-title">
+  <header class="fa-hero">
+    <div class="fa-wrap">
+      <a class="fa-back" href="/#projects"><span aria-hidden="true">&larr;</span> All projects</a>
+      <div class="fa-hero-grid">
+        <div class="fa-intro">
+          <p class="fa-eyebrow">Agriculture &middot; Ethiopia</p>
+          <h1 id="fa-title">Multilingual advisory system for Ethiopian <em>smallholder farmers</em></h1>
+          <p class="fa-lead">Connecting local soil and weather observations with the aim of making agricultural guidance accessible across languages.</p>
+          <p class="fa-status">Not yet deployed in the field</p>
+          <div class="fa-actions">
+            <a class="fa-button" href="#fa-foundation">Explore the project <span aria-hidden="true">&darr;</span></a>
+            <a class="fa-text-link" href="/#contact">Discuss a collaboration <span aria-hidden="true">&nearr;</span></a>
+          </div>
+        </div>
+
+        <aside class="fa-profile" aria-labelledby="fa-profile-title">
+          <p class="fa-eyebrow">Project profile</p>
+          <h2 id="fa-profile-title">Observation is the starting point.</h2>
+          <dl class="fa-facts">
+            <div>
+              <dt>Intended users</dt>
+              <dd>Ethiopian smallholder farmers</dd>
+            </div>
+            <div>
+              <dt>Station concept</dt>
+              <dd>Low-cost sensing with ESP32</dd>
+            </div>
+            <div>
+              <dt>Measurements</dt>
+              <dd>Soil moisture, soil temperature and weather</dd>
+            </div>
+            <div>
+              <dt>Advisory direction</dt>
+              <dd>Multilingual support; languages and approach to be defined</dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+    </div>
+  </header>
+
+  <section class="fa-section fa-foundation" id="fa-foundation" aria-labelledby="fa-foundation-title">
+    <div class="fa-wrap">
+      <div class="fa-section-heading">
+        <p class="fa-eyebrow">Technical foundation</p>
+        <h2 id="fa-foundation-title">Sense. Store. Monitor.</h2>
+        <p>The project brings together a low-cost station and a data storage and monitoring stack.</p>
+      </div>
+
+      <div class="fa-stack">
+        <section class="fa-stack-card" aria-labelledby="fa-sense-title">
+          <p class="fa-component">01 <span>Sensing</span></p>
+          <h3 id="fa-sense-title">ESP32</h3>
+          <p>A station for observing soil moisture, soil temperature and weather conditions.</p>
+          <p class="fa-card-note">Local environmental observations</p>
+        </section>
+        <section class="fa-stack-card" aria-labelledby="fa-store-title">
+          <p class="fa-component">02 <span>Storage</span></p>
+          <h3 id="fa-store-title">InfluxDB</h3>
+          <p>Readings are stored in InfluxDB, providing the data foundation for reviewing observations over time.</p>
+          <p class="fa-card-note">Recorded station readings</p>
+        </section>
+        <section class="fa-stack-card" aria-labelledby="fa-monitor-title">
+          <p class="fa-component">03 <span>Monitoring</span></p>
+          <h3 id="fa-monitor-title">Grafana</h3>
+          <p>Grafana is used to monitor the readings and make the station&rsquo;s observations easier to inspect.</p>
+          <p class="fa-card-note">Visibility into the observations</p>
+        </section>
+      </div>
+    </div>
+  </section>
+
+  <section class="fa-section fa-advisory" aria-labelledby="fa-advisory-title">
+    <div class="fa-wrap fa-advisory-grid">
+      <div>
+        <p class="fa-eyebrow">Advisory aim</p>
+        <h2 id="fa-advisory-title">From observations to <em>understanding.</em></h2>
+      </div>
+      <div class="fa-advisory-copy">
+        <p>The broader aim is a multilingual advisory system that helps Ethiopian smallholder farmers interpret relevant information in languages they can use.</p>
+        <p>Language coverage, delivery channels and the advisory approach remain to be defined. The next stage should connect language access with appropriate agricultural expertise and an understanding of farmers&rsquo; information needs.</p>
+        <p class="fa-development-note"><strong>Development status</strong> Multilingual advisory functionality and field performance have not yet been established.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="fa-section" aria-labelledby="fa-next-title">
+    <div class="fa-wrap">
+      <div class="fa-section-heading">
+        <p class="fa-eyebrow">Proposed next steps</p>
+        <h2 id="fa-next-title">A path toward field evaluation</h2>
+        <p>The immediate priorities are to document the technical setup, verify the data flow and shape the advisory layer with intended users.</p>
+      </div>
+      <ol class="fa-next-steps">
+        <li>
+          <h3>Document the station</h3>
+          <p>Specify sensors, calibration, power, connectivity and sampling. Establish what the readings can reliably support.</p>
+        </li>
+        <li>
+          <h3>Verify the data pipeline</h3>
+          <p>Check recording and monitoring, including missing readings, timestamps and interruptions, before field deployment.</p>
+        </li>
+        <li>
+          <h3>Shape and evaluate the guidance</h3>
+          <p>Define priority languages and advisory use cases with farmers and agricultural expertise, then plan a field evaluation.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <footer class="fa-project-footer">
+    <div class="fa-wrap fa-footer-inner">
+      <div>
+        <p class="fa-eyebrow">Research &middot; Consultancy &middot; Training</p>
+        <h2>Interested in this project?</h2>
+        <p>Discuss the sensing, language technology or field evaluation work.</p>
+      </div>
+      <div class="fa-footer-actions">
+        <a class="fa-button" href="/#contact">Get in touch <span aria-hidden="true">&nearr;</span></a>
+        <a class="fa-text-link" href="/#projects">Back to projects</a>
+      </div>
+    </div>
+  </footer>
+</article>
