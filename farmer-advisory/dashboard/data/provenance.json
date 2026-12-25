@@ -1,0 +1,221 @@
+[
+  {
+    "id": "kenya_eldoret",
+    "country": "Kenya",
+    "location": "Eldoret vicinity",
+    "query_latitude": 0.57972,
+    "query_longitude": 35.30611,
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CT2M_MAX%2CT2M_MIN%2CRH2M%2CPRECTOTCORR%2CWS2M%2CALLSKY_SFC_SW_DWN&community=AG&longitude=35.30611&latitude=0.57972&start=20250101&end=20251231&format=JSON&time-standard=UTC",
+    "file": "raw/kenya_eldoret_power_2025.json",
+    "source_type": "Gridded meteorological and solar estimates; not a farm weather station",
+    "date_start": "2025-01-01",
+    "date_end": "2025-12-31",
+    "time_standard": "UTC",
+    "parameters": {
+      "T2M": {
+        "units": "C",
+        "longname": "Temperature at 2 Meters"
+      },
+      "T2M_MAX": {
+        "units": "C",
+        "longname": "Temperature at 2 Meters Maximum"
+      },
+      "T2M_MIN": {
+        "units": "C",
+        "longname": "Temperature at 2 Meters Minimum"
+      },
+      "RH2M": {
+        "units": "%",
+        "longname": "Relative Humidity at 2 Meters"
+      },
+      "PRECTOTCORR": {
+        "units": "mm/day",
+        "longname": "Precipitation Corrected"
+      },
+      "WS2M": {
+        "units": "m/s",
+        "longname": "Wind Speed at 2 Meters"
+      },
+      "ALLSKY_SFC_SW_DWN": {
+        "units": "MJ/m^2/day",
+        "longname": "All Sky Surface Shortwave Downward Irradiance"
+      }
+    },
+    "header": {
+      "title": "NASA/POWER Source Native Resolution Daily Data",
+      "api": {
+        "version": "v2.10.6",
+        "name": "POWER Daily API"
+      },
+      "sources": [
+        "MERRA2",
+        "SYN1DEG",
+        "POWER"
+      ],
+      "fill_value": -999.0,
+      "time_standard": "UTC",
+      "start": "20250101",
+      "end": "20251231"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        35.306,
+        0.58,
+        1809.96
+      ]
+    },
+    "retrieved_on": "2026-12-25",
+    "license": "NASA POWER: unrestricted use; attribution requested; registry lists CC-BY-4.0",
+    "license_url": "https://registry.opendata.aws/nasa-power/"
+  },
+  {
+    "id": "tanzania_morogoro",
+    "country": "Tanzania",
+    "location": "Morogoro vicinity",
+    "query_latitude": -6.82,
+    "query_longitude": 37.66,
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CT2M_MAX%2CT2M_MIN%2CRH2M%2CPRECTOTCORR%2CWS2M%2CALLSKY_SFC_SW_DWN&community=AG&longitude=37.66&latitude=-6.82&start=20250101&end=20251231&format=JSON&time-standard=UTC",
+    "file": "raw/tanzania_morogoro_power_2025.json",
+    "source_type": "Gridded meteorological and solar estimates; not a farm weather station",
+    "date_start": "2025-01-01",
+    "date_end": "2025-12-31",
+    "time_standard": "UTC",
+    "parameters": {
+      "T2M": {
+        "units": "C",
+        "longname": "Temperature at 2 Meters"
+      },
+      "T2M_MAX": {
+        "units": "C",
+        "longname": "Temperature at 2 Meters Maximum"
+      },
+      "T2M_MIN": {
+        "units": "C",
+        "longname": "Temperature at 2 Meters Minimum"
+      },
+      "RH2M": {
+        "units": "%",
+        "longname": "Relative Humidity at 2 Meters"
+      },
+      "PRECTOTCORR": {
+        "units": "mm/day",
+        "longname": "Precipitation Corrected"
+      },
+      "WS2M": {
+        "units": "m/s",
+        "longname": "Wind Speed at 2 Meters"
+      },
+      "ALLSKY_SFC_SW_DWN": {
+        "units": "MJ/m^2/day",
+        "longname": "All Sky Surface Shortwave Downward Irradiance"
+      }
+    },
+    "header": {
+      "title": "NASA/POWER Source Native Resolution Daily Data",
+      "api": {
+        "version": "v2.10.6",
+        "name": "POWER Daily API"
+      },
+      "sources": [
+        "MERRA2",
+        "SYN1DEG",
+        "POWER"
+      ],
+      "fill_value": -999.0,
+      "time_standard": "UTC",
+      "start": "20250101",
+      "end": "20251231"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        37.66,
+        -6.82,
+        573.5
+      ]
+    },
+    "retrieved_on": "2026-12-25",
+    "license": "NASA POWER: unrestricted use; attribution requested; registry lists CC-BY-4.0",
+    "license_url": "https://registry.opendata.aws/nasa-power/"
+  },
+  {
+    "id": "malawi_lilongwe",
+    "country": "Malawi",
+    "location": "Lilongwe vicinity",
+    "query_latitude": -13.98,
+    "query_longitude": 33.78,
+    "url": "https://power.larc.nasa.gov/api/temporal/daily/point?parameters=T2M%2CT2M_MAX%2CT2M_MIN%2CRH2M%2CPRECTOTCORR%2CWS2M%2CALLSKY_SFC_SW_DWN&community=AG&longitude=33.78&latitude=-13.98&start=20250101&end=20251231&format=JSON&time-standard=UTC",
+    "file": "raw/malawi_lilongwe_power_2025.json",
+    "source_type": "Gridded meteorological and solar estimates; not a farm weather station",
+    "date_start": "2025-01-01",
+    "date_end": "2025-12-31",
+    "time_standard": "UTC",
+    "parameters": {
+      "T2M": {
+        "units": "C",
+        "longname": "Temperature at 2 Meters"
+      },
+      "T2M_MAX": {
+        "units": "C",
+        "longname": "Temperature at 2 Meters Maximum"
+      },
+      "T2M_MIN": {
+        "units": "C",
+        "longname": "Temperature at 2 Meters Minimum"
+      },
+      "RH2M": {
+        "units": "%",
+        "longname": "Relative Humidity at 2 Meters"
+      },
+      "PRECTOTCORR": {
+        "units": "mm/day",
+        "longname": "Precipitation Corrected"
+      },
+      "WS2M": {
+        "units": "m/s",
+        "longname": "Wind Speed at 2 Meters"
+      },
+      "ALLSKY_SFC_SW_DWN": {
+        "units": "MJ/m^2/day",
+        "longname": "All Sky Surface Shortwave Downward Irradiance"
+      }
+    },
+    "header": {
+      "title": "NASA/POWER Source Native Resolution Daily Data",
+      "api": {
+        "version": "v2.10.6",
+        "name": "POWER Daily API"
+      },
+      "sources": [
+        "MERRA2",
+        "SYN1DEG",
+        "POWER"
+      ],
+      "fill_value": -999.0,
+      "time_standard": "UTC",
+      "start": "20250101",
+      "end": "20251231"
+    },
+    "geometry": {
+      "type": "Point",
+      "coordinates": [
+        33.78,
+        -13.98,
+        1168.39
+      ]
+    },
+    "retrieved_on": "2026-12-25",
+    "license": "NASA POWER: unrestricted use; attribution requested; registry lists CC-BY-4.0",
+    "license_url": "https://registry.opendata.aws/nasa-power/"
+  },
+  {
+    "id": "kenya_eldoret_field",
+    "url": "https://doi.pangaea.de/10.1594/PANGAEA.995353?format=textfile",
+    "file": "raw/kenya_eldoret_pangaea_995353.tsv",
+    "bytes": 14850816,
+    "retrieved_on": "2026-12-25",
+    "license": "CC-BY-4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/"
+  }
+]

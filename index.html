@@ -484,20 +484,21 @@ body_class: home
           <p class="section-label">Agricultural sensing &amp; language technology</p>
           <h3 class="highlight-title" id="farmer-advisory-title"><a href="{{ '/farmer-advisory/' | relative_url }}"{{ ext }}>Multilingual <em>Farmer Advisory</em>{{ newtab }}</a></h3>
           <p class="highlight-desc">
-            Developing a multilingual advisory system for Ethiopian smallholder farmers around a low-cost ESP32 station
-            for soil moisture, soil temperature and weather readings, with InfluxDB storage and Grafana monitoring.
+            Explore synthetic soil and weather readings for six fictional stations in Ethiopian districts.
+            Published reference data from Kenya, Tanzania and Malawi inform the simulation, with English and Amharic
+            observation messages, data-quality checks and illustrative weather scenarios.
           </p>
-          <a class="btn btn-primary btn-sm" href="{{ '/farmer-advisory/' | relative_url }}"{{ ext }} aria-describedby="farmer-advisory-status">View project{{ newtab }}</a>
+          <a class="btn btn-primary btn-sm" href="{{ '/farmer-advisory/dashboard/' | relative_url }}"{{ ext }} aria-describedby="farmer-advisory-status">Open synthetic dashboard{{ newtab }}</a>
           <p class="highlight-desc" id="farmer-advisory-status">
-            Development project &middot; Not yet deployed in the field.
+            Synthetic-data demonstration &middot; Not yet deployed in the field.
           </p>
         </div>
         <div>
           <ul class="highlight-topics">
-            <li>ESP32 sensing for local soil and weather observations</li>
-            <li>InfluxDB storage and Grafana monitoring</li>
-            <li>Multilingual advisory as the development aim</li>
-            <li>Proposed evaluation of data quality, language access and field reliability</li>
+            <li>90 days of hourly soil, weather and station-health readings</li>
+            <li>English and Amharic messages with explicit observation rules</li>
+            <li>Missing-data, sensor-fault and station-outage examples</li>
+            <li>What-if scenarios, CSV export and documented foreign reference data</li>
           </ul>
         </div>
       </div>

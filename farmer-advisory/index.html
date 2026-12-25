@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Multilingual Farmer Advisory
-description: A development project combining an ESP32 soil and weather station, InfluxDB storage and Grafana monitoring with a multilingual advisory aim for Ethiopian smallholder farmers. Not yet deployed in the field.
+description: Explore a synthetic soil and weather dashboard for Ethiopian smallholder farmers, with English and Amharic demonstration messages, data quality checks and illustrative scenarios. Not yet deployed in the field.
 extra_css:
   - /assets/css/farmer-advisory.css
 body_class: farmer-advisory-project
@@ -15,10 +15,10 @@ body_class: farmer-advisory-project
         <div class="fa-intro">
           <p class="fa-eyebrow">Agriculture &middot; Ethiopia</p>
           <h1 id="fa-title">Multilingual advisory system for Ethiopian <em>smallholder farmers</em></h1>
-          <p class="fa-lead">Connecting local soil and weather observations with the aim of making agricultural guidance accessible across languages.</p>
+          <p class="fa-lead">Explore soil and weather monitoring through a synthetic-data dashboard, with English and Amharic demonstration messages and transparent data-quality checks.</p>
           <p class="fa-status">Not yet deployed in the field</p>
           <div class="fa-actions">
-            <a class="fa-button" href="#fa-foundation">Explore the project <span aria-hidden="true">&darr;</span></a>
+            <a class="fa-button" href="/farmer-advisory/dashboard/">Open synthetic dashboard <span aria-hidden="true">&rarr;</span></a>
             <a class="fa-text-link" href="/#contact">Discuss a collaboration <span aria-hidden="true">&nearr;</span></a>
           </div>
         </div>
@@ -41,7 +41,7 @@ body_class: farmer-advisory-project
             </div>
             <div>
               <dt>Advisory direction</dt>
-              <dd>Multilingual support; languages and approach to be defined</dd>
+              <dd>English and Amharic demonstration messages</dd>
             </div>
           </dl>
         </aside>
@@ -54,7 +54,7 @@ body_class: farmer-advisory-project
       <div class="fa-section-heading">
         <p class="fa-eyebrow">Technical foundation</p>
         <h2 id="fa-foundation-title">Sense. Store. Monitor.</h2>
-        <p>The project brings together a low-cost station and a data storage and monitoring stack.</p>
+        <p>The proposed field system brings together a low-cost station and a data storage and monitoring stack. The public dashboard runs on reproducible synthetic readings informed by foreign reference datasets.</p>
       </div>
 
       <div class="fa-stack">
@@ -88,8 +88,8 @@ body_class: farmer-advisory-project
       </div>
       <div class="fa-advisory-copy">
         <p>The broader aim is a multilingual advisory system that helps Ethiopian smallholder farmers interpret relevant information in languages they can use.</p>
-        <p>Language coverage, delivery channels and the advisory approach remain to be defined. The next stage should connect language access with appropriate agricultural expertise and an understanding of farmers&rsquo; information needs.</p>
-        <p class="fa-development-note"><strong>Development status</strong> Multilingual advisory functionality and field performance have not yet been established.</p>
+        <p>The dashboard demonstrates rule-based messages in English and Amharic, explains which simulated readings triggered them, and pauses guidance when readings are stale or incomplete. Its soil and weather examples draw on published reference data from Kenya, Tanzania and Malawi.</p>
+        <p class="fa-development-note"><strong>Development status</strong> All Ethiopian station readings are synthetic. Advisory thresholds and translations require local expert and farmer review; field performance and live sensor integration remain to be evaluated.</p>
       </div>
     </div>
   </section>
@@ -99,7 +99,7 @@ body_class: farmer-advisory-project
       <div class="fa-section-heading">
         <p class="fa-eyebrow">Proposed next steps</p>
         <h2 id="fa-next-title">A path toward field evaluation</h2>
-        <p>The immediate priorities are to document the technical setup, verify the data flow and shape the advisory layer with intended users.</p>
+        <p>The synthetic dashboard provides an initial demonstration. The next priorities are to document the station, verify the live data flow and evaluate the advisory messages with intended users.</p>
       </div>
       <ol class="fa-next-steps">
         <li>
