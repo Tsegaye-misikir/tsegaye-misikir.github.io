@@ -1,0 +1,8 @@
+{
+  "name": "epiwatch-ethiopia",
+  "deploy": {
+    "install": "node --version",
+    "build": "node deploy/amplify/build.mjs",
+    "output_directory": "dist"
+  }
+}

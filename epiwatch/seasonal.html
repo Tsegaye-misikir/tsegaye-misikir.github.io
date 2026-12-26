@@ -1,0 +1,47 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Seasonal references · EpiWatch Ethiopia</title>
+<style>body{font:1.04rem/1.65 system-ui;color:#15344a;background:#f6faf9;margin:0}main{max-width:48rem;padding:2rem clamp(1rem,4vw,3rem);margin:auto;overflow-wrap:anywhere}nav{border-bottom:1px solid #b4cec9;padding:0 0 1rem;display:flex;flex-wrap:wrap;gap:1rem}a{color:#006859}h1,h2{line-height:1.23}h1{font-size:clamp(1.6rem,5vw,2.6rem)}h2{margin-top:2rem;font-size:1.4rem}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.92rem}li{margin:.5em 0}table{display:block;overflow:auto}td,th{padding:.45rem;border-bottom:1px solid #bbcecb;text-align:left}</style>
+<main><nav><a href="./#documentation">EpiWatch Ethiopia</a><a href="./dashboard.html#overview">Try the demo</a><a href="./#pilot-request">Request a pilot discussion</a></nav><h1>Seasonal references</h1>
+<h2>Separate malaria training exercise</h2>
+<p>Open <strong>Intelligence → Malaria training</strong>. This example uses an isolated fictional
+roster and the counts in the downloadable training history. It leaves the
+dashboard&#39;s selected source and any corrections untouched. The <a href="https://eweb.ephi.gov.et/wp-content/uploads/2024/08/PHEM_Guideline_Second_Edition_2023.pdf#page=59">EPHI guideline,
+Table 4-5</a>
+informs an experimental interpretation that requires expert review.</p>
+<p>In week 49 of 2026 the two fictional units report 308 cases. This exceeds the
+same-week five-year median (180) and second highest (186). It falls below twice
+the previous year&#39;s count (384). Each branch checks its own prerequisites.
+The exercise uses strict greater-than comparisons. Reviewers must confirm
+the applicable calendar, setting, roster, case definition, comparable years
+and qualitative evidence. A failed eligibility check withholds the affected
+comparison. A screen cannot trigger an official action or notification.</p>
+<p>The training evidence download records the inputs, method and review status.
+The forecast and simulated warning study are separate experiments. They do
+not validate these rules for operational use.</p>
+<h2>Descriptive range in Overview</h2>
+<p>EpiWatch compares one disease&#39;s current weekly case count with the <strong>same ISO week in the preceding five ISO years</strong>, within the exact selected region, zone or district. The Overview shows the historical mean, median, minimum and maximum, per-year eligibility evidence, and a recent twelve-week chart with an equivalent accessible table. Current and future years never enter a historical reference. ISO week 53 is considered only in years that actually have it; week 52 is not substituted.</p>
+<p>This is a descriptive research feature, not an outbreak threshold, forecast or operational alert. The historical minimum–maximum is the observed range, not a prediction interval. The national simulation leaves the malaria alert rule unassessed. The <a href="https://cerphi.gov.et/wp-content/uploads/2025/06/PHEM_Guideline_Second_Edition_December_2022-5_compressed.pdf#page=78">Ethiopia PHEM guideline, second edition (December 2022), Table 4-5</a> describes malaria-specific historical comparisons; displaying this general-purpose reference does not establish that its required baseline has been validated.</p>
+<h2>Eligibility</h2>
+<p>The following are explicit EpiWatch method choices (<code>same-iso-week-v1</code>), not national threshold criteria:</p>
+<ul>
+<li>The current week must have 100% usable case reports.</li>
+<li>Each historical week must also have 100% usable case reports, with exactly the same expected reporting-unit roster as the current week. Units are identified by the complete region, zone and district path.</li>
+<li>At least three of the preceding five years must be eligible. Three or four years are labelled a <strong>partial reference</strong>. Only five eligible years receive the <strong>five-year seasonal reference</strong> label. Fewer than three years, or an incomplete current week, withhold summary statistics and comparisons.</li>
+<li>Explicit zero is a usable count. Missing counts, missing reports and inconsistent counts are never replaced with zero. On-time and late reports with usable integer counts can contribute. A consolidated report carrying a Duplicate flag remains usable; multiple raw rows for the same unit, condition and week are rejected by the evaluator. Unusual-count flags alone do not discard observations.</li>
+<li>All-condition totals, event measures and mortality indicators are unsupported. This feature uses one case indicator and does not combine different disease classifications.</li>
+</ul>
+<p>Each candidate year shows its usable case subtotal, usable and expected units, usable coverage, inclusion status and exclusion reason. A subtotal from an incomplete year is not used in the reference. The ratio to mean is unavailable when the historical mean is zero. The comparison labels above, below or within the historical range are descriptive and do not change alert status.</p>
+<p>The input must represent the expected roster. EpiWatch can identify explicit missing weeks within a submitted unit series, or use its reporting-roster workflow, but it cannot infer units that never appear in any supplied data. Matching names do not prove stable geographic boundaries, reporting practices or case definitions. Imported condition names must refer to the same case definition across years. Population changes, testing, care seeking and historical outbreak periods are not adjusted or automatically removed. Review these factors before interpreting a comparison. A district can have complete reporting when its parent region does not; drill down to see that district&#39;s own eligibility.</p>
+<h2>Importing history</h2>
+<p>Use <strong>Manage data</strong> to import a standard reporting CSV with the columns below. There is no separate history store; the comparison always uses the active dataset, current correction revision and selected geography. Data stay in the existing local import workflow. The application supports up to 313 consecutive reporting weeks, subject to the existing file-size and expected-report limits. Use a single disease or limited geography when a large history would exceed those limits.</p>
+<pre><code class="language-csv">week,region,zone,woreda,condition,cases,deaths,status
+2021-W49,Training Region,Training Zone,Training District A,Malaria,52,0,On time
+2022-W49,Training Region,Training Zone,Training District A,Malaria,55,0,On time
+2023-W49,Training Region,Training Zone,Training District A,Malaria,58,0,On time
+2024-W49,Training Region,Training Zone,Training District A,Malaria,61,0,On time
+2025-W49,Training Region,Training Zone,Training District A,Malaria,64,0,On time
+2026-W49,Training Region,Training Zone,Training District A,Malaria,122,0,On time
+</code></pre>
+<p>These numbers and place names are fictional. Sparse same-week rows demonstrate the columns; the normal parser fills intervening weeks with Missing reports, so they do not represent a complete weekly series. Supply weekly reports and explicit Missing entries for the actual expected roster. A Missing row has blank cases and deaths. Do not mix suspected and confirmed case counts under one indicator name or invent historical population denominators.</p>
+<p><strong>Download fictional history CSV</strong> provides a complete training file covering 2021-W01 through 2026-W49, two fictional districts, malaria and measles. It has deterministic simulated seasonal variation and a recent rise. Downloading does not replace the current data. Import it through Manage data to exercise five-year references and district drill-down. The fictional geography uses the district directory; no Ethiopian map boundary is asserted for it. The built-in 49-week demo deliberately reports insufficient history.</p>
+<p><strong>Export seasonal evidence</strong> downloads the current assessment and every historical candidate year, including eligibility, exclusions, source revision, method, coverage and descriptive statistics. Missing numeric values are blank. Spreadsheet-formula prefixes in text are escaped. The export carries the active selection and does not contain patient data.</p>
+</main></html>

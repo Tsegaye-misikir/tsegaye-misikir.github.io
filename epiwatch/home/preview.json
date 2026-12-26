@@ -1,0 +1,694 @@
+{
+  "synthetic": true,
+  "build": "2026-12-24-r3-web1",
+  "week": "2026-W49",
+  "condition": "Malaria",
+  "regions": {
+    "ET14": {
+      "received": 9,
+      "expected": 11,
+      "valid": 9,
+      "history": [
+        919,
+        772,
+        990,
+        988,
+        1134,
+        759,
+        757,
+        917
+      ],
+      "forecasts": [
+        {
+          "estimate": 858,
+          "low": 659,
+          "high": 1057,
+          "tests": 12,
+          "mae": 135,
+          "lastMae": 139
+        },
+        {
+          "estimate": 906,
+          "low": 685,
+          "high": 1127,
+          "tests": 12,
+          "mae": 131,
+          "lastMae": 152
+        },
+        {
+          "estimate": 843,
+          "low": 585,
+          "high": 1101,
+          "tests": 12,
+          "mae": 150,
+          "lastMae": 178
+        },
+        {
+          "estimate": 906,
+          "low": 697,
+          "high": 1116,
+          "tests": 12,
+          "mae": 116,
+          "lastMae": 168
+        }
+      ]
+    },
+    "ET02": {
+      "received": 42,
+      "expected": 49,
+      "valid": 42,
+      "history": [
+        6881,
+        6686,
+        6550,
+        6768,
+        6281,
+        5191,
+        4849,
+        4472
+      ],
+      "forecasts": [
+        {
+          "estimate": 4491,
+          "low": 3437,
+          "high": 5546,
+          "tests": 12,
+          "mae": 539,
+          "lastMae": 475
+        },
+        {
+          "estimate": 4193,
+          "low": 3014,
+          "high": 5373,
+          "tests": 12,
+          "mae": 557,
+          "lastMae": 562
+        },
+        {
+          "estimate": 4113,
+          "low": 2277,
+          "high": 5948,
+          "tests": 12,
+          "mae": 957,
+          "lastMae": 794
+        },
+        {
+          "estimate": 4095,
+          "low": 1977,
+          "high": 6213,
+          "tests": 12,
+          "mae": 1267,
+          "lastMae": 967
+        }
+      ]
+    },
+    "AM": {
+      "received": 218,
+      "expected": 238,
+      "valid": 216,
+      "history": [
+        18506,
+        17991,
+        19034,
+        18474,
+        17455,
+        14997,
+        14945,
+        13460
+      ],
+      "forecasts": [
+        {
+          "estimate": 12437,
+          "low": 11008,
+          "high": 13866,
+          "tests": 12,
+          "mae": 826,
+          "lastMae": 852
+        },
+        {
+          "estimate": 11762,
+          "low": 9563,
+          "high": 13962,
+          "tests": 12,
+          "mae": 1181,
+          "lastMae": 1388
+        },
+        {
+          "estimate": 10747,
+          "low": 7502,
+          "high": 13991,
+          "tests": 12,
+          "mae": 1916,
+          "lastMae": 1951
+        },
+        {
+          "estimate": 10101,
+          "low": 5373,
+          "high": 14829,
+          "tests": 12,
+          "mae": 2973,
+          "lastMae": 2536
+        }
+      ]
+    },
+    "ET06": {
+      "received": 24,
+      "expected": 26,
+      "valid": 24,
+      "history": [
+        2149,
+        1861,
+        2443,
+        2244,
+        2025,
+        2021,
+        1704,
+        1761
+      ],
+      "forecasts": [
+        {
+          "estimate": 1808,
+          "low": 1320,
+          "high": 2296,
+          "tests": 12,
+          "mae": 249,
+          "lastMae": 216
+        },
+        {
+          "estimate": 1783,
+          "low": 1010,
+          "high": 2555,
+          "tests": 12,
+          "mae": 414,
+          "lastMae": 369
+        },
+        {
+          "estimate": 1807,
+          "low": 793,
+          "high": 2821,
+          "tests": 12,
+          "mae": 521,
+          "lastMae": 399
+        },
+        {
+          "estimate": 1725,
+          "low": 762,
+          "high": 2688,
+          "tests": 12,
+          "mae": 666,
+          "lastMae": 456
+        }
+      ]
+    },
+    "ET07": {
+      "received": 60,
+      "expected": 69,
+      "valid": 60,
+      "history": [
+        8079,
+        8417,
+        9121,
+        8473,
+        7762,
+        7121,
+        6944,
+        6776
+      ],
+      "forecasts": [
+        {
+          "estimate": 6642,
+          "low": 5696,
+          "high": 7588,
+          "tests": 12,
+          "mae": 503,
+          "lastMae": 560
+        },
+        {
+          "estimate": 6509,
+          "low": 5274,
+          "high": 7745,
+          "tests": 12,
+          "mae": 813,
+          "lastMae": 791
+        },
+        {
+          "estimate": 6314,
+          "low": 4489,
+          "high": 8139,
+          "tests": 12,
+          "mae": 1067,
+          "lastMae": 896
+        },
+        {
+          "estimate": 6082,
+          "low": 3930,
+          "high": 8235,
+          "tests": 12,
+          "mae": 1428,
+          "lastMae": 1185
+        }
+      ]
+    },
+    "ET15": {
+      "received": 12,
+      "expected": 13,
+      "valid": 12,
+      "history": [
+        1166,
+        1290,
+        1417,
+        1429,
+        1295,
+        1313,
+        849,
+        1123
+      ],
+      "forecasts": [
+        {
+          "estimate": 1168,
+          "low": 800,
+          "high": 1536,
+          "tests": 12,
+          "mae": 164,
+          "lastMae": 204
+        },
+        {
+          "estimate": 1048,
+          "low": 596,
+          "high": 1501,
+          "tests": 12,
+          "mae": 230,
+          "lastMae": 193
+        },
+        {
+          "estimate": 1177,
+          "low": 585,
+          "high": 1769,
+          "tests": 12,
+          "mae": 274,
+          "lastMae": 220
+        },
+        {
+          "estimate": 1132,
+          "low": 541,
+          "high": 1722,
+          "tests": 11,
+          "mae": 326,
+          "lastMae": 223
+        }
+      ]
+    },
+    "ET12": {
+      "received": 13,
+      "expected": 14,
+      "valid": 13,
+      "history": [
+        1690,
+        1747,
+        1617,
+        1400,
+        1814,
+        1398,
+        1145,
+        1348
+      ],
+      "forecasts": [
+        {
+          "estimate": 1335,
+          "low": 919,
+          "high": 1751,
+          "tests": 12,
+          "mae": 240,
+          "lastMae": 223
+        },
+        {
+          "estimate": 1305,
+          "low": 853,
+          "high": 1757,
+          "tests": 12,
+          "mae": 279,
+          "lastMae": 250
+        },
+        {
+          "estimate": 1269,
+          "low": 777,
+          "high": 1760,
+          "tests": 12,
+          "mae": 317,
+          "lastMae": 285
+        },
+        {
+          "estimate": 1361,
+          "low": 706,
+          "high": 2017,
+          "tests": 12,
+          "mae": 366,
+          "lastMae": 334
+        }
+      ]
+    },
+    "ET13": {
+      "received": 9,
+      "expected": 9,
+      "valid": 9,
+      "history": [
+        1055,
+        983,
+        1370,
+        922,
+        1192,
+        1239,
+        1046,
+        1066
+      ],
+      "forecasts": [
+        {
+          "estimate": 1080,
+          "low": 768,
+          "high": 1392,
+          "tests": 12,
+          "mae": 148,
+          "lastMae": 152
+        },
+        {
+          "estimate": 1114,
+          "low": 858,
+          "high": 1371,
+          "tests": 12,
+          "mae": 162,
+          "lastMae": 154
+        },
+        {
+          "estimate": 1132,
+          "low": 835,
+          "high": 1429,
+          "tests": 12,
+          "mae": 196,
+          "lastMae": 171
+        },
+        {
+          "estimate": 1116,
+          "low": 701,
+          "high": 1532,
+          "tests": 12,
+          "mae": 259,
+          "lastMae": 211
+        }
+      ]
+    },
+    "ET04": {
+      "received": 335,
+      "expected": 349,
+      "valid": 330,
+      "history": [
+        24671,
+        24834,
+        24567,
+        22886,
+        21715,
+        21335,
+        19005,
+        18133
+      ],
+      "forecasts": [
+        {
+          "estimate": 17871,
+          "low": 15586,
+          "high": 20156,
+          "tests": 12,
+          "mae": 992,
+          "lastMae": 960
+        },
+        {
+          "estimate": 16828,
+          "low": 13821,
+          "high": 19836,
+          "tests": 12,
+          "mae": 1802,
+          "lastMae": 1855
+        },
+        {
+          "estimate": 16361,
+          "low": 12266,
+          "high": 20455,
+          "tests": 12,
+          "mae": 2838,
+          "lastMae": 2651
+        },
+        {
+          "estimate": 16281,
+          "low": 9486,
+          "high": 23076,
+          "tests": 12,
+          "mae": 4323,
+          "lastMae": 3384
+        }
+      ]
+    },
+    "ET16": {
+      "received": 32,
+      "expected": 37,
+      "valid": 32,
+      "history": [
+        2571,
+        2629,
+        2657,
+        2637,
+        2388,
+        2215,
+        2039,
+        1811
+      ],
+      "forecasts": [
+        {
+          "estimate": 1909,
+          "low": 1656,
+          "high": 2162,
+          "tests": 12,
+          "mae": 126,
+          "lastMae": 121
+        },
+        {
+          "estimate": 1829,
+          "low": 1519,
+          "high": 2139,
+          "tests": 12,
+          "mae": 176,
+          "lastMae": 244
+        },
+        {
+          "estimate": 1779,
+          "low": 1326,
+          "high": 2233,
+          "tests": 12,
+          "mae": 312,
+          "lastMae": 330
+        },
+        {
+          "estimate": 1726,
+          "low": 1096,
+          "high": 2355,
+          "tests": 12,
+          "mae": 459,
+          "lastMae": 401
+        }
+      ]
+    },
+    "ET05": {
+      "received": 85,
+      "expected": 100,
+      "valid": 85,
+      "history": [
+        13947,
+        14837,
+        13828,
+        13687,
+        12444,
+        10980,
+        10968,
+        9454
+      ],
+      "forecasts": [
+        {
+          "estimate": 9426,
+          "low": 7906,
+          "high": 10947,
+          "tests": 12,
+          "mae": 832,
+          "lastMae": 697
+        },
+        {
+          "estimate": 8619,
+          "low": 6614,
+          "high": 10625,
+          "tests": 12,
+          "mae": 1268,
+          "lastMae": 1221
+        },
+        {
+          "estimate": 8363,
+          "low": 5489,
+          "high": 11237,
+          "tests": 12,
+          "mae": 1851,
+          "lastMae": 1752
+        },
+        {
+          "estimate": 8060,
+          "low": 3558,
+          "high": 12562,
+          "tests": 12,
+          "mae": 2786,
+          "lastMae": 2197
+        }
+      ]
+    },
+    "ET08": {
+      "received": 87,
+      "expected": 93,
+      "valid": 87,
+      "history": [
+        10585,
+        10996,
+        10889,
+        10006,
+        9793,
+        9456,
+        8740,
+        7710
+      ],
+      "forecasts": [
+        {
+          "estimate": 7924,
+          "low": 7088,
+          "high": 8760,
+          "tests": 12,
+          "mae": 523,
+          "lastMae": 469
+        },
+        {
+          "estimate": 7613,
+          "low": 6209,
+          "high": 9017,
+          "tests": 12,
+          "mae": 815,
+          "lastMae": 837
+        },
+        {
+          "estimate": 7118,
+          "low": 5157,
+          "high": 9078,
+          "tests": 12,
+          "mae": 1289,
+          "lastMae": 1154
+        },
+        {
+          "estimate": 7231,
+          "low": 4535,
+          "high": 9927,
+          "tests": 12,
+          "mae": 1910,
+          "lastMae": 1465
+        }
+      ]
+    },
+    "ET11": {
+      "received": 51,
+      "expected": 59,
+      "valid": 51,
+      "history": [
+        6667,
+        7507,
+        7067,
+        6973,
+        6125,
+        6443,
+        6607,
+        5499
+      ],
+      "forecasts": [
+        {
+          "estimate": 5344,
+          "low": 4161,
+          "high": 6528,
+          "tests": 12,
+          "mae": 532,
+          "lastMae": 528
+        },
+        {
+          "estimate": 5346,
+          "low": 3810,
+          "high": 6882,
+          "tests": 12,
+          "mae": 884,
+          "lastMae": 797
+        },
+        {
+          "estimate": 5383,
+          "low": 3176,
+          "high": 7591,
+          "tests": 12,
+          "mae": 1113,
+          "lastMae": 847
+        },
+        {
+          "estimate": 5515,
+          "low": 2949,
+          "high": 8081,
+          "tests": 12,
+          "mae": 1319,
+          "lastMae": 985
+        }
+      ]
+    },
+    "ET01": {
+      "received": 73,
+      "expected": 75,
+      "valid": 73,
+      "history": [
+        9006,
+        9313,
+        9038,
+        8631,
+        8275,
+        7738,
+        7075,
+        6750
+      ],
+      "forecasts": [
+        {
+          "estimate": 6813,
+          "low": 5840,
+          "high": 7786,
+          "tests": 12,
+          "mae": 610,
+          "lastMae": 503
+        },
+        {
+          "estimate": 6593,
+          "low": 5236,
+          "high": 7950,
+          "tests": 12,
+          "mae": 835,
+          "lastMae": 671
+        },
+        {
+          "estimate": 6318,
+          "low": 4417,
+          "high": 8218,
+          "tests": 12,
+          "mae": 1065,
+          "lastMae": 901
+        },
+        {
+          "estimate": 6512,
+          "low": 3637,
+          "high": 9386,
+          "tests": 12,
+          "mae": 1596,
+          "lastMae": 1152
+        }
+      ]
+    }
+  }
+}

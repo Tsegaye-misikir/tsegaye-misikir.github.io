@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="epiwatch-build" content="2026-12-24-r3-web1">
+  <meta name="epiwatch-home" content="home-101">
+  <title>EpiWatch Ethiopia · Disease surveillance and forecasting</title>
+  <meta name="description" content="Explore simulated weekly disease reports, forecasts and bilingual bulletins for Ethiopia. EpiWatch is an independent research demonstration.">
+  <meta property="og:title" content="EpiWatch Ethiopia">
+  <meta property="og:description" content="Explore weekly disease surveillance with an interactive map and forecasts in English and Amharic. Independent research demo with synthetic data.">
+  <meta property="og:image" content="https://epiwatch-ethiopia.amplify.app/home/team.webp">
+  <meta name="theme-color" content="#0e293e">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' rx='10' fill='%234ae0ca'/%3E%3Cpath d='M5 19h6l4-11 5 20 4-14 2 5h5' stroke='%230e293e' fill='none' stroke-width='2.6'/%3E%3C/svg%3E">
+  <script>function openBookmarkedView(){/^#(?:briefing|overview|signals|validation|operations|readiness|quality|bulletins|conditions|forecast|intelligence|decisions|tools)(?:\?|$)/.test(location.hash)&&location.replace("./dashboard.html"+location.search+location.hash)}openBookmarkedView(),window.addEventListener("hashchange",openBookmarkedView);try{"am"===(new URLSearchParams(location.search).get("lang")||localStorage.getItem("epiwatch.ui.language"))&&(document.documentElement.lang="am")}catch{}</script>
+  <link rel="preload" href="fonts/dm-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="home/site.css?v=home-101">
+  <script defer src="home/site.js?v=home-101"></script>
+</head>
+<body id="top">
+  <div id="release-check" role="status" hidden style="padding:14px 5%;background:#d9faf2;color:#0c3342;font:600 16px/1.5 system-ui,sans-serif">
+    <span></span> <a href="./" style="text-decoration:underline" hidden></a>
+  </div>
+  <script>if(location.pathname.endsWith("/home.html")&&navigator.serviceWorker?.controller){let e=!1;document.addEventListener("input",()=>{e=!0},{once:!0}),document.addEventListener("click",()=>{e=!0},{once:!0}),window.addEventListener("DOMContentLoaded",async()=>{const t=new URL("./",location.href),n=new URL("sw.js",t),a=navigator.serviceWorker,o=document.querySelector('meta[name="epiwatch-build"]').content,i=document.querySelector('meta[name="epiwatch-home"]').content,c="epiwatch-public-"+o+"-"+i,r=document.getElementById("release-check"),d=r.querySelector("a");function s(e,t){r.hidden=!1,r.querySelector("span").textContent="am"===document.documentElement.lang?t:e}try{const r=await a.getRegistration(t.href);if(r?.scope!==t.href||!r.active)return;const h=new URL(r.active.scriptURL);if(h.origin!==n.origin||h.pathname!==n.pathname||await caches.has(c))return;s("Updating the offline demo…","የመስመር ውጭ ማሳያው እየታደሰ ነው…"),n.searchParams.set("v",o+"-"+i);const m=await a.register(n.href,{scope:t.href,updateViaCache:"none"}),l=m.installing||m.waiting||m.active;if(await new Promise((e,t)=>{const n=setTimeout(t,45e3),a=()=>{["activated","redundant"].includes(l.state)&&(clearTimeout(n),l.removeEventListener("statechange",a),"activated"===l.state?e():t())};l.addEventListener("statechange",a),a()}),!await caches.has(c))throw Error("Previous release retained");if(d.href=t.href+location.search+location.hash,!e)return void location.replace(d.href);s("The update is ready.","አዲሱ ስሪት ዝግጁ ነው።"),d.textContent="am"===document.documentElement.lang?"ማሳያውን ይክፈቱ":"Open the updated demo",d.hidden=!1}catch{s("The saved demo is unchanged. Reconnect and reload this page to try again.","የተቀመጠው ማሳያ አልተለወጠም። ግንኙነቱን ያረጋግጡና ገጹን እንደገና ይክፈቱ።")}},{once:!0})}</script>
+<svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="pulse" viewBox="0 0 36 36"><rect width="36" height="36" rx="9" fill="#4ae0ca"/><path d="M5 19h6l4-11 5 20 4-14 2 5h5" stroke="#0e293e" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round" fill="none"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+  <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="chev" viewBox="0 0 24 24"><path d="m5 9 7 7 7-7"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.6" ry="10"/><path d="M2 12h20"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 11v6m0-10v.4"/></symbol>
+  <symbol id="clip" viewBox="0 0 32 32"><rect x="10" y="4" width="12" height="6" rx="2"/><path d="M10 7H7a3 3 0 0 0-3 3v17a3 3 0 0 0 3 3h18a3 3 0 0 0 3-3V10a3 3 0 0 0-3-3h-3M11 19l4 4 7-8"/></symbol>
+  <symbol id="curve" viewBox="0 0 32 32"><path d="M2 26 13 14l7 7L30 8m-8 0h8v8"/></symbol>
+  <symbol id="pages" viewBox="0 0 32 32"><path d="M10 23H6a4 4 0 0 1-4-4V6a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v3M7 8h9m-9 5h3m-3 5h2m9 0h7m-7 5h5"/><rect x="13" y="11" width="17" height="19" rx="3"/></symbol>
+</svg>
+<a href="#main" class="skip" data-am="ወደ ዋናው ይዘት ይሂዱ">Skip to content</a>
+<header class="site-head">
+  <div class="wide bar">
+    <a class="brand" href="#top"><svg aria-hidden="true"><use href="#pulse"/></svg>EpiWatch</a>
+    <button type="button" id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu" data-label="ምናሌ"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M3 12h18M3 19h18"/></svg></button>
+    <nav id="nav" aria-label="Main navigation" data-label="ዋና ምናሌ">
+      <details class="drop">
+        <summary><span data-am="መድረኩ">Platform</span><svg class="icon" aria-hidden="true"><use href="#chev"/></svg></summary>
+        <div class="fly">
+          <a href="./dashboard.html#briefing?condition=Malaria&amp;week=2026-W25" data-am="ሳምንታዊ መግለጫ">Weekly briefing</a>
+          <a href="./dashboard.html#intelligence?tool=training&amp;condition=Malaria" data-am="የወባ ማሠልጠኛ">Malaria training</a>
+          <a href="#features" data-am="ባህሪያትና ካርታ">Features and map</a>
+          <a href="#forecasting" data-am="ሰው ሠራሽ ብልህነትና ትንበያ">AI and forecasting</a>
+          <a href="#ask" data-am="ኢፒዋችን ይጠይቁ">Ask EpiWatch</a>
+          <a href="#dhis2" data-am="ከDHIS2 ጋር ትስስር">DHIS2 integration</a>
+        </div>
+      </details>
+      <a href="#use-cases" data-am="የአጠቃቀም ምሳሌዎች">Use cases</a>
+      <details class="drop">
+        <summary><span data-am="መረጃዎች">Resources</span><svg class="icon" aria-hidden="true"><use href="#chev"/></svg></summary>
+        <div class="fly">
+          <a href="./dashboard.html#validation" data-am="የሞዴሎች ግምገማ">Model validation</a>
+          <a href="#pilot" data-am="የሙከራ ዕቅድ">Pilot readiness</a>
+          <a href="#documentation" data-am="የአጠቃቀም መመሪያ">User guide</a>
+          <a href="#research" data-am="ምርምርና ማረጋገጫ">Research and validation</a>
+          <a href="#partnerships" data-am="ትብብር">Partnerships</a>
+          <a href="#pilot-request" data-am="የሙከራ ውይይት ይጠይቁ">Request a pilot discussion</a>
+          <a href="#access" data-am="የተቋማት መዳረሻ">Institutional access</a>
+        </div>
+      </details>
+      <a href="#about" data-am="ስለ ኢፒዋች">About</a>
+    </nav>
+    <details class="drop language">
+      <summary aria-label="EN · Choose language" data-label="አማ · ቋንቋ ይምረጡ"><svg class="icon" aria-hidden="true"><use href="#globe"/></svg><span data-am="አማ">EN</span><svg class="icon" aria-hidden="true"><use href="#chev"/></svg></summary>
+      <div class="fly"><button type="button" lang="en" data-lang="en">English</button><button type="button" lang="am" data-lang="am">አማርኛ</button></div>
+    </details>
+    <a class="button dark nav-demo" href="./dashboard.html#overview"><span data-am="ማሳያውን ይሞክሩ">Try the demo</span><svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+  </div>
+</header>
+<main id="main">
+  <section class="hero" aria-labelledby="headline">
+    <img class="portrait" src="home/team.webp?v=home-101" width="1672" height="941" alt="" fetchpriority="high">
+    <div class="wide hero-copy">
+      <div class="eyebrow" data-am="በኢትዮጵያ የበሽታ ክትትልና ቅድመ ማስጠንቀቂያ">Surveillance and early warning in Ethiopia</div>
+      <h1 id="headline"><span data-am="በዚህ ሳምንት">Which woredas</span> <span data-am="የትኞቹ ወረዳዎች">need attention</span> <em data-am="ትኩረት ይሻሉ?">this week?</em></h1>
+      <p data-am="ሳምንታዊ ሪፖርቶችን ያረጋግጡ፣ ትንበያዎችን ያነጻጽሩ፣ በአማርኛና በእንግሊዝኛ ረቂቅ ቡሌቲኖችን ያዘጋጁ።">Check weekly reports, compare forecasts and draft bulletins in English and Amharic.</p>
+      <div class="actions">
+        <a href="./dashboard.html#overview" class="button mint"><span data-am="ማሳያውን ይክፈቱ">Open dashboard</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <a href="./dashboard.html#briefing?condition=Malaria&amp;week=2026-W25&amp;tour=1" class="text-link tour-link"><span data-am="በመመሪያ ይሞክሩ">Take a guided tour</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="disclaimer"><svg class="icon" aria-hidden="true"><use href="#info"/></svg><span data-am="በሰው ሠራሽ መረጃ የተዘጋጀ የምርምር ማሳያ">Research demo with synthetic data</span></div>
+    </div>
+  </section>
+
+  <section class="wide review" id="review">
+    <div class="section-head">
+      <h2 data-am="ሳምንታዊ የወባ ሪፖርት ግምገማ">A weekly malaria review</h2>
+      <a class="text-link" href="#ask"><span data-am="ኢፒዋችን ይጠይቁ">Ask EpiWatch</span><svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+    </div>
+    <div class="steps">
+      <a data-route="quality" href="./dashboard.html#quality?condition=Malaria">
+        <svg class="icon" aria-hidden="true"><use href="#clip"/></svg>
+        <h3 data-am="የሪፖርት አቀራረብን ያረጋግጡ">Check reporting</h3>
+        <p data-am="የዘገዩ ወይም ያልደረሱ ሪፖርቶችን ይለዩ።">Look for late or missing reports.</p>
+      </a>
+      <a href="#forecasting">
+        <svg class="icon" aria-hidden="true"><use href="#curve"/></svg>
+        <h3 data-am="ትንበያዎችን ያነጻጽሩ">Compare forecasts</h3>
+        <p data-am="የቀጣዮቹን 1–4 ሳምንታት ትንበያ ይመልከቱ።">Explore the next 1–4 weeks.</p>
+      </a>
+      <a data-route="bulletins" href="./dashboard.html#bulletins?condition=Malaria&amp;lang=both">
+        <svg class="icon" aria-hidden="true"><use href="#pages"/></svg>
+        <h3 data-am="ረቂቅ ቡሌቲን ያዘጋጁ">Draft a bulletin</h3>
+        <p data-am="ውጤቶችን በሁለቱም ቋንቋዎች ይገምግሙ።">Review findings in both languages.</p>
+      </a>
+    </div>
+  </section>
+
+  <section id="features" class="tint slice">
+    <div class="wide split">
+      <div>
+        <div class="eyebrow" data-am="የመድረኩ ባህሪያት">Platform features</div>
+        <h2 data-am="ከአገር አቀፍ እይታ እስከ ወረዳ">From a national map to a single woreda</h2>
+        <p data-am="ኢፒዋች 36 ቅድሚያ የሚሰጣቸውን የጤና ሁኔታዎችና ክስተቶች ያካትታል። ክልል ወይም ከተማ በመምረጥ ስንት የወባ ሪፖርቶች እንደደረሱ ይመልከቱ። በማሳያው ውስጥ እስከ ዞንና ወረዳ ድረስ መረጃውን ማየት ይችላሉ።">EpiWatch covers 36 priority conditions and events. Choose a region or city to see how many malaria reports arrived. Open the dashboard to explore zones and woredas.</p>
+        <div class="interactive" hidden>
+          <label class="small-label" for="region" data-am="ክልል ወይም ከተማ">Region or city</label>
+          <select id="region"></select>
+          <div class="metrics" aria-live="polite">
+            <div><strong id="reporting"></strong><span data-am="የደረሱ ሪፖርቶች">Reports received</span></div>
+            <div><strong id="coverage"></strong><span data-am="የሪፖርት ምሉዕነት">Completeness</span></div>
+          </div>
+        </div>
+        <a class="text-link" data-route="overview" href="./dashboard.html#overview?condition=Malaria"><span data-am="ካርታውን በማሳያው ይክፈቱ">Open the reporting map</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="panel map-panel">
+        <div class="panel-head"><h3 data-am="የወባ ሪፖርት ምሉዕነት">Malaria reporting completeness</h3><span class="tag" data-am="ሰው ሠራሽ መረጃ">Simulated</span></div>
+        <p class="note" data-am="ኢትዮጵያ · 2026 እ.ኤ.አ. · 49ኛ ሳምንት">Ethiopia · Week 49 of 2026</p>
+        <div class="interactive" hidden>
+          <svg id="map" aria-hidden="true"></svg>
+          <div class="legend"><span style="--key:#b1e4dc">&lt; 85%</span><span style="--key:#59b8aa">85–89.9%</span><span style="--key:#007c70">90–100%</span></div>
+          <p class="note" data-am="የካርታው ወሰኖች ለማጣቀሻ ብቻ ናቸው። ቀለሙ የሚያሳየው የደረሱ ሪፖርቶችን ድርሻ ነው። የካርታ ወሰን የሌላቸው 22 አቅራቢዎች በድምሩ ተካትተዋል።">Reference boundaries. Colour shows the share of expected local unit reports received. Totals include 22 units without local boundaries.</p>
+        </div>
+        <p class="fallback" data-am="መስተጋብራዊ ካርታውን ለማየት ማሳያውን ይክፈቱ።">Open the dashboard to explore the interactive map.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="forecasting" class="slice">
+    <div class="wide split reverse">
+      <div>
+        <div class="eyebrow" data-am="ሰው ሠራሽ ብልህነትና ትንበያ">AI and forecasting</div>
+        <h2 data-am="ትንበያው ምን ያህል አስተማማኝ ነው?">How much can you rely on a forecast?</h2>
+        <p data-am="የሪጅ ሪግሬሽን ሞዴል የቅርብ ጊዜ የሕመምተኞች ብዛትን፣ የሪፖርት ምሉዕነትንና ወቅታዊነትን ይጠቀማል። ሞዴሉ የሰጠውን ትንበያ የመጨረሻውን ሳምንት ቁጥር ብቻ ከመጠቀም ጋር ያነጻጽሩ።">The ridge regression model uses recent counts, reporting completeness and timeliness. Compare its past errors with a simple forecast that repeats the last reported count.</p>
+        <p data-am="የተጠቆመው ክልል ያለፉ ትንበያዎችን ስህተት መሠረት ያደርጋል። የወደፊቱ ቁጥር ከዚህ ክልል ውጭ ሊሆን ይችላል።">The range reflects past errors. A future count can fall outside it.</p>
+        <a class="text-link" data-route="forecast" href="./dashboard.html#forecast?condition=Malaria"><span data-am="የሞዴሉን ምክንያቶች ይመልከቱ">See what drives the forecast</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="panel forecast-panel">
+        <div class="panel-head"><h3 data-am="የወባ ትንበያ">Malaria forecast</h3><span class="tag" data-am="ሰው ሠራሽ መረጃ">Simulated</span></div>
+        <div class="interactive" hidden>
+          <a class="area-link" href="#features"><span class="place"></span> · <span data-am="አካባቢ ይቀይሩ">Change area</span></a>
+          <div id="leads" class="choice" role="group" aria-label="Forecast horizon" data-label="የትንበያ ጊዜ">
+            <button data-lead="1" data-am="1 ሳምንት">1 week</button><button data-lead="2" data-am="2 ሳምንት">2 weeks</button><button data-lead="3" data-am="3 ሳምንት">3 weeks</button><button data-lead="4" data-am="4 ሳምንት">4 weeks</button>
+          </div>
+          <div aria-live="polite"><div class="prediction"><strong id="estimate"></strong><span id="target-week"></span></div><div id="interval"></div></div>
+          <svg id="chart" viewBox="0 0 500 190" role="img"></svg>
+          <div class="legend"><span style="--key:var(--navy)" data-am="ሪፖርት የተደረገ">Reported</span><span style="--key:var(--teal)" data-am="ትንበያ">Forecast</span><span style="--key:#c9ede7" data-am="የትንበያ ክልል">Range</span></div>
+          <p id="comparison" class="note"></p>
+        </div>
+        <p class="fallback" data-am="በማሳያው ውስጥ የ1–4 ሳምንታት ትንበያዎችን ያነጻጽሩ።">Compare one to four weeks ahead in the dashboard.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="night slice" id="ask">
+    <div class="wide split">
+      <div>
+        <div class="eyebrow" data-am="ኢፒዋችን ይጠይቁ">Ask EpiWatch</div>
+        <h2 data-am="በአማርኛ ወይም በእንግሊዝኛ ይጠይቁ">Ask in English or Amharic</h2>
+        <p data-am="ከዚህ በታች ያለውን ጥያቄ ይምረጡ፣ ወይም በማሳያው ውስጥ የራስዎን ጥያቄ ይጻፉ። ረዳቱ የመረጠውን አካባቢ፣ ጊዜና ስሌት ያረጋግጡ።">Try a sample question, or open the assistant to ask your own. Check the area, reporting period and calculation behind each answer.</p>
+        <a class="button mint" data-route="intelligence" href="./dashboard.html#intelligence?tool=ask&amp;condition=Malaria"><span data-am="ሙሉ ውይይት ይክፈቱ">Open full assistant</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="ask-panel interactive" hidden>
+        <a class="area-link" href="#features"><span class="place"></span> · <span data-am="ወባ · 2026 እ.ኤ.አ. · 49ኛ ሳምንት · ሰው ሠራሽ መረጃ">Malaria · 2026-W49 · Simulated</span></a>
+        <div class="questions" role="group" aria-label="Example questions" data-label="የጥያቄ ምሳሌዎች">
+          <button data-question="total" data-am="ስንት የወባ ተጠቂዎች ሪፖርት ተደረጉ?">How many malaria cases were reported?</button>
+          <button data-question="change" data-am="ከባለፈው ሳምንት ምን ተለወጠ?">What changed since last week?</button>
+          <button data-question="missing" data-am="ስንት ሪፖርቶች አልደረሱም?">How many reports were missing?</button>
+        </div>
+        <div class="answer"><svg aria-hidden="true"><use href="#pulse"/></svg><div aria-live="polite"><b id="reply"></b><p id="explanation"></p></div></div>
+      </div>
+      <form class="interactive" hidden id="home-query" autocomplete="off">
+        <label for="home-question" data-am="የራስዎን ጥያቄ ይጠይቁ">Ask your own question</label>
+        <div><input required id="home-question" maxlength="450" spellcheck="false" dir="auto" aria-describedby="home-safety"><button type="submit" data-am="ጠይቅ">Ask</button></div>
+        <small id="home-safety" data-am="ስለ ምናባዊ ድምር መረጃ ብቻ ይጠይቁ። የግል መረጃ አያስገቡ።">Ask about simulated totals only. Leave out personal details.</small>
+        <p role="status" id="home-status"></p>
+      </form>
+      <div id="home-result" hidden></div>
+    </div>
+  </section>
+
+  <section id="dhis2" class="slice">
+    <div class="wide split">
+      <div>
+        <div class="eyebrow" data-am="ከDHIS2 ጋር ትስስር">DHIS2 integration</div>
+        <h2 data-am="የሕመምተኞች ብዛት ጨመረ ወይስ ተጨማሪ ሪፖርት ደረሰ?">More cases or more reports?</h2>
+        <p data-am="በዚህ ምሳሌ ሁለተኛው ወረዳ እንደገና ሪፖርት በማድረጉ አጠቃላይ የወባ ተጠቂዎች ቁጥር ከ63 ወደ 124 ከፍ ብሏል። በሁለቱም ሳምንታት ሪፖርት ባደረገው ወረዳ ግን ቁጥሩ በ3 ቀንሷል።">The total rises from 63 to 124 when a second woreda resumes reporting. In the woreda that reported both weeks, the count fell by three.</p>
+        <p data-am="በማሳያው ውስጥ የ40 ሳምንታት ሰው ሠራሽ የDHIS2 መረጃን መመልከት ይችላሉ። ማሳያው ከቀጥታ የDHIS2 ሥርዓት ጋር አይገናኝም።">Preview 40 weeks of fictional DHIS2 reports in a read-only exercise. The demo has no connection to a live DHIS2 system.</p>
+        <a class="text-link" href="./dashboard.html#overview?preview=dhis2"><span data-am="የDHIS2 ልምምዱን ይጀምሩ">Try the DHIS2 exercise</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="sample">
+        <table>
+          <caption data-am="ሪፖርት የተደረጉ የወባ ተጠቂዎች · ምሳሌ">Reported malaria cases · Synthetic example</caption>
+          <thead><tr><th scope="col" data-am="ወረዳ">Woreda</th><th scope="col" data-am="39ኛ ሳምንት">Week 39</th><th scope="col" data-am="40ኛ ሳምንት">Week 40</th></tr></thead>
+          <tbody>
+            <tr><th scope="row" data-am="ምሳሌ ሀ">Demo A</th><td>63</td><td>60</td></tr>
+            <tr><th scope="row" data-am="ምሳሌ ለ">Demo B</th><td><span class="missing" data-am="ሪፖርት የለም">Missing</span></td><td>64</td></tr>
+          </tbody>
+          <tfoot><tr><th scope="row" data-am="ድምር">Total</th><td>63</td><td>124</td></tr></tfoot>
+        </table>
+        <p class="note" data-am="ሪፖርት አለመድረሱ የሕመምተኞች ቁጥር ዜሮ ነው ማለት አይደለም።">A missing report leaves the count unknown.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tint slice" id="use-cases">
+    <div class="wide">
+      <div class="eyebrow" data-am="የአጠቃቀም ምሳሌዎች">Use cases</div>
+      <div class="section-head">
+        <h2 data-am="በሽታ በመምረጥ ግምገማ ይጀምሩ">Choose a disease to explore</h2>
+        <a href="./dashboard.html#conditions" class="text-link"><span data-am="ሁሉንም ሁኔታዎች ይመልከቱ">All conditions</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+      <div class="cases">
+        <a href="./dashboard.html#intelligence?tool=scenario&amp;condition=Malaria">
+          <h3><span data-am="ወባ">Malaria</span><svg class="icon" aria-hidden="true"><use href="#external"/></svg></h3>
+          <p data-am="ፍላጎት ቢጨምር ወይም አቅርቦት ቢዘገይ የመድኃኒት ፍላጎት እንዴት እንደሚለወጥ ያነጻጽሩ።">Compare supply needs if demand rises or deliveries arrive late.</p>
+        </a>
+        <a href="./dashboard.html#intelligence?tool=investigate&amp;condition=Measles">
+          <h3><span data-am="ኩፍኝ">Measles</span><svg class="icon" aria-hidden="true"><use href="#external"/></svg></h3>
+          <p data-am="የኩፍኝ ሪፖርቶች የጨመሩባቸውን አካባቢዎች ይለዩ። ተጨማሪ ምርመራ ከመጠየቅዎ በፊት የሪፖርት ምሉዕነትን ያረጋግጡ።">Investigate an increase in reports and check reporting gaps before following up.</p>
+        </a>
+        <a href="./dashboard.html#bulletins?condition=Cholera&amp;lang=both">
+          <h3><span data-am="ኮሌራ">Cholera</span><svg class="icon" aria-hidden="true"><use href="#external"/></svg></h3>
+          <p data-am="በሁለት ቋንቋዎች የተዘጋጀውን ቡሌቲን ከመገምገምዎ በፊት ሪፖርት የተደረጉትን ተጠቂዎችና ሞቶች ቁጥር ያረጋግጡ።">Check reported cases and deaths before reviewing a bilingual bulletin.</p>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="wide slice resources" id="research">
+    <div>
+      <div class="eyebrow" data-am="ምርምርና ማረጋገጫ">Research and validation</div>
+      <h2 data-am="ትንበያዎችን እንዴት እንፈትሻለን?">How we test forecasts</h2>
+      <p data-am="በእያንዳንዱ ሳምንት እስከዚያ ጊዜ ያለውን መረጃ ብቻ ተጠቅመን እንተነብያለን። ትንበያውን ከቀጣዩ የማሳያ መረጃ ጋር በማነጻጸር ስህተቱን እንለካለን።">We replay past weeks using only the information available up to each cutoff. We then compare each prediction with the later simulated count.</p>
+      <p data-am="የማሳያው ውጤቶች በተጨባጭ ሁኔታ የትንበያውን ትክክለኛነት አያረጋግጡም። ለሥራ ከመዋሉ በፊት ባለሙያዎች በተፈቀደ መረጃ ሊፈትሹት ይገባል።">Simulation results cannot establish accuracy in the field. Operational use requires independent evaluation with authorized data.</p>
+      <a class="text-link" href="./dashboard.html#validation"><span data-am="የሞዴሎቹን ንጽጽር ይመልከቱ">Explore model benchmarks</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+    <div id="documentation" class="guide">
+      <h3 data-am="የአጠቃቀም መመሪያና ምንጮች">User guide and resources</h3>
+      <details open>
+        <summary data-am="የመጀመሪያ ግምገማዎን ይጀምሩ">Start your first review</summary>
+        <p data-am="ማሳያውን ይክፈቱ። በሽታ፣ የሪፖርት ሳምንትና ክልል ይምረጡ። ቁጥሮችን ከማነጻጸርዎ በፊት የዘገዩና ያልደረሱ ሪፖርቶችን ይፈትሹ። ከዚያ የቡሌቲን ረቂቁን በሁለቱም ቋንቋዎች ያንብቡ።">Open the demo and choose a condition, reporting week and region. Check late and missing reports before comparing counts. Then review the draft bulletin in both languages.</p>
+      </details>
+      <details>
+        <summary data-am="ትንበያዎችን ያነጻጽሩ">Compare forecast methods</summary>
+        <p data-am="በትንበያ ገጹ ላይ ተመሳሳይ አካባቢና የትንበያ ጊዜ ይምረጡ። አማካይ ፍጹም ስህተት አነስ ያለው ዘዴ በተፈተሹት ሳምንታት ይበልጥ የቀረበ ግምት ሰጥቷል። የሙከራዎችን ብዛትም ይመልከቱ።">Use the same area and forecast horizon for both methods. A lower mean absolute error means smaller misses on average in the weeks tested. Check the number of comparisons as well.</p>
+      </details>
+      <details>
+        <summary data-am="የመረጃ አያያዝና የሥርዓቱ አወቃቀር">Data flow and architecture</summary>
+        <p data-am="ማሳያው ሰው ሠራሽ መረጃን በአሳሽዎ ውስጥ ያሰላል። ለተቋማት የሚውል የተለየ የሙከራ ሥርዓት ማንነትን ለማረጋገጥ፣ ፈቃድን ለመወሰንና የአጠቃቀም ታሪክን ለመመዝገብ ተዘጋጅቷል።">The demo calculates summaries in your browser. A separate pilot design uses a private service for identity checks, geographic permissions and audit records.</p>
+        <a href="./pilot-guide.html" data-am="የሙከራ ሥርዓቱ መመሪያ (በእንግሊዝኛ)">Pilot and Chap guide (English)</a>
+      </details>
+      <details>
+        <summary data-am="የምርምር ሰነዶችና ጽሑፎች">Methods and publications</summary>
+        <a href="./research-brief.html" data-am="የምርምር ዘዴዎችና ውስንነቶች">Research methods and limitations</a>
+        <a href="https://tsegaye-misikir.github.io/publications.html" data-am="የአዘጋጁ ሌሎች የምርምር ጽሑፎች (በእንግሊዝኛ)">Developer’s wider research publications (English)</a>
+      </details>
+    </div>
+  </section>
+
+  <section class="wide slice" id="pilot">
+    <div class="eyebrow" data-am="ለተቋማት">For institutions</div>
+    <h2 data-am="ከማሳያ ወደ ሙከራ">From demonstration to pilot</h2>
+    <div class="pilot-grid">
+      <div><h3 data-am="በማሳያው የሚሠራ">Available in the demo</h3><p data-am="ሳምንታዊ ሪፖርቶችን ያረጋግጡ፣ ትንበያዎችን ያነጻጽሩ፣ ሁለት ቋንቋዎች ያሉትን ቡሌቲን ይገምግሙ።">Check weekly returns, compare forecasts and review a bilingual draft using fictional records.</p><a class="text-link" href="./dashboard.html#briefing?condition=Malaria&amp;week=2026-W25" data-am="የ25ኛው ሳምንት መግለጫ">Review week 25 →</a></div>
+      <div><h3 data-am="በሙከራ የተፈተነ">Tested with simulations</h3><p data-am="የትንበያ ስህተቶችና የሐሰት ማስጠንቀቂያዎች በምናባዊ መረጃ ተፈትነዋል። በተጨባጭ ሁኔታ አልተረጋገጡም።">Inspect forecast errors, false alarms and the checks on a synthetic DHIS2 extract. Field performance is unknown.</p><a class="text-link" href="./dashboard.html#validation" data-am="ውጤቶችን ይመልከቱ">Explore the research →</a></div>
+      <div><h3 data-am="ፈቃድ የሚያስፈልገው">Requires authorization</h3><p data-am="ተቋማት የመረጃ አስተዳደር፣ ማስተናገጃ፣ የመጠቀም ፈቃድና የግምገማ ሂደትን መወሰን አለባቸው።">Agree on a host, data ownership, access and independent review before connecting to institutional systems.</p><a class="text-link" href="./dashboard.html#readiness" data-am="የዝግጅት ዝርዝር">Pilot checklist →</a></div>
+    </div>
+    <div class="pilot-files"><a href="./pilot-brief.html" download="EpiWatch-pilot-brief.html" data-am="ቴክኒካዊ ማብራሪያውን ያውርዱ">Download technical brief</a><a href="./research-brief.html" download="EpiWatch-research-brief.html" data-am="የምርምር ማጠቃለያውን ያውርዱ">Download research summary</a><a href="#pilot-request" data-am="የሙከራ ውይይት ይጠይቁ">Request a pilot discussion</a></div>
+  </section>
+  <section class="partners" id="about">
+    <div class="wide split">
+      <div>
+        <div class="eyebrow" data-am="ስለ ኢፒዋች ኢትዮጵያ">About EpiWatch Ethiopia</div>
+        <h2 data-am="ከሕዝብ ጤና ባለሙያዎች ጋር እንሥራ">Work with us</h2>
+        <p data-am="ኢፒዋች በዶ/ር ጸጋዬ ምስክር ታሹ የተዘጋጀ ገለልተኛ የምርምር ፕሮጀክት ነው። ዓላማው የሕዝብ ጤና ቡድኖች ሳምንታዊ ሪፖርቶችን እንዲገመግሙና የመረጃ ክፍተቶችን እንዲለዩ ማገዝ ነው።">EpiWatch is an independent research project by Dr. Tsegaye Misikir Tashu. It helps public health teams practise reviewing weekly reports and identifying gaps in the evidence.</p>
+
+        <div id="partnerships">
+          <h3 data-am="የምርምር ትብብር">Research partnerships</h3>
+          <p data-am="የጤና ቢሮዎችን፣ ዩኒቨርሲቲዎችንና የሕዝብ ጤና ተቋማትን ለትብብር እንጋብዛለን። ቡድንዎ ምን መሞከር እንደሚፈልግና ውጤቱን እንዴት እንደሚገመግም ይንገሩን።">We welcome health bureaus, universities and public health institutes. Tell us what your team would like to test and how you would measure success.</p>
+          <a href="#pilot-request" class="text-link"><span data-am="ወደ ጥያቄ ቅጹ ይሂዱ">Go to the request form</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+        </div>
+      </div>
+      <form id="pilot-request" method="post" action="https://formsubmit.co/ajax/302ed202ead99bae3deceaac3dd946f0" aria-labelledby="pilot-heading" aria-describedby="pilot-guidance" tabindex="-1">
+        <h3 id="pilot-heading" data-am="የሙከራ ውይይት ይጠይቁ">Request a pilot discussion</h3>
+        <p id="pilot-guidance" data-am="ለዶ/ር ጸጋዬ ምስክር ታሹ በአማርኛ ወይም በእንግሊዝኛ ይጻፉ።">Write to Dr. Tsegaye Misikir Tashu in English or Amharic.</p>
+        <fieldset disabled>
+          <div class="pilot-pair">
+            <div>
+              <label for="pilot-name" data-am="ሙሉ ስም">Full name</label>
+              <input id="pilot-name" name="name" autocomplete="name" maxlength="100" required>
+            </div>
+            <div>
+              <label for="pilot-email" data-am="የኢሜይል አድራሻ">Email address</label>
+              <input id="pilot-email" type="email" name="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" required>
+            </div>
+          </div>
+          <div>
+            <label for="pilot-organization"><span data-am="ተቋም">Institution</span> <small data-am="(አማራጭ)">(optional)</small></label>
+            <input id="pilot-organization" name="organization" autocomplete="organization" maxlength="160">
+          </div>
+          <div>
+            <label for="pilot-message" data-am="ምን መሞከር ይፈልጋሉ?">What would you like to test?</label>
+            <textarea id="pilot-message" name="message" rows="4" maxlength="2000" aria-describedby="pilot-safety" required></textarea>
+            <p id="pilot-safety" data-am="የታካሚ መረጃ ወይም ምስጢራዊ ሪፖርቶችን አያካትቱ።">Leave out patient information and confidential reports.</p>
+          </div>
+          <input name="_honey" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" hidden>
+          <div class="pilot-send">
+            <button type="submit"><span data-am="ጥያቄውን ይላኩ">Send request</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+            <p><span data-am="FormSubmit መልእክትዎን ለ30 ቀናት ያቆያል።">FormSubmit keeps a copy for 30 days.</span> <a href="#privacy" class="pilot-privacy" data-am="ስለ ግላዊነት">Privacy details</a></p>
+          </div>
+        </fieldset>
+        <p id="pilot-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1"></p>
+        <noscript>Enable JavaScript to send your request. ጥያቄዎን ለመላክ ጃቫስክሪፕትን ያብሩ።</noscript>
+      </form>
+    </div>
+  </section>
+</main>
+<footer class="night">
+  <div class="wide">
+    <div class="foot-top">
+      <a href="#top" class="brand"><svg aria-hidden="true"><use href="#pulse"/></svg>EpiWatch</a>
+      <a href="#documentation" data-am="መመሪያ">Documentation</a>
+      <a href="#partnerships" data-am="ትብብር">Partnerships</a>
+      <a href="#pilot-request" data-am="ያግኙን">Contact</a>
+    </div>
+    <div class="guide">
+      <details id="access">
+        <summary data-am="የተቋማት መዳረሻ">Institutional access</summary>
+        <p data-am="የሕዝብ ማሳያው መለያ አይጠይቅም። የተቋማት መግቢያ ወደፊት ለተለየ የሙከራ ሥርዓት የታቀደ ነው። የይለፍ ቃል ወይም የተቋም መረጃ እዚህ አያስገቡ።">The public demo needs no account. Institutional sign-in is planned for a separate pilot. Keep passwords and institutional data out of this demo.</p>
+      </details>
+      <details id="privacy">
+        <summary data-am="ግላዊነትና የመረጃ አጠቃቀም">Privacy and data use</summary>
+        <p data-am="ይህ ገጽ የቋንቋ ምርጫዎን በአሳሽዎ ያስቀምጣል። ለማሳያው ምናባዊ መረጃ ብቻ ይጠቀሙ። FormSubmit የሙከራ ጥያቄዎንና የመገናኛ መረጃዎን ለዶ/ር ጸጋዬ ምስክር ታሹ በኢሜይል ያስተላልፋል። ቅጂውን ለ30 ቀናት ያቆያል።">This page remembers your language in this browser. Use only synthetic data in the demo. FormSubmit emails your pilot request and contact details to Dr. Tsegaye Misikir Tashu and keeps a copy for 30 days.</p>
+        <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener noreferrer" data-am="የFormSubmit የግላዊነት ፖሊሲ (በእንግሊዝኛ፣ PDF)">FormSubmit privacy policy (PDF)</a>
+      </details>
+      <details id="licensing">
+        <summary data-am="ፈቃዶችና ምስጋና">Licensing and credits</summary>
+        <p data-am="የካርታው፣ የፊደሎቹና የሌሎች ክፍሎች ፈቃዶች በፈቃድ መግለጫው ውስጥ ተገልጸዋል። ዋናው ምስል በሰው ሠራሽ ብልህነት የተዘጋጀ ነው።">The licence notices cover the map, typeface and component notices. The cover photograph is an AI-generated illustration.</p>
+        <a href="./notices.html" data-am="የፈቃድ መግለጫዎች (በእንግሊዝኛ)">Read the licence notices (English)</a>
+      </details>
+    </div>
+    <p class="fine" data-am="ኢፒዋች ኢትዮጵያ · ገለልተኛ የምርምር ማሳያ። መረጃው ሰው ሠራሽ ነው። ማሳያው ወረርሽኝ አያረጋግጥም፣ ይፋዊ ማስጠንቀቂያም አይልክም።">EpiWatch Ethiopia · Independent research demo with synthetic data. EpiWatch cannot confirm outbreaks or issue official alerts.</p>
+  </div>
+</footer>
+</body>
+</html>

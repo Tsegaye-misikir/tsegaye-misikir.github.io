@@ -1,0 +1,100 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Weekly aggregate exchange · EpiWatch Ethiopia</title>
+<style>body{font:1.04rem/1.65 system-ui;color:#15344a;background:#f6faf9;margin:0}main{max-width:48rem;padding:2rem clamp(1rem,4vw,3rem);margin:auto;overflow-wrap:anywhere}nav{border-bottom:1px solid #b4cec9;padding:0 0 1rem;display:flex;flex-wrap:wrap;gap:1rem}a{color:#006859}h1,h2{line-height:1.23}h1{font-size:clamp(1.6rem,5vw,2.6rem)}h2{margin-top:2rem;font-size:1.4rem}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.92rem}li{margin:.5em 0}table{display:block;overflow:auto}td,th{padding:.45rem;border-bottom:1px solid #bbcecb;text-align:left}</style>
+<main><nav><a href="./#documentation">EpiWatch Ethiopia</a><a href="./dashboard.html#overview">Try the demo</a><a href="./#pilot-request">Request a pilot discussion</a></nav><h1>Weekly aggregate exchange</h1>
+<p>EpiWatch can prepare offline DHIS2 aggregate data-value files and an IDSR-oriented weekly CSV. Select an indicator (or the priority set), an area and a reporting week, then open <strong>Data → DHIS2 / IDSR exports</strong>. The export uses only that selected week and the current corrected source version. It never sums unrelated indicators into one destination measure.</p>
+<p>This export workflow only prepares files. It does not collect server credentials or send API requests. For synthetic imports and the separate private read-only integration, see the <a href="pilot-guide.html">pilot guide</a>. The demo downloads contain fictional counts and have <code>demo</code> in their filenames. CSV-source downloads have <code>local</code> in their filenames. Snapshot exports carry a DHIS2 source label and abbreviated digest. The rehearsal uses <code>synthetic-dhis2</code>. Keep the separately downloaded audit manifest alongside each file.</p>
+<h2>Rehearse a read-only import</h2>
+<p>Open the DHIS2 preview and read the built-in synthetic snapshot. Inspect the
+fictional organisation units, cases and deaths, category and attribute choices
+and expected weekly returns. Reconciliation checks the two units over 40 weeks,
+including both values and receipt status. A changed count fails the check.
+Preview the evidence without applying the snapshot. Switching sources requires
+a separate confirmation.</p>
+<p>Check weeks 39 and 40. Unit A goes from 63 to 60 cases. Unit B has no report
+in week 39 and reports 64 in week 40. The total increases from 63 to 124 while
+the comparable count falls by three. Treating the missing return as zero would
+change the interpretation. This is a fixed test fixture, with no network
+connection to a DHIS2 instance. A real exchange requires the data custodian
+to verify the mapping, calendar, roster, definitions and reconciliation totals.</p>
+<h2>DHIS2 mapping and review</h2>
+<ol>
+<li>Download the mapping template for your selected local units and indicators.</li>
+<li>Obtain the exact organisation-unit, data-element, category-option-combination and attribute-option-combination UIDs from the destination DHIS2 metadata. Fill every blank needed by the selection; no default UID is assumed. Confirm that source definitions and aggregate counts match the destination definitions and disaggregations.</li>
+<li>Import the completed JSON mapping. Every entry is validated before the current mapping is replaced. Review mapped, unmapped and excluded values and the sample values.</li>
+<li>Check the metadata-review box and download JSON or CSV, plus the audit manifest. Validate the file using the intended destination&#39;s import validation/dry-run facilities and review its import summary before any operational import. EpiWatch has not tested these files against a live destination.</li>
+</ol>
+<p>Mapping schema:</p>
+<pre><code class="language-json">{
+  &quot;schema&quot;: &quot;epiwatch-dhis2-mapping-v1&quot;,
+  &quot;name&quot;: &quot;Replace with reviewed destination metadata version&quot;,
+  &quot;orgUnits&quot;: [
+    {&quot;region&quot;: &quot;Exact source region&quot;, &quot;zone&quot;: &quot;Exact source zone&quot;, &quot;woreda&quot;: &quot;Exact source local unit&quot;, &quot;orgUnit&quot;: &quot;&quot;}
+  ],
+  &quot;dataElements&quot;: [
+    {&quot;condition&quot;: &quot;Cholera&quot;, &quot;measure&quot;: &quot;cases&quot;, &quot;dataElement&quot;: &quot;&quot;, &quot;categoryOptionCombo&quot;: &quot;&quot;, &quot;attributeOptionCombo&quot;: &quot;&quot;},
+    {&quot;condition&quot;: &quot;Cholera&quot;, &quot;measure&quot;: &quot;deaths&quot;, &quot;dataElement&quot;: &quot;&quot;, &quot;categoryOptionCombo&quot;: &quot;&quot;, &quot;attributeOptionCombo&quot;: &quot;&quot;}
+  ]
+}
+</code></pre>
+<p>The example and downloaded template are deliberately invalid until the destination UIDs are supplied. All four UID types must contain exactly 11 alphanumeric characters beginning with a letter. This checks syntax, not whether a UID exists or means the intended thing on the destination.</p>
+<p>Source geography must exactly match all three fields of a reporting unit in the current roster. Source conditions must use the canonical names shown in EpiWatch. An organisation-unit UID cannot be reused for two source units: exports do not silently aggregate districts into a region. An indicator/measure cannot be mapped twice, and two measures cannot share the same data-element/category/attribute destination tuple. Unknown names, missing IDs and duplicate destinations reject the entire mapping import. Narrow the EpiWatch selection if a destination only accepts a subset of indicators or units.</p>
+<p>Mappings stay in the current tab and clear on reload or reporting-dataset replacement. Export the current mapping before leaving if it is needed later. Population entries and seasonal-baseline results are not transferred by these files.</p>
+<h2>DHIS2 files</h2>
+<p>JSON contains only a <code>dataValues</code> array. Each entry has <code>dataElement</code>, <code>period</code>, <code>orgUnit</code>, <code>categoryOptionCombo</code>, <code>attributeOptionCombo</code> and string-valued <code>value</code>. CSV contains the corresponding documented lowercase headers:</p>
+<pre><code class="language-text">dataelement,period,orgunit,categoryoptioncombo,attributeoptioncombo,value
+</code></pre>
+<p>Periods convert valid source ISO weeks such as <code>2026-W01</code> to DHIS2 <code>2026W1</code>. Invalid week 53 values are rejected rather than moved into another week. The supported source years are 1900–2099. No dataset completion registration or completion date is created. Destination dataset assignments, period type, open periods, permissions, data-element value types and category compatibility must be checked on the destination. The payload does not add source/provenance fields outside the documented data-value format; these belong in the separate manifest.</p>
+<p>The format follows <a href="https://docs.dhis2.org/en/develop/using-the-api/dhis-core-version-243/data.html">DHIS2 2.43 aggregate-data documentation</a> and its <a href="https://docs.dhis2.org/en/develop/using-the-api/dhis-core-version-243/introduction.html#date-and-period-format">period-format reference</a>.</p>
+<h2>Counts, missingness and mortality</h2>
+<ul>
+<li>Explicit reported zero is exported as <code>0</code>. Missing reports and unusable counts are excluded from DHIS2 values, never converted to zero. Their source keys and reasons remain in the manifest.</li>
+<li>A usable row must have <code>On time</code> or <code>Late</code> status, valid nonnegative integer counts no larger than 999,999,999, deaths no greater than cases and no inconsistent/missing flag. Both source counts must be usable. These checks follow EpiWatch&#39;s normalized reporting schema.</li>
+<li>A disease indicator exports <code>cases</code> and <code>deaths</code>. An event indicator exports <code>events</code> and <code>deaths</code>; its source <code>cases</code> column carries the event count. Standalone mortality indicators export <strong>deaths only</strong>, after confirming the normalized source cases and deaths are equal. They never create an additional case count.</li>
+<li>Every usable selected measure, including a zero, must be mapped. Any unmapped usable measure or duplicate source/destination key blocks the entire DHIS2 download. Missing or inconsistent records do not block the remaining usable values; consequently, a ready download may still be incomplete as a report. Review its coverage and exclusions.</li>
+<li>The export uses normalized records after EpiWatch&#39;s source validation and duplicate handling. Corrections change the source version. They do not change a destination mapping automatically.</li>
+</ul>
+<h2>IDSR-oriented CSV</h2>
+<p>This is a generic long-form weekly aggregate exchange, <strong>not</strong> a completed Ethiopia PHEM/IDSR form, case-investigation form, line list or universal national import schema. Country forms and disease-specific definitions need a receiving-system adapter. Ethiopia&#39;s <a href="https://eweb.ephi.gov.et/wp-content/uploads/2024/08/PHEM_Guideline_Second_Edition_2023.pdf#page=51">PHEM guideline</a> describes weekly Monday–Sunday case/death reporting. WHO&#39;s <a href="https://www.afro.who.int/sites/default/files/2021-09/2_Uganda%203rd%20IDSR%20Tech%20Guideline_PrintVersion_10Sep2021.pdf#page=146">IDSR country guidance, Annex 2H</a> illustrates how national weekly forms add their own fields and instructions. The exchange retains the shared weekly counts without claiming to supply those additional fields.</p>
+<table>
+<thead>
+<tr>
+<th>Columns</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>iso_week</code>, <code>dhis2_period</code>, <code>week_ending</code></td>
+<td>Source ISO week, equivalent DHIS2 period, and Sunday date; no conversion to a different national calendar.</td>
+</tr>
+<tr>
+<td><code>region</code>, <code>zone</code>, <code>local_unit</code></td>
+<td>Exact source geography. Local-unit labels do not establish authoritative administrative codes.</td>
+</tr>
+<tr>
+<td><code>condition</code>, <code>indicator_kind</code></td>
+<td>Canonical indicator name and <code>condition</code>, <code>event</code> or <code>death</code> kind.</td>
+</tr>
+<tr>
+<td><code>reported_cases</code>, <code>reported_events</code>, <code>reported_deaths</code></td>
+<td>Separate counts. Non-applicable or unavailable values are blank. Explicit zero is retained. Standalone mortality has blank cases/events.</td>
+</tr>
+<tr>
+<td><code>reporting_status</code>, <code>quality_flags</code></td>
+<td>Source status and quality annotations. Unusable rows keep blank counts.</td>
+</tr>
+<tr>
+<td><code>expected_report</code>, <code>received_report</code>, <code>on_time_report</code>, <code>usable_report</code></td>
+<td>0/1 flags per <strong>indicator–local-unit–week</strong> record. They are not facility counts. Calculate coverage for an individual indicator; summing across indicators repeats reporting units. Outside-roster records are excluded.</td>
+</tr>
+<tr>
+<td><code>case_classification</code>, <code>laboratory_confirmed_cases</code></td>
+<td><code>Not supplied</code> and blank, respectively. Aggregate input does not establish suspected/confirmed classification or laboratory results.</td>
+</tr>
+<tr>
+<td><code>dataset</code>, <code>source_version</code></td>
+<td>Simulation/local-source label and EpiWatch source/correction version.</td>
+</tr>
+</tbody></table>
+<p>No age, sex, inpatient/outpatient, test-result or case-definition details are invented. A condition name containing an age group retains that name but does not create disaggregated age records. Immediately notifiable diseases still need the applicable immediate-notification process; this weekly export does not perform it.</p>
+<p>The audit JSON records the selected area, indicators, week, dataset/source version, export timestamp, build version, full mapping, record/value counts and every exclusion or mapping issue. <code>dhis2ExportReady</code> describes metadata readiness for DHIS2 only; <code>idsrExportReady</code> indicates whether the selected scope contains any in-roster records. Neither asserts data completeness or epidemiological validity. CSV files use quoted UTF-8 values, a byte-order mark and CRLF line endings; text beginning with spreadsheet formula characters is escaped for safe opening.</p>
+</main></html>

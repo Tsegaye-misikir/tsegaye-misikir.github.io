@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="epiwatch-build" content="2026-12-24-r3-web1">
+<style>body{margin:0;background:#f5f8fa;color:#14354a;font-family:system-ui,sans-serif}.startup{max-width:44rem;margin:15vh auto;padding:24px;line-height:1.6}.skip{position:absolute;left:12px;top:-90px}.skip:focus{top:12px;z-index:100;background:white;padding:12px}</style>
+<meta property="og:title" content="EpiWatch Ethiopia">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="EpiWatch Ethiopia">
+<meta property="og:url" content="https://tsegaye-misikir.github.io/epiwatch/">
+<meta property="og:description" content="Explore simulated surveillance reports, check data quality and review forecasts across Ethiopia. Independent research demo with Amharic and English bulletins.">
+<meta property="og:image" content="https://tsegaye-misikir.github.io/epiwatch/clipboard.png">
+<meta property="og:image:alt" content="EpiWatch Ethiopia national reporting map and simulated data overview">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0e293e">
+<meta name="description" content="Explore all 36 national PHEM priority conditions, compare indicators, ask questions, evaluate forecasts, plan resources and generate weekly or monthly drafts in English and Amharic. Independent research demo.">
+<meta name="application-name" content="EpiWatch Ethiopia">
+<title>EpiWatch Ethiopia · Epidemiological reporting and data quality</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234ae0ca'/%3E%3Cpath d='M4 17h6l3-10 5 18 3-12 2 4h5' stroke='%230e293e' stroke-width='2.5' fill='none'/%3E%3C/svg%3E">
+<link rel="preload" href="directory-v1.json?v=2026-12-24-r3-web1" as="fetch" crossorigin="anonymous">
+<link rel="stylesheet" href="styles.css?v=2026-12-24-r3-web1">
+</head>
+<body>
+<a href="#content" class="skip">Skip to content</a>
+<header></header>
+<main class="wrap" id="content" tabindex="-1"><div class="startup" role="status">Preparing EpiWatch Ethiopia…</div><noscript>Enable JavaScript to explore the dashboard.</noscript></main>
+<footer></footer>
+<dialog aria-labelledby="modalTitle"></dialog>
+<div class="toast" role="status"></div>
+<template id="credits">EpiWatch uses the adapted MalariaWatch Ethiopia reporting directory and national map outlines. Reference geography only. Internal reporting codes do not imply official designation.
+
+MIT License
+
+Copyright (c) 2026 MalariaWatch Ethiopia contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+# Ethiopia map data
+
+The Ethiopian Central Statistics Agency (CSA) and Regional Bureau of Finance and Economic Development (BoFED) supplied the boundaries. The UN Office for the Coordination of Humanitarian Affairs, Field Information Services Section (OCHA FISS), published [Ethiopia – Subnational Administrative Boundaries, COD-AB version 01](https://data.humdata.org/dataset/cod-ab-eth) on the Humanitarian Data Exchange (HDX). The [CC BY 3.0 IGO licence](https://creativecommons.org/licenses/by/3.0/igo/) applies to the map data. Keep attribution and this licence link when redistributing the data, and indicate any further changes. The MIT notice in LICENSE applies to the original MalariaWatch material.
+
+> The boundaries and names shown and the designations used on this data do not imply official endorsement or acceptance by the United Nations.
+
+HDX refers to contested areas in the context of Article 10 of the Pretoria Agreement (2022). These reference shapes cannot establish legal limits or settle boundary disputes.
+
+## National coverage and processing
+
+The source reports that boundaries were created on 1 August 2023, became valid for humanitarian use on 1 January 2025, were last edited on 1 November 2025 and were reviewed on 30 September 2026. The [shapefile archive](https://data.humdata.org/dataset/cb58fa1f-687d-4cac-81a7-655ab1efb2d0/resource/9f03e7e2-ee0e-4cde-8c19-b23aceefa881/download/eth_admin_boundaries.shp.zip) was retrieved on 15 December 2026. Its SHA-256 checksum was `fadfe6af73b1f171da829695690003bf94955db621a0ddf19d1831e588c8ee39`. The publisher can replace the file at this address.
+
+The national map shows all 12 regional states and both city administrations. The source also groups 18 local areas under a contested designation. MalariaWatch displays that area in grey and assigns it no separate reporting series or regional affiliation. In Gambela, the local map shows Gambela National Park in grey. It has no simulated observations of its own.
+
+The national map uses the source’s first administrative level. At finer scales outside Amhara, 905 third-level polygons form 90 second-level groups. Of these polygons, 904 have simulated values. Amhara uses the separately documented directory below. In total, 111 of 112 groups and 1,120 of 1,142 local reporting units have linked boundaries. Totals include all reporting units, even where no boundary is linked. These counts describe only the reporting areas in the demo.
+
+The national outlines were simplified together with GEOS at 0.014 degrees. The new local maps use a tolerance of 0.001 degrees, then 0.005 degrees on edges away from areas of 30 km² or less. This retains more detail for small urban areas. Group outlines are unions of their local shapes. The app uses an equirectangular projection for display and places anchors inside the shapes. Checks cover polygon validity, shared edges, label positions, bounds and agreement between local and group areas after rounding. Use the source data for spatial analysis.
+
+## Amhara reporting areas
+
+The application uses the 225 Amhara shapes in the administrative level 3 layer. Their shared edges were simplified together using GEOS coverage simplification with tolerance 0.005 degrees, then projected for an offline SVG map. Zone outlines are unions of the simplified shapes. Interior points position labels. The eight city label anchors use the source’s administrative capitals inside their respective polygons.
+
+The source places seven cities in larger zones. The map shows those seven town polygons separately to match the dashboard’s reporting groups. The five parts of the Bahir Dar administration form a single city reporting area. These groupings serve the demo and need local review before operational use.
+
+## Amhara matching limits
+
+The demo matches English names and spelling variants within the corresponding zones. The source IDs and standardised P-codes are distinct from the application's reporting codes. The links are provisional and do not certify that each source outline represents the reporting unit's present extent. The map covers 21 of 22 zone and city reporting groups and 216 of 238 reporting units.
+
+- Eighteen reporting units have no corresponding outline within the Amhara subset. They include all nine units of Wolkait Tegede Setit Humera, and three each from North Wollo, Wag Hamra and North Gondar.
+- Zigem is a woreda in the reporting directory and a town in the boundary file. The two Chilga polygons are numbered in the source and cannot be matched confidently to the directory names. No Bulga Town match could be verified.
+- Five source geometries have no reporting code. These are Wegedi town, Tulefa town, Zigem town, Chilga 1 and Chilga 2. They should appear as unmatched regardless of reporting status.
+
+All 242 Amhara detail paths were reconstructed and checked for valid geometry, label positions and bounds. The 21 reporting group paths and 221 detailed area paths cover the same total area after rounding. Polygons without a matching reporting code carry no data.
+
+Ethiopia administrative reference
+
+MalariaWatch covers 12 regional states and the Addis Ababa and Dire Dawa city administrations. Geography identifies places in the simulation. The sources below supply no health data to the dashboard.
+
+National and local geography
+
+The Central Statistics Agency and Regional Bureau of Finance and Economic Development supplied the geographic reference. OCHA FISS published Ethiopia – Subnational Administrative Boundaries (COD-AB v01) on HDX under CC BY 3.0 IGO. The map notes explain the archive, licence, simplification and limitations.
+https://data.humdata.org/dataset/cod-ab-eth
+https://creativecommons.org/licenses/by/3.0/igo/
+
+Outside Amhara, source identifiers connect 90 second-level groups with 904 local entries. These include towns, special districts and sub-cities where listed. For Addis Ababa, the source groups 11 sub-cities under “Region 14”. The dashboard displays that group as “Addis Ababa sub-cities”. Harari’s single group appears as “Harari districts”. Dire Dawa retains its urban and rural groups. The source’s contested category and Gambela National Park have no separate reporting entries. A reporting group can differ from a formally designated zone.
+
+English names follow the source with minor display edits. MalariaWatch adds search aliases and Amharic labels for regional states, city administrations, groups and selected local units. English names remain where an Amharic label is unavailable. The labels and unit types are for navigation and need local review. Internal codes are distinct from standardised geographic P-codes.
+
+Examples of place-name references used to check spellings include the Addis Ababa City Plan and Development Bureau, the National Election Board of Ethiopia and the South West Ethiopia regional communications bureau. Electoral boundaries are not used for the map.
+https://ioms.aapdb.gov.et/customer
+https://nebe.org.et/sites/default/files/Oromiya_0.pdf
+https://southwestcommunications.gov.et/reformtimeinswe/
+
+Amhara administrative reference
+Amhara National Regional State Plan and Development Bureau
+2018 E.C. budget year, administrative areas and kebeles, pages 1–6
+https://anrsbopd.gov.et/documents/f798379ea8fe--የ2018-በጀት-አመት-የወረዳዎች-እና-የቀበሌዎቸ-ብዛት-መረጃ.pdf
+https://anrsbopd.gov.et/publications
+
+The Amhara directory contains place names and parent relationships transcribed
+from the regional table. It omits kebele counts and administrative centres.
+English transliterations, spelling variants and internal identifiers were
+added by the project. Z and U codes have no official standing. Some names
+are normalised. Midre Genet is treated as a town from the urban breakdown.
+The eight separately listed cities are represented once each, outside the
+14 zones. These reporting groups follow the publication even where
+administrative claims differ. No boundary position, approval or public
+health reporting designation is implied.
+
+The bureau’s original publication is not included or relicensed.
+
+Copyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)
+Copyright 2010, 2012-2020 Google Inc. and 2015-2020 Google LLC (Noto Sans Ethiopic)
+
+This Font Software is licensed under the SIL Open Font License, Version 1.1.
+This license is copied below, and is also available with a FAQ at:
+https://scripts.sil.org/OFL
+
+
+-----------------------------------------------------------
+SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
+-----------------------------------------------------------
+
+PREAMBLE
+The goals of the Open Font License (OFL) are to stimulate worldwide
+development of collaborative font projects, to support the font creation
+efforts of academic and linguistic communities, and to provide a free and
+open framework in which fonts may be shared and improved in partnership
+with others.
+
+The OFL allows the licensed fonts to be used, studied, modified and
+redistributed freely as long as they are not sold by themselves. The
+fonts, including any derivative works, can be bundled, embedded, 
+redistributed and/or sold with any software provided that any reserved
+names are not used by derivative works. The fonts and derivatives,
+however, cannot be released under any other type of license. The
+requirement for fonts to remain under this license does not apply
+to any document created using the fonts or their derivatives.
+
+DEFINITIONS
+"Font Software" refers to the set of files released by the Copyright
+Holder(s) under this license and clearly marked as such. This may
+include source files, build scripts and documentation.
+
+"Reserved Font Name" refers to any names specified as such after the
+copyright statement(s).
+
+"Original Version" refers to the collection of Font Software components as
+distributed by the Copyright Holder(s).
+
+"Modified Version" refers to any derivative made by adding to, deleting,
+or substituting -- in part or in whole -- any of the components of the
+Original Version, by changing formats or by porting the Font Software to a
+new environment.
+
+"Author" refers to any designer, engineer, programmer, technical
+writer or other person who contributed to the Font Software.
+
+PERMISSION &amp; CONDITIONS
+Permission is hereby granted, free of charge, to any person obtaining
+a copy of the Font Software, to use, study, copy, merge, embed, modify,
+redistribute, and sell modified and unmodified copies of the Font
+Software, subject to the following conditions:
+
+1) Neither the Font Software nor any of its individual components,
+in Original or Modified Versions, may be sold by itself.
+
+2) Original or Modified Versions of the Font Software may be bundled,
+redistributed and/or sold with any software, provided that each copy
+contains the above copyright notice and this license. These can be
+included either as stand-alone text files, human-readable headers or
+in the appropriate machine-readable metadata fields within text or
+binary files as long as those fields can be easily viewed by the user.
+
+3) No Modified Version of the Font Software may use the Reserved Font
+Name(s) unless explicit written permission is granted by the corresponding
+Copyright Holder. This restriction only applies to the primary font name as
+presented to the users.
+
+4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font
+Software shall not be used to promote, endorse or advertise any
+Modified Version, except to acknowledge the contribution(s) of the
+Copyright Holder(s) and the Author(s) or with their explicit written
+permission.
+
+5) The Font Software, modified or unmodified, in part or in whole,
+must be distributed entirely under this license, and must not be
+distributed under any other license. The requirement for fonts to
+remain under this license does not apply to any document created
+using the Font Software.
+
+TERMINATION
+This license becomes null and void if any of the above conditions are
+not met.
+
+DISCLAIMER
+THE FONT SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND,
+EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF
+MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT
+OF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE
+COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,
+INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
+DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
+FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
+OTHER DEALINGS IN THE FONT SOFTWARE.
+
+
+ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</template>
+
+<script defer src="demo.min.js?v=2026-12-24-r3-web1" onerror="document.querySelector('.startup').textContent='EpiWatch could not load. Reconnect and reload to try again.'"></script>
+</body>
+</html>
