@@ -82,7 +82,19 @@ export function makeDemoData() {
           (unit.pcode === exampleIds[10] && productIndex === 0 && season === 2026) ||
           (unit.pcode === exampleIds[6] && productIndex === 1 && season === 2027);
         const missingSignals = unit.pcode === exampleIds[1] && productIndex === 0 && season === 2023;
+        const plantingWeek=13+(seed%17)+yearIndex%2;
+        const first=round(plannedStock*(.35+.03*(seed%13)));
+        const second=round(plannedStock-first);
+        const arrival=plantingWeek+(seed%5)-2;
+        const observed=sales!=null && season<FORECAST_SEASON;
         records.push({
+          crop:['Teff','Maize','Wheat','Sorghum','Barley'][seed%5],
+          planting_week:plantingWeek, rainfall_mm:round(40+seed%137+12*Math.cos(phase+yearIndex)),
+          cultivated_area_ha:round(area*(.78+.015*(seed%12))),
+          receipts_qtl:(plantingWeek-4)+':'+first+'|'+arrival+':'+second,
+          existing_plan_qtl:observed?round(area*intensity*(1+.04*yearIndex+.09*Math.cos(phase+yearIndex))):null,
+          planting_stockout_days:observed?Math.min(21,Math.round(stockoutDays*.7)+(arrival>plantingWeek&&first<.6*latentPurchases?2:0)):null,
+          carryover_qtl:observed?round(Math.max(0,plannedStock-sales)):null,
           district_id: unit.pcode,
           district_name: unit.name,
           region: unit.regionName,

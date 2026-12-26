@@ -36,15 +36,15 @@ Forecast-season sales, unfilled orders, and stockout days are ignored. Planning 
 
 ## Dated information and feature availability
 
-The planning feature group contains preseason orders, registered area, and planned stock. Features require valid calendar dates in YYYY-MM-DD form, with feature_as_of on or before forecast_cutoff. The cutoff year must equal the season or immediately preceding year. Missing, malformed, or late feature dates make the whole planning group unavailable. An explicit cutoff outside the permitted years, or with an impossible calendar date, also withholds the prediction.
+The dated group covers preseason orders, registered and cultivated area, rainfall, crop, planting week, scheduled receipts, existing plan and planned stock. Features require valid calendar dates in YYYY-MM-DD form, with feature_as_of on or before forecast_cutoff. The cutoff year must equal the season or immediately preceding year. Missing, malformed, or late feature dates make the whole planning group unavailable. An explicit cutoff outside the permitted years, or with an impossible calendar date, also withholds the prediction.
 
 The supplied cutoff is the declared decision date. The analysis explicitly assumes that every earlier season's outcomes were finalized and available before the next decision cutoff. Outcome-availability timestamps are not in the record schema, so this is chronological, year-ordered validation rather than a complete point-in-time reconstruction. This software cannot establish that an imported timestamp is truthful or that a historical season had finished before data extraction. Real deployment must verify the local crop calendar, reporting lag, data provenance, and availability of every field at each decision date. In particular, a preceding-year December cutoff is valid only if that year's outcomes were already finalized.
 
-Only preseason orders and registered area enter the regression. Planned stock is a supply decision used for scenarios and comparisons; it never predicts demand. Current-season sales, current-season unfilled orders, and current-season stockout days never enter the feature vector. Lagged targets use strictly earlier seasons and exclude censored or missing targets.
+The fitted regression and boosted trees can use preseason orders, registered and cultivated area, rainfall and planting week. Crop names group the calendar summaries. Planned stock is a supply decision used for scenarios and comparisons; it never predicts demand. Current-season sales, current-season unfilled orders, and current-season stockout days never enter the feature vector. Lagged targets use strictly earlier seasons and exclude censored or missing targets.
 
 The engine never carries last year's planning attributes forward as if they were current. If a planning row is absent, its current orders and area are unavailable. Imputation and scaling are fitted on each training fold only.
 
-## Three actual forecasting methods
+## Five forecasting methods
 
 ### Previous season
 
@@ -63,14 +63,25 @@ Fit one pooled regression across all eligible district/product observations in t
 3. Log of one plus dated preseason orders.
 4. Log of one plus dated registered area.
 5. The season year.
+6. Preseason rainfall in millimetres.
+7. Log of one plus dated cultivated area.
+8. The planting start week.
 
-The design also includes an intercept, an NPS product indicator, and a separate missingness indicator for each of the first four inputs. Missing continuous values use the training-fold median. An entirely unavailable training column uses zero after transformation, together with its missingness indicator. Continuous inputs are standardized using training-fold means and population standard deviations; a constant column uses scale one.
+The design also includes an intercept, an NPS product indicator, and a separate missingness indicator for each of the eight inputs. Missing continuous values use the training-fold median. An entirely unavailable training column uses zero after transformation, together with its missingness indicator. Continuous inputs are standardized using training-fold means and population standard deviations; a constant column uses scale one.
 
 The fitted objective is the sum of squared errors in the transformed target plus three times the sum of squared non-intercept coefficients. The intercept is not penalized. This regularization value is fixed in advance; it is not tuned against the final holdout. The small linear system is solved with partial pivoting.
 
 Prediction back-transforms the fitted log value using exp(value) minus one. There is no log-scale bias correction: this is a conditional point prediction, not a claim that the back-transformed value equals the arithmetic conditional expectation.
 
 A fit requires at least 24 trusted targets across at least two earlier seasons. Otherwise it uses the three-season-mean fallback. The effective method is reported separately from the requested method. A successful fit is not automatically preferred to a baseline.
+
+### Gradient boosting
+
+The boosted regressor fits the log-transformed purchase proxy using the same eight inputs and the product indicator. Each forward fold learns up to 32 quantile thresholds per feature on training rows only. Missing values use the first bin. Starting at the mean log target, 48 depth-two trees fit successive residuals by squared-error reduction with at least five examples per leaf and a learning rate of 0.16. It uses the same training-size fallback as ridge. These are fixed demonstration settings.
+
+### Hierarchical growth
+
+For each product, use district pairs with eligible outcomes in both immediately preceding seasons. Compute the ratio of total recent volume to prior volume at product, regional and zone levels. Start at a growth factor of one. At each level with a positive denominator, combine its ratio with its parent growth factor using weights n/(n+8) and 8/(n+8), where n counts matched series. Unverified zones skip the zone adjustment. Multiply the prior district target by the resulting factor and apply the common bounds. No usable growth evidence or no prior district target triggers the mean fallback. Higher-level forecasts are sums of the bounded district forecasts, including any fallbacks. Coherence holds within a fitted scope. Changing filters fits a new hierarchy.
 
 ### No district history
 
@@ -130,13 +141,16 @@ Individual district ranges cannot be summed into a calibrated portfolio range: s
 
 ## Explanation fields
 
+The district drawer reconstructs the point forecast from additive terms. Ridge uses an intercept and coefficient contributions including missingness indicators. Boosting attributes the change in fitted residual mean between each parent and child to the split feature, scaled by the learning rate. Its base includes the root means. The two models use log(1 + quantity), so apply exp(sum) minus one after adding contributions. The hierarchical model shows the quantity contributed by the previous target and each successive growth adjustment. The baselines show the exact observations and weights. Bound corrections appear when applicable. These are model-specific arithmetic decompositions and cannot establish causation.
+
+
 The drivers list displays observed or unavailable lag and planning signals with their units and date caveats. These are input summaries, not causal effects, SHAP values, or attributed contributions. The model may use training-only imputation internally; the display retains null for an unavailable original signal.
 
 Additional forecast fields identify the effective model, training-target count, band error count, last-sales and last-demand years, feature date, decision cutoff, and extrapolation cap.
 
 ## Demonstration dataset
 
-`makeDemoData` returns 13,800 deterministic rows: 1,150 source-based woreda/administrative-unit identities, two products, five synthetic observed seasons (2022–2026), and 2027 planning rows. Coverage includes all 12 regional states and both city administrations, while the source's contested-area grouping remains separate. The directory combines 1,148 entries in the current COD-AB gazetteer with two explicitly documented unmapped units reconciled using OCHA/CSA population metadata. See `GEOGRAPHY.md` for sources, dates, aliases and limitations.
+`makeDemoData` returns 13,800 deterministic rows: 1,150 source-based woreda/administrative-unit identities, two products, five synthetic observed seasons (2022–2026), and 2027 planning rows. Coverage includes all 12 regional states and both city administrations, while the source's contested-area grouping remains separate. The directory combines 1,148 entries in the current COD-AB gazetteer with two explicitly documented unmapped units reconciled using OCHA/CSA population metadata. See `geography-notes.md` for sources, dates, aliases and limitations.
 
 Synthetic demand, supply shortfalls, area and dated orders are generated from bounded deterministic functions keyed to the place identifier, not from real agricultural records. Neither the level nor the ordering of simulated quantities conveys local agricultural conditions. The same reference geography is applied across synthetic seasons; real historical records would require a boundary and identifier crosswalk. Source ADM3 units include urban units and Addis Ababa subcities, and synthetic positive quantities in those units are not evidence of fertilizer need.
 
@@ -149,9 +163,9 @@ Synthetic evaluation results establish that the code runs; they establish no acc
 Run the engine suite with:
 
 ~~~sh
-node --test tests/engine.test.mjs
+node --test planning.test.mjs
 ~~~
 
-The suite checks chronological leakage invariance, independent model selection, forecast-outcome exclusion, late-feature masking, true baseline calculations, a distinct fitted regression, censoring and missingness semantics, genuine counts and error calculations, duplicate/invalid-record exclusion, nonnegative bounded point predictions, visible uncapped upper uncertainty, sparse-data fallbacks, zero-demand denominators, stale-cutoff withholding, date validation, stable tuple grouping, and immutability.
+The suite checks forward validation and holdout isolation, target leakage, model reconstructions, hierarchical totals, mapping coverage, CSV handling, weekly stock reconciliation, constrained allocations, pilot eligibility, questions and bilingual briefs. See [planning calculations](planning-notes.md) for operational assumptions.
 
 Before a real pilot, validate data definitions and dates with domain counterparts, assess censoring and unrecorded demand, establish data-use rights, compare against operational planning baselines, confirm a season-aligned evaluation design, and monitor drift and errors prospectively.

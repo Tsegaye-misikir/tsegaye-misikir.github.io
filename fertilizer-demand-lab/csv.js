@@ -12,10 +12,12 @@ export const TEMPLATE_COLUMNS = Object.freeze([
   'preseason_orders_qtl', 'registered_area_ha', 'feature_as_of', 'forecast_cutoff'
 ]);
 
+export const OPTIONAL_COLUMNS = ['crop','planting_week','rainfall_mm','cultivated_area_ha','receipts_qtl','existing_plan_qtl','planting_stockout_days','carryover_qtl'];
+export const ALL_COLUMNS = [...TEMPLATE_COLUMNS,...OPTIONAL_COLUMNS];
 const TEXT_COLUMNS = ['district_id', 'district_name', 'region', 'product'];
 const NUMERIC_COLUMNS = [
   'sales_qtl', 'unfilled_orders_qtl', 'stockout_days', 'planned_stock_qtl',
-  'preseason_orders_qtl', 'registered_area_ha'
+  'preseason_orders_qtl', 'registered_area_ha','planting_week','rainfall_mm','cultivated_area_ha','existing_plan_qtl','planting_stockout_days','carryover_qtl'
 ];
 const NUMBER_PATTERN = /^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d+)?$/;
 
@@ -117,7 +119,7 @@ export function parseCSV(input) {
   }
   const missing = TEMPLATE_COLUMNS.filter(column => !seenHeaders.has(column));
   if (missing.length) pushMessage(errors, `Missing required headers: ${missing.join(', ')}. Download the template; optional values may be left blank.`);
-  const unknown = headers.filter(header => header && !TEMPLATE_COLUMNS.includes(header));
+  const unknown = headers.filter(header => header && !ALL_COLUMNS.includes(header));
   if (unknown.length) pushMessage(warnings, `Ignored additional columns: ${unknown.join(', ')}.`);
   if (errors.length) return { records: [], errors, warnings };
   if (rows.length === 1) return fail('The CSV contains headers but no data records.');
@@ -132,8 +134,9 @@ export function parseCSV(input) {
       pushMessage(errors, `Line ${line}: expected ${headers.length} cells, found ${cells.length}. Quote values containing commas.`);
       continue;
     }
-    const raw = Object.fromEntries(TEMPLATE_COLUMNS.map(column => [column, cells[positions.get(column)].trim()]));
-    const record = {};
+    const raw = Object.fromEntries(ALL_COLUMNS.map(column => [column, cells[positions.get(column)]?.trim()||""]));
+    const record = {crop:raw.crop,receipts_qtl:raw.receipts_qtl};
+    if(raw.crop.length>80)pushMessage(errors,`Line ${line}: crop exceeds 80 characters.`);
     for (const column of TEXT_COLUMNS) {
       record[column] = raw[column];
       if (!raw[column]) pushMessage(errors, `Line ${line}: ${column} is required.`);
@@ -158,6 +161,17 @@ export function parseCSV(input) {
       } else record[column] = number;
     }
 
+    if(record.planting_week!=null && (!Number.isInteger(record.planting_week)||record.planting_week<1||record.planting_week>50))pushMessage(errors,`Line ${line}: planting_week must be 1 to 50.`);
+    if(record.planting_stockout_days!=null && (!Number.isInteger(record.planting_stockout_days)||record.planting_stockout_days>21))pushMessage(errors,`Line ${line}: planting_stockout_days must be 0 to 21.`);
+    if(raw.receipts_qtl){
+      const seen=new Set();let total=0;
+      for(const part of raw.receipts_qtl.split('|')){
+        const [w,v,...rest]=part.split(':');
+        if(rest.length||!/^([1-9]|[1-4][0-9]|5[0-2])$/.test(w)||seen.has(w)||!v||!NUMBER_PATTERN.test(v)||!Number.isFinite(+v)||+v<0)pushMessage(errors,`Line ${line}: use unique week:quantity receipts, e.g. 12:200|17:100.`);
+        seen.add(w);total+=Number(v);
+      }
+      if(record.planned_stock_qtl==null||Math.abs(total-record.planned_stock_qtl)>1e-6)pushMessage(errors,`Line ${line}: receipts must sum to planned stock.`);
+    }
     for (const column of ['feature_as_of', 'forecast_cutoff']) {
       record[column] = raw[column] || null;
       if (raw[column] && !validDate(raw[column])) pushMessage(errors, `Line ${line}: ${column} must be a real date in YYYY-MM-DD format, or blank.`);
@@ -239,15 +253,15 @@ export function makeTemplateCSV() {
   return toCSV([
     {
       ...identity,
-      season: 2026, sales_qtl: 1200, unfilled_orders_qtl: 80, stockout_days: 10,
+      season: 2026, crop:'Teff', planting_week:23,rainfall_mm:74,cultivated_area_ha:380,receipts_qtl:'19:900|23:400',existing_plan_qtl:1240,planting_stockout_days:4,carryover_qtl:100, sales_qtl: 1200, unfilled_orders_qtl: 80, stockout_days: 10,
       planned_stock_qtl: 1300, preseason_orders_qtl: 1000, registered_area_ha: 420,
       feature_as_of: '2025-12-01', forecast_cutoff: '2025-12-20'
     },
     {
       ...identity,
-      season: 2027, sales_qtl: null, unfilled_orders_qtl: null, stockout_days: null,
+      season: 2027, crop:'Teff', planting_week:24,rainfall_mm:79,cultivated_area_ha:418,receipts_qtl:'21:880|26:520', sales_qtl: null, unfilled_orders_qtl: null, stockout_days: null,
       planned_stock_qtl: 1400, preseason_orders_qtl: 1200, registered_area_ha: 460,
       feature_as_of: '2026-12-01', forecast_cutoff: '2026-12-20'
     }
-  ]);
+  ],ALL_COLUMNS);
 }

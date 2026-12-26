@@ -1,3 +1,4 @@
+import {fitBoost,fitHierarchy,explanation,geographyForGrowth} from './advanced.js';
 /*
  * Independent purchase-demand forecasting prototype.
  * All fitting, transformations, validation and calibration are local.
@@ -7,14 +8,16 @@
 export const MODELS = Object.freeze([
   Object.freeze({ id: 'last_season', label: 'Previous season' }),
   Object.freeze({ id: 'moving_average', label: 'Three-season mean' }),
-  Object.freeze({ id: 'pooled_ridge', label: 'Pooled ridge regression' })
+  Object.freeze({ id: 'pooled_ridge', label: 'Pooled ridge regression' }),
+  Object.freeze({ id: 'boost', label: 'Gradient boosting' }),
+  Object.freeze({ id: 'hierarchical', label: 'Hierarchical growth' })
 ]);
 
 const MODEL_IDS = new Set(MODELS.map(function (model) { return model.id; }));
 const PRODUCTS = new Set(['Urea', 'NPS']);
 const QUANTITY_FIELDS = [
   'sales_qtl', 'unfilled_orders_qtl', 'planned_stock_qtl',
-  'preseason_orders_qtl', 'registered_area_ha'
+  'preseason_orders_qtl', 'registered_area_ha', 'cultivated_area_ha', 'rainfall_mm', 'planting_week', 'existing_plan_qtl', 'planting_stockout_days', 'carryover_qtl'
 ];
 const MAX_QUANTITY = 1e12;
 const MIN_RIDGE_ROWS = 24;
@@ -121,7 +124,9 @@ function normalize(records, forecastSeason) {
         String(source.forecast_cutoff).trim() !== '';
       row.invalidCutoff = Boolean(row.cutoffProvided && (!row.forecastCutoff ||
         row.forecastCutoff.year < row.season - 1 || row.forecastCutoff.year > row.season));
-      row.hasFeatures = [row.planned_stock_qtl, row.preseason_orders_qtl, row.registered_area_ha]
+      if (row.planting_week !== null && (!Number.isInteger(row.planting_week) || row.planting_week<1 || row.planting_week>50)) throw new Error('Planting starts in week 1 to 50.');
+      if (row.planting_stockout_days !== null && (!Number.isInteger(row.planting_stockout_days) || row.planting_stockout_days>21)) throw new Error('Use 0 to 21 planting stockout days.');
+      row.hasFeatures = [row.rainfall_mm,row.cultivated_area_ha,row.planting_week,row.existing_plan_qtl,row.planned_stock_qtl, row.preseason_orders_qtl, row.registered_area_ha]
         .some(function (value) { return value !== null; });
       row.lateFeatures = row.hasFeatures && Boolean(
         (row.forecastCutoff && row.forecastCutoff.year > row.season) ||
@@ -130,6 +135,12 @@ function normalize(records, forecastSeason) {
       row.undatedFeatures = row.hasFeatures && (!row.featureAsOf || !row.forecastCutoff);
       row.featuresAllowed = Boolean(row.hasFeatures && !row.lateFeatures && !row.undatedFeatures && !row.invalidCutoff);
       row.features = {
+        rain: row.featuresAllowed ? row.rainfall_mm : null,
+        cultivated: row.featuresAllowed ? row.cultivated_area_ha : null,
+        week: row.featuresAllowed ? row.planting_week : null,
+        crop: row.featuresAllowed ? String(source.crop || '').trim() : '',
+        receipts: row.featuresAllowed ? String(source.receipts_qtl || '').trim() : '',
+        existing: row.featuresAllowed ? row.existing_plan_qtl : null,
         orders: row.featuresAllowed ? row.preseason_orders_qtl : null,
         area: row.featuresAllowed ? row.registered_area_ha : null,
         plannedStock: row.featuresAllowed ? row.planned_stock_qtl : null
@@ -255,7 +266,9 @@ function rawFeatures(row, index) {
     lag.mean === null ? null : Math.log1p(lag.mean),
     row.features.orders === null ? null : Math.log1p(row.features.orders),
     row.features.area === null ? null : Math.log1p(row.features.area),
-    row.season
+    row.season, row.features.rain ?? null,
+    row.features.cultivated == null ? null : Math.log1p(row.features.cultivated),
+    row.features.week ?? null
   ];
 }
 
@@ -287,7 +300,7 @@ function fitRidge(training, index) {
   const seasons = new Set(training.map(function (row) { return row.season; }));
   if (training.length < MIN_RIDGE_ROWS || seasons.size < 2) return null;
   const raw = training.map(function (row) { return rawFeatures(row, index); });
-  const medians = [0, 1, 2, 3, 4].map(function (column) {
+  const medians = [0, 1, 2, 3, 4, 5, 6, 7].map(function (column) {
     const values = raw.map(function (row) { return row[column]; }).filter(function (value) { return value !== null; });
     return quantile(values, 0.5) ?? 0;
   });
@@ -305,7 +318,7 @@ function fitRidge(training, index) {
     const standardized = features.map(function (value, column) {
       return ((value === null ? medians[column] : value) - means[column]) / scales[column];
     });
-    const missing = features.slice(0, 4).map(function (value) { return value === null ? 1 : 0; });
+    const missing = features.map(function (value) { return value === null ? 1 : 0; });
     return [1].concat(standardized, [product === 'NPS' ? 1 : 0], missing);
   };
   const design = raw.map(function (row, i) { return vector(row, training[i].product); });
@@ -325,11 +338,13 @@ function fitRidge(training, index) {
   return {
     trainingCount: training.length,
     seasonCount: seasons.size,
-    predict: function (row) {
+    predict: function (row,explain) {
       const features = vector(rawFeatures(row, index), row.product);
-      return coefficients.reduce(function (sum, coefficient, column) {
+      const log = coefficients.reduce(function (sum, coefficient, column) {
         return sum + coefficient * features[column];
       }, 0);
+      const parts=explain ? features.slice(1,10).map((v,j)=>v*coefficients[j+1]+(j<8?features[10+j]*coefficients[10+j]:0)) : null;
+      return {log,intercept:coefficients[0],parts};
     }
   };
 }
@@ -350,6 +365,8 @@ function contextFor(rows, index, season) {
     season: season,
     training: training,
     index: index,
+    boost: fitBoost(training.filter(r=>!r.invalidCutoff),r=>rawFeatures(r,index).concat(Number(r.product==='NPS'))),
+    hierarchy: fitHierarchy(training,season),
     ridge: fitRidge(training.filter(function (row) { return !row.invalidCutoff; }), index),
     capFor: function (row) {
       const own = priorTargets(index, row.key, season).map(function (item) { return item.target; });
@@ -367,7 +384,7 @@ function contextFor(rows, index, season) {
   };
 }
 
-function predict(row, modelId, context) {
+function predict(row, modelId, context, explain=false) {
   const lag = lagSignals(row, context.index);
   const cap = context.capFor(row);
   const flags = [];
@@ -379,17 +396,29 @@ function predict(row, modelId, context) {
   }
   let value = null;
   let actualModelId = modelId;
-  if (modelId === 'pooled_ridge' && context.ridge) {
-    const predictionLog = context.ridge.predict(row);
+  let attribution=null;
+  if(modelId==='hierarchical'){
+    attribution=context.hierarchy(row,lag.last);
+    if(attribution){
+      value=attribution.value;
+      if(value>cap)flags.push('Hierarchical growth limited by the historical safety cap.');
+    }else{
+      actualModelId='moving_average';
+      flags.push('Hierarchical growth needs a prior target and matched two-season product history. Using mean fallback.');
+    }
+  }
+  if ((modelId==='boost' && context.boost) || (modelId === 'pooled_ridge' && context.ridge)) {
+    attribution=(modelId==='boost'?context.boost:context.ridge).predict(row,explain);
+    const predictionLog = attribution.log;
     if (Number.isFinite(predictionLog)) {
       value = Math.expm1(Math.max(0, Math.min(Math.log1p(cap), predictionLog)));
       if (predictionLog > Math.log1p(cap)) flags.push('Regression extrapolation was limited by the historical safety cap.');
       if (predictionLog < 0) flags.push('Negative regression extrapolation was limited to zero.');
     }
   }
-  if (modelId === 'pooled_ridge' && value === null) {
+  if (['boost','pooled_ridge'].includes(modelId) && value === null) {
     actualModelId = 'moving_average';
-    flags.push('Ridge unavailable: needs at least 24 trusted targets over two earlier seasons; using the three-season mean fallback.');
+    flags.push((modelId==='boost'?'Gradient boosting':'Ridge')+' unavailable: needs at least 24 trusted targets over two earlier seasons; using the three-season mean fallback.');
   }
   if (actualModelId === 'last_season') {
     value = lag.last;
@@ -419,7 +448,7 @@ function predict(row, modelId, context) {
     }
   }
   if (value !== null) value = Math.min(cap, Math.max(0, value));
-  return { value: value, actualModelId: actualModelId, cap: cap, flags: flags };
+  return { attribution, value: value, actualModelId: actualModelId, cap: cap, flags: flags };
 }
 
 function calibrationKey(modelId, actualModelId, product) {
@@ -512,6 +541,7 @@ export function analyze(records, { forecastSeason = 2027, modelId = 'auto' } = {
           district: row.district,
           region: row.region,
           product: row.product,
+          existingPlan: row.features.existing, plantingDays:row.planting_stockout_days,carryover:row.carryover_qtl,
           actual: row.target,
           prediction: prediction.value,
           lower: band.lower,
@@ -569,7 +599,7 @@ export function analyze(records, { forecastSeason = 2027, modelId = 'auto' } = {
       features: { orders: null, area: null, plannedStock: null }, flags: [],
       featureAsOf: null, forecastCutoff: null, featuresAllowed: false
     };
-    const prediction = predict(future, selectedModelId, futureContext);
+    const prediction = predict(future, selectedModelId, futureContext,true);
     const band = bandFor(prediction, selectedModelId, future.product, calibrationErrors, radiusCache);
     const trusted = history.filter(function (row) { return row.target !== null; });
     const withSales = history.filter(function (row) { return row.sales_qtl !== null; });
@@ -584,6 +614,9 @@ export function analyze(records, { forecastSeason = 2027, modelId = 'auto' } = {
     if (history.some(function (row) { return row.lateFeatures || row.undatedFeatures; })) {
       flags.push('Some historical planning features were unavailable at their cutoff and were ignored.');
     }
+    if(prediction.actualModelId==='hierarchical'&&geographyForGrowth(future).status!=='matched')flags.push('Zone unavailable. Growth uses the product and regional levels.');
+    if(band.available && band.upper-prediction.value>0.3*prediction.value)flags.push('Wide uncertainty. The band radius exceeds 30% of predicted purchases.');
+    if(['boost','pooled_ridge'].includes(prediction.actualModelId)&&[future.features.orders,future.features.cultivated,future.features.rain,future.features.week].some(x=>x==null))flags.push('Some dated predictors are unavailable. Check input completeness.');
     forecasts.push({
       districtId: future.districtId,
       district: future.district,
@@ -615,7 +648,12 @@ export function analyze(records, { forecastSeason = 2027, modelId = 'auto' } = {
           censored: row.censored
         };
       }),
+      explanation: explanation(prediction,signals,trusted),
+      inputs: future.features,
       drivers: [
+        {label:'Preseason rainfall',value:future.features.rain,unit:'mm',note:'Total over the agreed pre-cutoff window.'},
+        {label:'Cultivated area',value:future.features.cultivated,unit:'ha',note:'Area known at forecast time.'},
+        {label:'Planting start',value:future.features.week,unit:'week',note:future.features.crop||'Crop unspecified.'},
         {
           label: 'Previous-season demand proxy', value: signals.last, unit: 'qtl',
           note: 'Only a trusted target from ' + (forecastSeason - 1) + '; missing and censored observations are not zero.'
@@ -636,7 +674,7 @@ export function analyze(records, { forecastSeason = 2027, modelId = 'auto' } = {
       ],
       flags: Array.from(new Set(flags)),
       trustedTargetCount: trusted.length,
-      trainingTargetCount: prediction.actualModelId === 'pooled_ridge' ?
+      trainingTargetCount: prediction.actualModelId==='boost'?futureContext.boost.trainingCount:prediction.actualModelId === 'pooled_ridge' ?
         futureContext.ridge.trainingCount : futureContext.training.length
     });
   });

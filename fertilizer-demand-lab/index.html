@@ -7,6 +7,7 @@
   <meta name="description" content="An independent, transparent prototype for district fertilizer purchase-demand forecasting, local data review and pilot planning.">
   <title>Fertilizer Demand Lab · Independent prototype</title>
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./planner.css?v=2">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -21,6 +22,11 @@
       <div class="workspace-label">RESEARCH WORKSPACE</div>
       <nav class="nav-list" aria-label="Workspace views">
         <button class="nav-item is-active" data-view="overview" aria-current="page"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>Overview</span></button>
+        <button class="nav-item" data-view="risk"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3ZM9 3v15m6-12v15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Risk map</span></button>
+        <button class="nav-item" data-view="season"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 20h18M12 20V9m0 7q-9 0-9-10 9 0 9 10Zm0-5q0-8 9-8 0 8-9 8Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Planting calendar</span></button>
+        <button class="nav-item" data-view="allocation"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4h6v6H4zM14 14h6v6h-6zM4 14h6v6H4zM17 3v8m-4-4h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Stock allocation</span></button>
+        <button class="nav-item" data-view="brief"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 3h16v18H4zM8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Weekly brief</span></button>
+        <button class="nav-item" data-view="ask"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 11c0 5-4 9-9 9a11 11 0 0 1-4-1l-5 2 1-5a9 9 0 1 1 17-5ZM8 11h.5M12 11h.5M16 11h.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ask Fertilizer AI</span></button>
         <button class="nav-item" data-view="models"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 20V10m8 10V4m8 16v-7M2 20h20" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Model evaluation</span></button>
         <button class="nav-item" data-view="quality"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8 12 3 3 5-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Data quality</span><span class="nav-count" id="qualityCount" hidden></span></button>
         <button class="nav-item" data-view="pilot"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 3v4m8-4v4M8 12h3m-3 4h8m-2-4h2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Pilot scorecard</span></button>
@@ -48,11 +54,11 @@
       </header>
       <div class="page-content">
         <section class="page-intro" aria-labelledby="pageTitle">
-          <div><div class="eyebrow">FERTILIZER INTELLIGENCE</div><h1 id="pageTitle">Demand planning, with evidence.</h1><p id="pageDescription">A transparent view of purchase demand, model performance, and data readiness.</p></div>
+          <div><div class="eyebrow">FERTILIZER INTELLIGENCE</div><h1 id="pageTitle">Fertilizer demand outlook</h1><p id="pageDescription">A transparent view of purchase demand, model performance, and data readiness.</p></div>
           <div class="season-context"><span class="small-label">PLANNING SEASON</span><strong id="seasonDisplay">2027</strong><span>Quantities in quintals · qtl</span></div>
         </section>
         <div class="data-notice" id="dataNotice"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v6m0-10v.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><p><strong>Real administrative names · synthetic fertilizer data.</strong> All quantities are simulated, including in urban units. They are not EABC records or estimates of local fertilizer needs.</p><button class="text-button" data-view="method">Read the method</button></div>
-        <div class="geography-summary" id="geographySummary" role="status" aria-live="polite">Loading the national administrative reference…</div>
+        <details class="scope-disclosure" id="scopeDetails"><summary><span id="selectionText">Analysis scope</span><strong>Change filters</strong></summary><div class="geography-summary" id="geographySummary" role="status" aria-live="polite">Loading the national administrative reference…</div>
         <form class="filter-bar national-filter-bar" id="filterForm" aria-label="Analysis scope">
           <div class="geography-filter-row">
           <div class="filter-field"><label for="regionFilter">Region / city administration</label><select id="regionFilter"><option value="">All regions and administrations</option></select></div>
@@ -65,7 +71,7 @@
           <div class="filter-field season-filter"><label for="seasonFilter">Forecast season</label><input id="seasonFilter" type="number" min="1900" max="2200" step="1" value="2027" inputmode="numeric"></div>
           <button class="button button-subtle filter-reset" id="resetFilters" type="button" title="Reset geography, product and model filters"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Reset</span></button>
           </div>
-        </form>
+        </form></details>
         <div class="scope-row"><span id="scopeLabel">Preparing the analysis…</span><span class="scope-note">Filters recompute the analysis</span></div>
         <main id="main-content" tabindex="-1" aria-label="Analysis results"><div class="initial-loading"><span class="loading-dot"></span>Preparing forecasts and validation results…</div><noscript><div class="empty-state">JavaScript is required for local forecasting, CSV import, and model evaluation. No data are uploaded.</div></noscript></main>
         <footer class="workspace-footer"><span>Fertilizer Demand Lab · Independent research prototype</span><span>1 qtl = 100 kg <span aria-hidden="true">·</span> Purchase-demand proxy, not agronomic advice</span></footer>
@@ -91,9 +97,9 @@
       window.addEventListener('error', function (event) {
         if (!window.__demandLabReady && (event.target instanceof HTMLScriptElement || event.message)) showLoadError();
       }, true);
-      setTimeout(showLoadError, 15000);
+      setTimeout(showLoadError, 45000);
     }());
   </script>
-  <script type="module" src="./app.js"></script>
+  <script type="module" src="./app.js?v=2"></script>
 </body>
 </html>

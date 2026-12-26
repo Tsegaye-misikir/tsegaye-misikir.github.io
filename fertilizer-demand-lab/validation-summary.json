@@ -1,7 +1,7 @@
 {
   "title": "Synthetic demonstration validation results",
   "synthetic": true,
-  "interpretation": "Software verification and synthetic backtesting only; these results do not establish performance on EABC records or operational impact.",
+  "interpretation": "Synthetic software verification only. No field performance or impact has been established.",
   "metadata": {
     "synthetic": true,
     "realAdministrativeNames": true,
@@ -75,8 +75,8 @@
     }
   },
   "selection": {
-    "modelId": "pooled_ridge",
-    "recommendedModelId": "pooled_ridge",
+    "modelId": "hierarchical",
+    "recommendedModelId": "hierarchical",
     "selectedOn": [
       2024,
       2025
@@ -115,13 +115,39 @@
     {
       "id": "pooled_ridge",
       "label": "Pooled ridge regression",
-      "selectionWape": 2.000566875905585,
-      "selectionBias": -0.24175778292033,
+      "selectionWape": 1.9974643773942502,
+      "selectionBias": -0.2309467378405469,
       "selectionN": 4598,
-      "holdoutWape": 2.0311854673610075,
-      "holdoutMae": 30.78247616355256,
-      "holdoutBias": -0.4514052739765213,
-      "coverage": 76.72901261418008,
+      "holdoutWape": 2.0275871825950524,
+      "holdoutMae": 30.727944405218544,
+      "holdoutBias": -0.4437192901216176,
+      "coverage": 76.42453240539365,
+      "n": 2299,
+      "bandN": 2299
+    },
+    {
+      "id": "boost",
+      "label": "Gradient boosting",
+      "selectionWape": 3.4662612769744148,
+      "selectionBias": -1.4911528816693755,
+      "selectionN": 4598,
+      "holdoutWape": 3.839235993248063,
+      "holdoutMae": 58.18335762413511,
+      "holdoutBias": -1.7130252994123814,
+      "coverage": 77.33797303175294,
+      "n": 2299,
+      "bandN": 2299
+    },
+    {
+      "id": "hierarchical",
+      "label": "Hierarchical growth",
+      "selectionWape": 1.8877334305755118,
+      "selectionBias": 0.37451218659741403,
+      "selectionN": 4598,
+      "holdoutWape": 1.8538559447998997,
+      "holdoutMae": 28.09505943620489,
+      "holdoutBias": -0.24595092525883377,
+      "coverage": 77.68595041322314,
       "n": 2299,
       "bandN": 2299
     }

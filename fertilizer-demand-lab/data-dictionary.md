@@ -6,11 +6,11 @@ One row represents one **district × fertilizer product × season**. A season is
 
 All `_qtl` quantities are quintals; **1 qtl = 100 kg**. Area is hectares. The app does not calculate fertilizer application rates or provide agronomic prescriptions.
 
-The built-in administrative names and P-codes come from the documented OCHA/HDX sources. All fertilizer sales, orders, stock, area values and forecast results are synthetic demonstration values, not EABC records or measurements of the named places. A model trained on these data is not validated for Ethiopian deployment. See `GEOGRAPHY.md` for administrative coverage, source dates and the two separately documented unmapped units.
+The built-in administrative names and P-codes come from the documented OCHA/HDX sources. All fertilizer sales, orders, stock, area values and forecast results are synthetic demonstration values, not EABC records or measurements of the named places. A model trained on these data is not validated for Ethiopian deployment. See `geography-notes.md` for administrative coverage, source dates and the two separately documented unmapped units.
 
 ## CSV contract
 
-Use UTF-8 comma-separated text. All headers below are required, in any order; unknown columns are explicitly ignored with a warning. Header names are case-insensitive and trimmed. Optional values may be empty. The app preserves the difference between **zero** and **missing**. Do not type `NA`, `unknown`, `NaN`, a dash, or a formula into numeric columns—leave unknown values blank.
+Use UTF-8 comma-separated text. The first table lists the 13 required headers. They may appear in any order. The extension fields in the second table are optional. Unrecognized columns are ignored with a warning. Header names are case-insensitive and trimmed. Optional values may be empty. The app preserves the difference between **zero** and **missing**. Do not type `NA`, `unknown`, `NaN`, a dash, or a formula into numeric columns—leave unknown values blank.
 
 | Column | Type | Meaning and rules |
 |---|---|---|
@@ -25,8 +25,25 @@ Use UTF-8 comma-separated text. All headers below are required, in any order; un
 | `planned_stock_qtl` | Nonnegative number or blank | Planned stock quantity for scenario comparison. It is not automatically an approved procurement allocation. |
 | `preseason_orders_qtl` | Nonnegative number or blank | Order quantity actually available at the forecasting cutoff. Exclude orders recorded after that date. |
 | `registered_area_ha` | Nonnegative number or blank | Area registration information available at the cutoff. It is a potential input signal, not a fertilizer recommendation. |
-| `feature_as_of` | `YYYY-MM-DD` or blank | Latest availability date of the pre-season feature values in this row. A single date covers both features; use the later date if they were collected at different times. |
+| `feature_as_of` | `YYYY-MM-DD` or blank | Latest availability date of the pre-season feature values in this row. Use the latest availability date across all supplied planning fields. |
 | `forecast_cutoff` | `YYYY-MM-DD` or blank | Date at which this season's forecast is treated as issued. It must fall in the season year or the immediately preceding year. Pre-season features must already be available. |
+
+## Optional planning and evaluation columns
+
+The original 13-column format is supported. Leave unavailable values blank. The first six planning extensions are subject to the same feature date and cutoff as orders and area. Report the last two only for observed periods.
+
+| Column | Meaning |
+| --- | --- |
+| `crop` | Main crop or calendar label, up to 80 characters. Multiple crop rows for one district, product and year require prior aggregation. |
+| `planting_week` | Integer 1–50. First of three planting weeks. Period 1 begins 1 January. |
+| `rainfall_mm` | Nonnegative precipitation accumulated over an agreed and comparable preseason window ending no later than the feature date. |
+| `cultivated_area_ha` | Nonnegative cultivated area known by the cutoff. Exclude subsequent realized area. |
+| `receipts_qtl` | Pipe-separated week:quantity pairs, for example `1:300\|18:700`. Use weeks 1–52 once each. Include opening inventory in week 1. Quantities must sum to `planned_stock_qtl`. Use `1:0` to document zero receipts with a zero stock plan. |
+| `existing_plan_qtl` | Nonnegative demand forecast from the existing process, frozen at the cutoff. This is a benchmark and must be distinct from the available supply. |
+| `planting_stockout_days` | Observed days without stock during the agreed 21-day planting window, integer 0–21. |
+| `carryover_qtl` | Reconciled nonnegative season-end quantity remaining, in quintals. |
+
+Only a known stock plan with an eligible forecast, planting start and complete receipt schedule enters weekly comparisons. The [planning notes](planning-notes.md) explain scenario assumptions and pilot matching.
 
 ## Sales, demand proxies and censoring
 
