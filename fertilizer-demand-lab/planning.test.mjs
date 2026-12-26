@@ -7,7 +7,7 @@ import {parseCSV,makeTemplateCSV,toCSV,ALL_COLUMNS} from './csv.js';
 import {WOREDAS,REGIONS} from './geography.js';
 import {createGeographyIndex} from './geography-view.js';
 import {assess,allocate,totals,weekly,groups,pilot,timeline,sum} from './operations.js';
-import {answer,brief} from './briefing.js';
+import {brief} from './briefing.js';import {answer} from './answers.js';
 const geo=createGeographyIndex(WOREDAS,REGIONS);
 const close=(x,y)=>assert.ok(Math.abs(x-y)<1e-6*Math.max(1,Math.abs(y)),x+' != '+y);
 const {records}=makeDemoData(),report=analyze(records),rows=report.forecasts.map(r=>assess(r,20,geo.match(r)));
@@ -138,3 +138,97 @@ test('Questions about receipts and purchases use the requested weekly metric',()
   close(answer('Receipts in week 20',rows,4,report).data[0].v,w.receipt);
   assert.equal(answer('Which districts in Amhara are at highest risk of shortage?',rows,20,report).metric,'risk');
 });
+
+const ask=(q,prev=null,language='auto')=>answer(q,rows,20,report,prev?.plan,language);
+test('Distinct phrasing in English and Amharic yields the same ranked zones and quantities',()=>{
+  const en=ask('Show me the three zones in Amhara facing the largest Urea deficits');
+  const am=ask('በአማራ ክልል ከፍተኛ የዩሪያ እጥረት ያለባቸውን ሦስት ዞኖች አሳየኝ');
+  assert.equal(en.am,false);assert.equal(am.am,true);assert.equal(am.axes,'zone');
+  assert.deepEqual(en.data.map(d=>d.v),am.data.map(d=>d.v));
+  const scope=rows.filter(r=>r.region==='Amhara'&&r.product==='Urea');
+  const expected=[...groups(scope,r=>r.geo.zonePcode).values()].map(a=>totals(a).gap).sort((a,b)=>b-a);
+  assert.equal(en.data.length,3);assert.equal(en.allData.length,expected.length);
+  en.data.forEach((d,i)=>close(d.v,expected[i]));
+});
+test('A follow-up replaces only the requested dimension and can switch languages',()=>{
+  const a=ask('Which five woredas in Amhara are most at risk of Urea shortages?');
+  const b=ask('What about NPS?',a),c=ask('በኦሮሚያስ?',b);
+  for(const [result,product,region] of [[a,'Urea','Amhara'],[b,'NPS','Amhara'],[c,'NPS','Oromia']]){
+    assert.equal(result.axes,'district');assert.equal(result.metric,'risk');
+    assert.equal(result.data.length,5);assert.ok(result.data.every(d=>d.series.every(r=>r.product===product&&r.region===region)));
+    close(result.data[0].v,Math.max(...rows.filter(r=>r.product===product&&r.region===region).map(r=>r.risk)));
+  }
+  assert.equal(c.am,true);assert.ok(c.plan.follow);
+  const d=ask('What about the surplus?',c);
+  assert.equal(d.metric,'excess');assert.equal(d.plan.filters.region[0].id,'Oromia');
+  assert.ok(ask('በኦሮሚያስ?').error);
+  assert.ok(ask('What about Kenya?',c).error);
+});
+test('Comparisons link both named regions, not just the last one',()=>{
+  const r=ask('የአማራንና የኦሮሚያን ፍላጎት አነጻጽር');
+  assert.equal(r.axes,'region');assert.equal(r.data.length,2);
+  for(const row of r.data)close(row.v,sum(rows.filter(x=>x.region===row.series[0].region),'forecast'));
+  const pair=ask('How do Urea and NPS compare in Tigray?');
+  assert.equal(pair.axes,'product');assert.equal(pair.data.length,2);
+  assert.deepEqual(pair.plan.metrics,['demand','stock','gap']);
+});
+test('Relative weeks respect the conversation and are distinct from ordinal week numbers',()=>{
+  const last=ask('How big was the backlog during the last two weeks?');
+  assert.deepEqual(last.plan.weeks,[19,18]);
+  const first=ask('What is the demand for Urea for week 22?');
+  const next=ask('And the following week?',first);
+  assert.deepEqual(next.plan.weeks,[23]);
+  close(next.data[0].v,weekly(rows.filter(r=>r.product==='Urea'))[22].demand);
+  const future=ask('ለሚቀጥሉት ሶስት ሳምንታት የአማራ ክልል ፍላጎት ምን ይመስላል?');
+  assert.deepEqual(future.plan.weeks,[21,22,23]);
+  const weeklyAmhara=weekly(rows.filter(r=>r.region==='Amhara'));
+  future.data.forEach((d,i)=>close(d.v,weeklyAmhara[i+20].demand));
+  const am=ask('በ20ኛው ሳምንት የአማራ ክልል የዩሪያ ፍላጎት ምን ያህል ነው?');
+  close(am.data[0].v,weekly(rows.filter(r=>r.region==='Amhara'&&r.product==='Urea'))[19].demand);
+});
+test('Administrative identifiers, local aliases and reply language preserve scope',()=>{
+  const a=ask('በደሴ የዩሪያ እጥረት ስንት ነው?',null,'en');
+  const b=ask('Urea gap for ETH.003.004.018',null,'am');
+  assert.equal(a.am,false);assert.equal(b.am,true);assert.equal(a.data[0].series.length,1);
+  assert.equal(a.data[0].series[0].districtId,'ETH.003.004.018');close(a.data[0].v,b.data[0].v);
+  const z=ask('በደቡብ ወሎ ዞን እጥረቱ መቼ ይጀምራል?');
+  assert.equal(z.metric,'first');
+  close(z.data[0].v,Math.min(...rows.filter(r=>r.geo.zoneName==='South Wello'&&r.first).map(r=>r.first)));
+});
+test('Out-of-scope, unsupported, ambiguous and invalid requests do not return figures',()=>{
+  for(const q of ['የማዳበሪያ ዋጋ ስንት ነው?','What is the demand in Kenya?','DAP forecast',
+    'Fertilizer demand in week 53','demand in week 0','demand in 2023','Rainfall for week 20',
+    'allocate -100 qtl of Urea','Allocate 3000 quintals','What is the gap in ETH.999.911.101?',
+    'Where is the nearest restaurant?', 'What will happen if we get 10% more Urea?']){
+    const a=ask(q);assert.ok(a.error&&!a.data,q);
+  }
+  assert.equal(ask('Which districts in North Shewa have a shortage?').code,'ambiguous');
+  assert.equal(answer('በአማራ እጥረቱ ስንት ነው?',rows.filter(r=>r.region==='Tigray'),20,report).code,'scope');
+});
+test('A constrained allocation returns the complete plan behind its top rows',()=>{
+  const a=ask('Where can we send 3,000 quintals of NPS in Amhara?');
+  assert.equal(a.metric,'allocation');close(sum(a.allData,'v'),3000);
+  assert.ok(a.allData.every(d=>d.v<=d.series[0].gap&&d.series[0].product==='NPS'));
+  const b=ask('What about Oromia?',a);close(sum(b.allData,'v'),3000);
+  assert.ok(b.allData.every(d=>d.series[0].region==='Oromia'));
+});
+test('Forecast evaluation is tied to the holdout and does not silently change scope',()=>{
+  const a=ask('የትኛው ሞዴል የተሻለ ትክክለኛነት አለው?');
+  assert.equal(a.metric,'accuracy');close(a.data[0].v,Math.min(...report.models.map(m=>m.holdoutWape)));
+  assert.equal(ask('In Afar?',a).code,'accuracy');
+});
+
+
+test('Delivery dates, risk explanations and Ethiopic numerals come from the plan',()=>{
+  const r=ask('When is the next NPS delivery in Afar?');
+  const dates=rows.filter(x=>x.product==='NPS'&&x.region==='Afar')
+    .flatMap(x=>x.schedule||[]).filter(t=>t.week>20&&t.receipt>0).map(t=>t.week);
+  assert.equal(r.data[0].v,Math.min(...dates));
+  const am=ask('የዩሪያ አቅርቦት መቼ ይደርሳል?');
+  assert.equal(am.metric,'firstReceipt');
+  assert.equal(am.data[0].v,ask('When will Urea arrive?').data[0].v);
+  const a=ask('Which five woredas in Amhara are most at risk of Urea shortages?');
+  assert.match(ask('Why?',a).summary,/largest contribution/);
+  assert.equal(ask('በአማራ ክልል ከፍተኛ የዩሪያ እጥረት ያለባቸውን ፫ ዞኖች አሳየኝ').data.length,3);
+});
+

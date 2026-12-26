@@ -43,7 +43,19 @@ The linear objective permits an exact greedy solution. Assign the guaranteed amo
 
 ## Local questions and pilot evidence
 
-Ask Fertilizer AI uses English question patterns, matching names and codes in the active scope. It computes supported metrics locally. Inspect the displayed scope and formula before using an answer, especially for ambiguous names. Use the supporting-records file to reproduce the result. The selected planning week governs risk scores. A week in a question can specify the backlog, receipts or weekly demand. Use Model evaluation for holdout calculations and effective-model fallbacks.
+### Ask Fertilizer AI
+
+Ask in English, Amharic or a mixture of both. Auto chooses the reply language from the script in the current message. Use English or አማርኛ to change the reply language without changing the calculation. Follow-ups can replace a place, crop, product, grouping, quantity, metric or time period. The dashboard retains up to six turns in memory. New conversation, a change of planning week, a refit or a page reload clears the conversation. Check the interpreted scope and output units after each question.
+
+The browser loads a compact bilingual neural tagger on the first question. Character n-grams of lengths 2–4, token identity and adjacent words feed a 64-unit hidden layer with 39 output labels. The browser uses quantized weights. The hand-annotated examples in `training/` are only used during training. A separate entity linker resolves place names, administrative identifiers, crops and products. A typed interpreter composes the predicted roles into calculations over the active records. User text is never executed. The assistant makes no external inference calls and needs no API key. Use only records you are authorized to process. The public demo provides no institutional identity or access management.
+
+The assistant can calculate seasonal forecasts, gross gaps, surplus, scheduled deliveries, weekly demand and backlog, coverage, first shortage dates, priority components, crops, orders, rainfall, area, uncertainty, data review flags, model WAPE and allocation scenarios. Risk and weekly results default to the planning week. An explicit week overrides it. For a follow-up, relative weeks start from the last requested week. A single-product allocation uses an additional supply in quintals with a 30% proportional guarantee. For model evaluation, change dashboard filters first so all models share the same fit and holdout scope. Export answer includes all eligible groups behind the displayed ranking. Supporting records supplies the underlying series or holdout pairs.
+
+The names in `place-labels.js` use the portfolio's administrative directory and selected spelling variants. Matching uses administrative identifiers or names within a parent area. The alias list covers the region and zone labels and 448 of 1,150 district-level units. For other names, use the English spelling in the filters or an exact P-code. Local spellings and translations need expert review.
+
+This is a domain-specific semantic parser with a small training set. It can miss unfamiliar words, place names, negation and complex combinations. Its confidence scores have not been calibrated on independent planner questions. Check the displayed formula and supporting records. The tests measure functional behavior on selected inputs. They do not estimate general language accuracy or field impact.
+
+### Pilot evidence
 
 Pilot and control regions must differ. The two-year panel retains only district–product series with complete model estimates, actual purchase proxies, existing-process forecasts, planting stockout days and carryover in both the holdout and preceding year. The automatic model may have been selected using the earlier period. Only the final holdout is independent of automatic model selection. WAPE uses total absolute error divided by actual volume, with no estimate when total volume is zero. Planting stockout days and carryover are means per matched series. Net change is the change in the pilot region less the change in the control. WAPE changes use percentage points.
 
@@ -52,3 +64,5 @@ The comparison is observational. Only one set of operational outcomes is recorde
 ## Reproduction
 
 Serve this folder over HTTP and open index.html. Run `node --test planning.test.mjs` with Node.js 22.7 or later. The tests use local assets only. The synthetic model summary is in `validation-summary.json`.
+
+To rebuild the bilingual classifier, install NumPy, SciPy and scikit-learn, then run `cd training && OPENBLAS_NUM_THREADS=1 python fit.py`. The script writes `language-weights.js`. Run the tests again after any model change.

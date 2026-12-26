@@ -1,0 +1,215 @@
+# Annotated natural utterances. Unmarked words are neutral. Literal entities have been delexicalized.
+we are running:gap low:gap on fertilizer in:loc place
+which:where region:region is running:gap out:gap of product
+how badly are we short:gap in:loc place
+can we bridge the gap:gap in:loc place
+what is left:excess over:excess in:loc each zone:zone
+what can we spare:excess
+which:where localities:district have more:excess than they need:demand
+where:where will we fall short:gap this week:week
+tell me where:where our supplies:stock will not:gap be sufficient:coverage
+will our stocks:stock satisfy:coverage the projected needs:demand
+by how much does demand:demand exceed:gap supply:stock
+supply:stock exceeds:excess orders:orders in:loc which:where districts:district
+where:where could there be a lack:gap of product
+how does the available:stock stock:stock compare:compare with demand:demand
+how much product do we have:stock on hand:stock
+how much fertilizer is available:stock
+estimate the amount needed:demand in:loc place
+what do farmers require:demand before sowing:plant
+which:where regions:region can meet:coverage demand:demand
+any areas:district we ought to focus:risk on
+who:where should i be most:high worried:risk about
+what are the biggest:high trouble:risk spots:district
+who:where is most:high likely to run:gap out:gap
+where:where will stocks:stock run:gap out:gap
+which:where districts:district are running:gap out:gap first:first
+when:first will we run:gap out:gap of product
+when:first do we expect to see the first:first stockout:backlog
+how much is due:receipts to arrive:receipts in:loc week:week number
+where:where are the most:high deliveries:receipts expected
+what comes:receipts in this week:week
+show me the products:product with the largest:high outstanding:backlog demand:demand
+i want to see incoming:receipts stock:stock for the next:next number weeks:week
+give me the current stock:stock for:loc place
+how many:count of the woredas:district have a shortage:gap
+how many:count quintals:unit do we need:demand
+give me the number:count of districts:district in:loc place
+which:where areas:district are critical:risk
+how much area:area is under cultivation:area
+which:where region:region has the largest:high area:area of farmland:area
+which:where zone:zone got the least:low rain:rain
+at what point:first does planting:plant start:first
+how much product do we expect:demand to sell:demand
+show the results by fertilizer type:product
+how does product compare:compare to product
+how much was ordered:orders in advance:orders
+which:where forecasts:demand are uncertain:uncertainty
+how much can i trust:review the forecast:demand
+which:where model:accuracy had the smallest:low error:accuracy
+which:where method:accuracy worked best:accuracy
+compare:compare forecasting models:accuracy and their errors:accuracy
+show quality:review issues:review with the data
+where:where is data missing:review
+which:where records warrant a second look:review
+please break down the risk:risk for:loc place
+why:explain does place rank:high first:high in:loc risk:risk
+can you explain:explain the demand:demand estimate:demand for:loc place
+rank:high these zones:zone in:loc order of priority:risk
+please divide:allocation number quintals:unit of product among the districts:district
+we have number qtl:unit of product where:where should we send:allocation it
+how much would product cost:unsupported in:loc place
+how can i apply:unsupported fertilizer per:unsupported hectare:area
+any change:unsupported if receipts:receipts rise:unsupported by number percent
+can we see the same:follow thing for:loc place instead:follow
+what about:follow place
+and the following:next week:week
+now:follow restrict it to product
+i want to see the top:high number by zone:zone
+where:where is the greatest:high imbalance:gap
+will we have:stock plenty:excess left:excess after planting:plant
+compare:compare the week:week number and week:week number requirements:demand
+ለእርሻ ስንት:count ኩንታል:unit ማዳበሪያ ያስፈልገናል:demand
+የትኞቹ:where ወረዳዎች:district የማዳበሪያ እጥረት:gap ያጋጥማቸዋል
+በየትኛው:where ክልል:region ከፍተኛ:high እጥረት:gap ይኖራል
+በቀጣዩ:next ሳምንት:week የሚደርሰው:receipts የማዳበሪያ መጠን ስንት:count ነው
+ያለን:stock ክምችት:stock ምን ያህሉን ፍላጎት:demand ይሸፍናል:coverage
+ማዳበሪያ በቂ:coverage ነው ወይ
+ማዳበሪያ የሚተርፋቸው:excess ወረዳዎች:district የትኞቹ:where ናቸው
+የማዳበሪያ ክምችታችን:stock መቼ:first ያልቃል:gap
+ጉድለት:gap የሚያጋጥማቸውን ክልሎች:region በደረጃ:high አሳየኝ
+የማዳበሪያ አቅርቦት:stock የማይበቃቸው:gap ወረዳዎች:district ስንት:count ናቸው
+ቅድሚያ:risk ማግኘት ያለባቸው ዞኖች:zone የትኞቹ:where ናቸው
+የማዳበሪያ ፍላጎታቸው:demand ከፍተኛ:high የሆነባቸውን ክልሎች:region ዘርዝር
+ማዳበሪያ የሚያንሳቸው:gap ወረዳዎች:district የትኞቹ:where ናቸው
+የ place እና የ place አቅርቦትን:stock ከፍላጎት:demand ጋር አነጻጽር:compare
+በ place እና በ place መካከል:compare የትኛው:where ከፍተኛ:high ፍላጎት:demand አለው
+ለምን:explain ከፍተኛ:high ስጋት:risk አለበት
+የትኛው:where የትንበያ ሞዴል:accuracy የተሻለ:accuracy ነው
+የትንበያ ስህተት:accuracy ዝቅተኛ:low የሆነው ሞዴል:accuracy ማነው
+ለእያንዳንዱ ሰብል:crop ምን ያህል የተለማ:area መሬት:area አለ
+የዝናብ:rain መጠን ዝቅተኛ:low የሆነው የት:where ነው
+በቅድሚያ የታዘዘው:orders ማዳበሪያ ስንት:count ነው
+ማዳበሪያ ለወረዳዎች:district እንዴት እናከፋፍል:allocation
+የማዳበሪያ ዋጋ:unsupported ምን ያህል ነው
+ያለው መረጃ ማጣራት:review ይፈልጋል
+ለ place ደግሞ:follow አሳየኝ
+የ product ስ:follow
+ከፍተኛ:high የሆኑትን number ወረዳዎች:district ብቻ አሳይ
+ማዳበሪያው እስከ:loc መቼ:first ይበቃል:coverage
+በ number ኛው ሳምንት:week ምን ያህል ያልተሟላ:gap ፍላጎት:demand ይኖራል
+የሚቀረው:excess ማዳበሪያ ስንት:count ነው
+በ place የሚያስፈልገን:demand የ product መጠን ምን ያህል ነው
+when:first will our supply:stock be exhausted:gap
+where:where can fertilizer run:gap out:gap earliest:first
+which:where district:district will run:gap out:gap soonest:first
+who:where should receive:risk product first:risk
+which:where of them:follow should get:risk supplies:stock first:risk
+where:where do we need:demand more:gap fertilizer
+who:where needs:demand more:gap stock:stock
+how much more:gap product is required:demand here
+how much more:gap do we need:demand to meet:coverage demand:demand
+where:where is demand:demand most:high likely to exceed:gap the stock:stock
+tell me about the shortage:gap for:loc place
+forecast:demand for:loc place
+stock:stock for:loc place
+how much product for:loc place
+can you show me demand:demand for:loc place
+product gap:gap for:loc place
+look up current inventory:stock for:loc place
+want to find out which:where places:where will face shortages:gap
+do we have:stock enough:coverage to survive:coverage through planting:plant
+how good:accuracy were the predictions:demand
+which:where algorithm:accuracy is the best:accuracy forecaster:accuracy
+how well:accuracy can we forecast:demand
+what is the demand:demand and how much of it can we meet:coverage
+how much is in:loc storage:stock in:loc place
+can you give me the expected seasonal:season total for product
+what is expected to be delivered:receipts for:loc place
+how much rainfall:rain was recorded for:loc place
+how many:count districts:district are facing:gap a shortage:gap
+give me the stock:stock levels by product:product
+how do the figures look in:loc place and place
+when:first will the reserves:stock dry:gap up
+how big is the unmet:gap need:demand for this season:season
+are there districts:district without:gap enough:coverage stock:stock
+compare:compare the supply:stock and demand:demand of product
+ለዚህ የዘር ወቅት:season የሚያስፈልገው:demand ማዳበሪያ ምን ያህል ነው
+ማዳበሪያ መቼ:first ሊያልቅ:gap ይችላል
+የሚበልጠው:high በየትኛው:where ክልል:region ነው
+በ place ከሚያስፈልገው:demand ምን ያህል ይጎድላል:gap
+በመጀመሪያ የትኛውን:where ወረዳ:district መርዳት:risk አለብን
+በመጀመሪያ የት:where ማዳበሪያ መላክ:risk አለብን
+አቅርቦት:stock እና ፍላጎት:demand ምን ያህል ይለያያሉ:compare
+በ place ያሉ ወረዳዎችን:district በእጥረት:gap መጠን ደርድርልኝ:high
+በትንበያው መሰረት የት:where እጥረት:gap ይከሰታል
+እንደገና:follow ለ place
+ስንት:count ወረዳዎች:district ላይ ትርፍ:excess ተመዝግቧል
+are the supplies:stock enough:coverage for:loc place
+is there enough:coverage product to meet:coverage our needs:demand
+will we have enough:coverage fertilizer to cover:coverage the demand:demand
+is there enough:coverage product in:loc place
+could you tell me how bad it is in:loc place
+which:where place requires:demand more:high product
+which:where region:region needs:demand more:high product
+where:where will we need:demand the most:high product
+where:where is more:high stock:stock available:stock
+which:where zone:zone has more:high stock:stock
+what about:follow the stock:stock
+how about:follow the surplus:excess
+how about:follow product in:loc place
+what about:follow demand:demand and supply:stock
+i would like to know about demand:demand by zone:zone
+tell me about the supply:stock of product
+when:first does product run:gap out:gap
+which:where regions:region run:gap out:gap first:first
+what is due:receipts in:loc number weeks:week
+how much stock:stock is left:excess
+when:first is the first:first shortage:gap in:loc place
+by week:week number how much will we need:demand
+how much product will we need:demand for:loc the planting season:season
+what are the current needs:demand for:loc this planting season:season
+will planting:plant start:first late
+which:where crops:crop need:demand fertilizer
+which:where crops:crop need:demand the most:high fertilizer
+how much product is needed:demand for:loc each crop:crop
+what is the difference:compare between the demand:demand and the stock:stock
+how good:accuracy were our predictions:demand
+how far off:accuracy were our estimates:demand
+show me the results of the final holdout:accuracy
+is our prediction:demand reliable:accuracy
+would you please prioritize:risk districts:district by product for:loc me
+what if i distribute:allocation number qtl:unit
+ለሚቀጥሉት:next number ሳምንታት:week የሚያስፈልገው:demand ማዳበሪያ
+በሚቀጥሉት:next number ሳምንታት:week ስንት:count ኩንታል:unit ይደርሳል:receipts
+ለቀጣዩ:next ሳምንት:week የታቀደው የ product አቅርቦት:stock ይበቃል:coverage
+የት:where ነው ብዙ:high የሚያስፈልገው:demand
+በእያንዳንዱ ክልል:region ምን ያህል ፍላጎት:demand አለ
+ለየትኛው:where ሰብል:crop ብዙ:high ማዳበሪያ እንፈልጋለን:demand
+የትኛው:where ሰብል:crop ነው ከፍተኛ:high ፍላጎት:demand ያለው
+በየዞኑ:zone ያለው የማዳበሪያ ክምችት:stock ምን ያህል ነው
+የትኞቹ:where ክልሎች:region ናቸው ቅድሚያ:risk ሊሰጣቸው የሚገባው
+የትኛው:where ክልል:region ነው ከፍተኛ:high እጥረት:gap ያለበት
+የማዳበሪያ እጥረት:gap የበዛባቸው:high ወረዳዎች:district የትኞቹ:where ናቸው
+ለምን:explain እጥረት:gap ይከሰታል
+በ place በ number ኛው ሳምንት:week ያለው ክምችት:stock በቂ:coverage ነው
+how much in:loc the last:previous number weeks:week
+compare:compare sales:demand for:loc last:previous week:week and this week:week
+how big was the shortfall:gap last:previous week:week
+show me the previous:previous number weeks:week
+what is the backlog:backlog over the past:previous number weeks:week
+what about:follow the next:next number weeks:week
+will we need:demand to buy:demand product
+does place need:demand additional fertilizer
+enough:coverage for:loc everyone
+is there enough:coverage fertilizer in:loc place for:loc this season:season
+do we have enough:coverage fertilizer
+is product sufficient:coverage
+where:where should we send:risk product first:risk
+what areas:district should we prioritize:risk for:loc more fertilizer
+would you allocate:allocation number units:unit of product to place
+who:where should get:allocation the number quintals:unit of product
+how much did we need:demand in:loc the past:previous two weeks:week
+where:where should additional supply:stock go:risk first:risk
+will there be:O a surplus:excess for:loc place
+give:allocation number qtl:unit of product to areas:district most:high in:loc need:risk

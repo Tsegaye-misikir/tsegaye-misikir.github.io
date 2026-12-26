@@ -1,4 +1,4 @@
-import {createPlanner,planningViews} from './planner.js?v=2';
+import {createPlanner,planningViews} from './planner.js?v=3';
 import { analyze, MODELS } from './engine.js?v=2';
 import { makeDemoData } from './demo-data.js?v=2';
 import { GEOGRAPHY_META, REGIONS, WOREDAS } from './geography.js';

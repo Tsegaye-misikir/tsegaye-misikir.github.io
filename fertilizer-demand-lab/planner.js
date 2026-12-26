@@ -1,12 +1,13 @@
 import {totals,groups,sum,assess,ranked,weekly,allocate,pilot} from './operations.js';
-import {brief,answer} from './briefing.js';
+import {brief} from './briefing.js?v=3';
+import {assistant} from './ask-ui.js';
 import {toCSV} from './csv.js';
 export const planningViews={
   risk:{label:'Risk map',title:'Where could stock run short?',description:'Compare local shortages and surpluses, then open a priority score to review the inputs.'},
   season:{label:'Planting calendar',title:'Planting and delivery calendar',description:'Track weekly purchases, scheduled receipts and unmet demand across the season.'},
   allocation:{label:'Stock allocation',title:'Allocate additional stock',description:'Compare priority-based dispatch with proportional distribution under the same stock limit.'},
   brief:{label:'Weekly brief',title:'Weekly management brief',description:'Review and export an English or Amharic summary of the current plan.'},
-  ask:{label:'Ask Fertilizer AI',title:'Ask Fertilizer AI',description:'Explore the selected records with questions about forecast accuracy, shortages and stock.'}
+  ask:{label:'Ask Fertilizer AI',title:'Ask Fertilizer AI',description:'Ask in English or Amharic · ጥያቄዎን በአማርኛ ወይም በእንግሊዝኛ ይጠይቁ።'}
 };
 const $=id=>document.getElementById(id);
 const ok=Number.isFinite;
@@ -29,12 +30,12 @@ const labels=['Season gap','Excess stock','Weekly backlog'];
 const colors=[['#eff3ed','#f9d9ab','#f0ae61','#d56835','#923529'],['#eff3ed','#cbe9e5','#81c9ba','#33988e','#12605c'],['#eff3ed','#dbdbf9','#aaa9ea','#7a77c9','#4d498d']];
 export function createPlanner({state,esc,geographyFor,modelLabel,downloadText,sourceLabel,geographicScopeLabel,renderView,openDrawer}){
   let previous,rows=[],week=20,stack=[],layer=0,shapes=null,mapError=false,request=null,product='Urea',budget=null,floor=.3,am=false;
-  let entries=[],viewRows=[],plan,trial='Amhara',control='Oromia',question='',qResult=null,page=0,order='Priority',rankFilter='';
+  let entries=[],viewRows=[],plan,trial='Amhara',control='Oromia',page=0,order='Priority',rankFilter='';
   const scope=()=>esc(geographicScopeLabel());
   const rowLink=r=>`<button class="text-button" data-open-district="${esc(r.key)}">${esc(r.district)}</button><small class="plan-sub">${esc(r.product)} · ${esc(r.geo.zoneName)} · ${esc(r.region)}</small>`;
   function update(){
     if(previous===state.report)return;
-    previous=state.report;stack=[];page=0;budget=null;question='';qResult=null;rankFilter='';
+    previous=state.report;stack=[];page=0;budget=null;chat.clear();rankFilter='';
     rows=state.report.forecasts.map(r=>assess(r,week,geographyFor(r)));
     if(state.product||!rows.some(r=>r.product===product))product=state.product||rows[0]?.product||'Urea';
   }
@@ -42,7 +43,7 @@ export function createPlanner({state,esc,geographyFor,modelLabel,downloadText,so
   function changeWeek(w){
     week=Math.max(1,Math.min(52,w));
     rows=state.report.forecasts.map(r=>assess(r,week,geographyFor(r)));
-    qResult=null;page=0;refresh();
+    chat.clear();page=0;refresh();
   }
   function weekPicker(){
     const date=n=>new Date(Date.UTC(state.forecastSeason,0,n)).toLocaleDateString('en-GB',{month:'short',day:'numeric',timeZone:'UTC'});
@@ -241,32 +242,20 @@ export function createPlanner({state,esc,geographyFor,modelLabel,downloadText,so
     return weekPicker()+panel('Management brief','Generated from the base plan. Alerts update with the week and filters.',
       `<article class="brief-copy" lang="${am?'am':'en'}">${esc(reportText())}</article><div class="plan-actions">${btn(am?'ሪፖርቱን አውርድ':'Download brief','id="saveBrief"',true)}${btn(am?'አትም':'Print brief','id="printWeekly"')}</div>`,content);
   }
-  function ask(){
-    const examples=['Which regions have the largest shortages?','Top 5 districts by risk','Where is excess Urea stock?','Which zones run short in week 22?','Compare model WAPE'];
-    const result=!qResult?'':qResult.error?note(esc(qResult.error)):`<h3>${esc(qResult.title)}</h3>${table(['Scope','Result','Supporting calculation'],qResult.data.map(d=>line([d.key?`<button class="text-button" data-open-district="${esc(d.key)}">${esc(d.name)}</button>`:esc(d.name),esc(d.value),esc(d.note)])).join(''))}${note(esc(qResult.formula))}
-      <div class="plan-actions">${btn('Inspect supporting view','data-view="'+qResult.view+'"')}${btn('Export calculation','id="answerCSV"')}${qResult.metric?btn('Supporting records','id="supportCSV"'):''}</div>`;
-    return weekPicker()+panel('Ask about the current plan','Local English question matching over the filtered data. This tool has no external model or account access.',
-      `<form id="askForm"><label for="question">Your question</label><div class="ask-bar"><input name="question" id="question" maxlength="250" required placeholder="Which districts have the largest stock gaps?" value="${esc(question)}"><button class="button button-primary">Ask</button></div></form>
-      <div class="question-samples">${examples.map(q=>`<button data-ask="${esc(q)}">${esc(q)}</button>`).join('')}</div>
-      <div class="answer" role="status">${result}</div>${note('Scope · '+scope()+'. Use the filters to restrict the calculation. Import only records you are authorized to use. The public demo does not enforce institutional access permissions.')}`);
-  }
   function csv(data,name){
     if(!data.length)return;
     const prepared=data.map(r=>({source:sourceLabel(),season:state.forecastSeason,scope:geographicScopeLabel(),model:state.report.selection.modelId,planning_week:week,...r}));
     downloadText(toCSV(prepared,Object.keys(prepared[0])),'fertilizer_'+name+'_'+state.forecastSeason+'.csv');
   }
   const identity=r=>({district_id:r.districtId,district:r.district,zone:r.geo.zoneName,region:r.region,product:r.product});
+  const chat=assistant({state,esc,rows:()=>rows,week:()=>week,weekPicker,refresh,csv,identity,scope});
   const root=$('main-content');
   root.addEventListener('submit',event=>{
     if(event.target.id==='stockForm'){
       event.preventDefault();budget=Number($('budget').value);floor=Number($('floor').value);refresh();
     }
-    if(event.target.id==='askForm'){
-      event.preventDefault();question=$('question').value.trim();qResult=answer(question,rows,week,state.report);refresh();
-    }
   });
   root.addEventListener('input',event=>{
-    if(event.target.id==='question'&&qResult){qResult=null;root.querySelector('.answer').innerHTML=''}
     if(event.target.id==='prioritySearch'){rankFilter=event.target.value;page=0;$('rankResults').innerHTML=ranking()}
     if(['budget','floor'].includes(event.target.id))$('planCSV').disabled=true;
   });
@@ -294,14 +283,14 @@ export function createPlanner({state,esc,geographyFor,modelLabel,downloadText,so
     const el=event.target.closest('button,[data-area],[data-week]');
     if(!el)return;
     const d=el.dataset;
-    if(d.view==='season'&&state.view==='ask'&&qResult?.week&&qResult.week!==week){
-      week=qResult.week;rows=state.report.forecasts.map(r=>assess(r,week,geographyFor(r)));qResult=null;
+    const result=chat.last();
+    if(d.view==='season'&&state.view==='ask'&&result?.week&&result.week!==week){
+      week=result.week;rows=state.report.forecasts.map(r=>assess(r,week,geographyFor(r)));chat.clear();
     }
     if(d.week)changeWeek(+d.week);
     if(d.area!=null)drill(+d.area);
     if(d.back!=null){stack=stack.slice(0,+d.back);page=0;rankFilter='';refresh()}
     if(d.layer!=null){layer=+d.layer;refresh()}
-    if(d.ask){$('question').value=d.ask;$('askForm').requestSubmit()}
     switch(el.id){
       case 'closeChoice':$('mapChoice').hidden=true;break;
       case 'earlier':changeWeek(week-1);break;
@@ -313,15 +302,10 @@ export function createPlanner({state,esc,geographyFor,modelLabel,downloadText,so
       case 'en':case 'am':am=el.id==='am';refresh();break;
       case 'saveBrief':downloadText(reportText(),'fertilizer_'+state.forecastSeason+'_W'+week+(am?'_am':'_en')+'.txt','text/plain;charset=utf-8');break;
       case 'printWeekly':window.print();break;
-      case 'supportCSV':csv(qResult.data.flatMap(d=>d.series.map(r=>{
-        const w=qResult.week,t=r.schedule?.[w-1];
-        return {...identity(r),question,group:d.name,metric:qResult.metric,requested_week:w,forecast:r.forecast,stock:r.plannedStock,paired:r.paired,gap:r.gap,excess:r.excess,
-          scheduled:Boolean(t),weekly_demand:t?.demand,weekly_receipt:t?.receipt,backlog:t?.backlog,priority:r.risk,review:r.review};
-      })),'support');break;
-      case 'answerCSV':csv(qResult.data.map(r=>({question,metric:qResult.title,group:r.name,value:r.value,evidence:r.note,formula:qResult.formula})),'answer');break;
+
     }
   });
   return {update,draw,impact,explain,reportText,
     overview:()=>mapPanel(true)+'<div id="mapChoice" class="panel plan-panel map-choice" hidden></div>',
-    views:{risk,season,allocation,brief:reports,ask}};
+    views:{risk,season,allocation,brief:reports,ask:chat.render}};
 }
