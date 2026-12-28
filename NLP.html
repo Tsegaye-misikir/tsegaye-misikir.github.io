@@ -1,0 +1,757 @@
+---
+title: "NLP Course"
+description: "Course guide for Natural Language Processing (WBAI059-05, 5 ECTS), an 8-week, 10-lecture BSc Artificial Intelligence course at the University of Groningen: language models, word embeddings, CNNs, LSTMs, Transformers, fine-tuning and RAG, with a continuous hands-on project."
+nav_active: Teaching
+body_class: "course-page course-nlp"
+extra_css: [/assets/css/course.css]
+extra_js:
+  - https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js
+  - /assets/js/course.js
+---
+{%- comment -%} Course facts header: this page's entry in _data/courses.yml (matched on page.url). {%- endcomment -%}
+{%- assign course = site.data.courses | where: "page", page.url | first -%}
+{%- if course %}
+<aside class="course-facts" aria-label="Course facts">
+  <div class="course-facts-inner">
+    <p class="course-facts-name">{{ course.name }}</p>
+    <dl class="course-facts-list">
+      <div><dt>Code</dt><dd>{{ course.code }}</dd></div>
+      <div><dt>Credits</dt><dd>{{ course.ects }} ECTS</dd></div>
+      <div><dt>Level</dt><dd>{{ course.level }}</dd></div>
+      <div><dt>Period</dt><dd>{{ course.period }}</dd></div>
+      {%- if course.since %}
+      <div><dt>Since</dt><dd>{{ course.since }}</dd></div>
+      {%- endif %}
+    </dl>
+    {%- if course.note and course.note != "" %}
+    <p class="course-facts-note">{{ course.note }}</p>
+    {%- endif %}
+    {%- if course.ocasys and course.ocasys != "" %}
+    <a class="course-facts-link" href="{{ course.ocasys }}" target="_blank" rel="noopener noreferrer">Ocasys entry {% include icon.html name="external" size="12" %}<span class="sr-only"> (opens in a new tab)</span></a>
+    {%- endif %}
+  </div>
+</aside>
+{%- endif %}
+
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-glow2" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">Natural Language Processing · BSc AI</div>
+      <h1 class="hero-title">Natural<br>Language<br><em>Processing</em></h1>
+      <p class="hero-subtitle">An Interactive Course Guide</p>
+      <p class="hero-desc">
+        An 8-week, 10-lecture hands-on course spanning the full NLP stack — from statistical
+        language models and word embeddings through CNNs, LSTMs, Transformers, fine-tuning,
+        and RAG. Built around a continuous project with baselines, ablations, and rigorous
+        evaluation at every stage.
+      </p>
+      <div class="hero-meta">
+        <span class="tag tag-gold">8 Weeks · 10 Lectures</span>
+        <span class="tag tag-teal">Python · PyTorch · HuggingFace</span>
+        <span class="tag tag-muted">BSc AI · UGroningen</span>
+        <a class="tag tag-muted" href="https://ocasys.rug.nl/current/catalog/course/WBAI059-05" target="_blank" rel="noopener noreferrer" title="Official course description in Ocasys, the University of Groningen course catalogue">WBAI059-05 · 5 ECTS · Ocasys ↗</a>
+        <span class="tag tag-teal">Project-Based</span>
+      </div>
+      <div class="hero-actions">
+        <a href="#curriculum" class="btn btn-primary">Explore Curriculum ↓</a>
+        <a href="/#contact" class="btn btn-outline">Contact Instructor</a>
+      </div>
+    </div>
+    <div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">8</div>
+          <div class="hero-stat-label">Weeks</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">10</div>
+          <div class="hero-stat-label">Lectures</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">6</div>
+          <div class="hero-stat-label">Core Objectives</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">NLP</div>
+          <div class="hero-stat-label">Primary Domain</div>
+        </div>
+      </div>
+
+      <!-- inline quick-nav -->
+      <div class="quick-nav">
+        <div class="quick-nav-label">Jump to section</div>
+        <div class="quick-nav-links">
+          <a class="quick-nav-link" href="#prerequisites"><span class="quick-nav-num">01</span> Prerequisites &amp; Skills</a>
+          <a class="quick-nav-link" href="#objectives"><span class="quick-nav-num">02</span> Learning Objectives</a>
+          <a class="quick-nav-link" href="#curriculum"><span class="quick-nav-num">03</span> Weekly Curriculum</a>
+          <a class="quick-nav-link" href="#applications"><span class="quick-nav-num">04</span> Real-World Applications</a>
+          <a class="quick-nav-link" href="#ethics"><span class="quick-nav-num">05</span> Ethics &amp; Societal Impact</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PREREQUISITES ── -->
+<section id="prerequisites" class="section">
+  <div class="container">
+    <div class="section-label">01 — Prerequisites</div>
+    <h2 class="section-title">Skills &amp;<br><em>Prior Knowledge</em></h2>
+    <div class="prereqs-grid">
+      <div>
+        <p class="prereqs-desc">
+          This course is designed for students with a foundational background in
+          programming and mathematics. The skill bars below indicate the recommended
+          proficiency level entering the course. No prior NLP experience is required —
+          only curiosity and rigour.
+        </p>
+        <div class="skill-bars" id="skillBars">
+          <div class="skill-bar-item">
+            <div class="skill-bar-top">
+              <span class="skill-bar-name">Python Programming</span>
+              <span class="skill-bar-level">Advanced</span>
+            </div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="--w:0.88"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-top">
+              <span class="skill-bar-name">Linear Algebra &amp; Statistics</span>
+              <span class="skill-bar-level">Intermediate</span>
+            </div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="--w:0.70"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-top">
+              <span class="skill-bar-name">Machine Learning Fundamentals</span>
+              <span class="skill-bar-level">Intermediate</span>
+            </div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="--w:0.65"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-top">
+              <span class="skill-bar-name">Deep Learning (PyTorch)</span>
+              <span class="skill-bar-level">Beginner</span>
+            </div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="--w:0.42"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-top">
+              <span class="skill-bar-name">Probability Theory</span>
+              <span class="skill-bar-level">Intermediate</span>
+            </div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="--w:0.60"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-top">
+              <span class="skill-bar-name">Command Line &amp; Git</span>
+              <span class="skill-bar-level">Basic</span>
+            </div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="--w:0.45"></div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="radar-wrap">
+          <canvas id="radarChart" width="380" height="380" role="img" aria-label="Radar chart of skill levels on a 0 to 100 scale, recommended entry level versus expected exit level: Python 88 to 95, Linear Algebra 70 to 82, Statistics 65 to 80, ML Fundamentals 65 to 88, Deep Learning 42 to 80, Git and CLI 45 to 72.">Recommended entry level versus expected exit level (0 to 100): Python 88 to 95; Linear Algebra 70 to 82; Statistics 65 to 80; ML Fundamentals 65 to 88; Deep Learning 42 to 80; Git / CLI 45 to 72.</canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── OBJECTIVES ── -->
+<section id="objectives" class="section section-alt">
+  <div class="container">
+    <div class="section-label">02 — Objectives</div>
+    <h2 class="section-title">Core Learning<br><em>Outcomes</em></h2>
+    <div class="objectives-grid">
+      <div class="obj-card">
+        <div class="obj-num" data-num="01" aria-hidden="true"></div>
+        <div class="obj-icon" aria-hidden="true">✂️</div>
+        <div class="obj-title">Master Text Preprocessing</div>
+        <div class="obj-desc">Gain proficiency in tokenization, stemming, lemmatization, and text normalisation techniques for robust NLP pipelines.</div>
+      </div>
+      <div class="obj-card">
+        <div class="obj-num" data-num="02" aria-hidden="true"></div>
+        <div class="obj-icon" aria-hidden="true">📐</div>
+        <div class="obj-title">Understand Language Models</div>
+        <div class="obj-desc">Comprehend the principles behind n-gram models, neural language models, and the probability theory underpinning text generation.</div>
+      </div>
+      <div class="obj-card">
+        <div class="obj-num" data-num="03" aria-hidden="true"></div>
+        <div class="obj-icon" aria-hidden="true">🏗️</div>
+        <div class="obj-title">Implement Core NLP Tasks</div>
+        <div class="obj-desc">Build systems for text classification, sentiment analysis, POS tagging, and Named Entity Recognition from scratch.</div>
+      </div>
+      <div class="obj-card">
+        <div class="obj-num" data-num="04" aria-hidden="true"></div>
+        <div class="obj-icon" aria-hidden="true">🧠</div>
+        <div class="obj-title">Apply Deep Learning to NLP</div>
+        <div class="obj-desc">Implement RNNs, LSTMs, and the Transformer self-attention mechanism for advanced sequence modelling problems.</div>
+      </div>
+      <div class="obj-card">
+        <div class="obj-num" data-num="05" aria-hidden="true"></div>
+        <div class="obj-icon" aria-hidden="true">🚀</div>
+        <div class="obj-title">Develop Practical Applications</div>
+        <div class="obj-desc">Gain hands-on experience building machine translation, information extraction, and RAG-based question answering systems.</div>
+      </div>
+      <div class="obj-card">
+        <div class="obj-num" data-num="06" aria-hidden="true"></div>
+        <div class="obj-icon" aria-hidden="true">⚖️</div>
+        <div class="obj-title">Analyse Ethical Implications</div>
+        <div class="obj-desc">Critically assess and address bias, fairness, privacy, and responsible deployment in NLP systems and their societal impact.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CURRICULUM ── -->
+<section id="curriculum" class="section">
+  <div class="container">
+    <div class="curriculum-header">
+      <div>
+        <div class="section-label">03 — Curriculum</div>
+        <h2 class="section-title">8-Week<br><em>Course Plan</em></h2>
+      </div>
+      <div class="curriculum-hint">Click any week to expand ↓</div>
+    </div>
+
+    <!-- Week 1 -->
+    <div class="week-group">
+      <button class="week-btn" type="button" id="w1-btn" aria-expanded="false" aria-controls="w1-body">
+        <span class="week-btn-inner">
+          <span class="week-num">W01</span>
+          <span>
+            <span class="week-title">Introduction to NLP <span class="week-lecture">· Lecture 1</span></span>
+            <span class="week-tags-inline">
+              <span class="tag tag-teal">Foundations</span>
+              <span class="tag tag-muted">Experiment Design</span>
+            </span>
+          </span>
+          <span class="week-chevron" aria-hidden="true">▼</span>
+        </span>
+      </button>
+      <div class="week-body" id="w1-body" role="region" aria-labelledby="w1-btn">
+        <div class="week-body-inner">
+          <div class="week-col">
+            <div class="week-col-label">Overview &amp; Outcomes</div>
+            <ul>
+              <li>NLP task landscape &amp; why language is hard</li>
+              <li>Ambiguity, context, and linguistic structure</li>
+              <li>The standard NLP pipeline</li>
+              <li>Baselines, data splits, metrics, error analysis</li>
+              <li>Reproducible experiment setup</li>
+            </ul>
+          </div>
+          <div class="week-col">
+            <div class="week-col-label">Lab / Deliverable</div>
+            <ul>
+              <li>Create project repo: <code>data/ src/ notebooks/ reports/</code></li>
+              <li>Implement dataset loading + train/dev/test split</li>
+              <li>Implement evaluation metrics (accuracy + F1)</li>
+              <li>Push code + short README explaining how to run</li>
+            </ul>
+          </div>
+          <div class="week-col">
+            <div class="week-col-label">Required Reading</div>
+            <div class="week-col-reading">
+              Jurafsky &amp; Martin, <em>Speech and Language Processing</em> — Intro / Overview sections.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Week 2 -->
+    <div class="week-group">
+      <button class="week-btn" type="button" id="w2-btn" aria-expanded="false" aria-controls="w2-body">
+        <span class="week-btn-inner">
+          <span class="week-num">W02</span>
+          <span>
+            <span class="week-title">N-gram Language Models + Classical Text Classification <span class="week-lecture">· Lecture 2</span></span>
+            <span class="week-tags-inline">
+              <span class="tag tag-gold">Statistical LM</span>
+              <span class="tag tag-teal">TF-IDF · Logistic Regression</span>
+            </span>
+          </span>
+          <span class="week-chevron" aria-hidden="true">▼</span>
+        </span>
+      </button>
+      <div class="week-body" id="w2-body" role="region" aria-labelledby="w2-btn">
+        <div class="week-body-inner">
+          <div class="week-col">
+            <div class="week-col-label">Overview &amp; Outcomes</div>
+            <ul>
+              <li>N-gram probabilities and perplexity</li>
+              <li>Sparsity: why smoothing &amp; backoff are necessary</li>
+              <li>Laplace, Kneser-Ney smoothing</li>
+              <li>TF-IDF representation for classification</li>
+              <li>Logistic regression + F1 + confusion matrix</li>
+            </ul>
+          </div>
+          <div class="week-col">
+            <div class="week-col-label">Lab / Deliverable</div>
+            <ul>
+              <li>Implement trigram LM</li>
+              <li>Compute perplexity on dev set</li>
+              <li>Train TF-IDF + logistic regression baseline</li>
+              <li>Basic error analysis table (≥ 20 mistakes)</li>
+            </ul>
+          </div>
+          <div class="week-col">
+            <div class="week-col-label">Required Reading</div>
+            <div class="week-col-reading">
+              Jurafsky &amp; Martin — Ch. 3: <em>N-gram Language Models</em><br><br>
+              Jurafsky &amp; Martin — Ch. 4: <em>Logistic Regression and Text Classification</em>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Week 3 -->
+    <div class="week-group">
+      <button class="week-btn" type="button" id="w3-btn" aria-expanded="false" aria-controls="w3-body">
+        <span class="week-btn-inner">
+          <span class="week-num">W03</span>
+          <span>
+            <span class="week-title">Vector Semantics: TF-IDF → Word Embeddings <span class="week-lecture">· Lecture 3</span></span>
+            <span class="week-tags-inline">
+              <span class="tag tag-teal">Word2Vec · Dense Embeddings</span>
+              <span class="tag tag-muted">Distributional Semantics</span>
+            </span>
+          </span>
+          <span class="week-chevron" aria-hidden="true">▼</span>
+        </span>
+      </button>
+      <div class="week-body" id="w3-body" role="region" aria-labelledby="w3-btn">
+        <div class="week-body-inner">
+          <div class="week-col">
+            <div class="week-col-label">Overview &amp; Outcomes</div>
+            <ul>
+              <li>Similarity vs. relatedness</li>
+              <li>Sparse (TF-IDF) vs. dense (word2vec) representations</li>
+              <li>Intrinsic evaluation: nearest neighbours</li>
+              <li>Extrinsic evaluation: downstream task performance</li>
+              <li>Bias in word embeddings</li>
+            </ul>
+          </div>
+          <div class="week-col">
+            <div class="week-col-label">Lab / Deliverable</div>
+            <ul>
+              <li>Train or load word embeddings</li>
+              <li>Inspect nearest neighbours + discuss limitations</li>
+              <li>Replace TF-IDF with embeddings in classifier</li>
+              <li>Baseline vs. embedding comparison + updated error analysis</li>
+            </ul>
+          </div>
+          <div class="week-col">
+            <div class="week-col-label">Required Reading</div>
+            <div class="week-col-reading">
+              Mikolov et al. (2013), <em>Efficient Estimation of Word Representations in Vector Space</em><br><br>
+              Jurafsky &amp; Martin — Ch. 5: <em>Embeddings</em>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Week 4 -->
+    <div class="week-group">
+      <button class="week-btn" type="button" id="w4-btn" aria-expanded="false" aria-controls="w4-body">
+        <span class="week-btn-inner">
+          <span class="week-num">W04</span>
+          <span>
+            <span class="week-title">Neural NLP I: Feed-Forward Networks &amp; CNNs for Text <span class="week-lecture">· Lecture 4</span></span>
+            <span class="week-tags-inline">
+              <span class="tag tag-gold">FFNN · CNN</span>
+              <span class="tag tag-teal">Neural Text Classification</span>
+            </span>
+          </span>
+          <span class="week-chevron" aria-hidden="true">▼</span>
+        </span>
+      </button>
+      <div class="week-body" id="w4-body" role="region" aria-labelledby="w4-btn">
+        <div class="week-body-inner">
+          <div class="week-col">
+            <div class="week-col-label">Overview &amp; Outcomes</div>
+            <ul>
+              <li>"Encoder → classifier" architecture for neural NLP</li>
+              <li>CNNs for sentence/document modelling</li>
+              <li>Hyperparameter tuning: kernel size, pooling, dropout</li>
+              <li>Fair comparison vs. classical baselines</li>
+            </ul>
+          </div>
+          <div class="week-col">
+            <div class="week-col-label">Lab / Deliverable</div>
+            <ul>
+              <li>Implement CNN-based text classifier</li>
+              <li>Add early stopping + dropout regularisation</li>
+              <li>Run one ablation: kernel size OR pooling OR dropout</li>
+              <li>Error analysis: 5–10 new errors + interpretation</li>
+            </ul>
+          </div>
+          <div class="week-col">
+            <div class="week-col-label">Required Reading</div>
+            <div class="week-col-reading">
+              Jurafsky &amp; Martin — Ch. 6: <em>Neural Networks</em><br><br>
+              Kim (2014), <em>Convolutional Neural Networks for Sentence Classification</em>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Week 5 -->
+    <div class="week-group">
+      <button class="week-btn" type="button" id="w5-btn" aria-expanded="false" aria-controls="w5-body">
+        <span class="week-btn-inner">
+          <span class="week-num">W05</span>
+          <span>
+            <span class="week-title">Neural NLP II: RNNs, LSTMs &amp; Sequence Encoding <span class="week-lecture">· Lecture 5</span></span>
+            <span class="week-tags-inline">
+              <span class="tag tag-gold">RNN · LSTM · GRU</span>
+              <span class="tag tag-teal">Sequential Modelling · PyTorch</span>
+            </span>
+          </span>
+          <span class="week-chevron" aria-hidden="true">▼</span>
+        </span>
+      </button>
+      <div class="week-body" id="w5-body" role="region" aria-labelledby="w5-btn">
+        <div class="week-body-inner">
+          <div class="week-col">
+            <div class="week-col-label">Overview &amp; Outcomes</div>
+            <ul>
+              <li>BPTT and vanishing/exploding gradients</li>
+              <li>LSTM gating mechanism — forget, input, output</li>
+              <li>GRU: simplified gating</li>
+              <li>Bidirectional RNNs for contextual encoding</li>
+              <li>CNN vs. LSTM: tradeoffs in runtime &amp; generalisation</li>
+            </ul>
+          </div>
+          <div class="week-col">
+            <div class="week-col-label">Lab / Deliverable</div>
+            <ul>
+              <li>Train LSTM classifier (same task as W04)</li>
+              <li>Add gradient clipping</li>
+              <li>CNN vs. LSTM comparison (same split, same metrics)</li>
+              <li>Model comparison write-up (≤ 1 page): failure modes, generalisation, complexity</li>
+            </ul>
+          </div>
+          <div class="week-col">
+            <div class="week-col-label">Required Reading</div>
+            <div class="week-col-reading">
+              Jurafsky &amp; Martin — Ch. 13: <em>RNNs and LSTMs</em><br><br>
+              Hochreiter &amp; Schmidhuber (1997), <em>Long Short-Term Memory</em> (skim)<br><br>
+              Goldberg (2017), RNN/LSTM chapters (recommended)
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Week 6 -->
+    <div class="week-group">
+      <button class="week-btn" type="button" id="w6-btn" aria-expanded="false" aria-controls="w6-body">
+        <span class="week-btn-inner">
+          <span class="week-num">W06</span>
+          <span>
+            <span class="week-title">Seq2Seq MT + Attention + Decoding Strategies <span class="week-lecture">· Lectures 6–7</span></span>
+            <span class="week-tags-inline">
+              <span class="tag tag-gold">Machine Translation</span>
+              <span class="tag tag-teal">Attention · BLEU · Beam Search</span>
+            </span>
+          </span>
+          <span class="week-chevron" aria-hidden="true">▼</span>
+        </span>
+      </button>
+      <div class="week-body" id="w6-body" role="region" aria-labelledby="w6-btn">
+        <div class="week-body-inner">
+          <div class="week-col">
+            <div class="week-col-label">Overview &amp; Outcomes</div>
+            <ul>
+              <li>Encoder–decoder modelling of P(y|x)</li>
+              <li>Bahdanau attention as soft alignment</li>
+              <li>Greedy vs. beam search decoding</li>
+              <li>BLEU: computation and critical interpretation</li>
+              <li>Qualitative analysis: reordering, adequacy, hallucination</li>
+            </ul>
+          </div>
+          <div class="week-col">
+            <div class="week-col-label">Lab / Deliverable</div>
+            <ul>
+              <li>Run greedy vs. beam decoding on MT model (toy or pretrained)</li>
+              <li>Compute BLEU scores</li>
+              <li>Qualitative analysis table: 10 examples (reordering / adequacy / hallucination)</li>
+              <li>Submit: best model so far + results summary</li>
+            </ul>
+          </div>
+          <div class="week-col">
+            <div class="week-col-label">Required Reading</div>
+            <div class="week-col-reading">
+              Jurafsky &amp; Martin — Ch. 12: <em>Machine Translation</em><br><br>
+              Bahdanau et al. (2015), <em>Neural Machine Translation by Jointly Learning to Align and Translate</em><br><br>
+              Papineni et al. (2002), <em>BLEU</em> (skim)
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Week 7 -->
+    <div class="week-group">
+      <button class="week-btn" type="button" id="w7-btn" aria-expanded="false" aria-controls="w7-body">
+        <span class="week-btn-inner">
+          <span class="week-num">W07</span>
+          <span>
+            <span class="week-title">Transformers + Pretraining &amp; Fine-tuning <span class="week-lecture">· Lectures 8–9</span></span>
+            <span class="week-tags-inline">
+              <span class="tag tag-gold">Self-Attention · BERT · GPT</span>
+              <span class="tag tag-teal">Fine-tuning · HuggingFace</span>
+            </span>
+          </span>
+          <span class="week-chevron" aria-hidden="true">▼</span>
+        </span>
+      </button>
+      <div class="week-body" id="w7-body" role="region" aria-labelledby="w7-btn">
+        <div class="week-body-inner">
+          <div class="week-col">
+            <div class="week-col-label">Overview &amp; Outcomes</div>
+            <ul>
+              <li>Self-attention, masking, and positional encoding</li>
+              <li>Encoder-only vs. decoder-only vs. encoder–decoder</li>
+              <li>BERT: masked LM pretraining</li>
+              <li>GPT: autoregressive pretraining</li>
+              <li>Fine-tuning strategy &amp; rigorous evaluation</li>
+            </ul>
+          </div>
+          <div class="week-col">
+            <div class="week-col-label">Lab / Deliverable</div>
+            <ul>
+              <li>Fine-tune a pretrained Transformer on your project task</li>
+              <li>Compare to Week 4/5 best model (same split, same metrics)</li>
+              <li>Run one robustness/slice test (length, domain slice, negation, etc.)</li>
+            </ul>
+          </div>
+          <div class="week-col">
+            <div class="week-col-label">Required Reading</div>
+            <div class="week-col-reading">
+              Jurafsky &amp; Martin — Ch. 8: <em>Transformers</em> &amp; Ch. 10: <em>Masked Language Models</em><br><br>
+              Vaswani et al. (2017), <em>Attention Is All You Need</em><br><br>
+              Devlin et al. (2019), <em>BERT</em> (recommended)
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Week 8 -->
+    <div class="week-group">
+      <button class="week-btn" type="button" id="w8-btn" aria-expanded="false" aria-controls="w8-body">
+        <span class="week-btn-inner">
+          <span class="week-num">W08</span>
+          <span>
+            <span class="week-title">Structured Prediction + QA / RAG + Wrap-up <span class="week-lecture">· Lecture 10</span></span>
+            <span class="week-tags-inline">
+              <span class="tag tag-teal">NER · CRF</span>
+              <span class="tag tag-gold">QA · RAG · Retrieval</span>
+            </span>
+          </span>
+          <span class="week-chevron" aria-hidden="true">▼</span>
+        </span>
+      </button>
+      <div class="week-body" id="w8-body" role="region" aria-labelledby="w8-btn">
+        <div class="week-body-inner">
+          <div class="week-col">
+            <div class="week-col-label">Overview &amp; Outcomes</div>
+            <ul>
+              <li>Sequence labelling: NER, POS tagging</li>
+              <li>Why structured decoding helps (CRF)</li>
+              <li>Extractive vs. generative QA</li>
+              <li>Closed-book vs. open-book (retrieval-augmented)</li>
+              <li>RAG pipeline: retriever + generator + faithfulness</li>
+            </ul>
+          </div>
+          <div class="week-col">
+            <div class="week-col-label">Lab / Deliverable</div>
+            <ul>
+              <li>Implement a simple NER model; evaluate span-F1</li>
+              <li>Build a minimal retrieval + generation pipeline</li>
+              <li>Evaluate correctness + faithfulness on held-out examples</li>
+            </ul>
+          </div>
+          <div class="week-col">
+            <div class="week-col-label">Required Reading</div>
+            <div class="week-col-reading">
+              Lafferty et al. (2001), <em>Conditional Random Fields</em> (skim)<br><br>
+              Lewis et al. (2020), <em>Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</em> (skim)
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── APPLICATIONS ── -->
+<section id="applications" class="section section-alt">
+  <div class="container">
+    <div class="section-label">04 — Applications</div>
+    <h2 class="section-title">Real-World<br><em>NLP Applications</em></h2>
+    <div class="apps-grid">
+      <div class="app-card">
+        <div class="app-icon" aria-hidden="true">🌐</div>
+        <div class="app-title">Machine Translation</div>
+        <div class="app-desc">Automatically translating text or speech across languages, breaking down communication barriers. Powered by neural sequence-to-sequence models and multilingual transformers.</div>
+      </div>
+      <div class="app-card">
+        <div class="app-icon" aria-hidden="true">💬</div>
+        <div class="app-title">Sentiment Analysis</div>
+        <div class="app-desc">Determining the emotional tone of text at scale — used for customer feedback analysis, brand monitoring, and social media intelligence across languages and domains.</div>
+      </div>
+      <div class="app-card">
+        <div class="app-icon" aria-hidden="true">🤖</div>
+        <div class="app-title">Chatbots &amp; Assistants</div>
+        <div class="app-desc">Conversational AI systems that understand and respond to natural language queries — from customer service automation to AI tutoring agents and RAG-powered knowledge systems.</div>
+      </div>
+      <div class="app-card">
+        <div class="app-icon" aria-hidden="true">📋</div>
+        <div class="app-title">Information Extraction</div>
+        <div class="app-desc">Automatically identifying structured information — entities, relations, events — from unstructured text. Core to search engines, biomedical NLP, and financial intelligence.</div>
+      </div>
+      <div class="app-card">
+        <div class="app-icon" aria-hidden="true">🚫</div>
+        <div class="app-title">Spam &amp; Content Filtering</div>
+        <div class="app-desc">Identifying and filtering malicious or harmful text content at scale — from email spam detection to hate speech moderation and content safety classification.</div>
+      </div>
+      <div class="app-card">
+        <div class="app-icon" aria-hidden="true">✏️</div>
+        <div class="app-title">Writing Assistance</div>
+        <div class="app-desc">Grammar and style checking, text completion, essay evaluation — NLP tools that augment human writing. Includes automated assessment systems for educational settings.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ETHICS ── -->
+<section id="ethics" class="section">
+  <div class="container">
+    <div class="section-label">05 — Ethics</div>
+    <h2 class="section-title">Responsible NLP &amp;<br><em>Societal Impact</em></h2>
+    <div class="ethics-layout">
+      <div>
+        <p class="ethics-intro">
+          As NLP technologies become more powerful and widely deployed, it is essential to
+          engage critically with their societal effects. This course treats ethics not as a
+          peripheral concern but as a core technical and intellectual discipline — woven
+          throughout all eight weeks.
+        </p>
+        <div class="ethics-items">
+          <div class="ethics-item fade-in">
+            <div class="ethics-item-header">
+              <div class="ethics-icon" aria-hidden="true">⚠️</div>
+              <div class="ethics-title">Algorithmic Bias in Text Data</div>
+            </div>
+            <div class="ethics-desc">
+              NLP models trained on biased corpora can perpetuate and amplify societal stereotypes —
+              in hiring tools, translation systems, and emotion classifiers. We study detection
+              methods, debiasing techniques, and structural causes of representation harm.
+            </div>
+          </div>
+          <div class="ethics-item fade-in">
+            <div class="ethics-item-header">
+              <div class="ethics-icon" aria-hidden="true">🔒</div>
+              <div class="ethics-title">Privacy &amp; Data Security</div>
+            </div>
+            <div class="ethics-desc">
+              Processing sensitive personal information in NLP applications raises fundamental
+              privacy concerns. This includes differential privacy, anonymisation, GDPR compliance,
+              and the particular challenges of training data memorisation in large language models.
+            </div>
+          </div>
+          <div class="ethics-item fade-in">
+            <div class="ethics-item-header">
+              <div class="ethics-icon" aria-hidden="true">🎭</div>
+              <div class="ethics-title">Misinformation &amp; Synthetic Text</div>
+            </div>
+            <div class="ethics-desc">
+              Advanced text generation can create convincing misinformation and synthetic media.
+              We examine detection methods, the arms race between generation and detection, and
+              the societal responsibilities of NLP researchers and practitioners.
+            </div>
+          </div>
+          <div class="ethics-item fade-in">
+            <div class="ethics-item-header">
+              <div class="ethics-icon" aria-hidden="true">🌱</div>
+              <div class="ethics-title">Environmental Sustainability</div>
+            </div>
+            <div class="ethics-desc">
+              Training large language models carries significant computational and carbon costs.
+              We discuss efficient model design, knowledge distillation, and the imperative for
+              sustainable AI research practices and reporting.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="ethics-visual">
+          <div class="ev-title">Responsible AI Framework</div>
+          <div class="ev-ring-wrap">
+            <div class="ev-principle">
+              <div class="ev-principle-icon" aria-hidden="true">⚖️</div>
+              <div class="ev-principle-text">
+                <div class="ev-principle-title">Fairness</div>
+                <div class="ev-principle-desc">Equitable performance across demographic groups and languages</div>
+              </div>
+            </div>
+            <div class="ev-principle ev-principle--teal">
+              <div class="ev-principle-icon" aria-hidden="true">🔍</div>
+              <div class="ev-principle-text">
+                <div class="ev-principle-title ev-principle-title--teal">Transparency</div>
+                <div class="ev-principle-desc">Interpretable decisions, model cards, and datasheets</div>
+              </div>
+            </div>
+            <div class="ev-principle ev-principle--muted">
+              <div class="ev-principle-icon" aria-hidden="true">🛡️</div>
+              <div class="ev-principle-text">
+                <div class="ev-principle-title ev-principle-title--soft">Privacy</div>
+                <div class="ev-principle-desc">Data minimisation, anonymisation, and GDPR compliance</div>
+              </div>
+            </div>
+            <div class="ev-principle ev-principle--red">
+              <div class="ev-principle-icon" aria-hidden="true">🎯</div>
+              <div class="ev-principle-text">
+                <div class="ev-principle-title ev-principle-title--red">Accountability</div>
+                <div class="ev-principle-desc">Clear responsibility chains for AI system outcomes</div>
+              </div>
+            </div>
+            <div class="ev-principle ev-principle--gold">
+              <div class="ev-principle-icon" aria-hidden="true">🌍</div>
+              <div class="ev-principle-text">
+                <div class="ev-principle-title">Societal Benefit</div>
+                <div class="ev-principle-desc">Designing NLP systems that advance human welfare equitably</div>
+              </div>
+            </div>
+          </div>
+          <div class="ev-footer">
+            <div class="ev-footer-label">Relevant Frameworks</div>
+            <div class="ev-footer-text">
+              EU AI Act · IEEE Ethically Aligned Design ·
+              ACM FAccT · Montreal Declaration for Responsible AI
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script type="application/json" id="radar-config">
+{"labels": ["Python", "Linear Algebra", "Statistics", "ML Fundamentals", "Deep Learning", "Git / CLI"], "datasets": [{"label": "Recommended Entry Level", "data": [88, 70, 65, 65, 42, 45], "color": "gold", "fill": 0.1, "border": 0.7, "dashed": false}, {"label": "Expected Exit Level", "data": [95, 82, 80, 88, 80, 72], "color": "teal", "fill": 0.08, "border": 0.6, "dashed": true}]}
+</script>

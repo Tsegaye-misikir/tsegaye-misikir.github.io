@@ -1,0 +1,666 @@
+---
+title: "LLM Course"
+description: "Course guide for Large Language Models (WBAI068-05, 5 ECTS), a 7-week bachelor's course at the University of Groningen: Transformer architectures and scaling laws, pretraining, fine-tuning and RLHF, efficient LLMs, prompt engineering, retrieval-augmented reasoning and multimodal models."
+nav_active: Teaching
+body_class: "course-page course-llm"
+extra_css: [/assets/css/course.css]
+extra_js:
+  - https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js
+  - /assets/js/course.js
+---
+{%- comment -%} Course facts header: this page's entry in _data/courses.yml (matched on page.url). {%- endcomment -%}
+{%- assign course = site.data.courses | where: "page", page.url | first -%}
+{%- if course %}
+<aside class="course-facts" aria-label="Course facts">
+  <div class="course-facts-inner">
+    <p class="course-facts-name">{{ course.name }}</p>
+    <dl class="course-facts-list">
+      <div><dt>Code</dt><dd>{{ course.code }}</dd></div>
+      <div><dt>Credits</dt><dd>{{ course.ects }} ECTS</dd></div>
+      <div><dt>Level</dt><dd>{{ course.level }}</dd></div>
+      <div><dt>Period</dt><dd>{{ course.period }}</dd></div>
+      {%- if course.since %}
+      <div><dt>Since</dt><dd>{{ course.since }}</dd></div>
+      {%- endif %}
+    </dl>
+    {%- if course.note and course.note != "" %}
+    <p class="course-facts-note">{{ course.note }}</p>
+    {%- endif %}
+    {%- if course.ocasys and course.ocasys != "" %}
+    <a class="course-facts-link" href="{{ course.ocasys }}" target="_blank" rel="noopener noreferrer">Ocasys entry {% include icon.html name="external" size="12" %}<span class="sr-only"> (opens in a new tab)</span></a>
+    {%- endif %}
+  </div>
+</aside>
+{%- endif %}
+
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-glow2" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">Advanced NLP · BSc Level</div>
+      <h1 class="hero-title">Large<br>Language<br><em>Models</em></h1>
+      <p class="hero-subtitle">Foundations to Advanced Systems</p>
+      <p class="hero-desc">
+        An advanced bachelor's course covering the full LLM stack — from Transformer architecture
+        and pretraining through fine-tuning, RAG, agentic systems, and responsible
+        deployment at scale. Designed for students who want to build
+        real-world AI systems.
+      </p>
+      <div class="hero-meta">
+        <span class="tag tag-gold">7 Weeks</span>
+        <span class="tag tag-teal">Python · PyTorch · HuggingFace</span>
+        <span class="tag tag-muted">Advanced Level</span>
+        <span class="tag tag-teal">Project-Based</span>
+        <a class="tag tag-muted" href="https://ocasys.rug.nl/current/catalog/course/WBAI068-05" target="_blank" rel="noopener noreferrer" title="Official course description in Ocasys, the University of Groningen course catalogue (Semester 1a)">WBAI068-05 · 5 ECTS · Ocasys ↗</a>
+      </div>
+      <div class="hero-actions">
+        <a href="#curriculum" class="btn btn-primary">Explore Curriculum ↓</a>
+        <a href="/#contact" class="btn btn-outline">Contact Instructor</a>
+      </div>
+    </div>
+    <div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">7</div>
+          <div class="hero-stat-label">Weeks</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">6</div>
+          <div class="hero-stat-label">Core Objectives</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">6</div>
+          <div class="hero-stat-label">Application Domains</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">LLM</div>
+          <div class="hero-stat-label">Primary Domain</div>
+        </div>
+      </div>
+
+      <!-- quick-nav -->
+      <div class="quick-nav">
+        <div class="quick-nav-label">Jump to section</div>
+        <div class="quick-nav-links">
+          <a class="quick-nav-link" href="#prerequisites"><span class="quick-nav-num">01</span> Prerequisites &amp; Skills</a>
+          <a class="quick-nav-link" href="#objectives"><span class="quick-nav-num">02</span> Learning Objectives</a>
+          <a class="quick-nav-link" href="#curriculum"><span class="quick-nav-num">03</span> Weekly Curriculum</a>
+          <a class="quick-nav-link" href="#applications"><span class="quick-nav-num">04</span> Real-World Applications</a>
+          <a class="quick-nav-link" href="#ethics"><span class="quick-nav-num">05</span> Ethics &amp; Societal Impact</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PREREQUISITES ── -->
+<section id="prerequisites" class="section">
+  <div class="container">
+    <div class="section-label">01 — Prerequisites</div>
+    <h2 class="section-title">Skills &amp;<br><em>Prior Knowledge</em></h2>
+    <div class="prereqs-grid">
+      <div>
+        <p class="prereqs-desc">
+          This course assumes a strong technical foundation. Students should arrive
+          comfortable with deep learning, NLP fundamentals, and Python at an advanced
+          level. It builds on <a class="inline-link" href="/NLP.html">Natural Language Processing</a>
+          and Introduction to Machine Learning. The bars below indicate the expected entry-level
+          proficiency — this is a fast-paced, advanced bachelor's course with no ramp-up on basics.
+        </p>
+        <div class="skill-bars" id="skillBars">
+          <div class="skill-bar-item">
+            <div class="skill-bar-top">
+              <span class="skill-bar-name">Python &amp; PyTorch</span>
+              <span class="skill-bar-level">Advanced</span>
+            </div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="--w:0.90"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-top">
+              <span class="skill-bar-name">Deep Learning Fundamentals</span>
+              <span class="skill-bar-level">Advanced</span>
+            </div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="--w:0.85"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-top">
+              <span class="skill-bar-name">NLP Foundations (from NLP course)</span>
+              <span class="skill-bar-level">Intermediate–Advanced</span>
+            </div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="--w:0.80"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-top">
+              <span class="skill-bar-name">Linear Algebra &amp; Probability</span>
+              <span class="skill-bar-level">Advanced</span>
+            </div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="--w:0.82"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-top">
+              <span class="skill-bar-name">Transformer Architecture</span>
+              <span class="skill-bar-level">Intermediate</span>
+            </div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="--w:0.65"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-top">
+              <span class="skill-bar-name">Git, CLI &amp; Cloud Computing</span>
+              <span class="skill-bar-level">Intermediate</span>
+            </div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="--w:0.70"></div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="radar-wrap">
+          <canvas id="radarChart" width="380" height="380" role="img" aria-label="Radar chart of skill levels on a 0 to 100 scale, recommended entry level versus expected exit level: Python and PyTorch 90 to 97, Deep Learning 85 to 95, NLP Foundations 80 to 95, Linear Algebra 82 to 90, Transformers 65 to 95, Git and Cloud 70 to 88.">Recommended entry level versus expected exit level (0 to 100): Python / PyTorch 90 to 97; Deep Learning 85 to 95; NLP Foundations 80 to 95; Linear Algebra 82 to 90; Transformers 65 to 95; Git / Cloud 70 to 88.</canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── OBJECTIVES ── -->
+<section id="objectives" class="section section-alt">
+  <div class="container">
+    <div class="section-label">02 — Objectives</div>
+    <h2 class="section-title">Core Learning<br><em>Outcomes</em></h2>
+    <div class="objectives-grid">
+      <div class="obj-card">
+        <div class="obj-num" data-num="01" aria-hidden="true"></div>
+        <div class="obj-icon" aria-hidden="true">🔩</div>
+        <div class="obj-title">Master Transformer Architecture</div>
+        <div class="obj-desc">Gain deep understanding of self-attention, multi-head attention, positional encoding, and the design choices that make modern LLMs work at scale.</div>
+      </div>
+      <div class="obj-card">
+        <div class="obj-num" data-num="02" aria-hidden="true"></div>
+        <div class="obj-icon" aria-hidden="true">🔬</div>
+        <div class="obj-title">Implement Advanced Techniques</div>
+        <div class="obj-desc">Apply Retrieval-Augmented Generation (RAG) for factual grounding and parameter-efficient fine-tuning methods like LoRA, QLoRA, and instruction tuning.</div>
+      </div>
+      <div class="obj-card">
+        <div class="obj-num" data-num="03" aria-hidden="true"></div>
+        <div class="obj-icon" aria-hidden="true">⚡</div>
+        <div class="obj-title">Optimise for Scale</div>
+        <div class="obj-desc">Understand system-level optimisations for training and serving: distributed training, gradient checkpointing, model quantisation, and efficient inference.</div>
+      </div>
+      <div class="obj-card">
+        <div class="obj-num" data-num="04" aria-hidden="true"></div>
+        <div class="obj-icon" aria-hidden="true">🤖</div>
+        <div class="obj-title">Build Agentic Frameworks</div>
+        <div class="obj-desc">Design and deploy agentic LLMs that leverage tool use, function calling, memory systems, and multi-agent orchestration for complex task completion.</div>
+      </div>
+      <div class="obj-card">
+        <div class="obj-num" data-num="05" aria-hidden="true"></div>
+        <div class="obj-icon" aria-hidden="true">🚀</div>
+        <div class="obj-title">Develop Real-World Applications</div>
+        <div class="obj-desc">Integrate LLM-powered solutions across domains — from enterprise chatbots and code assistants to domain-specific RAG systems and multimodal pipelines.</div>
+      </div>
+      <div class="obj-card">
+        <div class="obj-num" data-num="06" aria-hidden="true"></div>
+        <div class="obj-icon" aria-hidden="true">⚖️</div>
+        <div class="obj-title">Analyse Ethical Implications</div>
+        <div class="obj-desc">Critically assess and mitigate bias, hallucination, data privacy risks, and the broader societal impact of deploying large-scale AI language systems.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CURRICULUM ── -->
+<section id="curriculum" class="section">
+  <div class="container">
+    <div class="curriculum-header">
+      <div>
+        <div class="section-label">03 — Curriculum</div>
+        <h2 class="section-title">7-Week<br><em>Course Plan</em></h2>
+      </div>
+      <div class="curriculum-hint">Click any week to expand ↓</div>
+    </div>
+
+    <!-- W01 -->
+    <div class="week-group">
+      <button class="week-btn" type="button" id="w1-btn" aria-expanded="false" aria-controls="w1-body">
+        <span class="week-btn-inner">
+          <span class="week-num">W01</span>
+          <span>
+            <span class="week-title">Introduction to Large Language Models</span>
+            <span class="week-tags-inline"><span class="tag tag-teal">Foundations</span><span class="tag tag-muted">Emergent Capabilities</span></span>
+          </span>
+          <span class="week-chevron" aria-hidden="true">▼</span>
+        </span>
+      </button>
+      <div class="week-body" id="w1-body" role="region" aria-labelledby="w1-btn">
+        <div class="week-body-inner">
+          <div class="week-col">
+            <div class="week-col-label">Lecture Topics</div>
+            <ul>
+              <li>Evolution of LMs: statistical → neural → Transformers → LLMs</li>
+              <li>Emergent capabilities of LLMs</li>
+            </ul>
+          </div>
+          <div class="week-col">
+            <div class="week-col-label">Lab / Deliverable</div>
+            <ul>
+              <li>Interact with an LLM (GPT, LLaMA, etc.) across multiple tasks</li>
+              <li>Write a reflection: "Where does the model excel? Where does it fail?"</li>
+            </ul>
+          </div>
+          <div class="week-col">
+            <div class="week-col-label">Key Readings</div>
+            <div class="week-col-reading">
+              Jurafsky &amp; Martin, <em>Speech and Language Processing</em> — LLM overview<br><br>
+              Bender et al. (2021), <em>On the Dangers of Stochastic Parrots</em>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- W02 -->
+    <div class="week-group">
+      <button class="week-btn" type="button" id="w2-btn" aria-expanded="false" aria-controls="w2-body">
+        <span class="week-btn-inner">
+          <span class="week-num">W02</span>
+          <span>
+            <span class="week-title">LLM Architectures, Engineering &amp; Scaling Laws</span>
+            <span class="week-tags-inline"><span class="tag tag-gold">Transformers · MoE · Mamba</span><span class="tag tag-muted">Scaling Laws</span></span>
+          </span>
+          <span class="week-chevron" aria-hidden="true">▼</span>
+        </span>
+      </button>
+      <div class="week-body" id="w2-body" role="region" aria-labelledby="w2-btn">
+        <div class="week-body-inner">
+          <div class="week-col">
+            <div class="week-col-label">Lecture Topics</div>
+            <ul>
+              <li>Transformer architecture: attention, positional encoding, feedforward layers</li>
+              <li>Model scaling laws: data, parameters, compute</li>
+              <li>Advances beyond vanilla Transformers: MoE, Mamba, RWKV, RAG</li>
+            </ul>
+          </div>
+          <div class="week-col">
+            <div class="week-col-label">Lab / Deliverable</div>
+            <ul>
+              <li>Implement scaled dot-product attention in PyTorch</li>
+              <li>Compare inference speed of small vs. medium pre-trained models</li>
+            </ul>
+          </div>
+          <div class="week-col">
+            <div class="week-col-label">Key Readings</div>
+            <div class="week-col-reading">
+              Vaswani et al. (2017), <em>Attention Is All You Need</em><br><br>
+              Kaplan et al. (2020), <em>Scaling Laws for Neural Language Models</em>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- W03 -->
+    <div class="week-group">
+      <button class="week-btn" type="button" id="w3-btn" aria-expanded="false" aria-controls="w3-body">
+        <span class="week-btn-inner">
+          <span class="week-num">W03</span>
+          <span>
+            <span class="week-title">Training LLMs: Pretraining, Fine-tuning &amp; RLHF</span>
+            <span class="week-tags-inline"><span class="tag tag-teal">SFT · RLHF · Tokenisation</span></span>
+          </span>
+          <span class="week-chevron" aria-hidden="true">▼</span>
+        </span>
+      </button>
+      <div class="week-body" id="w3-body" role="region" aria-labelledby="w3-btn">
+        <div class="week-body-inner">
+          <div class="week-col">
+            <div class="week-col-label">Lecture Topics</div>
+            <ul>
+              <li>Tokenisation: BPE, WordPiece, SentencePiece</li>
+              <li>Pre-training objectives: masked LM, next-token prediction</li>
+              <li>Fine-tuning strategies: supervised fine-tuning (SFT), domain adaptation</li>
+              <li>RLHF: reward modelling, preference optimisation</li>
+            </ul>
+          </div>
+          <div class="week-col">
+            <div class="week-col-label">Lab / Deliverable</div>
+            <ul>
+              <li>Fine-tune a small pre-trained model on a custom task</li>
+              <li>Experiment with prompt-tuning vs. fine-tuning; compare results</li>
+            </ul>
+          </div>
+          <div class="week-col">
+            <div class="week-col-label">Key Readings</div>
+            <div class="week-col-reading">
+              Raffel et al. (2020), <em>T5: Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer</em><br><br>
+              Ouyang et al. (2022), <em>Training language models to follow instructions with human feedback</em>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- W04 -->
+    <div class="week-group">
+      <button class="week-btn" type="button" id="w4-btn" aria-expanded="false" aria-controls="w4-body">
+        <span class="week-btn-inner">
+          <span class="week-num">W04</span>
+          <span>
+            <span class="week-title">Efficiency in LLMs</span>
+            <span class="week-tags-inline"><span class="tag tag-gold">LoRA · Quantisation · Distillation</span></span>
+          </span>
+          <span class="week-chevron" aria-hidden="true">▼</span>
+        </span>
+      </button>
+      <div class="week-body" id="w4-body" role="region" aria-labelledby="w4-btn">
+        <div class="week-body-inner">
+          <div class="week-col">
+            <div class="week-col-label">Lecture Topics</div>
+            <ul>
+              <li>Challenges: cost, latency, memory</li>
+              <li>Model compression: quantisation, pruning, distillation</li>
+              <li>Parameter-efficient tuning: LoRA, adapters, PEFT</li>
+            </ul>
+          </div>
+          <div class="week-col">
+            <div class="week-col-label">Lab / Deliverable</div>
+            <ul>
+              <li>Apply quantisation on a small model</li>
+              <li>Compare memory use and speed before vs. after LoRA tuning</li>
+            </ul>
+          </div>
+          <div class="week-col">
+            <div class="week-col-label">Key Readings</div>
+            <div class="week-col-reading">
+              Hu et al. (2021), <em>LoRA: Low-Rank Adaptation of Large Language Models</em>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- W05 -->
+    <div class="week-group">
+      <button class="week-btn" type="button" id="w5-btn" aria-expanded="false" aria-controls="w5-body">
+        <span class="week-btn-inner">
+          <span class="week-num">W05</span>
+          <span>
+            <span class="week-title">Prompt Engineering</span>
+            <span class="week-tags-inline"><span class="tag tag-teal">Zero-shot · Few-shot · CoT</span><span class="tag tag-muted">Self-Consistency · ToT</span></span>
+          </span>
+          <span class="week-chevron" aria-hidden="true">▼</span>
+        </span>
+      </button>
+      <div class="week-body" id="w5-body" role="region" aria-labelledby="w5-btn">
+        <div class="week-body-inner">
+          <div class="week-col">
+            <div class="week-col-label">Lecture Topics</div>
+            <ul>
+              <li>Prompting strategies: zero-shot, one-shot, few-shot</li>
+              <li>Advanced prompting: Chain-of-Thought, Self-Consistency, Tree-of-Thoughts</li>
+            </ul>
+          </div>
+          <div class="week-col">
+            <div class="week-col-label">Lab / Deliverable</div>
+            <ul>
+              <li>Design prompts for reasoning, summarisation, and creative writing</li>
+              <li>Evaluate prompt effectiveness across models systematically</li>
+            </ul>
+          </div>
+          <div class="week-col">
+            <div class="week-col-label">Key Readings</div>
+            <div class="week-col-reading">
+              Wei et al. (2022), <em>Chain-of-Thought Prompting Elicits Reasoning in Large Language Models</em>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- W06 -->
+    <div class="week-group">
+      <button class="week-btn" type="button" id="w6-btn" aria-expanded="false" aria-controls="w6-body">
+        <span class="week-btn-inner">
+          <span class="week-num">W06</span>
+          <span>
+            <span class="week-title">Knowledge and Reasoning in LLMs</span>
+            <span class="week-tags-inline"><span class="tag tag-gold">RAG · External Tools</span><span class="tag tag-muted">Reasoning · MRKL</span></span>
+          </span>
+          <span class="week-chevron" aria-hidden="true">▼</span>
+        </span>
+      </button>
+      <div class="week-body" id="w6-body" role="region" aria-labelledby="w6-btn">
+        <div class="week-body-inner">
+          <div class="week-col">
+            <div class="week-col-label">Lecture Topics</div>
+            <ul>
+              <li>What knowledge LLMs store vs. what they infer</li>
+              <li>Logical, mathematical, and commonsense reasoning</li>
+              <li>Augmenting reasoning: retrieval-augmented generation (RAG), external tools</li>
+              <li>Evaluation of reasoning abilities</li>
+            </ul>
+          </div>
+          <div class="week-col">
+            <div class="week-col-label">Lab / Deliverable</div>
+            <ul>
+              <li>Build a retrieval-augmented QA pipeline</li>
+              <li>Compare LLM-only vs. LLM + retrieval performance</li>
+            </ul>
+          </div>
+          <div class="week-col">
+            <div class="week-col-label">Key Readings</div>
+            <div class="week-col-reading">
+              Karpas et al. (2022), <em>MRKL Systems: A modular, neuro-symbolic architecture</em><br><br>
+              Lewis et al. (2020), <em>Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</em>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- W07 -->
+    <div class="week-group">
+      <button class="week-btn" type="button" id="w7-btn" aria-expanded="false" aria-controls="w7-body">
+        <span class="week-btn-inner">
+          <span class="week-num">W07</span>
+          <span>
+            <span class="week-title">Multimodal LLMs &amp; Future Directions</span>
+            <span class="week-tags-inline"><span class="tag tag-teal">CLIP · Flamingo · GPT-4V</span><span class="tag tag-muted">Speech · Video · Code</span></span>
+          </span>
+          <span class="week-chevron" aria-hidden="true">▼</span>
+        </span>
+      </button>
+      <div class="week-body" id="w7-body" role="region" aria-labelledby="w7-btn">
+        <div class="week-body-inner">
+          <div class="week-col">
+            <div class="week-col-label">Lecture Topics</div>
+            <ul>
+              <li>Text + Vision: CLIP, Flamingo, GPT-4V</li>
+              <li>Speech + Text: Whisper, AudioLM</li>
+              <li>Video, code, and beyond: multimodal reasoning</li>
+              <li>Emerging research directions &amp; open challenges</li>
+            </ul>
+          </div>
+          <div class="week-col">
+            <div class="week-col-label">Lab / Deliverable</div>
+            <ul>
+              <li>Run inference with a vision-language model on visual QA tasks</li>
+              <li>Explore multimodal reasoning: image + text prompting</li>
+            </ul>
+          </div>
+          <div class="week-col">
+            <div class="week-col-label">Key Readings</div>
+            <div class="week-col-reading">
+              Radford et al. (2021), <em>Learning Transferable Visual Models From Natural Language Supervision</em> (CLIP)<br><br>
+              Alayrac et al. (2022), <em>Flamingo: a Visual Language Model for Few-Shot Learning</em>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── APPLICATIONS ── -->
+<section id="applications" class="section section-alt">
+  <div class="container">
+    <div class="section-label">04 — Applications</div>
+    <h2 class="section-title">Real-World<br><em>LLM Applications</em></h2>
+    <div class="apps-grid">
+      <div class="app-card">
+        <div class="app-icon" aria-hidden="true">✍️</div>
+        <div class="app-title">Content Creation &amp; Generation</div>
+        <div class="app-desc">Automating articles, marketing copy, social media posts, and creative writing. LLMs serve as powerful co-authors — accelerating ideation, drafting, and editing workflows at scale.</div>
+      </div>
+      <div class="app-card">
+        <div class="app-icon" aria-hidden="true">🎧</div>
+        <div class="app-title">Customer Service &amp; Support</div>
+        <div class="app-desc">Intelligent chatbots and virtual assistants delivering 24/7 support, resolving complex queries in natural language, and routing escalations — dramatically reducing response times and costs.</div>
+      </div>
+      <div class="app-card">
+        <div class="app-icon" aria-hidden="true">💻</div>
+        <div class="app-title">Code Generation &amp; Assistance</div>
+        <div class="app-desc">Helping developers write, debug, review, and document code more efficiently. Tools like GitHub Copilot and Cursor suggest completions, explain unfamiliar codebases, and generate test suites.</div>
+      </div>
+      <div class="app-card">
+        <div class="app-icon" aria-hidden="true">🔬</div>
+        <div class="app-title">Scientific &amp; Medical Research</div>
+        <div class="app-desc">Accelerating literature review, hypothesis generation, and clinical decision support. Domain-specific LLMs (Med-PaLM, BioGPT) are transforming how researchers navigate vast knowledge bases.</div>
+      </div>
+      <div class="app-card">
+        <div class="app-icon" aria-hidden="true">📊</div>
+        <div class="app-title">Enterprise Knowledge Management</div>
+        <div class="app-desc">RAG-powered internal search, document Q&amp;A, and knowledge base assistants that let employees query company documents, policies, and reports in natural language — with answers grounded in source documents to reduce hallucination.</div>
+      </div>
+      <div class="app-card">
+        <div class="app-icon" aria-hidden="true">🌐</div>
+        <div class="app-title">Multilingual &amp; Cross-lingual AI</div>
+        <div class="app-desc">Breaking language barriers through machine translation, cross-lingual retrieval, and multilingual chatbots. Modern LLMs enable fluent communication and information access across dozens of languages.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ETHICS ── -->
+<section id="ethics" class="section">
+  <div class="container">
+    <div class="section-label">05 — Ethics</div>
+    <h2 class="section-title">Responsible LLMs &amp;<br><em>Societal Impact</em></h2>
+    <div class="ethics-layout">
+      <div>
+        <p class="ethics-intro">
+          The power of large language models comes with serious responsibility. This course
+          treats ethics not as an afterthought but as a core technical and intellectual
+          discipline — with responsible deployment at scale integrated across the
+          curriculum rather than left to a single module.
+        </p>
+        <div class="ethics-items">
+          <div class="ethics-item fade-in">
+            <div class="ethics-item-header">
+              <div class="ethics-icon" aria-hidden="true">⚠️</div>
+              <div class="ethics-title">Bias and Fairness</div>
+            </div>
+            <div class="ethics-desc">
+              LLMs inherit and can amplify biases embedded in pretraining data — affecting
+              hiring tools, medical advice systems, and content moderation. We study detection
+              methods, de-biasing techniques at the data, training, and inference levels,
+              and the structural limits of purely technical fixes.
+            </div>
+          </div>
+          <div class="ethics-item fade-in">
+            <div class="ethics-item-header">
+              <div class="ethics-icon" aria-hidden="true">🔒</div>
+              <div class="ethics-title">Data Privacy and Consent</div>
+            </div>
+            <div class="ethics-desc">
+              LLMs trained on web-scale data raise critical questions about data privacy,
+              memorisation of personal information, and extraction attacks. We cover GDPR
+              compliance, ethical data sourcing, differential privacy, and the risks of
+              training data regurgitation.
+            </div>
+          </div>
+          <div class="ethics-item fade-in">
+            <div class="ethics-item-header">
+              <div class="ethics-icon" aria-hidden="true">🎭</div>
+              <div class="ethics-title">Hallucination and Misinformation</div>
+            </div>
+            <div class="ethics-desc">
+              LLMs can generate confident but factually incorrect outputs — a phenomenon
+              with serious consequences in medical, legal, and educational contexts.
+              We analyse hallucination causes, grounding techniques (RAG, RLHF), and
+              evaluation frameworks for factual accuracy.
+            </div>
+          </div>
+          <div class="ethics-item fade-in">
+            <div class="ethics-item-header">
+              <div class="ethics-icon" aria-hidden="true">🌱</div>
+              <div class="ethics-title">Environmental Sustainability</div>
+            </div>
+            <div class="ethics-desc">
+              Training and serving frontier LLMs carries enormous computational and carbon
+              costs. We discuss efficiency research (PEFT, distillation, quantisation),
+              responsible compute reporting, and the imperative for sustainable scaling
+              practices in both academia and industry.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="ethics-visual">
+          <div class="ev-title">Responsible AI Framework</div>
+          <div class="ev-ring-wrap">
+            <div class="ev-principle">
+              <div class="ev-principle-icon" aria-hidden="true">⚖️</div>
+              <div class="ev-principle-text">
+                <div class="ev-principle-title">Fairness</div>
+                <div class="ev-principle-desc">Equitable outputs across demographic groups and languages</div>
+              </div>
+            </div>
+            <div class="ev-principle ev-principle--gold">
+              <div class="ev-principle-icon" aria-hidden="true">🔍</div>
+              <div class="ev-principle-text">
+                <div class="ev-principle-title ev-principle-title--gold">Transparency</div>
+                <div class="ev-principle-desc">Model cards, datasheets, and explainable decisions</div>
+              </div>
+            </div>
+            <div class="ev-principle ev-principle--muted">
+              <div class="ev-principle-icon" aria-hidden="true">🛡️</div>
+              <div class="ev-principle-text">
+                <div class="ev-principle-title ev-principle-title--soft">Privacy</div>
+                <div class="ev-principle-desc">Data minimisation, anonymisation, GDPR compliance</div>
+              </div>
+            </div>
+            <div class="ev-principle ev-principle--red">
+              <div class="ev-principle-icon" aria-hidden="true">🎯</div>
+              <div class="ev-principle-text">
+                <div class="ev-principle-title ev-principle-title--red">Accountability</div>
+                <div class="ev-principle-desc">Clear responsibility chains for AI system outcomes</div>
+              </div>
+            </div>
+            <div class="ev-principle ev-principle--teal">
+              <div class="ev-principle-icon" aria-hidden="true">🌍</div>
+              <div class="ev-principle-text">
+                <div class="ev-principle-title">Societal Benefit</div>
+                <div class="ev-principle-desc">Designing LLM systems that advance human welfare equitably</div>
+              </div>
+            </div>
+          </div>
+          <div class="ev-footer">
+            <div class="ev-footer-label">Relevant Frameworks</div>
+            <div class="ev-footer-text">
+              EU AI Act · IEEE Ethically Aligned Design ·
+              ACM FAccT · Anthropic AUP · Montreal Declaration
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script type="application/json" id="radar-config">
+{"labels": ["Python / PyTorch", "Deep Learning", "NLP Foundations", "Linear Algebra", "Transformers", "Git / Cloud"], "datasets": [{"label": "Recommended Entry Level", "data": [90, 85, 80, 82, 65, 70], "color": "teal", "fill": 0.1, "border": 0.7, "dashed": false}, {"label": "Expected Exit Level", "data": [97, 95, 95, 90, 95, 88], "color": "gold", "fill": 0.07, "border": 0.6, "dashed": true}]}
+</script>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#102d2d">
+  <meta name="description" content="An independent, transparent prototype for district fertilizer purchase-demand forecasting, local data review and pilot planning.">
+  <title>Fertilizer Demand Lab · Independent prototype</title>
+  <link rel="stylesheet" href="./display.css?v=1">
+  <link rel="stylesheet" href="./live.css?v=20261228g">
+</head>
+<body>
+  <a class="skip-link" id="skipToResults" href="#results">Skip to main content</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <a class="brand" href="#overview" aria-label="Fertilizer Demand Lab overview">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" fill="none"><path d="M16 26V15M16 19C8 19 5 15 5 8c8 0 11 4 11 11ZM16 14c0-7 4-10 11-10 0 7-4 10-11 10Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+        <span>Fertilizer<br><strong>Demand Lab</strong></span>
+      </a>
+      <div class="workspace-label">DEMONSTRATION</div>
+      <nav class="nav-list" aria-label="Workspace views">
+        <button class="nav-item is-active" data-view="overview" aria-current="page"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg><span>Overview</span></button>
+        <button class="nav-item" data-view="forecast"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4v16h18M6 15l5-5 3 3 7-8m-5 0h5v5"/></svg><span>Live forecast</span></button>
+        <button class="nav-item" data-view="eabc"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M4 20V7h16v13zM8 7V4h8v3M4 12h16M10 12v2h4v-2"/></svg><span>EABC planning</span></button>
+        <button class="nav-item" data-view="risk"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3ZM9 3v15m6-12v15" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Risk map</span></button>
+        <button class="nav-item" data-view="season"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M3 20h18M12 20V9m0 7q-9 0-9-10 9 0 9 10Zm0-5q0-8 9-8 0 8-9 8Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Planting calendar</span></button>
+        <button class="nav-item" data-view="allocation"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 4h6v6H4zM14 14h6v6h-6zM4 14h6v6H4zM17 3v8m-4-4h8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Stock allocation</span></button>
+        <button class="nav-item" data-view="brief"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 3h16v18H4zM8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Weekly brief</span></button>
+        <button class="nav-item" data-view="ask"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M21 11c0 5-4 9-9 9a11 11 0 0 1-4-1l-5 2 1-5a9 9 0 1 1 17-5ZM8 11h.5M12 11h.5M16 11h.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Ask Fertilizer AI</span></button>
+        <button class="nav-item" data-view="quality"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m12 3 8 3v6c0 5-8 9-8 9s-8-4-8-9V6l8-3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="m8 12 3 3 5-6" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Data quality</span><span class="nav-count" id="qualityCount" hidden></span></button>
+        <button class="nav-item" data-view="pilot"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="4" y="5" width="16" height="16" rx="2" stroke="currentColor" stroke-width="1.7"/><path d="M8 3v4m8-4v4M8 12h3m-3 4h8m-2-4h2" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Pilot scorecard</span></button>
+        <button class="nav-item" data-view="method"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 3h11l4 4v14H5V3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M15 3v5h5M8 12h9m-9 4h7" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Method & sources</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="local-status"><span aria-hidden="true"></span>Synthetic planning lab</div>
+        <p>Run forecasts and ask questions in English or Amharic.</p>
+        <div class="sidebar-rule"></div>
+        <p class="independence-note">Independent prototype<br>No official EABC affiliation</p>
+      </div>
+    </aside>
+    <button class="nav-backdrop" id="navBackdrop" aria-label="Close navigation" hidden></button>
+    <div class="workspace">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-button mobile-menu" id="menuButton" aria-label="Open navigation" aria-controls="sidebar" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+          <div class="breadcrumbs"><span>Demand planning</span><span aria-hidden="true">/</span><strong id="breadcrumbView">Overview</strong></div>
+        </div>
+        <div class="topbar-actions">
+          <span class="dataset-badge" id="datasetBadge"><span class="status-dot" aria-hidden="true"></span>Synthetic demo data</span>
+          
+          <button class="button button-primary" id="printButton" aria-label="Print current view" title="Print current view"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M7 8V3h10v5M7 17H4V9h16v8h-3M7 14h10v7H7z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/><path d="M17 11h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Print view</span></button>
+        </div>
+      </header>
+      <div class="page-content">
+        <section class="page-intro" aria-labelledby="pageTitle">
+          <div><div class="eyebrow">FERTILIZER INTELLIGENCE</div><h1 id="pageTitle">Fertilizer demand outlook</h1><p id="pageDescription">Explore district forecasts, stock plans and potential gaps across Ethiopia.</p></div>
+          <div class="season-context"><span class="small-label">PLANNING SEASON</span><strong id="seasonDisplay">2027</strong><span>Quantities in quintals · qtl</span></div>
+        </section>
+        <div class="data-notice" id="dataNotice"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.7"/><path d="M12 11v6m0-10v.01" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg><p><strong>Real administrative names · synthetic fertilizer data.</strong> Live forecasts and answers use simulated figures. The maps and pilot examples show a fixed scenario. No EABC records are included.</p><button class="text-button" data-view="method">About this demo</button></div>
+        
+<main id="results" tabindex="-1" aria-live="polite"><div class="initial-loading">Loading the synthetic results…</div></main>
+<footer class="workspace-footer"><span>Independent prototype · Synthetic data · <a href="https://tsegaye-misikir.github.io/#fertilizer-demand-lab">Portfolio</a></span><span>1 quintal = 100 kg</span></footer>
+</div></div></div>
+<script type="module" src="./viewer.js?v=20261228g"></script></body></html>

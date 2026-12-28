@@ -1,0 +1,662 @@
+---
+title: "Language Technology Practical"
+description: "Language Technology Practical (WBAI027-05, 5 ECTS, BSc Artificial Intelligence, University of Groningen): a 6-week project-based course on question answering, RAG, evaluation, task-oriented dialogue and multi-agent systems."
+nav_active: Teaching
+body_class: "course-page course-ltp"
+extra_css: [/assets/css/course.css]
+extra_js:
+  - https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js
+  - /assets/js/course.js
+---
+{%- comment -%} Course facts header: this page's entry in _data/courses.yml (matched on page.url). {%- endcomment -%}
+{%- assign course = site.data.courses | where: "page", page.url | first -%}
+{%- if course %}
+<aside class="course-facts" aria-label="Course facts">
+  <div class="course-facts-inner">
+    <p class="course-facts-name">{{ course.name }}</p>
+    <dl class="course-facts-list">
+      <div><dt>Code</dt><dd>{{ course.code }}</dd></div>
+      <div><dt>Credits</dt><dd>{{ course.ects }} ECTS</dd></div>
+      <div><dt>Level</dt><dd>{{ course.level }}</dd></div>
+      <div><dt>Period</dt><dd>{{ course.period }}</dd></div>
+      {%- if course.since %}
+      <div><dt>Since</dt><dd>{{ course.since }}</dd></div>
+      {%- endif %}
+    </dl>
+    {%- if course.note and course.note != "" %}
+    <p class="course-facts-note">{{ course.note }}</p>
+    {%- endif %}
+    {%- if course.ocasys and course.ocasys != "" %}
+    <a class="course-facts-link" href="{{ course.ocasys }}" target="_blank" rel="noopener noreferrer">Ocasys entry {% include icon.html name="external" size="12" %}<span class="sr-only"> (opens in a new tab)</span></a>
+    {%- endif %}
+  </div>
+</aside>
+{%- endif %}
+
+
+<!-- ── HERO ── -->
+<section id="hero">
+  <div class="hero-grid-bg" aria-hidden="true"></div>
+  <div class="hero-glow" aria-hidden="true"></div>
+  <div class="hero-glow2" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">Language Technology Practical · BSc AI</div>
+      <h1 class="hero-title">QA &amp;<br>Conversational<br><em>Systems</em></h1>
+      <p class="hero-subtitle">A Practical Course Guide</p>
+      <p class="hero-desc">
+        A 6-week hands-on practical spanning the full QA and dialogue stack —
+        from Transformer-based extractive models and RAG pipelines through
+        evaluation, task-oriented dialogue systems, and multi-agent
+        architectures. Built around a continuous project with benchmarked
+        deliverables each week.
+      </p>
+      <div class="hero-meta">
+        <span class="tag tag-gold">6 Weeks</span>
+        <span class="tag tag-teal">Python · PyTorch · HuggingFace</span>
+        <span class="tag tag-muted">BSc AI · UGroningen</span>
+        <span class="tag tag-teal">Project-Based</span>
+        <span class="tag tag-muted">WBAI027-05 · 5 ECTS</span>
+      </div>
+      <p class="hero-note">Not offered in 2026–2027 · <a href="https://ocasys.rug.nl/current/catalog/course/WBAI027-05" target="_blank" rel="noopener noreferrer">Course catalogue entry (Ocasys)</a></p>
+      <div class="hero-actions">
+        <a href="#curriculum" class="btn btn-primary">Explore Curriculum ↓</a>
+        <a href="/#contact" class="btn btn-outline">Contact Instructor</a>
+      </div>
+    </div>
+    <div>
+      <div class="hero-stats">
+        <div class="hero-stat">
+          <div class="hero-stat-num">6</div>
+          <div class="hero-stat-label">Weeks</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">6</div>
+          <div class="hero-stat-label">Core Objectives</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">RAG</div>
+          <div class="hero-stat-label">Capstone Method</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">QA</div>
+          <div class="hero-stat-label">Primary Domain</div>
+        </div>
+      </div>
+
+      <!-- quick-nav -->
+      <div class="quick-nav">
+        <div class="quick-nav-label">Jump to section</div>
+        <div class="quick-nav-links">
+          <a class="quick-nav-link" href="#prerequisites"><span class="quick-nav-num">01</span> Prerequisites &amp; Skills</a>
+          <a class="quick-nav-link" href="#objectives"><span class="quick-nav-num">02</span> Learning Objectives</a>
+          <a class="quick-nav-link" href="#curriculum"><span class="quick-nav-num">03</span> Weekly Curriculum</a>
+          <a class="quick-nav-link" href="#project"><span class="quick-nav-num">04</span> Project Timeline</a>
+          <a class="quick-nav-link" href="#ethics"><span class="quick-nav-num">05</span> Ethics &amp; Responsible AI</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PREREQUISITES ── -->
+<section id="prerequisites" class="section">
+  <div class="container">
+    <div class="section-label">01 — Prerequisites</div>
+    <h2 class="section-title">Skills &amp;<br><em>Prior Knowledge</em></h2>
+    <div class="prereqs-grid">
+      <div>
+        <p class="prereqs-desc">
+          Students enter this practical having completed the NLP or LLM course.
+          A working knowledge of transformer models, Python, and PyTorch is assumed.
+          The bars below show the recommended entry-level proficiency — the practical
+          builds directly on top of these foundations rather than re-teaching them.
+        </p>
+        <div class="skill-bars" id="skillBars">
+          <div class="skill-bar-item">
+            <div class="skill-bar-top"><span class="skill-bar-name">Python &amp; PyTorch</span><span class="skill-bar-level">Advanced</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="--w:0.88"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-top"><span class="skill-bar-name">Transformer Architecture</span><span class="skill-bar-level">Intermediate</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="--w:0.72"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-top"><span class="skill-bar-name">HuggingFace Transformers</span><span class="skill-bar-level">Intermediate</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="--w:0.68"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-top"><span class="skill-bar-name">NLP Evaluation Metrics</span><span class="skill-bar-level">Basic</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="--w:0.55"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-top"><span class="skill-bar-name">Git &amp; Reproducibility</span><span class="skill-bar-level">Intermediate</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="--w:0.65"></div></div>
+          </div>
+          <div class="skill-bar-item">
+            <div class="skill-bar-top"><span class="skill-bar-name">Academic Writing / Reporting</span><span class="skill-bar-level">Basic</span></div>
+            <div class="skill-bar-track"><div class="skill-bar-fill" style="--w:0.50"></div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="radar-wrap">
+          <canvas id="radarChart" width="380" height="380" role="img" aria-label="Radar chart of recommended entry level versus expected exit level, out of 100: Python / PyTorch 88 to 92, Transformers 72 to 88, HuggingFace 68 to 90, Evaluation metrics 55 to 88, Git / Reproducibility 65 to 82, Technical writing 50 to 80.">Recommended entry level versus expected exit level (out of 100): Python / PyTorch 88 → 92; Transformers 72 → 88; HuggingFace 68 → 90; Evaluation metrics 55 → 88; Git / Reproducibility 65 → 82; Technical writing 50 → 80.</canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── OBJECTIVES ── -->
+<section id="objectives" class="section section-alt">
+  <div class="container">
+    <div class="section-label">02 — Objectives</div>
+    <h2 class="section-title">Core Learning<br><em>Outcomes</em></h2>
+    <div class="objectives-grid">
+      <div class="obj-card">
+        <div class="obj-num" data-num="01" aria-hidden="true"></div>
+        <div class="obj-icon" aria-hidden="true">🔍</div>
+        <div class="obj-title">Build &amp; Evaluate QA Systems</div>
+        <div class="obj-desc">Implement extractive and generative QA models, benchmark them on SQuAD using EM/F1, and perform rigorous qualitative error analysis.</div>
+      </div>
+      <div class="obj-card">
+        <div class="obj-num" data-num="02" aria-hidden="true"></div>
+        <div class="obj-icon" aria-hidden="true">📚</div>
+        <div class="obj-title">Design RAG Pipelines</div>
+        <div class="obj-desc">Build retriever + generator pipelines using FAISS and SentenceTransformers, evaluate retrieval quality, and ground answers in external corpora.</div>
+      </div>
+      <div class="obj-card">
+        <div class="obj-num" data-num="03" aria-hidden="true"></div>
+        <div class="obj-icon" aria-hidden="true">💬</div>
+        <div class="obj-title">Implement Dialogue Systems</div>
+        <div class="obj-desc">Develop task-oriented dialogue systems covering NLU, DST, policy, and NLG components; evaluate slot-filling accuracy and task success rates.</div>
+      </div>
+      <div class="obj-card">
+        <div class="obj-num" data-num="04" aria-hidden="true"></div>
+        <div class="obj-icon" aria-hidden="true">🤖</div>
+        <div class="obj-title">Apply Multi-Agent Architectures</div>
+        <div class="obj-desc">Extend single-agent systems to planner/solver/critic multi-agent designs with loop-guarding, cost tracking, and systematic comparative evaluation.</div>
+      </div>
+      <div class="obj-card">
+        <div class="obj-num" data-num="05" aria-hidden="true"></div>
+        <div class="obj-icon" aria-hidden="true">📏</div>
+        <div class="obj-title">Master NLP Evaluation</div>
+        <div class="obj-desc">Move beyond lexical metrics (EM/F1) to semantic evaluation using BERTScore, RAGAS faithfulness scores, and structured error classification frameworks.</div>
+      </div>
+      <div class="obj-card">
+        <div class="obj-num" data-num="06" aria-hidden="true"></div>
+        <div class="obj-icon" aria-hidden="true">📝</div>
+        <div class="obj-title">Communicate Technical Work</div>
+        <div class="obj-desc">Write clear technical reports documenting system architecture, experimental results, error analysis, and design decisions — building core research communication skills.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CURRICULUM ── -->
+<section id="curriculum" class="section">
+  <div class="container">
+    <div class="curriculum-header">
+      <div>
+        <div class="section-label">03 — Curriculum</div>
+        <h2 class="section-title">6-Week<br><em>Course Plan</em></h2>
+      </div>
+      <div class="curriculum-hint">Click any week to expand ↓</div>
+    </div>
+
+    <!-- W01 -->
+    <div class="week-group">
+      <button class="week-btn" type="button" id="w1-btn" aria-expanded="false" aria-controls="w1-body">
+        <span class="week-btn-inner">
+          <span class="week-num">W01</span>
+          <span class="week-head">
+            <span class="week-title">Transformers &amp; Tooling Refresher</span>
+            <span class="week-tags-inline"><span class="tag tag-gold">Foundations</span><span class="tag tag-muted">HuggingFace · SQuAD</span></span>
+          </span>
+          <span class="week-chevron" aria-hidden="true">▼</span>
+        </span>
+      </button>
+      <div class="week-body" id="w1-body" role="region" aria-labelledby="w1-btn">
+        <div class="week-body-inner">
+          <div class="week-col">
+            <div class="week-col-label">Topic Summary</div>
+            <ul>
+              <li>Transformer architecture: self-attention, encoder/decoder variants</li>
+              <li>Tokenisation and transfer learning paradigms</li>
+              <li>Modern QA and dialogue systems — the broader landscape</li>
+            </ul>
+          </div>
+          <div class="week-col">
+            <div class="week-col-label">Lab &amp; Project Tasks</div>
+            <ul>
+              <li>Set up environment: Python, PyTorch, HuggingFace Transformers</li>
+              <li>Run a pretrained QA model (<code>deepset/bert-base-uncased-squad2</code>, <code>distilbert-base-uncased-distilled-squad</code>) on SQuAD</li>
+              <li>Report EM/F1 and describe the preprocessing pipeline</li>
+            </ul>
+          </div>
+          <div class="week-col">
+            <div class="week-col-label">Key Concepts</div>
+            <div class="week-col-reading">
+              Self-attention · Positional encoding · Encoder-only vs. encoder–decoder · Tokenisation · Transfer learning<br><br>
+              <em>Deliverable:</em> Environment setup + EM/F1 report on SQuAD baseline.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- W02 -->
+    <div class="week-group">
+      <button class="week-btn" type="button" id="w2-btn" aria-expanded="false" aria-controls="w2-body">
+        <span class="week-btn-inner">
+          <span class="week-num">W02</span>
+          <span class="week-head">
+            <span class="week-title">Question Answering: Tasks, Datasets &amp; Baselines</span>
+            <span class="week-tags-inline"><span class="tag tag-teal">Extractive QA · Generative QA</span><span class="tag tag-muted">EM/F1 · SQuAD</span></span>
+          </span>
+          <span class="week-chevron" aria-hidden="true">▼</span>
+        </span>
+      </button>
+      <div class="week-body" id="w2-body" role="region" aria-labelledby="w2-btn">
+        <div class="week-body-inner">
+          <div class="week-col">
+            <div class="week-col-label">Topic Summary</div>
+            <ul>
+              <li>Formalising extractive vs. generative QA</li>
+              <li>Dataset structure: SQuAD, TriviaQA, NaturalQuestions</li>
+              <li>Evaluation metrics: Exact Match (EM) and token-level F1</li>
+            </ul>
+          </div>
+          <div class="week-col">
+            <div class="week-col-label">Lab &amp; Project Tasks</div>
+            <ul>
+              <li>Implement baseline extractive QA model using <code>AutoModelForQuestionAnswering</code></li>
+              <li>Compare against a generative QA model (e.g., T5)</li>
+              <li>Submit report comparing EM/F1 and qualitative error analysis</li>
+            </ul>
+          </div>
+          <div class="week-col">
+            <div class="week-col-label">Key Concepts</div>
+            <div class="week-col-reading">
+              Span prediction · Seq2Seq generation · SQuAD 1.1/2.0 · EM/F1 computation · Qualitative error taxonomy<br><br>
+              <em>Deliverable:</em> Extractive vs. generative QA comparison report.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- W03 -->
+    <div class="week-group">
+      <button class="week-btn" type="button" id="w3-btn" aria-expanded="false" aria-controls="w3-body">
+        <span class="week-btn-inner">
+          <span class="week-num">W03</span>
+          <span class="week-head">
+            <span class="week-title">Retrieval-Augmented Generation (RAG) for QA</span>
+            <span class="week-tags-inline"><span class="tag tag-gold">RAG · FAISS</span><span class="tag tag-muted">SentenceTransformers · Dense Retrieval</span></span>
+          </span>
+          <span class="week-chevron" aria-hidden="true">▼</span>
+        </span>
+      </button>
+      <div class="week-body" id="w3-body" role="region" aria-labelledby="w3-btn">
+        <div class="week-body-inner">
+          <div class="week-col">
+            <div class="week-col-label">Topic Summary</div>
+            <ul>
+              <li>Retrieval-augmented generation: grounding answers in external corpora</li>
+              <li>Dense retrieval: bi-encoders, dot-product similarity</li>
+              <li>Retriever + generator pipeline architecture</li>
+            </ul>
+          </div>
+          <div class="week-col">
+            <div class="week-col-label">Lab &amp; Project Tasks</div>
+            <ul>
+              <li>Implement dense retrieval using FAISS and encode contexts with SentenceTransformers</li>
+              <li>Evaluate top-k retrieval accuracy and context recall</li>
+            </ul>
+          </div>
+          <div class="week-col">
+            <div class="week-col-label">Key Concepts</div>
+            <div class="week-col-reading">
+              Bi-encoders · FAISS indexing · Top-k retrieval · Context recall · Chunking strategies<br><br>
+              <em>Deliverable:</em> RAG pipeline with top-k accuracy and recall results.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- W04 -->
+    <div class="week-group">
+      <button class="week-btn" type="button" id="w4-btn" aria-expanded="false" aria-controls="w4-body">
+        <span class="week-btn-inner">
+          <span class="week-num">W04</span>
+          <span class="week-head">
+            <span class="week-title">Evaluating QA &amp; RAG Systems</span>
+            <span class="week-tags-inline"><span class="tag tag-teal">BERTScore · RAGAS</span><span class="tag tag-muted">Faithfulness · Error Analysis</span></span>
+          </span>
+          <span class="week-chevron" aria-hidden="true">▼</span>
+        </span>
+      </button>
+      <div class="week-body" id="w4-body" role="region" aria-labelledby="w4-btn">
+        <div class="week-body-inner">
+          <div class="week-col">
+            <div class="week-col-label">Topic Summary</div>
+            <ul>
+              <li>Lexical metrics: EM/F1 — strengths and limitations</li>
+              <li>Semantic metrics: BERTScore and embedding similarity</li>
+              <li>RAG-specific evaluation: faithfulness, answer relevance, context precision</li>
+            </ul>
+          </div>
+          <div class="week-col">
+            <div class="week-col-label">Lab &amp; Project Tasks</div>
+            <ul>
+              <li>Instrument RAG pipeline with RAGAS for automatic evaluation</li>
+              <li>Analyse incorrect predictions — classify error types: retrieval vs. generation</li>
+              <li>Prepare 1-page evaluation summary</li>
+            </ul>
+          </div>
+          <div class="week-col">
+            <div class="week-col-label">Key Concepts</div>
+            <div class="week-col-reading">
+              BERTScore · RAGAS faithfulness · Answer relevance · Context precision/recall · Error taxonomy<br><br>
+              <em>Deliverable:</em> 1-page evaluation summary with error classification table.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- W05 -->
+    <div class="week-group">
+      <button class="week-btn" type="button" id="w5-btn" aria-expanded="false" aria-controls="w5-body">
+        <span class="week-btn-inner">
+          <span class="week-num">W05</span>
+          <span class="week-head">
+            <span class="week-title">Conversational Systems: Pipeline &amp; End-to-End</span>
+            <span class="week-tags-inline"><span class="tag tag-gold">Task-Oriented Dialogue</span><span class="tag tag-muted">Rasa · ConvLab-3 · DST</span></span>
+          </span>
+          <span class="week-chevron" aria-hidden="true">▼</span>
+        </span>
+      </button>
+      <div class="week-body" id="w5-body" role="region" aria-labelledby="w5-btn">
+        <div class="week-body-inner">
+          <div class="week-col">
+            <div class="week-col-label">Topic Summary</div>
+            <ul>
+              <li>Task-oriented dialogue pipeline: NLU → DST → Policy → NLG</li>
+              <li>End-to-end neural dialogue systems</li>
+              <li>Slot-filling and belief state tracking</li>
+              <li>Evaluation: slot accuracy, task success rate, BLEU</li>
+            </ul>
+          </div>
+          <div class="week-col">
+            <div class="week-col-label">Lab &amp; Project Tasks</div>
+            <ul>
+              <li>Implement a basic task-oriented dialogue system using Rasa or ConvLab-3</li>
+              <li>Evaluate slot-filling accuracy and task success rate</li>
+              <li>Document system architecture and training procedure</li>
+            </ul>
+          </div>
+          <div class="week-col">
+            <div class="week-col-label">Key Concepts</div>
+            <div class="week-col-reading">
+              NLU · Dialogue State Tracking · Policy optimisation · NLG · Slot-filling · End-to-end models<br><br>
+              <em>Deliverable:</em> Dialogue system implementation + architecture documentation.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- W06 -->
+    <div class="week-group">
+      <button class="week-btn" type="button" id="w6-btn" aria-expanded="false" aria-controls="w6-body">
+        <span class="week-btn-inner">
+          <span class="week-num">W06</span>
+          <span class="week-head">
+            <span class="week-title">Multi-Agent Patterns for QA &amp; Dialogue</span>
+            <span class="week-tags-inline"><span class="tag tag-teal">Planner · Solver · Critic</span><span class="tag tag-muted">Loop-Guarding · Cost Tracking</span></span>
+          </span>
+          <span class="week-chevron" aria-hidden="true">▼</span>
+        </span>
+      </button>
+      <div class="week-body" id="w6-body" role="region" aria-labelledby="w6-btn">
+        <div class="week-body-inner">
+          <div class="week-col">
+            <div class="week-col-label">Topic Summary</div>
+            <ul>
+              <li>Planner / solver / critic agent frameworks</li>
+              <li>Coordination and communication in multi-agent LLMs</li>
+              <li>Loop-guarding: preventing infinite agent loops</li>
+              <li>Cost and compute tracking across agent calls</li>
+            </ul>
+          </div>
+          <div class="week-col">
+            <div class="week-col-label">Lab &amp; Project Tasks</div>
+            <ul>
+              <li>Extend system with a two-agent design: planner and solver</li>
+              <li>Implement loop-guarding and cost tracking</li>
+              <li>Evaluate accuracy and compute efficiency vs. single-agent baseline</li>
+            </ul>
+          </div>
+          <div class="week-col">
+            <div class="week-col-label">Key Concepts</div>
+            <div class="week-col-reading">
+              Multi-agent orchestration · Planner/solver patterns · Termination conditions · API cost tracking · Comparative evaluation<br><br>
+              <em>Deliverable:</em> Multi-agent system + comparison report vs. single-agent baseline.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── PROJECT TIMELINE ── -->
+<section id="project" class="section section-alt">
+  <div class="container">
+    <div class="section-label">04 — Project</div>
+    <h2 class="section-title">Cumulative Project<br><em>Timeline</em></h2>
+    <p class="project-intro">
+      Each week builds directly on the last. Your project is a single, continuously developed system —
+      not six isolated assignments. Below is the progression of deliverables from baseline to
+      multi-agent architecture.
+    </p>
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <div class="timeline-left">
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <div class="timeline-week">W01</div>
+        </div>
+        <div class="timeline-right">
+          <div class="timeline-title">Environment &amp; Baseline QA</div>
+          <div class="timeline-deliverable">Set up the full project environment. Run a pretrained, SQuAD-fine-tuned QA model on SQuAD and report EM/F1. Describe the preprocessing pipeline clearly.</div>
+          <div class="timeline-tags"><span class="tag tag-muted">Environment</span><span class="tag tag-gold">EM/F1 Baseline</span></div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-left">
+          <div class="timeline-dot timeline-dot--teal" aria-hidden="true"></div>
+          <div class="timeline-week">W02</div>
+        </div>
+        <div class="timeline-right">
+          <div class="timeline-title">Extractive vs. Generative QA Comparison</div>
+          <div class="timeline-deliverable">Implement and compare extractive (<code>AutoModelForQuestionAnswering</code>) and generative (T5) QA models on the same dataset. Submit a report with EM/F1 tables and qualitative error analysis.</div>
+          <div class="timeline-tags"><span class="tag tag-teal">Model Comparison</span><span class="tag tag-muted">Error Analysis</span></div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-left">
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <div class="timeline-week">W03</div>
+        </div>
+        <div class="timeline-right">
+          <div class="timeline-title">RAG Pipeline Implementation</div>
+          <div class="timeline-deliverable">Add a dense retrieval layer to your QA system using FAISS and SentenceTransformers. Evaluate top-k retrieval accuracy and context recall on your corpus.</div>
+          <div class="timeline-tags"><span class="tag tag-gold">RAG Pipeline</span><span class="tag tag-muted">Top-k Recall</span></div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-left">
+          <div class="timeline-dot timeline-dot--teal" aria-hidden="true"></div>
+          <div class="timeline-week">W04</div>
+        </div>
+        <div class="timeline-right">
+          <div class="timeline-title">Comprehensive Evaluation Report</div>
+          <div class="timeline-deliverable">Instrument your RAG pipeline with RAGAS. Classify prediction errors by type (retrieval failure vs. generation failure). Submit a 1-page evaluation summary.</div>
+          <div class="timeline-tags"><span class="tag tag-teal">RAGAS · BERTScore</span><span class="tag tag-muted">1-page Report</span></div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-left">
+          <div class="timeline-dot" aria-hidden="true"></div>
+          <div class="timeline-week">W05</div>
+        </div>
+        <div class="timeline-right">
+          <div class="timeline-title">Dialogue System Architecture</div>
+          <div class="timeline-deliverable">Implement a task-oriented dialogue system (Rasa or ConvLab-3). Evaluate slot-filling accuracy and task success. Document the system architecture and training procedure.</div>
+          <div class="timeline-tags"><span class="tag tag-gold">Dialogue System</span><span class="tag tag-muted">Slot Accuracy</span></div>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-left">
+          <div class="timeline-dot timeline-dot--teal" aria-hidden="true"></div>
+          <div class="timeline-week">W06</div>
+        </div>
+        <div class="timeline-right">
+          <div class="timeline-title">Multi-Agent Extension &amp; Final Comparison</div>
+          <div class="timeline-deliverable">Extend your system with a planner/solver two-agent design. Add loop-guarding and cost tracking. Report accuracy and compute efficiency relative to your Week 5 single-agent baseline.</div>
+          <div class="timeline-tags"><span class="tag tag-teal">Multi-Agent</span><span class="tag tag-gold">Final Report</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── ETHICS ── -->
+<section id="ethics" class="section">
+  <div class="container">
+    <div class="section-label">05 — Ethics</div>
+    <h2 class="section-title">Responsible AI &amp;<br><em>System Design</em></h2>
+    <div class="ethics-layout">
+      <div>
+        <p class="ethics-intro">
+          Building QA and conversational systems involves choices that carry real consequences —
+          for what information users receive, what answers are treated as authoritative, and
+          who benefits or is harmed by system failures. This course weaves ethical
+          considerations directly into each week's evaluation and design work.
+        </p>
+        <div class="ethics-items">
+          <div class="ethics-item fade-in">
+            <div class="ethics-item-header">
+              <div class="ethics-icon" aria-hidden="true">🎭</div>
+              <div class="ethics-title">Hallucination &amp; Factual Grounding</div>
+            </div>
+            <div class="ethics-desc">
+              QA and RAG systems can generate fluent but factually incorrect answers with high
+              confidence. We study RAG as a grounding mechanism, evaluate faithfulness explicitly
+              with RAGAS, and build error classification practices that distinguish retrieval
+              failures from generation failures.
+            </div>
+          </div>
+          <div class="ethics-item fade-in">
+            <div class="ethics-item-header">
+              <div class="ethics-icon" aria-hidden="true">⚠️</div>
+              <div class="ethics-title">Bias in Retrieved &amp; Generated Content</div>
+            </div>
+            <div class="ethics-desc">
+              Retrieval systems reflect the biases of their source corpora. Models inherit
+              training data biases that can surface in answers to sensitive questions.
+              Students are expected to include bias analysis in their error classification
+              reports and flag systematic demographic or topical gaps.
+            </div>
+          </div>
+          <div class="ethics-item fade-in">
+            <div class="ethics-item-header">
+              <div class="ethics-icon" aria-hidden="true">🔒</div>
+              <div class="ethics-title">Privacy in Dialogue Systems</div>
+            </div>
+            <div class="ethics-desc">
+              Conversational systems often handle sensitive user inputs. We discuss what data
+              should be logged vs. discarded, how dialogue state tracking can expose personal
+              information, and the responsibilities of developers building systems that
+              interact with real users.
+            </div>
+          </div>
+          <div class="ethics-item fade-in">
+            <div class="ethics-item-header">
+              <div class="ethics-icon" aria-hidden="true">🤖</div>
+              <div class="ethics-title">Safety in Multi-Agent Systems</div>
+            </div>
+            <div class="ethics-desc">
+              Multi-agent architectures introduce new failure modes: runaway loops, compounding
+              errors, uncontrolled API costs, and emergent behaviour that no single agent was
+              designed to produce. Loop-guarding and cost tracking are not just engineering
+              concerns — they are responsible deployment requirements.
+            </div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="ethics-visual">
+          <div class="ev-title">Responsible System Design Principles</div>
+          <div class="ev-principle">
+            <div class="ev-principle-icon" aria-hidden="true">✅</div>
+            <div class="ev-principle-text">
+              <div class="ev-principle-title">Factual Accuracy</div>
+              <div class="ev-principle-desc">Ground answers in verifiable sources; evaluate faithfulness explicitly</div>
+            </div>
+          </div>
+          <div class="ev-principle ev-principle--teal">
+            <div class="ev-principle-icon" aria-hidden="true">🔍</div>
+            <div class="ev-principle-text">
+              <div class="ev-principle-title ev-principle-title--teal">Transparency</div>
+              <div class="ev-principle-desc">Document system architecture, data sources, and known limitations</div>
+            </div>
+          </div>
+          <div class="ev-principle ev-principle--muted">
+            <div class="ev-principle-icon" aria-hidden="true">🛡️</div>
+            <div class="ev-principle-text">
+              <div class="ev-principle-title ev-principle-title--soft">Privacy</div>
+              <div class="ev-principle-desc">Minimise logging of user inputs; handle dialogue data responsibly</div>
+            </div>
+          </div>
+          <div class="ev-principle ev-principle--red">
+            <div class="ev-principle-icon" aria-hidden="true">🔁</div>
+            <div class="ev-principle-text">
+              <div class="ev-principle-title ev-principle-title--red">Safety &amp; Control</div>
+              <div class="ev-principle-desc">Implement termination conditions and cost limits in agentic systems</div>
+            </div>
+          </div>
+          <div class="ev-principle ev-principle--gold">
+            <div class="ev-principle-icon" aria-hidden="true">⚖️</div>
+            <div class="ev-principle-text">
+              <div class="ev-principle-title">Fairness</div>
+              <div class="ev-principle-desc">Identify and report systematic gaps in system performance across topics</div>
+            </div>
+          </div>
+          <div class="ev-footer">
+            <div class="ev-footer-label">Embedded in every report</div>
+            <div class="ev-footer-text">
+              Error classification · Bias flagging · Architecture documentation · Limitation statements
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script type="application/json" id="radar-config">
+{"labels": ["Python / PyTorch", "Transformers", "HuggingFace", "Eval Metrics", "Git / Repro", "Tech Writing"], "datasets": [{"label": "Recommended Entry Level", "data": [88, 72, 68, 55, 65, 50], "color": "gold", "fill": 0.1, "border": 0.7, "dashed": false}, {"label": "Expected Exit Level", "data": [92, 88, 90, 88, 82, 80], "color": "teal", "fill": 0.08, "border": 0.6, "dashed": true}]}
+</script>

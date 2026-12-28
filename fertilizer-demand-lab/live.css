@@ -1,0 +1,41 @@
+.lf{color:#173839;font:16px/1.55 system-ui,-apple-system,sans-serif;min-width:0;overflow-wrap:anywhere}
+.lf *{box-sizing:border-box}.lf fieldset{border:0;margin:0;padding:0;min-width:0}
+.lf .lf-card,.lf .lf-alert,.lf .lf-wait{padding:20px 22px;background:white;margin:0 0 16px;border:1px solid #dce7e5;border-radius:14px;box-shadow:0 2px 9px #17383905}
+.lf p,.lf .lf-foot{margin:7px 0 10px;color:#4c6368;font-size:15px;line-height:1.6}
+.lf a{color:#056557;font-weight:650;text-decoration:underline}
+.lf h2,.lf h3{margin:0;color:#143e3f;line-height:1.35;font-size:21px;letter-spacing:-.35px}
+.lf h3{font-size:19px;margin:6px 0 13px}
+.lf .lf-head,.lf .lf-actions,.lf .lf-examples{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.lf .lf-head>div:first-child{flex:1 1 320px}.lf .lf-actions{justify-content:start;gap:8px;align-items:flex-end}
+.lf .lf-bar{margin-bottom:14px;font-size:14px}.lf .lf-bar b{color:#416466}
+.lf summary{color:#135449;font-size:15px;font-weight:600;cursor:pointer;line-height:1.5}
+.lf .lf-config summary b{margin-left:14px;color:#04695e;font-size:14px}
+.lf .lf-config{padding:14px 19px}
+.lf .lf-btn,.lf .lf-examples button{padding:10px 16px;border-radius:9px;font:600 14px/1.4 system-ui;cursor:pointer;background:white;border:1px solid #bfd5d3;color:#175750}
+.lf .lf-primary{color:white;background:#086f63;border-color:#086f63}
+.lf .lf-btn:hover,.lf .lf-examples button:hover{background:#e8f6ef;color:#124e45;border-color:#0d776b}
+.lf :disabled{cursor:wait;opacity:.75}.lf :focus-visible{outline:3px solid #32a28d;outline-offset:2px}
+.lf .lf-fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.lf label{display:grid;gap:5px;font-size:14px;font-weight:600;color:#375858;min-width:0}
+.lf input,.lf select,.lf textarea{background:#fff;color:#17383d;max-width:100%;min-width:0;width:100%;padding:10px 12px;border:1px solid #bdd2d1;border-radius:8px;font:400 15px/1.4 system-ui;height:auto}
+.lf select{appearance:none;padding-right:32px;background-image:linear-gradient(45deg, transparent 50%, #355 50%),linear-gradient(135deg, #355 50%, transparent 50%);background-position:calc(100% - 16px) 51%,calc(100% - 11px) 51%;background-size:5px 5px;background-repeat:no-repeat}
+.lf textarea{font-size:16px;resize:vertical;margin:6px 0;min-height:92px}
+.lf form{margin-top:16px}
+.lf .lf-examples{justify-content:flex-start;margin-top:16px;gap:8px}
+.lf .lf-examples button{font-weight:500;font-size:14px;text-align:left;background:#f3f8f6}
+.lf .lf-alert{background:#fff4e6;color:#773e0d}.lf .lf-wait,.lf .lf-summary{background:#e9f6ef;color:#174e40}
+.lf .lf-summary,.lf .lf-prompt{padding:14px 16px;font-weight:600;border-radius:9px}
+.lf .lf-prompt{margin-bottom:16px;background:#eff4f8;color:#2d4756}
+.lf .lf-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0}
+.lf .lf-grid>div{background:#eff7f4;padding:14px;border-radius:10px;color:#234944;min-width:0}
+.lf .lf-grid span,.lf .lf-kicker{font-size:14px;color:#436362}.lf .lf-grid strong{display:block;font-size:clamp(17px,1.54vw,23px);font-weight:700;font-variant-numeric:tabular-nums}
+.lf .lf-scroll{overflow:auto;max-height:440px;margin:15px 0;max-width:100%}
+.lf .lf-scroll table{width:100%;border-collapse:collapse;min-width:0;white-space:normal;font-size:14px;color:#183c43}
+.lf .lf-scroll td,.lf .lf-scroll th{font-size:14px;text-align:right;padding:11px 12px;border-bottom:1px solid #e3eeec;font-variant-numeric:tabular-nums;white-space:nowrap}
+.lf .lf-scroll th{position:sticky;top:0;z-index:1;background:#f1f6f6;color:#395a5d;text-transform:none;letter-spacing:0}
+.lf .lf-scroll :is(td,th):first-child{text-align:left;white-space:normal;min-width:172px}
+.lf .lf-scroll td:last-child{max-width:380px;white-space:normal;min-width:100px}
+.lf .lf-small{white-space:normal;min-width:235px;font-size:14px;padding:6px 0;color:#496668}
+@media(max-width:930px){.lf .lf-grid,.lf .lf-fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.lf .lf-card,.lf .lf-config{padding:15px}.lf .lf-fields{grid-template-columns:1fr}.lf .lf-grid>div{padding:10px}.lf .lf-btn{padding:10px 12px}.lf input,.lf select{font-size:16px}.lf .lf-config summary b{display:block;margin-left:0}}
+@media print{.lf .lf-scroll{max-height:none;overflow:visible}.lf .lf-btn,.lf .lf-examples,.lf form{display:none}}
