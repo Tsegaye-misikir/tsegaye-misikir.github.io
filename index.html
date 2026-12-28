@@ -40,6 +40,7 @@ body_class: home
         <div class="hero-links btn-group">
           <a href="/publications.html" class="btn btn-primary">Publications {% include icon.html name="arrow-right" size="14" %}</a>
           <a href="#contact" class="btn btn-outline">Get in touch</a>
+          <a href="/livestockwatch/" class="btn btn-outline"{{ ext }}>LivestockWatch demo <span aria-hidden="true">↗</span>{{ newtab }}</a>
         </div>
       </div>
 
@@ -478,6 +479,11 @@ body_class: home
           </ul>
         </div>
       </div>
+      <details class="disclosure lw-embed">
+        <summary>Try LivestockWatch on this page</summary>
+        <iframe src="/livestockwatch/" title="LivestockWatch Ethiopia interactive dashboard with synthetic data"
+                loading="lazy" width="100%" height="720"></iframe>
+      </details>
     </article>
 
     <article class="highlight-card" id="fertilizer-demand-lab" aria-labelledby="fertilizer-demand-lab-title">

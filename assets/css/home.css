@@ -387,3 +387,18 @@
   .hero { min-height: 0; }
   .hero-deco, .hero-deco2, .hero-grid-lines, .terminal { display: none; }
 }
+
+/* Keep the demonstration inside its existing project card. */
+.lw-embed { border-top: 1px solid var(--line-strong); }
+.lw-embed > summary::before { flex-shrink: 0; }
+.lw-embed iframe {
+  display: block; width: 100%; border: 0; border-radius: 6px;
+  height: clamp(480px, 78vh, 850px);
+  height: clamp(480px, 78svh, 850px);
+  background: #f4f6f2; color-scheme: light;
+}
+@media (max-width: 700px) {
+  #livestockwatch { margin-inline: calc(1rem - var(--gutter)); }
+  .lw-embed[open] iframe { margin-inline: -1rem; width: calc(100% + 2rem); }
+}
+@media print { .lw-embed { display: none; } }
