@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  // Only the language controls and the enquiry form run on this page.
+  // Public landing page controls and the pilot enquiry form.
   const form = document.getElementById('pilot-request');
   const fields = form.querySelector('fieldset');
   const status = document.getElementById('pilot-status');
@@ -55,9 +55,125 @@
     if (query.searchParams.has('lang')) {
       const url = new URL(location.href);
       url.searchParams.set('lang', lang);
-      history.replaceState(null, '', url);
+      try { history.replaceState(null, '', url); } catch {}
     }
   });
+  // The three review panels are an entirely fictional, prewritten example.
+  const menu = document.querySelector('.menu');
+  const nav = document.getElementById('navigation');
+  const small = matchMedia('(max-width: 1000px)');
+  const destinations = Array.from(nav.querySelectorAll('a'));
+  const sections = destinations.map(link => document.querySelector(link.hash));
+  function showMenu(open) {
+    menu.setAttribute('aria-expanded', String(open));
+    menu.querySelector('use').setAttribute('href', open ? '#close' : '#bars');
+  }
+  menu.hidden = false;
+  menu.addEventListener('click', () => showMenu(menu.getAttribute('aria-expanded') !== 'true'));
+  function closeOutside(event) {
+    if (!menu.contains(event.target) && !nav.contains(event.target)) showMenu(false);
+  }
+  document.addEventListener('click', closeOutside);
+  document.addEventListener('focusin', closeOutside);
+  document.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+      showMenu(false);
+      menu.focus();
+    }
+  });
+  nav.addEventListener('click', event => {
+    if (event.target.closest('a')) showMenu(false);
+  });
+  function updateNav() {
+    const anchor = location.hash;
+    let current = 0;
+    // On wide screens About and FAQ occupy the same row.
+    sections.forEach((section, i) => {
+      if (section.getBoundingClientRect().top < 155 && (i !== 3 || anchor === '#faq' || matchMedia('(max-width: 880px)').matches)) current = i;
+    });
+    destinations.forEach((link, i) => {
+      if (current === i) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  let frame;
+  function scheduleNav() {
+    if (!frame) frame = requestAnimationFrame(() => { updateNav(); frame = null; });
+  }
+  addEventListener('scroll', scheduleNav, {passive: true});
+  addEventListener('resize', () => { if (!small.matches) showMenu(false); scheduleNav(); });
+  addEventListener('hashchange', scheduleNav);
+  addEventListener('load', scheduleNav);
+  scheduleNav();
+
+  const tabs = Array.from(document.querySelectorAll('.step'));
+  const panels = tabs.map(tab => document.querySelector(tab.hash));
+  const group = document.querySelector('.steps');
+  const stacked = matchMedia('(min-width: 881px)');
+  group.setAttribute('role', 'tablist');
+  function orient() {
+    group.setAttribute('aria-orientation', stacked.matches ? 'vertical' : 'horizontal');
+  }
+  orient();
+  stacked.addEventListener('change', orient);
+  function activate(i) {
+    tabs.forEach((tab, n) => {
+      tab.tabIndex = n === i ? 0 : -1;
+      tab.setAttribute('aria-selected', String(n === i));
+      panels[n].hidden = n !== i;
+    });
+  }
+  tabs.forEach((tab, i) => {
+    const panel = panels[i];
+    tab.setAttribute('role', 'tab');
+    tab.setAttribute('aria-controls', panel.id);
+    panel.setAttribute('role', 'tabpanel');
+    panel.tabIndex = 0;
+    tab.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      activate(i);
+    });
+    tab.addEventListener('keydown', event => {
+      if (event.altKey || event.ctrlKey || event.metaKey) return;
+      const next = stacked.matches ? 'ArrowDown' : 'ArrowRight';
+      const prev = stacked.matches ? 'ArrowUp' : 'ArrowLeft';
+      let target = i;
+      switch (event.key) {
+        case next: target = (i + 1) % tabs.length; break;
+        case prev: target = (i + tabs.length - 1) % tabs.length; break;
+        case 'Home': target = 0; break;
+        case 'End': target = tabs.length - 1; break;
+        case ' ': case 'Enter': break;
+        default: return;
+      }
+      event.preventDefault();
+      activate(target);
+      tabs[target].focus({preventScroll: true});
+    });
+  });
+  function showTarget() {
+    const i = tabs.findIndex(tab => tab.hash === location.hash);
+    if (i !== -1) {
+      activate(i);
+      group.scrollIntoView({block: 'start'});
+    }
+  }
+  activate(0);
+  addEventListener('hashchange', showTarget);
+  showTarget();
+  const preferred = document.getElementById('pilot-language');
+  let explicitLanguage = false;
+  preferred.addEventListener('change', () => { explicitLanguage = true; });
+  function matchLanguage() {
+    if (!explicitLanguage) preferred.value = lang === 'am' ? 'Amharic' : 'English';
+  }
+  matchLanguage();
+  buttons.forEach(btn => btn.addEventListener('click', () => {
+    matchLanguage();
+    scheduleNav();
+  }));
+
   function showPrivacy() { if (location.hash === '#privacy') document.getElementById('privacy').open = true; }
   document.querySelector('.pilot-privacy').addEventListener('click', () => { document.getElementById('privacy').open = true; });
   addEventListener('hashchange', showPrivacy);
@@ -93,6 +209,7 @@
       }
       payload[name] = value;
     }
+    payload.language = preferred.value;
     if (!navigator.onLine) { render('offline'); status.focus(); return; }
     render('pending');
     const abort = new AbortController();
@@ -105,7 +222,7 @@
       });
       const result = await response.json();
       if (/activat|verif(?:y|ication)/i.test(result?.message || '')) render('unavailable');
-      else if (response.ok && [true, 'true'].includes(result?.success)) { form.reset(); render('sent'); }
+      else if (response.ok && [true, 'true'].includes(result?.success)) { form.reset(); explicitLanguage = false; matchLanguage(); render('sent'); }
       else render('failed');
     } catch {
       render('failed');
