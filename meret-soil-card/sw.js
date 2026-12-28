@@ -1,5 +1,5 @@
 // This worker is scoped to the Meret directory. Cache only the listed public examples.
-const version = '5cf7efb68c32c2bf';
+const version = '599eda0a9464a5a0';
 const prefix = 'meret-soil-card-static-';
 const name = prefix + version;
 const root = self.registration.scope;
@@ -18,6 +18,8 @@ self.addEventListener('fetch', event => {
   const request = event.request;
   if (request.method !== 'GET') return;
   const url = new URL(request.url);
+  // The field session controls its own cache and navigation.
+  if (url.pathname.startsWith(new URL('./field/', root).pathname)) return;
   const page = request.mode === 'navigate' && url.origin === self.location.origin &&
     (url.pathname === new URL(root).pathname || url.pathname === new URL('index.html',root).pathname);
   if (!page && !files.has(url.href)) return;

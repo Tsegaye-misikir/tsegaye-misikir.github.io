@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="meret-form" content="public-enroll-v1">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#143e32">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; connect-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+  <title>Offline registration · Meret Soil Card public demo</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#f5f7f4;color:#143e32;font:16px/1.45 system-ui,sans-serif}
+    main{max-width:38rem;margin:auto;padding:1.1rem 1rem 2rem}
+    header{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap;font-size:.9rem}
+    header strong{display:flex;align-items:center;gap:.45rem}
+    header span{background:#e1ede4;border-radius:2rem;padding:.25rem .75rem;font-weight:600}
+    h1{margin:1.25rem 0 .4rem;font-size:clamp(1.65rem,5vw,2.1rem);line-height:1.15;letter-spacing:-.04em}
+    p{margin:0;color:#465e54}
+    form{background:#fff;border:1px solid #d7e3da;border-radius:1.1rem;margin:1rem 0;padding:clamp(.9rem,4vw,1.4rem)}
+    fieldset{min-width:0;padding:0;margin:0;border:0}
+    fieldset+fieldset{margin-top:1.15rem}
+    legend{font-size:1.02rem;font-weight:700;margin-bottom:.7rem;padding:0}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
+    .full{grid-column:1/-1}
+    label{font-size:.88rem;font-weight:600;min-width:0}
+    input,select,button{font:inherit;font-size:1rem;color:inherit}
+    input:not([type=checkbox]),select{display:block;width:100%;min-height:3rem;margin-top:.3rem;padding:.62rem;background:#fff;border:1px solid #a2b8ac;border-radius:.65rem;font-weight:400}
+    .check{display:flex;gap:.65rem;align-items:start;min-height:2.75rem;font-weight:400;padding:.35rem 0}
+    input[type=checkbox]{width:1.25rem;height:1.25rem;flex:none;margin:.05rem 0;accent-color:#19664b}
+    button{background:#19664b;color:white;border-radius:.75rem;font-weight:650;border:0;min-height:3.15rem;width:100%;cursor:pointer;margin-top:.65rem}
+    button:disabled{opacity:.6;cursor:default}
+    a{display:inline-flex;align-items:center;min-height:2.75rem;color:#155a43;text-underline-offset:.2em;font-weight:650}
+    :focus-visible{outline:3px solid #ba7113;outline-offset:3px}
+    #notice:not(:empty){padding:.75rem;border-radius:.6rem;background:#e6f4eb;color:#143e32;margin-top:.8rem}
+    #notice.error:not(:empty){background:#fff0e4;color:#783611}
+    footer{font-size:.94rem}
+    @media(max-width:350px){.grid{grid-template-columns:1fr}}
+  </style>
+  <script defer src="./offline.js" integrity="sha384-R10aQKCpe8od3oaCG1oI6Cgm/QH1MWsD5JGKOj9E3y0nL/ruKPaW+Wa6T1v0ZZig"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <strong><svg aria-hidden="true" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18C1 7 12 5 21 3c0 12-6 18-15 15M3 21l12-11M10 14v-4"/></svg>Meret Soil Card</strong>
+      <span>Public demo · Synthetic data</span>
+    </header>
+    <h1>Offline registration draft</h1>
+    <p>Use fictional codes and simulated plot data only. Never enter real farmer details. Drafts stay in this browser until you sync or delete them. Other people using this browser can see them.</p>
+    <form id="enroll" autocomplete="off">
+      <fieldset>
+        <legend>Farmer</legend>
+        <div class="grid">
+          <label>Cooperative
+            <select name="coop" required><option value="">Choose</option><option>A</option><option>B</option></select>
+          </label>
+          <label>Member code
+            <input name="member" maxlength="4" inputmode="numeric" pattern="(?!0000)[0-9]{4}" placeholder="0001" title="Four digits from 0001 to 9999" required>
+          </label>
+          <label class="full">Preferred language
+            <select name="language" required>
+              <option value="">Choose a language</option>
+              <option value="am">Amharic · አማርኛ</option>
+              <option value="om">Afaan Oromoo</option>
+              <option value="en">English</option>
+            </select>
+          </label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>First plot</legend>
+        <div class="grid">
+          <label>Plot code
+            <input name="plot" maxlength="2" inputmode="numeric" pattern="(?!00)[0-9]{2}" placeholder="01" title="Two digits from 01 to 99" required>
+          </label>
+          <label>Block code
+            <input name="block" maxlength="2" inputmode="numeric" pattern="0[1-9]|1[0-2]" placeholder="01" title="Two digits from 01 to 12" required>
+          </label>
+          <label>Area (ha)
+            <input name="area" type="number" inputmode="decimal" min="0.01" max="20" step="0.01" placeholder="0.50" required>
+          </label>
+          <label>Crop
+            <select name="crop" required>
+              <option value="">Choose</option><option value="maize">Maize</option>
+              <option value="teff">Teff</option><option value="wheat">Wheat</option>
+              <option value="sorghum">Sorghum</option><option value="barley">Barley</option>
+              <option value="bean">Bean</option>
+            </select>
+          </label>
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend>Simulated consent</legend>
+        <label class="check"><input type="checkbox" name="consent" required>I confirm the fictional farmer agreed to registration and to saving this plot record on this device.</label>
+        <label class="check"><input type="checkbox" name="trial">The fictional farmer also agreed to join the trial (optional).</label>
+      </fieldset>
+      <button type="submit" id="save" disabled>Save draft on this device</button>
+      <noscript>Enable JavaScript to save a draft on this device.</noscript>
+      <p role="status" id="notice" tabindex="-1"></p>
+    </form>
+    <footer>
+      <p id="connection" role="status">When connected, return to the register to review and sync each draft manually.</p>
+      <a href="./">Back to the register for manual sync</a>
+      <p id="cacheStatus" role="status"></p>
+    </footer>
+  </main>
+</body>
+</html>
