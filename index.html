@@ -461,17 +461,19 @@ body_class: home
           <p class="section-label">Crop–livestock and pastoral systems</p>
           <h3 class="highlight-title" id="livestockwatch-title"><a href="/livestockwatch/"{{ ext }}>LivestockWatch <em>Ethiopia</em>{{ newtab }}</a></h3>
           <p class="highlight-desc">
-            Where might livestock feed run short, and how much could nearby districts supply?
-            Explore pasture, water and market conditions in 48 sample locations across Ethiopia.
-            Compare four-, eight- and twelve-week forecasts and see how changes in rainfall, herd size or feed prices affect local needs.
+            Explore satellite estimates of greenness on potential grazing land at 48 sample locations across Ethiopia.
+            Compare historical rainfall and temperature, then use the livestock simulator to test how changes in rainfall, herd size or prices affect feed needs.
           </p>
           <a class="btn btn-primary btn-sm" href="/livestockwatch/"{{ ext }} aria-describedby="livestockwatch-note">Open LivestockWatch{{ newtab }}</a>
           <p class="highlight-desc" id="livestockwatch-note">
-            Independent interactive research demo. All indicators and forecasts are synthetic and have no field validation.
+            This research demo uses dated NASA and World Food Programme environmental data. Livestock figures and feed forecasts are synthetic and have no field validation.
           </p>
         </div>
         <div>
           <ul class="highlight-topics">
+            <li><a class="text-link highlight-link" href="/livestockwatch/#satellite"{{ ext }}>Inspect satellite pasture maps{{ newtab }}</a></li>
+            <li><a class="text-link highlight-link" href="/livestockwatch/#climate"{{ ext }}>Compare monthly climate records since 2001{{ newtab }}</a></li>
+            <li><a class="text-link highlight-link" href="/livestockwatch/#history"{{ ext }}>Explore vegetation trends by zone and region{{ newtab }}</a></li>
             <li><a class="text-link highlight-link" href="/livestockwatch/#forecast"{{ ext }}>Explore feed forecasts and their uncertainty{{ newtab }}</a></li>
             <li><a class="text-link highlight-link" href="/livestockwatch/#scenarios"{{ ext }}>Test a rainfall or market shock{{ newtab }}</a></li>
             <li><a class="text-link highlight-link" href="/livestockwatch/#allocation"{{ ext }}>Review a simulated feed distribution plan{{ newtab }}</a></li>
@@ -481,7 +483,7 @@ body_class: home
       </div>
       <details class="disclosure lw-embed">
         <summary>Try LivestockWatch on this page</summary>
-        <iframe src="/livestockwatch/" title="LivestockWatch Ethiopia interactive dashboard with synthetic data"
+        <iframe src="/livestockwatch/" title="LivestockWatch Ethiopia satellite and climate dashboard with a separate livestock simulation"
                 loading="lazy" width="100%" height="720"></iframe>
       </details>
     </article>
