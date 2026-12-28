@@ -39,7 +39,7 @@
   function select(value) {
     lang = value === 'am' ? 'am' : 'en';
     document.documentElement.lang = lang;
-    document.title = lang === 'am' ? 'ኢፒዋች ኢትዮጵያ · የግል ማሳያ ይጠይቁ' : title;
+    document.title = lang === 'am' ? 'ኢፒዋች ኢትዮጵያ · ሳምንታዊ የበሽታ ክትትል' : title;
     for (const [el, en] of texts) el.textContent = lang === 'am' ? el.dataset.am : en;
     for (const [el, en] of labels) el.setAttribute('aria-label', lang === 'am' ? el.dataset.label : en);
     for (const btn of buttons) btn.setAttribute('aria-pressed', String(btn.dataset.lang === lang));
@@ -52,7 +52,7 @@
   for (const btn of buttons) btn.addEventListener('click', () => {
     select(btn.dataset.lang);
     try { localStorage.setItem(key, lang); } catch {}
-    if (query.searchParams.has('lang')) {
+    {
       const url = new URL(location.href);
       url.searchParams.set('lang', lang);
       try { history.replaceState(null, '', url); } catch {}
@@ -86,10 +86,10 @@
   });
   function updateNav() {
     const anchor = location.hash;
-    let current = 0;
+    let current = -1;
     // On wide screens About and FAQ occupy the same row.
     sections.forEach((section, i) => {
-      if (section.getBoundingClientRect().top < 155 && (i !== 3 || anchor === '#faq' || matchMedia('(max-width: 880px)').matches)) current = i;
+      if (section.getBoundingClientRect().top < 155 && (section.id!=='faq' || anchor==='#faq' || matchMedia('(max-width: 880px)').matches)) current = i;
     });
     destinations.forEach((link, i) => {
       if (current === i) link.setAttribute('aria-current', 'location');
@@ -210,6 +210,7 @@
       payload[name] = value;
     }
     payload.language = preferred.value;
+    payload.topic = document.getElementById('pilot-topic').value;
     if (!navigator.onLine) { render('offline'); status.focus(); return; }
     render('pending');
     const abort = new AbortController();
@@ -231,6 +232,142 @@
       status.focus();
     }
   });
+  // Public demonstration. Precomputed totals for invented places only.
+  const samples = [[[[9,85],[10,103],[10,120],[8,96]],[[10,44],[10,58],[10,45],[10,39]],[[10,91],[9,88],[10,79],[9,65]],[[10,72],[10,110],[10,92],[10,98]],[[10,123],[9,84],[10,82],[10,91]],[[10,105],[10,112],[9,102],[9,85]],[[9,126],[10,112],[8,104],[10,97]],[[9,84],[10,100],[10,133],[10,99]],[[9,84],[10,79],[10,85],[10,112]],[[10,100],[10,130],[10,86],[10,119]],[[10,115],[10,151],[10,95],[9,105]],[[10,137],[10,106],[10,92],[10,120]]],[[[10,15],[9,15],[10,20],[10,16]],[[9,15],[9,11],[9,14],[10,15]],[[10,10],[10,12],[8,8],[10,13]],[[10,7],[8,6],[10,6],[8,6]],[[10,12],[10,12],[10,15],[10,15]],[[10,7],[10,10],[10,8],[10,9]],[[10,6],[10,5],[10,5],[9,5]],[[9,24],[10,22],[9,17],[10,20]],[[10,15],[9,13],[9,15],[10,13]],[[9,24],[10,28],[8,14],[10,26]],[[8,9],[10,13],[10,14],[10,13]],[[10,17],[10,18],[10,14],[9,12]]],[[[10,4],[8,3],[10,3],[9,3]],[[10,3],[9,3],[10,4],[10,3]],[[10,9],[8,7],[9,8],[8,11]],[[10,15],[8,11],[10,16],[10,13]],[[9,6],[9,7],[10,8],[10,6]],[[9,3],[10,2],[10,3],[10,2]],[[10,4],[9,5],[9,4],[10,5]],[[10,8],[9,7],[9,8],[10,8]],[[8,4],[10,6],[9,5],[8,3]],[[10,13],[10,14],[10,13],[10,12]],[[9,2],[8,2],[10,3],[10,2]],[[10,7],[9,5],[10,5],[9,4]]]];
+  const $ = id => document.getElementById(id);
+  const label = (en, am) => lang === 'am' ? am : en;
+  const points = [...document.querySelectorAll('[data-point]')];
+  const weeks = [...document.querySelectorAll('[data-week]')];
+  const tools = [...document.querySelectorAll('[data-tool]')];
+  function element(tag, text, cls) {
+    const el = document.createElement(tag);
+    el.textContent = text;
+    if (cls) el.className = cls;
+    return el;
+  }
+  const locationName = i => label('Woreda ', 'ወረዳ ') + 'ABCDEFGHIJKL'[i];
+  const weekName = i => label('Week ', 'ሳምንት ') + (21+i);
+  let week = 3, timer;
+  const district = $('district'), condition = $('condition'), play = $('animate');
+  function updateAtlas() {
+    const dataset = samples[condition.value];
+    const id = +district.value;
+    const series = dataset[id], [sent,cases] = series[week];
+    const disease = condition.selectedOptions[0].textContent;
+    weeks.forEach((btn,i)=>btn.setAttribute('aria-pressed',String(i===week)));
+    points.forEach((btn,i)=>{
+      const [submits, total] = dataset[i][week];
+      btn.dataset.missing = 10 - submits;
+      btn.setAttribute('aria-pressed',String(id===i));
+      const description=locationName(i)+label(', '+submits+' of 10 reports, '+total+' cases','፣ ከ10 ሪፖርቶች '+submits+' ደርሰዋል፣ '+total+' ታማሚዎች');
+      btn.title=description;btn.setAttribute('aria-label',description);
+    });
+    play.setAttribute('aria-label',timer ? label('Pause weeks','አቁም') : label('Play weeks','ሳምንታትን አጫውት'));
+    play.querySelector('use').setAttribute('href',timer?'#pause':'#play');
+    $('chosen').textContent = disease+' · '+weekName(week);
+    const summary=$('summary');
+    const a=element('div',''), b=element('div','');
+    a.append(element('b',cases),element('span',label('Reported cases','የተመዘገቡ ታማሚዎች')));
+    b.append(element('b',sent*10+'%'),element('span',label(sent+' of 10 reports','ከ10 ሪፖርቶች '+sent+' ደርሰዋል')));
+    summary.replaceChildren(element('span',locationName(id)+' · '+disease+' · '+weekName(week),'sr'),a,b);
+    const bars=$('columns'), max=Math.max(1,...series.map(r=>r[1]));
+    bars.replaceChildren();
+    series.forEach(([reported,v],i)=>{
+      const btn=element('button','');
+      btn.type='button';btn.setAttribute('aria-pressed',String(i===week));
+      btn.setAttribute('aria-label',weekName(i)+label(', '+v+' cases, '+reported+' reports','፣ '+v+' ታማሚዎች፣ '+reported+' ሪፖርቶች'));
+      const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+      svg.setAttribute('viewBox','0 0 80 53');svg.setAttribute('aria-hidden','true');
+      const rect=document.createElementNS(svg.namespaceURI,'rect');
+      const h=Math.max(0,Math.round(v/max*53));
+      for (const [k,n] of Object.entries({height:h,y:53-h,x:0,width:80,rx:3}))rect.setAttribute(k,n);
+      svg.appendChild(rect);
+      btn.append(element('strong',v),svg,element('span',label('W','ሳ')+(21+i)));
+      btn.addEventListener('click',()=>{stop();week=i;updateAtlas();bars.children[i].focus({preventScroll:true})});
+      bars.append(btn);
+    });
+    let start=id<6?0:6;
+    let siteTotal=0,regionCount=0;
+    for (let n=start;n<start+6;n++) {
+      siteTotal+=dataset[n][week][0];regionCount+=dataset[n][week][1];
+    }
+    const region=start ? 'II':'I';
+    $('region').replaceChildren(element('b',label('Sample region ','የናሙና ክልል ')+region+' · '+(start?'G–L':'A–F')),element('span',label(regionCount+' cases · '+siteTotal+'/60 reports',regionCount+' ታማሚዎች · '+siteTotal+'/60 ሪፖርቶች')));
+  }
+  function stop() {clearInterval(timer);timer=null}
+  for(const el of [condition,district])el.addEventListener('change',()=>{stop();updateAtlas()});
+  points.forEach((btn,i)=>btn.addEventListener('click',()=>{stop();district.value=i;updateAtlas()}));
+  weeks.forEach((btn,i)=>btn.addEventListener('click',()=>{stop();week=i;updateAtlas()}));
+  play.addEventListener('click',()=>{
+    if(timer)stop();
+    else {
+      if(week===3)week=0;
+      timer=setInterval(()=>{week++;if(week===3)stop();updateAtlas()},1900);
+    }
+    updateAtlas();
+  });
+  document.addEventListener('visibilitychange',()=>{if(document.hidden && timer){stop();updateAtlas()}});
+  tools.forEach((btn,i)=>btn.addEventListener('click',()=>{
+    tools.forEach((b,n)=>{b.setAttribute('aria-pressed',String(i===n));$('tool-'+n).hidden=i!==n});
+    if(matchMedia('(max-width: 680px)').matches && $('tool-'+i).getBoundingClientRect().top>innerHeight-125)
+      $('tool-'+i).parentElement.scrollIntoView({block:'nearest'});
+  }));
+  function whatIf(){
+    const x=+$('late').value, total=x+96;
+    const pct=Number(((total-120)/1.2).toFixed(1));
+    $('scenario').textContent='96 + '+x+' = '+total+'   ·   '+(pct>0?'+':'')+pct+label('% vs week 23','% ከ23ኛው ሳምንት ጋር ሲነጻጸር');
+  }
+  $('late').addEventListener('input',whatIf);
+  for (const link of document.querySelectorAll('a[href="#pilot-request"]')) {
+    link.addEventListener('click',()=>{ $('pilot-topic').selectedIndex=+(link.dataset.intent||0); });
+  }
+  function localizeExtras(){updateAtlas();whatIf();renderExtra();}
+  buttons.forEach(btn=>btn.addEventListener('click',localizeExtras));
+
+  const asks=[...document.querySelectorAll('[data-ask]')];
+  asks.forEach((btn,i)=>btn.addEventListener('click',()=>{
+    asks.forEach((b,n)=>{b.setAttribute('aria-pressed',String(i===n));$('answer-'+n).hidden=i!==n});
+  }));
+  const search=$('find-indicator');
+  const options=[...document.querySelectorAll('#indicators [data-token]')];
+  function filter(){
+    const q=search.value.trim().toLowerCase();
+    let n=0;
+    options.forEach(el=>{el.hidden=!el.dataset.token.includes(q);if(!el.hidden)n++});
+    $('count').textContent=n ? label(n+' of '+options.length+' examples', 'ከ'+options.length+' ምሳሌዎች '+n+' ተገኝተዋል') : label('No matches. Try a different name.', 'አልተገኘም። ሌላ ስም ይሞክሩ።');
+  }
+  search.addEventListener('input',filter);
+  document.querySelectorAll('[data-disease]').forEach(link=>link.addEventListener('click',()=>{
+    stop();condition.value=link.dataset.disease;week=3;updateAtlas();
+  }));
+  const player=$('tour-player'), start=$('start-tour');
+  const mediaRoot='media/';
+  function renderExtra(){
+    filter();
+    document.querySelectorAll('[data-file]').forEach(a=>{
+      const f=a.dataset.file;
+      a.href=mediaRoot+(f==='benchmark'?'benchmark.csv':f+'-'+lang+(f==='tour'?'.mp4':'.pdf'));
+    });
+    const src=mediaRoot+'tour-'+lang+'.mp4';
+    if(player.getAttribute('src')!==src){
+      player.pause();
+      player.setAttribute('src',src);
+      player.hidden=true;start.hidden=false;
+    }
+    const canonical=document.querySelector('[rel="canonical"]');
+    canonical.href='https://epiwatch-ethiopia.amplify.app/'+(lang==='am'?'?lang=am':'');
+    document.querySelector('meta[name="description"]').content=label('Check fictional weekly reports on a map of Ethiopia, compare forecasts and explore a proposed EpiWatch pilot.','በኢትዮጵያ ካርታ ላይ ምናባዊ ሳምንታዊ ሪፖርቶችን ይመልከቱ፣ ትንበያዎችን ያነጻጽሩ፣ የኢፒዋችን የሙከራ ዕቅድ ይወቁ።');
+  }
+  start.addEventListener('click',async ()=>{
+    start.hidden=true;player.hidden=false;player.focus({preventScroll:true});
+    try{await player.play()}catch{if(player.error)$('tour').querySelector('details').open=true}
+  });
+  player.addEventListener('error',()=>{if(!player.hidden)$('tour').querySelector('details').open=true});
+  for(const a of document.querySelectorAll('.reply a,.tool-results a,.map-readout a,.snapshot')){
+    a.addEventListener('click',()=>{if(a.hash==='#review')activate(0);else if(a.hash===location.hash)showTarget()});
+  }
+
+  localizeExtras();
   // Only update an existing worker for this directory. New visitors do not install one.
   if ('serviceWorker' in navigator) {
     const base = new URL('./', location.href);
