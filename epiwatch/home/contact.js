@@ -356,7 +356,9 @@
     }
     const canonical=document.querySelector('[rel="canonical"]');
     canonical.href='https://epiwatch-ethiopia.amplify.app/'+(lang==='am'?'?lang=am':'');
-    document.querySelector('meta[name="description"]').content=label('Check fictional weekly reports on a map of Ethiopia, compare forecasts and explore a proposed EpiWatch pilot.','በኢትዮጵያ ካርታ ላይ ምናባዊ ሳምንታዊ ሪፖርቶችን ይመልከቱ፣ ትንበያዎችን ያነጻጽሩ፣ የኢፒዋችን የሙከራ ዕቅድ ይወቁ።');
+    const description = label("How EpiWatch could complement DHIS2 and ePHEM in Ethiopia. See how EPHI and the Ministry of Health could use a weekly review of synthetic malaria reports.", "ኢፒዋች ከDHIS2 እና ከePHEM ጋር እንዴት ሊሠራ እንደሚችል ይመልከቱ። ሰው ሠራሽ የወባ መረጃን የተጠቀመው ምሳሌ ሳምንታዊ ግምገማው ለEPHI እና ለጤና ሚኒስቴር ሊኖረው የሚችለውን ጥቅም ያሳያል።");
+    document.querySelector('meta[name="description"]').content = description;
+    document.querySelector('meta[property="og:description"]').content = description;
   }
   start.addEventListener('click',async ()=>{
     start.hidden=true;player.hidden=false;player.focus({preventScroll:true});
